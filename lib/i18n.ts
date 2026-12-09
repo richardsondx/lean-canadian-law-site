@@ -375,7 +375,6 @@ const en = {
     eyebrow: "Provinces and territories",
     h1: "Fourteen jurisdictions, one repo each.",
     lead: "The federal part is built and published. Ontario and Alberta are published too, British Columbia is in progress, and ten jurisdictions have not started. Each card shows the place's flag, its status, and its repo name, and links to its own page.",
-    openPage: "Open its page",
   },
 };
 
@@ -748,7 +747,6 @@ const fr: Dict = {
     eyebrow: "Provinces et territoires",
     h1: "Quatorze administrations, un dépôt chacune.",
     lead: "La partie fédérale est construite et publiée. L'Ontario et l'Alberta sont publiés aussi, la Colombie-Britannique est en cours, et dix administrations n'ont pas commencé. Chaque carte montre le drapeau de l'endroit, son état et le nom de son dépôt, et mène à sa propre page.",
-    openPage: "Ouvrir sa page",
   },
 };
 

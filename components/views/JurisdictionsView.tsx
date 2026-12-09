@@ -24,10 +24,7 @@ export default function JurisdictionsView() {
             </div>
             <p style={{marginBottom:10}}>{j.repoName}</p>
             <p style={{marginBottom:14}}>{jurNote(j.slug, j.note, lang)}</p>
-            <p style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>
-              <span className={`status ${statusClass(j.status)}`}>{c.jurStatus[j.status] ?? j.status}</span>
-              <span className="open-link">{t.openPage}</span>
-            </p>
+            <span className={`status ${statusClass(j.status)}`}>{c.jurStatus[j.status] ?? j.status}</span>
           </Link>
         ))}
       </div>
