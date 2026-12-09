@@ -23,11 +23,7 @@ export default function SponsorsView() {
     <section className="block">
       <p className="kicker">{t.computeKicker}</p><h2>{t.computeH2}</h2>
       <p className="sub">{t.computeSub}</p>
-      <div className="grid c4">
-        {siteConfig.tokenfuel.presets.map(p => (<div className="card" key={p}><div className="stat-num">${p}</div><div className="stat-label">{t.presetLabel}</div></div>))}
-      </div>
-      <p className="sub" style={{marginTop:24}}>{lang === "fr" ? t.feeNote : siteConfig.tokenfuel.feeNote}</p>
-      <div className="cta-row"><a className="btn red" href={siteConfig.tokenfuel.tokenfuelProjectUrl}>{t.computeCta}</a></div>
+      <div className="cta-row"><a className="btn red" href={siteConfig.tokenfuel.tokenfuelProjectUrl}>{t.computeCta}</a><Link className="btn secondary" href="/backers">{t.computeBackersLink}</Link></div>
     </section>
     <section className="block"><p className="kicker">{t.notKicker}</p><h2>{t.notH2}</h2>
       <ul className="plain">

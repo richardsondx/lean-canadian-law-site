@@ -6,6 +6,17 @@ import config from "@/data/site-config.json";
 import sponsorsData from "@/data/sponsors.json";
 import activityData from "@/data/activity.json";
 import challengeData from "@/data/challenge.json";
+import backersData from "@/data/tokenfuel-backers.json";
+export interface BackerContribution { name: string; amount: number; date: string; }
+export const tokenfuelBackers = backersData as { note: string; source: string; generatedAt: string; contributions: BackerContribution[] };
+// Newest contribution first. Rows are never merged or deduped by name: two
+// people can share a name, so every contribution keeps its own row and date.
+export const backerRows: BackerContribution[] = [...tokenfuelBackers.contributions].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+export const backerTotals = {
+  total: tokenfuelBackers.contributions.reduce((n, c) => n + c.amount, 0),
+  backers: new Set(tokenfuelBackers.contributions.map(c => c.name)).size,
+  contributions: tokenfuelBackers.contributions.length,
+};
 export interface NamedChallenge { title: string; sponsor: string; blockId: string | null; }
 export const challenge = challengeData as { note: string; current: NamedChallenge | null; exampleBlockId: string };
 export const sponsorCount: number = (sponsorsData.supporters as unknown[]).length;
