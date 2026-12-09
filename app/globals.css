@@ -82,7 +82,16 @@ ol.steps li,ul.plain li{margin-bottom:10px}
 .num{font-family:var(--display);color:var(--red);font-size:15px}
 pre.brief{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;overflow:auto;font-size:12.5px;line-height:1.55;max-height:520px;white-space:pre-wrap}
 .gh-link{display:inline-flex;align-items:center;gap:7px}
+.hero-split{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:36px;align-items:start}
 .hero-compact{padding:26px 0 18px;max-width:840px}
+.contrib-panel{margin-top:26px;padding:22px}
+.contrib-title{font-family:var(--display);font-size:21px;letter-spacing:-.02em;margin:0}
+.contrib-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:16px}
+.contrib-person{display:inline-flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:var(--ink);text-decoration:none}
+a.contrib-person:hover .contrib-name{text-decoration:underline;text-underline-offset:3px}
+.avatar-hero{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:var(--surface);flex:0 0 auto}
+.contrib-name{font-size:13px;line-height:1.15;overflow-wrap:anywhere}
+@media(max-width:900px){.hero-split{grid-template-columns:1fr;gap:6px}.contrib-panel{margin-top:10px}}
 .hero-compact h1{font-size:clamp(38px,4.4vw,56px)}
 .hero-compact .eyebrow{margin-bottom:12px}
 .hero-compact .lead{font-size:18px;line-height:1.32;margin-top:14px;max-width:700px}
