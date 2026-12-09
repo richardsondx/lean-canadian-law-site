@@ -12,7 +12,7 @@ export default function SponsorsView() {
     <p className="lead">{t.lead1}</p>
     <p className="lead">{t.lead2}</p></div>
     <section className="block"><div className="grid c2">
-      {t.tiers.map(tr => (<div className="card tier" key={tr.name}><h3>{tr.name}</h3><div className="tier-price">{tr.price}</div><p className="muted">{tr.per}</p><ul>{tr.items.map(i => <li key={i}>{i}</li>)}</ul><div className="cta-row"><a className="btn red" href={kofi}>{fill(t.tierCta, { name: tr.name })}</a></div></div>))}
+      {t.tiers.map(tr => (<div className="card tier" key={tr.name}><h3>{tr.name}</h3><div className="tier-price">{tr.price}</div><p className="muted">{tr.per}</p><p style={{marginTop:10,fontWeight:600}}>{tr.rel}</p><ul>{tr.items.map(i => <li key={i}>{i}</li>)}</ul><div className="cta-row"><a className="btn red" href={kofi}>{fill(t.tierCta, { name: tr.name })}</a></div></div>))}
     </div></section>
     <section className="block">
       <p className="kicker">{t.howKicker}</p><h2>{t.howH2}</h2>
