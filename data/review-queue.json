@@ -1,0 +1,4 @@
+{
+  "note": "Pull requests waiting for Steward's review, derived from data/rules-blocks.json by scripts/make-review-queue.mjs. A block is on the queue while its registry status is in-review: one live pull request per block, reviewed first in, first out in submission order once it passes the mechanical gate. The mirror records no pull request of its own and no submission date, so the queue orders by the block's recorded activity date and lists only blocks the registry marks in review. No block stands in review today, so the queue is empty.",
+  "items": []
+}

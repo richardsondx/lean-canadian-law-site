@@ -8,10 +8,12 @@ import { dict, fill, blockTitle, actLabel, contributionTypesFr } from "@/lib/i18
 import HolderLink from "@/components/HolderLink";
 import AgentCopy from "@/components/AgentCopy";
 import JudgeQueue from "@/components/JudgeQueue";
+import ReviewQueue from "@/components/ReviewQueue";
 export default function ContributeView() {
   const { lang } = useLanguage();
   const t = dict[lang].contribute;
   const c = dict[lang].common;
+  const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "short", day: "numeric" });
   const types = lang === "fr" ? contributionTypesFr : contributionTypes;
   return (<div className="wrap">
     <div className="hero"><p className="eyebrow">{t.eyebrow}</p><h1>{t.h1}</h1>
@@ -20,9 +22,10 @@ export default function ContributeView() {
     <p className="sub" style={{marginTop:16}}><Link href="/join">{t.joinLink}</Link></p></div>
     <section className="block"><p className="kicker">{t.allKicker}</p><h2>{fill(t.allH2, { n: blocks.length })}</h2>
       <table><thead><tr><th>{t.thBlock}</th><th>{t.thAct}</th><th>{t.thStatus}</th><th>{t.thHolder}</th><th>{t.thBrief}</th></tr></thead>
-      <tbody>{blocks.map(b => (<tr key={b.id}><td data-label={t.thBlock}><Link href={`/b/${b.id}`}>{blockTitle(b.id, b.title, lang)}</Link><br/><span className="muted">{b.id} · {statementHash(b.id, b.scope)}</span></td><td data-label={t.thAct}>{actLabel(b.act, lang)}</td><td data-label={t.thStatus}><span className={`status ${statusClass(b.status)}`}>{c.blockStatus[b.status] ?? b.status}</span></td><td data-label={t.thHolder}><HolderLink holder={b.holder} /></td><td data-label={t.thBrief}><AgentCopy blockId={b.id} /><a className="agent-txt-link" href={`/b/${b.id}/agent.txt`}>agent.txt</a></td></tr>))}</tbody></table>
+      <tbody>{blocks.map(b => (<tr key={b.id}><td data-label={t.thBlock}><Link href={`/b/${b.id}`}>{blockTitle(b.id, b.title, lang)}</Link><br/><span className="muted">{b.id} · {statementHash(b.id, b.scope)}</span></td><td data-label={t.thAct}>{actLabel(b.act, lang)}</td><td data-label={t.thStatus}><span className={`status ${statusClass(b.status)}`}>{c.blockStatus[b.status] ?? b.status}</span></td><td data-label={t.thHolder}><HolderLink holder={b.holder} />{(b.status === "claimed" || b.status === "in-review") ? (<><br/><span className="muted">{b.claimedOn ? `${t.claimedLabel} ${fmtDate(b.claimedOn)} · ` : ""}{t.lastActivityLabel} {fmtDate(b.updated)}</span></>) : null}</td><td data-label={t.thBrief}><AgentCopy blockId={b.id} /><a className="agent-txt-link" href={`/b/${b.id}/agent.txt`}>agent.txt</a></td></tr>))}</tbody></table>
     </section>
     <JudgeQueue />
+    <ReviewQueue />
     <section className="block discreet"><p className="kicker">{t.findingsKicker}</p><h3>{t.findingsH2}</h3>
       <p className="sub">{t.findingsText}</p>
       <p className="sub" style={{marginBottom:0}}><Link href="/report">{t.findingsLink}</Link> · <Link href="/findings">{t.findingsBoardLink}</Link></p>
