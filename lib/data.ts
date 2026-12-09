@@ -4,7 +4,10 @@ import live from "@/data/agents-live.json";
 import board from "@/data/leaderboard.json";
 import config from "@/data/site-config.json";
 import sponsorsData from "@/data/sponsors.json";
+import activityData from "@/data/activity.json";
 export const sponsorCount: number = (sponsorsData.supporters as unknown[]).length;
+export interface DayActivity { date: string; commits: number; }
+export const activity = activityData as { note: string; generatedOn: string; repo: string; total: number; from: string; to: string; days: DayActivity[] };
 import type { Block } from "./claims";
 export const blocks = registry.blocks as unknown as Block[];
 export const agentsLive = live;
@@ -20,6 +23,30 @@ export interface ProfileLine { blockId: string; en: string; fr: string; }
 export interface ActivityLine extends ProfileLine { date: string | null; }
 export interface BoardEntry { rank: number; name: string; github: string; verifiedBlocks: number; judgeRuns: number; rulesEncoded: number; detail: string; credits: ProfileLine[]; activity: ActivityLine[]; }
 export const boardEntries = leaderboard.entries as unknown as BoardEntry[];
+// The newest recorded activity date for a contributor, or null when no
+// activity carries a date. Nothing is guessed: no date recorded, no date shown.
+export function lastActive(e: BoardEntry): string | null {
+  const dates = e.activity.map(a => a.date).filter((d): d is string => !!d).sort();
+  return dates.length ? dates[dates.length - 1] : null;
+}
+// A block holder shown on the site is a person, named by their GitHub
+// username. "project maintainers" is Richardson himself, @richardsondx.
+// Returns the username to display and link, or null when the holder text
+// is not a username (the caller then falls back to plain text).
+export function holderUsername(holder: string | null): string | null {
+  if (!holder) return null;
+  const base = holder.replace(/\s*\([^)]*\)\s*$/, "").trim();
+  if (base === "project maintainers") return "richardsondx";
+  if (/^[A-Za-z0-9-]+$/.test(base)) return base;
+  return null;
+}
+export interface FinishedEvent extends ActivityLine { github: string; }
+// Every recorded activity event across contributors, newest first. Dated
+// events come first, newest date first; events with no recorded date follow,
+// in the order they are written down.
+export const finishedEvents: FinishedEvent[] = boardEntries
+  .flatMap(e => e.activity.map(a => ({ ...a, github: e.github })))
+  .sort((a, b) => (a.date === b.date ? 0 : a.date ? (b.date ? (a.date < b.date ? 1 : -1) : -1) : 1));
 export const jurisdictions: Jurisdiction[] = [
   { slug: "federal", name: "Federal", repoName: "lean-canadian-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-canadian-law", note: "Every federal Act and regulation in force, in English and French, plus the Constitution Acts and the Charter." },
   { slug: "ontario", name: "Ontario", repoName: "lean-ontario-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-ontario-law", note: "Ontario statutes and regulations, built the same way as the federal part: a tool writes them, a checker checks them." },

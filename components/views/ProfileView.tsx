@@ -15,7 +15,11 @@ export default function ProfileView({ username }: { username: string }) {
   return (<div className="wrap">
     <div className="hero hero-compact">
       <p className="eyebrow">{t.eyebrow}</p>
-      <h1>{e.github}</h1>
+      <div className="profile-head">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="avatar-lg" src={`https://github.com/${e.github}.png?size=192`} alt={`@${e.github}`} width={84} height={84} />
+        <h1>@{e.github}</h1>
+      </div>
       <p className="lead"><a href={`https://github.com/${e.github}`} target="_blank" rel="noreferrer">{fill(t.onGithub, { github: e.github })}</a> · {t.rankLabel}: #{e.rank}</p>
     </div>
     <section className="block">

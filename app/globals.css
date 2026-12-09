@@ -132,6 +132,26 @@ pre.brief{background:var(--surface);border:1px solid var(--line);border-radius:1
 .jur-hero h1{margin:0}
 /* Contributor profiles */
 .profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.profile-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.profile-head h1{margin:0}
+.avatar{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);flex:0 0 auto}
+.avatar-lg{width:84px;height:84px;border-radius:50%;border:1px solid var(--line);background:var(--surface);flex:0 0 auto}
+.contributor-cell{display:inline-flex;align-items:center;gap:10px}
+.contributor-cell a{font-weight:600}
+/* Compact agent copy widget in the desk table */
+.agent-copy{display:flex;gap:8px;align-items:stretch;max-width:360px}
+.agent-copy code{flex:1 1 auto;min-width:0;background:var(--surface);border-radius:10px;padding:8px 10px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.agent-copy button{border:0;background:var(--red);color:#fff;font-weight:700;border-radius:999px;min-height:40px;padding:8px 16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-size:13px;flex:0 0 auto}
+.agent-txt-link{display:inline-block;margin-top:8px;font-size:13px;color:var(--ink-soft)}
+.mono-cell{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;word-break:break-all}
+/* Day by day chart */
+.daychart{display:flex;gap:20px;align-items:flex-end;margin-top:18px}
+.daycol{flex:1 1 0;max-width:130px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.daycount{font-family:var(--display);font-size:21px;line-height:1;color:var(--ink)}
+.daytrack{height:110px;width:100%;display:flex;align-items:flex-end}
+.daybar{width:100%;border-radius:7px 7px 0 0;background:var(--ink);min-height:5px}
+.daybar.last{background:var(--red)}
+.daylabel{font-size:12.5px;color:var(--ink-soft);line-height:1;white-space:nowrap}
 .credit-list,.activity-list{list-style:none;margin:0;padding:0;max-width:820px}
 .credit-list li,.activity-list li{padding:14px 0;border-top:1px solid var(--line);font-size:16px}
 .credit-list li:first-child,.activity-list li:first-child{border-top:0;padding-top:2px}
@@ -160,6 +180,7 @@ img{max-width:100%}
   .copybox.compact code{flex:1 1 100%;white-space:normal;word-break:break-all}
   .copybox.compact button{width:100%;min-height:48px}
   .waffle{grid-template-columns:repeat(6,1fr);gap:6px}
+  .agent-copy{max-width:none}
   .profile-stats{grid-template-columns:1fr}
   .flag-lg{height:48px;max-width:96px}
   .hero{padding-top:44px}

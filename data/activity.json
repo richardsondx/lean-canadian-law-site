@@ -1,0 +1,18 @@
+{
+  "note": "Commits per day in the federal repo (richardsondx/lean-canadian-law), counted from its own git history with scripts/make-activity.mjs on 2026-12-09. Author dates, full history, nothing added or smoothed.",
+  "generatedOn": "2026-12-09",
+  "repo": "richardsondx/lean-canadian-law",
+  "total": 31,
+  "from": "2026-12-08",
+  "to": "2026-12-09",
+  "days": [
+    {
+      "date": "2026-12-08",
+      "commits": 19
+    },
+    {
+      "date": "2026-12-09",
+      "commits": 12
+    }
+  ]
+}

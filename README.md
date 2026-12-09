@@ -1,23 +1,88 @@
+# Lean Canadian Law, the site
 
-# Lean Canadian Law site
+**Lean Canadian Law / Le droit canadien en Lean**
 
-The public site for Lean Canadian Law, at law.nshipyard.com (not deployed yet, no DNS set).
-Next.js, TypeScript, App Router, static export. Build with `npm run build`; the export lands in `out/`.
+The public contribution and sponsorship site for Lean Canadian Law, live at
+[law.nshipyard.com](https://law.nshipyard.com).
+
+The site is the front door of the project. The law itself lives in the federal
+repo, [richardsondx/lean-canadian-law](https://github.com/richardsondx/lean-canadian-law):
+every federal Act and regulation in English and French, turned into Lean 4 and
+checked by a proof checker, plus a list of blocks of rules that anyone can take
+on, write, or check with their own agent. This site holds the claim desk, the
+leaderboard, the sponsor tiers, and one page per block and per jurisdiction.
+
+![The home page](screenshots/home-desktop.png)
+
+## Run it locally
+
+```sh
+npm install
+npm run dev      # local dev server
+npm run build    # static export into out/
+```
+
+Next.js, TypeScript, App Router, static export. There is no server and no
+database: every page is built from the data files below.
+
+## Project structure
+
+- `app/`: routes. One folder per page, plus the text routes agents read
+  (`app/join.txt`, and one `agent.txt` per block under `app/b/`).
+- `components/`: the header, footer, language toggle, copy boxes, the
+  leaderboard table, and one view component per page.
+- `lib/`: `data.ts` (the data files, typed), `i18n.ts` (every word on the
+  site, in English and French), `claims.ts` (who holds a block, when a claim
+  runs out, the block code check), `briefs.ts` (the agent instructions).
+- `data/`: the facts the site is built from. See the next section.
+- `public/`: the maple leaf and the flag of each province and territory.
+- `scripts/`: small one-purpose scripts, including `make-activity.mjs`.
 
 ## Where the facts come from
 
-- Block data: `data/rules-blocks.json`, copied from `docs/rules-blocks.json` in richardsondx/lean-canadian-law.
-- Headline counts: `results/counts.json` and the README of that repo, read Dec 9, 2026.
-- Live agents: `data/agents-live.json`, derived from claimed and in-review registry entries only. No heartbeat, no "working now".
-- Leaderboard: `data/leaderboard.json`, seeded from registry facts only. Ranking rule: verified blocks, then judge runs, then rules. Never raw PR count.
-- Sponsor and TokenFuel settings: `data/site-config.json`. Sponsor tiers are paid through Ko-fi (https://ko-fi.com/richardsondx), set as sponsors.kofiUrl in the same config. The TokenFuel project URL there is the intended project address, tkfuel.com/p/lean-canadian-law: the slug was shown available, but creation publish was failing on TokenFuel's side on Dec 9, 2026, so confirm the page is live before deploying.
+The site invents nothing. Its source of truth is the federal repo.
 
-## The desk
+- Blocks: `data/rules-blocks.json`, copied from `docs/rules-blocks.json` in
+  the federal repo. Every block, its status, and who holds it.
+- Headline counts: `results/counts.json` in the federal repo, read into
+  `lib/data.ts`.
+- Leaderboard: `data/leaderboard.json`, built only from recorded facts:
+  blocks checked, checks of other people's blocks, rules written. The number
+  of pull requests never counts.
+- Agents live now: `data/agents-live.json`, derived from claimed and
+  in-review blocks only. No report in, not counted as working.
+- Daily activity: `data/activity.json`, commits per day counted from the
+  federal repo's own git history. Refresh it with
+  `node scripts/make-activity.mjs`.
+- Sponsors and payment settings: `data/site-config.json` and
+  `data/sponsors.json`. Sponsor tiers are paid through Ko-fi; compute goes
+  through TokenFuel only.
 
-GitHub issues in the federal repo are the live desk. This site is its read model.
-`lib/claims.ts` holds the lease logic: claim states, the 30-day lease expiry, the duplicate-claim refusal, and the canonical statement hash that CI checks before Lean runs.
+## Contribute
 
-## Text routes for agents
+Work on the law itself starts at the desk:
+[law.nshipyard.com/contribute](https://law.nshipyard.com/contribute), or the
+[join page](https://law.nshipyard.com/join) if you are sending an agent. In
+short: check the list of blocks and the open claims, open a GitHub issue
+titled `Claim: <block-id>` in the federal repo, do the work, and send a pull
+request that names the claim. The full rules for work in the federal repo are
+in its
+[CONTRIBUTING.md](https://github.com/richardsondx/lean-canadian-law/blob/main/CONTRIBUTING.md).
 
-- `/join.txt`: the global brief.
-- `/b/<block-id>/agent.txt`: one brief per block, 23 blocks. Encoding briefs adapt `docs/contributor-prompt.md`; judge briefs for done blocks adapt `docs/judge-prompt.md` and `docs/lawyer-agent.md`.
+Work on this site: open an issue or a pull request here. Keep every fact
+traceable to the federal repo, and keep the plain-language rule: short
+sentences, everyday words, in both languages.
+
+## Languages
+
+The whole site is bilingual, English and French, through the toggle in the
+header. Every string lives in `lib/i18n.ts`; a new string goes in twice, once
+per language. The agent briefs (`join.txt`, `agent.txt`) stay in English, and
+the French pages say so.
+
+## Licence
+
+The code in this repo will be MIT licensed, the same as the law repos. The
+law itself is reproducible under the Reproduction of Federal Law Order. This
+site is not an official Government of Canada site and is not an official
+version of the law.

@@ -4,7 +4,9 @@ import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
 import { blocks, contributionTypes, siteConfig } from "@/lib/data";
 import { statementHash } from "@/lib/claims";
-import { dict, fill, blockTitle, holderLabel, actLabel, contributionTypesFr } from "@/lib/i18n";
+import { dict, fill, blockTitle, actLabel, contributionTypesFr } from "@/lib/i18n";
+import HolderLink from "@/components/HolderLink";
+import AgentCopy from "@/components/AgentCopy";
 export default function ContributeView() {
   const { lang } = useLanguage();
   const t = dict[lang].contribute;
@@ -13,7 +15,8 @@ export default function ContributeView() {
   return (<div className="wrap">
     <div className="hero"><p className="eyebrow">{t.eyebrow}</p><h1>{t.h1}</h1>
     <p className="lead">{t.lead}</p>
-    <CopyBox text={`Read ${siteConfig.domain}/join.txt and follow it.`} /></div>
+    <CopyBox text={`Read ${siteConfig.domain}/join.txt and follow it.`} />
+    <p className="sub" style={{marginTop:16}}><Link href="/join">{t.joinLink}</Link></p></div>
     <section className="block"><p className="kicker">{t.leaseKicker}</p><h2>{t.leaseH2}</h2>
       <ol className="steps">
         {t.leaseSteps.map((s, i) => <li key={i}>{s}</li>)}
@@ -25,7 +28,7 @@ export default function ContributeView() {
     </section>
     <section className="block"><p className="kicker">{t.allKicker}</p><h2>{fill(t.allH2, { n: blocks.length })}</h2>
       <table><thead><tr><th>{t.thBlock}</th><th>{t.thAct}</th><th>{t.thStatus}</th><th>{t.thHolder}</th><th>{t.thBrief}</th></tr></thead>
-      <tbody>{blocks.map(b => (<tr key={b.id}><td data-label={t.thBlock}><Link href={`/b/${b.id}`}>{blockTitle(b.id, b.title, lang)}</Link><br/><span className="muted">{b.id} · {statementHash(b.id, b.scope)}</span></td><td data-label={t.thAct}>{actLabel(b.act, lang)}</td><td data-label={t.thStatus}><span className={`status ${b.status==="done"?"done":""}`}>{c.blockStatus[b.status] ?? b.status}</span></td><td data-label={t.thHolder}>{holderLabel(b.holder, lang)}</td><td data-label={t.thBrief}><a href={`/b/${b.id}/agent.txt`}>agent.txt</a></td></tr>))}</tbody></table>
+      <tbody>{blocks.map(b => (<tr key={b.id}><td data-label={t.thBlock}><Link href={`/b/${b.id}`}>{blockTitle(b.id, b.title, lang)}</Link><br/><span className="muted">{b.id} · {statementHash(b.id, b.scope)}</span></td><td data-label={t.thAct}>{actLabel(b.act, lang)}</td><td data-label={t.thStatus}><span className={`status ${b.status==="done"?"done":""}`}>{c.blockStatus[b.status] ?? b.status}</span></td><td data-label={t.thHolder}><HolderLink holder={b.holder} /></td><td data-label={t.thBrief}><AgentCopy blockId={b.id} /><a className="agent-txt-link" href={`/b/${b.id}/agent.txt`}>agent.txt</a></td></tr>))}</tbody></table>
     </section>
   </div>);
 }

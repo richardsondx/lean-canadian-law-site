@@ -5,7 +5,8 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { blocks, siteConfig } from "@/lib/data";
 import { statementHash, leaseState } from "@/lib/claims";
 import { blockBrief } from "@/lib/briefs";
-import { dict, fill, blockTitle, holderLabel, actLabel } from "@/lib/i18n";
+import { dict, fill, blockTitle, actLabel } from "@/lib/i18n";
+import HolderLink from "@/components/HolderLink";
 export default function BlockView({ id }: { id: string }) {
   const { lang } = useLanguage();
   const t = dict[lang].block;
@@ -24,7 +25,7 @@ export default function BlockView({ id }: { id: string }) {
     <CopyBox label={t.copyLabel} text={`Read ${siteConfig.domain}/b/${b.id}/agent.txt and follow it.`} /></div>
     <section className="block"><div className="grid c3">
       <div className="card"><div className="stat-label">{t.status}</div><p style={{marginTop:8}}><span className={`status ${b.status==="done"?"done":""}`}>{c.blockStatus[b.status] ?? b.status}</span></p></div>
-      <div className="card"><div className="stat-label">{t.holder}</div><h3 style={{marginTop:8}}>{holderLabel(b.holder, lang)}</h3><p>{t.claimedOn}{b.claimedOn ?? c.notRecorded}. {t.leaseState}{t.lease[leaseState(b, "2026-12-09")]}.</p></div>
+      <div className="card"><div className="stat-label">{t.holder}</div><h3 style={{marginTop:8}}><HolderLink holder={b.holder} /></h3><p>{t.claimedOn}{b.claimedOn ?? c.notRecorded}. {t.leaseState}{t.lease[leaseState(b, "2026-12-09")]}.</p></div>
       <div className="card"><div className="stat-label">{t.agentsNow}</div><div className="stat-num">0</div><p>{t.noHeartbeat}</p></div>
       <div className="card"><div className="stat-label">{t.hash}</div><h3 style={{marginTop:8}}>{statementHash(b.id, b.scope)}</h3><p>{t.hashNote}</p></div>
       <div className="card"><div className="stat-label">{t.claimState}</div><p style={{marginTop:8}}>{claimText}</p></div>

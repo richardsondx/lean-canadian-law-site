@@ -1,0 +1,27 @@
+"use client";
+import { useState } from "react";
+import { useLanguage } from "@/components/LanguageProvider";
+import { siteConfig } from "@/lib/data";
+import { dict } from "@/lib/i18n";
+
+// Compact copy widget for the line a person pastes into their agent for
+// one block: a short mono preview of the line, then a Copy button. The
+// button copies the full line. Same copy behaviour as CopyBox.
+export default function AgentCopy({ blockId }: { blockId: string }) {
+  const [done, setDone] = useState(false);
+  const { lang } = useLanguage();
+  const t = dict[lang].common;
+  const line = `Read ${siteConfig.domain}/b/${blockId}/agent.txt and follow it.`;
+  async function copy() {
+    try { await navigator.clipboard.writeText(line); } catch {
+      const ta = document.createElement("textarea"); ta.value = line; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+    }
+    setDone(true); setTimeout(() => setDone(false), 2000);
+  }
+  return (
+    <span className="agent-copy">
+      <code title={line}>{line}</code>
+      <button type="button" onClick={copy} aria-live="polite">{done ? t.copied : t.copy}</button>
+    </span>
+  );
+}

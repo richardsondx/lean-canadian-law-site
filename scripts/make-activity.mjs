@@ -1,0 +1,32 @@
+// Generates data/activity.json from the federal repo's own git history:
+// commits per day (author date) across the full history of
+// ~/workspace/lean-canadian-law. Run by hand when the chart needs a refresh:
+//   node scripts/make-activity.mjs
+// Nothing is smoothed or filled in: days with no commits do not appear,
+// and the counts are exactly what git log reports.
+import { execFileSync } from "node:child_process";
+import { writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "lean-canadian-law");
+const out = execFileSync("git", ["-C", repo, "log", "--date=short", "--pretty=%ad"], { encoding: "utf8" });
+const counts = new Map();
+for (const line of out.split("\n")) {
+  const d = line.trim();
+  if (d) counts.set(d, (counts.get(d) ?? 0) + 1);
+}
+const days = [...counts.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([date, commits]) => ({ date, commits }));
+const total = days.reduce((n, d) => n + d.commits, 0);
+const today = new Date().toISOString().slice(0, 10);
+const data = {
+  note: `Commits per day in the federal repo (richardsondx/lean-canadian-law), counted from its own git history with scripts/make-activity.mjs on ${today}. Author dates, full history, nothing added or smoothed.`,
+  generatedOn: today,
+  repo: "richardsondx/lean-canadian-law",
+  total,
+  from: days.length ? days[0].date : null,
+  to: days.length ? days[days.length - 1].date : null,
+  days,
+};
+writeFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "data", "activity.json"), JSON.stringify(data, null, 2) + "\n");
+console.log(`Wrote data/activity.json: ${total} commits over ${days.length} days.`);

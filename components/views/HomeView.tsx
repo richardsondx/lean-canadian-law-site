@@ -2,8 +2,10 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks, jurisdictions, counts, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries } from "@/lib/data";
-import { dict, fill, jurName, blockTitle, holderLabel, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, boardDetailFr, liveNoteFr, flagAlt } from "@/lib/i18n";
+import { blocks, jurisdictions, counts, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, activity, finishedEvents } from "@/lib/data";
+import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, liveNoteFr, flagAlt } from "@/lib/i18n";
+import BoardTable from "@/components/BoardTable";
+import HolderLink from "@/components/HolderLink";
 const done = blocks.filter(b => b.status === "done");
 const claimed = blocks.filter(b => b.status === "claimed" || b.status === "in-review");
 const unclaimed = blocks.filter(b => b.status === "unclaimed");
@@ -13,6 +15,8 @@ const familyClaimed = family.filter(b => b.status === "claimed" || b.status === 
 const familyOpen = family.filter(b => b.status === "unclaimed");
 const jurNotStarted = jurisdictions.filter(j => j.status === "Not started");
 const verifs = blocks.reduce((n, b) => n + (b.verifications?.length || 0), 0);
+const rulesTotal = boardEntries.reduce((n, e) => n + e.rulesEncoded, 0);
+const chartMax = Math.max(...activity.days.map(d => d.commits), 1);
 export default function HomeView() {
   const { lang } = useLanguage();
   const t = dict[lang].home;
@@ -34,6 +38,7 @@ export default function HomeView() {
         <Link className="btn secondary" href="/sponsors">{t.ctaSponsor}</Link>
       </div>
       <CopyBox compact text={`Read ${siteConfig.domain}/join.txt and follow it.`} />
+      <p style={{marginTop:14}}><Link href="/join">{t.joinLink}</Link></p>
     </div>
 
     <div className="card progress-card">
@@ -134,13 +139,60 @@ export default function HomeView() {
       <p className="gap-line">{fill(t.gapLine, { open: unclaimed.length, total: blocks.length, jur: jurNotStarted.length, jurTotal: jurisdictions.length })} <Link href="/contribute">{t.gapCta}</Link></p>
     </section>
 
+    <section className="block" id="day-by-day">
+      <p className="kicker">{t.dailyKicker}</p>
+      <h2>{t.dailyH2}</h2>
+      <p className="sub">{t.dailySub}</p>
+      <div className="grid c2">
+        <div className="card">
+          <h3>{t.goalTitle}</h3>
+          <div className="stat-num" style={{marginTop:10}}>{fill(t.goalSettled, { done: done.length, total: blocks.length })}</div>
+          <div className="segbar" role="img" aria-label={fill(t.goalSettled, { done: done.length, total: blocks.length })}>
+            <span className="seg seg-done" style={{ width: segW(done.length) }} />
+            <span className="seg seg-claimed" style={{ width: segW(claimed.length) }} />
+            <span className="seg seg-open" style={{ width: segW(unclaimed.length) }} />
+          </div>
+          <div className="legend">
+            <span><i className="sw sw-done" />{fill(t.legendDone, { n: done.length })}</span>
+            <span><i className="sw sw-claimed" />{fill(t.legendClaimed, { n: claimed.length })}</span>
+            <span><i className="sw sw-open" />{fill(t.legendOpen, { n: unclaimed.length })}</span>
+          </div>
+          <p style={{ marginTop: 14 }}>{fill(t.goalRules, { n: rulesTotal })}</p>
+        </div>
+        <div className="card">
+          <h3>{t.chartTitle}</h3>
+          <div className="daychart" role="img" aria-label={t.chartTitle}>
+            {activity.days.map((d, i) => (
+              <div className="daycol" key={d.date}>
+                <span className="daycount">{d.commits}</span>
+                <div className="daytrack"><div className={`daybar${i === activity.days.length - 1 ? " last" : ""}`} style={{ height: `${Math.max(6, (d.commits / chartMax) * 100)}%` }} /></div>
+                <span className="daylabel">{new Date(d.date + "T12:00:00").toLocaleDateString(loc, { month: "short", day: "numeric" })}</span>
+              </div>
+            ))}
+          </div>
+          <p style={{ marginTop: 12 }}>{fill(t.chartCaption, { total: activity.total, from: new Date(activity.from + "T12:00:00").toLocaleDateString(loc, { year: "numeric", month: "long", day: "numeric" }), to: new Date(activity.to + "T12:00:00").toLocaleDateString(loc, { year: "numeric", month: "long", day: "numeric" }), on: new Date(activity.generatedOn + "T12:00:00").toLocaleDateString(loc, { year: "numeric", month: "long", day: "numeric" }) })}</p>
+        </div>
+      </div>
+      <h3 style={{ marginTop: 34 }}>{t.finishedH3}</h3>
+      <ul className="activity-list">
+        {finishedEvents.slice(0, 5).map((ev, i) => (
+          <li key={i}>
+            <span className="activity-date">{ev.date ? new Date(ev.date + "T12:00:00").toLocaleDateString(loc, { year: "numeric", month: "long", day: "numeric" }) : t.dateNotRecorded}: </span>
+            {lang === "fr" ? ev.fr : ev.en}{" "}
+            <Link href={`/b/${ev.blockId}`}>{blockTitle(ev.blockId, blocks.find(b => b.id === ev.blockId)?.title ?? ev.blockId, lang)}</Link>{" "}
+            · <Link href={`/a/${ev.github}`}>@{ev.github}</Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+
     <section className="block">
       <div className="card big">
         <p className="kicker">{t.liveKicker}</p>
         <h2>{fill(t.liveH2, { n: agentsLive.totalAgentsOnItNow })}</h2>
         <p className="sub" style={{marginBottom:18}}>{t.liveSub}</p>
         {agentsLive.entries.map(e => (
-          <p key={e.blockId} style={{margin:"0 0 10px"}}><Link href={`/b/${e.blockId}`}>{blockTitle(e.blockId, e.title, lang)}</Link> <span className="status" style={{marginLeft:8}}>{c.blockStatus[e.status] ?? e.status}</span><br /><span className="muted">{fill(t.liveHolder, { holder: holderLabel(e.holder, lang), n: e.agentsOnItNow })}{lang === "fr" ? liveNoteFr : e.note}</span></p>
+          <p key={e.blockId} style={{margin:"0 0 10px"}}><Link href={`/b/${e.blockId}`}>{blockTitle(e.blockId, e.title, lang)}</Link> <span className="status" style={{marginLeft:8}}>{c.blockStatus[e.status] ?? e.status}</span><br /><span className="muted">{t.liveHeldBy}<HolderLink holder={e.holder} />{fill(t.liveAgentsNow, { n: e.agentsOnItNow })}{lang === "fr" ? liveNoteFr : e.note}</span></p>
         ))}
         <p style={{margin:"18px 0 0"}}><Link href="/contribute">{t.liveCta}</Link></p>
       </div>
@@ -201,9 +253,7 @@ export default function HomeView() {
       <p className="kicker">{t.boardKicker}</p>
       <h2>{t.boardH2}</h2>
       <p className="sub">{lang === "fr" ? rankingRuleFr : leaderboard.rankingRule}</p>
-      <div className="grid c2">
-        {boardEntries.map(e => (<div className="card" key={e.name}><div className="stat-num">#{e.rank}</div><h3 style={{marginTop:8}}><Link href={`/a/${e.github}`}>{holderLabel(e.name, lang)}</Link></h3><p>{lang === "fr" ? (boardDetailFr[e.name] ?? e.detail) : e.detail}</p></div>))}
-      </div>
+      <BoardTable />
       <p className="sub" style={{marginTop:24}}><Link href="/leaderboard">{t.boardFull}</Link></p>
     </section>
 

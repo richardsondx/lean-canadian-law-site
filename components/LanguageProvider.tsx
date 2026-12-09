@@ -13,6 +13,7 @@ function metaFor(pathname: string, lang: Lang): { title: string; desc: string } 
   if (pathname === "/" || pathname === "") return { title: m.homeTitle, desc: m.homeDesc };
   if (pathname.startsWith("/sponsors")) return { title: m.sponsorsTitle, desc: m.sponsorsDesc };
   if (pathname.startsWith("/contribute")) return { title: m.contributeTitle, desc: m.contributeDesc };
+  if (pathname === "/join") return { title: m.joinTitle, desc: m.joinDesc };
   if (pathname.startsWith("/leaderboard")) return { title: m.leaderboardTitle, desc: m.leaderboardDesc };
   if (pathname.startsWith("/a/")) {
     const user = pathname.split("/").filter(Boolean)[1];

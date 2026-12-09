@@ -28,6 +28,7 @@ export function Header() {
       </Link>
       <div className="nav-right">
         <nav className="nav-links">
+          <Link href="/join">{t.navJoin}</Link>
           <Link href="/contribute">{t.navContribute}</Link>
           <Link href="/jurisdictions">{t.navJurisdictions}</Link>
           <Link href="/leaderboard">{t.navLeaderboard}</Link>
