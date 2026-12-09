@@ -271,6 +271,7 @@ export default function HomeView() {
       <div className="grid c2">
         {types.map(x => (<div className="card" key={x.name}><h3>{x.name}</h3><p>{x.detail}</p></div>))}
       </div>
+      <p className="sub" style={{marginTop:24}}>{t.flawPre}<Link href="/report">{t.flawLink}</Link>{t.flawPost}</p>
     </section>
 
     <section className="block">
