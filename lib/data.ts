@@ -59,6 +59,12 @@ export const siteConfig = config;
 export const counts = {
   sections: 269084, subdivisions: 972401, refsChecked: 186888, internal: 49037, external: 125328, defRefs: 12334,
   instruments: 11748, dangling: 132, defFaultsLocal: 5631, defFaultsFamily: 4315, shards: 125,
+  // Shape layer composition, from the federal repo's results/counts.json:
+  // instruments hold en-acts 973 and en-regs 4901, the same again in French
+  // (973 + 4901, times two languages, is the 11,748 above). Sections hold
+  // 269,084 in all, of which tombstoneSections 38,739 are repealed
+  // placeholders, so 230,345 are in force.
+  acts: 973, regs: 4901, liveSections: 230345, repealedSections: 38739,
 };
 export interface Jurisdiction { slug: string; name: string; repoName: string; status: string; repoUrl: string | null; note: string; }
 export function flagSrc(j: Jurisdiction): string { return `/flags/${j.slug === "federal" ? "canada" : j.slug}.svg`; }
@@ -95,6 +101,37 @@ export function statusClass(status: string): string {
 export function rulesCount(b: Block): number | null {
   const m = b.notes.match(/(\d+)\s+rules/);
   return m ? parseInt(m[1], 10) : null;
+}
+// A block's rule count from wherever the record writes it down: the
+// registry note first, then a leaderboard credit for the block that names
+// a count ("Wrote the 41 Canada Workers Benefit rules."). Null when no
+// count is recorded anywhere; a total is never split by guessing.
+export function blockRulesCount(b: Block): number | null {
+  const fromNotes = rulesCount(b);
+  if (fromNotes !== null) return fromNotes;
+  for (const e of boardEntries) {
+    const cr = e.credits.find(c => c.blockId === b.id);
+    if (!cr) continue;
+    const m = cr.en.match(/(\d+)[^.]*?\brules\b/i);
+    if (m) return parseInt(m[1], 10);
+  }
+  return null;
+}
+export interface BlockReadiness { rules: number | null; secondReader: boolean; judged: boolean; }
+// What the record shows about how far a block's checking has gone, and
+// nothing more: a rule count, a second reader check named in a recorded
+// credit or verification, a judgement named in a recorded verification.
+// The registry records zero verifications today, and only the Canada
+// Workers Benefit credit names a second reader, so most blocks report
+// rules only, or nothing.
+export function blockReadiness(b: Block): BlockReadiness {
+  const lines = verificationLines(b);
+  const creditText = boardEntries.flatMap(e => e.credits.filter(c => c.blockId === b.id).map(c => c.en)).join(" ");
+  return {
+    rules: blockRulesCount(b),
+    secondReader: /second reader/i.test(creditText) || lines.some(v => /second|reader/i.test(v.layer ?? "")),
+    judged: lines.some(v => /judg/i.test(v.layer ?? "")),
+  };
 }
 // Blocks whose registry note or scope names this block as already encoded
 // there: they extend this block's rules instead of writing them again.

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks, jurisdictions, counts, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, activity, finishedEvents, challenge, statusClass } from "@/lib/data";
+import { blocks, jurisdictions, counts, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, activity, finishedEvents, challenge, statusClass, blockRulesCount, blockReadiness } from "@/lib/data";
 import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, liveNoteFr, flagAlt } from "@/lib/i18n";
 import BoardTable from "@/components/BoardTable";
 import PriorityWork from "@/components/PriorityWork";
@@ -16,6 +16,13 @@ const family = blocks.filter(b => familyIds.includes(b.id));
 const familyClaimed = family.filter(b => b.status === "claimed" || b.status === "in-review");
 const familyOpen = family.filter(b => b.status === "unclaimed");
 const jurNotStarted = jurisdictions.filter(j => j.status === "Not started");
+// The rules layer grouped by Act, roadmap order first (Income Tax Act,
+// then Criminal Code), any later Act appended in registry order.
+const actOrder = ["Income Tax Act (I-3.3)", "Criminal Code (C-46)"];
+const actGroups = [...actOrder, ...blocks.map(b => b.act).filter(a => !actOrder.includes(a))]
+  .filter((a, i, arr) => arr.indexOf(a) === i)
+  .map(act => ({ act, items: blocks.filter(b => b.act === act) }))
+  .filter(g => g.items.length > 0);
 const verifs = blocks.reduce((n, b) => n + (b.verifications?.length || 0), 0);
 const rulesTotal = boardEntries.reduce((n, e) => n + e.rulesEncoded, 0);
 const chartMax = Math.max(...activity.days.map(d => d.commits), 1);
@@ -127,41 +134,82 @@ export default function HomeView() {
       <div className="map-grid">
         <div className="card map-panel">
           <div className="map-panel-head"><h3>{t.structTitle}</h3><span className="status done">{t.structTag}</span></div>
-          <div className="fill-grid" aria-hidden="true">{Array.from({ length: 48 }).map((_, i) => (<span key={i} />))}</div>
+          <div className="shape-bars">
+            <div className="shape-group">
+              <p className="shape-label">{t.shapeInstLabel}</p>
+              <div className="shape-bar" role="img" aria-label={`${t.shapeInstLabel}: ${fill(t.shapeActsLabel, { n: fmt(counts.acts) })}, ${fill(t.shapeRegsLabel, { n: fmt(counts.regs) })}`}>
+                <span className="shape-seg seg-ink" style={{ width: `${(counts.acts / (counts.acts + counts.regs)) * 100}%` }} />
+                <span className="shape-seg seg-grey" style={{ width: `${(counts.regs / (counts.acts + counts.regs)) * 100}%` }} />
+              </div>
+              <div className="legend shape-legend">
+                <span><i className="sw sw-ink" />{fill(t.shapeActsLabel, { n: fmt(counts.acts) })}</span>
+                <span><i className="sw sw-open" />{fill(t.shapeRegsLabel, { n: fmt(counts.regs) })}</span>
+              </div>
+              <p className="shape-note">{fill(t.shapeInstNote, { total: fmt(counts.instruments) })}</p>
+            </div>
+            <div className="shape-group">
+              <p className="shape-label">{t.shapeSecLabel}</p>
+              <div className="shape-bar" role="img" aria-label={`${t.shapeSecLabel}: ${fill(t.shapeLiveLabel, { n: fmt(counts.liveSections) })}, ${fill(t.shapeRepealedLabel, { n: fmt(counts.repealedSections) })}`}>
+                <span className="shape-seg seg-red" style={{ width: `${(counts.liveSections / counts.sections) * 100}%` }} />
+                <span className="shape-seg seg-grey" style={{ width: `${(counts.repealedSections / counts.sections) * 100}%` }} />
+              </div>
+              <div className="legend shape-legend">
+                <span><i className="sw sw-done" />{fill(t.shapeLiveLabel, { n: fmt(counts.liveSections) })}</span>
+                <span><i className="sw sw-open" />{fill(t.shapeRepealedLabel, { n: fmt(counts.repealedSections) })}</span>
+              </div>
+            </div>
+            <p className="shape-caption">{t.structNote}</p>
+          </div>
           <ul className="map-stats">
             <li><strong>{fmt(counts.sections)}</strong>{t.structSections}</li>
             <li><strong>{fmt(counts.instruments)}</strong>{fill(t.structInstruments, { acts: fmt(973), regs: fmt(4901) })}</li>
             <li><strong>{fmt(counts.subdivisions)}</strong>{t.structSubdivisions}</li>
             <li><strong>{fmt(counts.refsChecked)}</strong>{t.structRefs}</li>
           </ul>
-          <p>{t.structNote}</p>
         </div>
-        <div className="map-side">
-          <div className="card map-panel">
-            <h3>{fill(t.rulesTitle, { total: blocks.length })}</h3>
-            <div className="waffle">
-              {blocks.map(b => (<Link key={b.id} href={`/b/${b.id}`} className={`cell cell-${b.status}`} title={blockTitle(b.id, b.title, lang)} aria-label={blockTitle(b.id, b.title, lang)} />))}
-            </div>
-            <div className="legend">
-              <span><i className="sw sw-done" />{fill(t.legendDone, { n: done.length })}</span>
-              <span><i className="sw sw-claimed" />{fill(t.legendClaimed, { n: claimed.length })}</span>
-              <span><i className="sw sw-open" />{fill(t.legendOpen, { n: unclaimed.length })}</span>
-            </div>
-            <p style={{ marginTop: 12 }}>{t.rulesNote}</p>
+        <div className="card map-panel">
+          <h3>{fill(t.jurTilesTitle, { total: jurisdictions.length })}</h3>
+          <div className="tiles">
+            {jurisdictions.map(j => (
+              <Link key={j.slug} href={`/jurisdictions/${j.slug}`} className={`tile ${j.status === "Done" ? "tile-done" : j.status === "In progress" ? "tile-progress" : "tile-open"}`}>
+                <span className="tile-name">{jurName(j.slug, j.name, lang)}</span>
+                <span className="tile-status">{c.jurStatus[j.status] ?? j.status}</span>
+              </Link>
+            ))}
           </div>
-          <div className="card map-panel">
-            <h3>{fill(t.jurTilesTitle, { total: jurisdictions.length })}</h3>
-            <div className="tiles">
-              {jurisdictions.map(j => (
-                <Link key={j.slug} href={`/jurisdictions/${j.slug}`} className={`tile ${j.status === "Done" ? "tile-done" : j.status === "In progress" ? "tile-progress" : "tile-open"}`}>
-                  <span className="tile-name">{jurName(j.slug, j.name, lang)}</span>
-                  <span className="tile-status">{c.jurStatus[j.status] ?? j.status}</span>
-                </Link>
-              ))}
-            </div>
-            <p style={{ marginTop: 12 }}>{t.jurTilesNote}</p>
-          </div>
+          <p style={{ marginTop: 12 }}>{t.jurTilesNote}</p>
         </div>
+      </div>
+      <div className="card map-panel rules-panel">
+        <h3>{t.rulesTitle}</h3>
+        <p className="rules-intro">{t.rulesNote}</p>
+        {actGroups.map(g => {
+          const gDone = g.items.filter(b => b.status === "done").length;
+          const gTaken = g.items.filter(b => b.status === "claimed" || b.status === "in-review").length;
+          const gOpen = g.items.filter(b => b.status === "unclaimed").length;
+          const gRules = g.items.reduce((n, b) => n + (blockRulesCount(b) ?? 0), 0);
+          return (
+            <div className="act-group" key={g.act}>
+              <div className="act-head">
+                <h4>{actLabel(g.act, lang)}</h4>
+                <p className="act-progress">{fill(t.actPieces, { n: g.items.length })} · {fill(gDone === 1 ? t.actProgressDoneOne : t.actProgressDone, { n: gDone })} · {fill(t.actProgressTaken, { n: gTaken })} · {fill(gOpen === 1 ? t.actProgressOpenOne : t.actProgressOpen, { n: gOpen })}{gRules > 0 ? ` · ${fill(gRules === 1 ? t.actProgressRulesOne : t.actProgressRules, { n: gRules })}` : ""}</p>
+              </div>
+              <div className="bt-grid">
+                {g.items.map(b => {
+                  const r = blockReadiness(b);
+                  const ready = r.judged ? t.readyJudged : r.secondReader ? t.readySecondReader : r.rules !== null ? t.readyWrittenOnly : null;
+                  return (
+                    <Link key={b.id} href={`/b/${b.id}`} className={`btile btile-${b.status}`}>
+                      <span className="btile-name">{blockTitle(b.id, b.title, lang)}</span>
+                      <span className="btile-meta"><span className={`status ${statusClass(b.status)}`}>{c.blockStatus[b.status] ?? b.status}</span>{r.rules !== null && <span className="btile-count">{fill(t.tileRules, { n: r.rules })}</span>}</span>
+                      {ready && <span className="btile-ready">{ready}</span>}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
       </div>
       <p className="gap-line">{fill(t.gapLine, { open: unclaimed.length, total: blocks.length, jur: jurNotStarted.length, jurTotal: jurisdictions.length })} <Link href="/contribute">{t.gapCta}</Link></p>
     </section>
