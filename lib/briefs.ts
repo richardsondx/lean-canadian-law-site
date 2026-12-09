@@ -190,7 +190,7 @@ export function showcaseBrief(): string {
 "- One line: what the project does, in one plain line. Add the French line too, if the project has one.",
 "- What it uses: which layer or data it builds on, in plain words. The federal structure, one province's build, the rules layer, the reference checks, or the generator tool.",
 "- Where the use shows: the page or file where a checker can find the use named. This is what makes the listing verifiable, and a submission without it cannot be checked.",
-"- Image: you do not send one. At listing time the reviewer records the project's own share image (its og:image) or a screenshot of its home page, saved into the site repo under public/showcase/, so the board never hotlinks a file that can move. A card with no recorded image shows the project's initial instead. Never invent or generate an image for a project.",
+"- Image: you do not send one. At listing time the reviewer records the project's own share image (its og:image) or a screenshot of its home page, saved into the site repo under public/showcase/, so the board never hotlinks a file that can move. A card with no recorded image shows no image at all: no logo and no letter tile stands in for one. Never invent or generate an image for a project.",
 "- Builder (optional): the GitHub username of the person who built it, shown beside the entry.",
 "- Code (optional): the repo address, if the code is public.",
 "",

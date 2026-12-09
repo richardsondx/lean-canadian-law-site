@@ -21,7 +21,6 @@ export default function ShowcaseView() {
     <div className="card showcase-card" key={e.name}>
       {e.image ? <img className="showcase-thumb" src={e.image} alt="" loading="lazy" /> : null}
       <div className="jur-head">
-        <span className="showcase-initial" aria-hidden="true">{e.name.charAt(0).toUpperCase()}</span>
         <h3><a className="showcase-main-link" href={e.url} target="_blank" rel="noreferrer">{e.name}</a></h3>
         {e.featured ? <span className="status done">{t.featuredTag}</span> : null}
       </div>

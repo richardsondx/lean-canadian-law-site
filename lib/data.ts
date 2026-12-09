@@ -21,8 +21,8 @@ export const findings = (findingsData as { note: string; findings: Finding[] }).
 // is a path under public/showcase/ on this site: at listing time the
 // reviewer records the project's own share image or a screenshot of
 // its home page into the repo, so the board never hotlinks a file that
-// can move. Null means no image recorded; the card shows the project's
-// initial instead. An entry's French line is optional; the page falls
+// can move. Null means no image recorded; the card then shows no image
+// area at all. An entry's French line is optional; the page falls
 // back to English.
 export interface ShowcaseEntry { name: string; oneLine: { en: string; fr?: string }; url: string; repoUrl: string | null; usesWhat: { en: string; fr?: string }; builder: string | null; featured: boolean; dateAdded: string | null; image: string | null; }
 export const showcaseEntries = (showcaseData as { note: string; entries: ShowcaseEntry[] }).entries;
