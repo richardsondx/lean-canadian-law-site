@@ -140,7 +140,7 @@ const en = {
     backerFrom: "Backer starts at {price}, one-time. The first logo can be yours.",
     supportBtn: "Support the build",
     kofiBtn: "Support on Ko-fi",
-    supportText: "Free for everyone, paid for by supporters. Support pays for hosting and review time, and every block is checked by Lean's own proof checker, in public.",
+    supportText: "Free for everyone, paid for by supporters. Support pays for the hosting, the compute, the time spent checking blocks, and the time spent building this, and every block is checked by Lean's own proof checker, in public.",
     supportBtnShort: "Support",
     mapKicker: "The federal picture",
     mapH2: "What is done, and what is the gap.",
@@ -162,7 +162,7 @@ const en = {
   sponsors: {
     eyebrow: "Sponsors",
     h1: "Help me keep this build going.",
-    lead: "Hi, I am Richardson. I put Canadian federal law into Lean, all 269,084 sections of it, in English and French. Now I am adding the rules on top: the Income Tax Act first, then the Criminal Code. Sponsors pay for the hosting and my hours checking blocks. The law stays free, and every check runs in public. Compute is separate: it goes through TokenFuel only.",
+    lead: "Hi, I am Richardson. I put Canadian federal law into Lean, all 269,084 sections of it, in English and French. Now I am adding the rules on top: the Income Tax Act first, then the Criminal Code. Sponsors pay for the hosting, the compute I run, my hours checking blocks, and my time building this. The law stays free, and every check runs in public. TokenFuel is a separate pool: money given there can only become tokens for the agents.",
     tierCta: "Become a {name} on Ko-fi",
     tiers: [
       { name: "Backer", price: "$250", per: "one-time", rel: "Supports your work", items: ["Your logo and a link to your website in the Made Possible By band on the home page", "Your logo and a link on this sponsors page"] },
@@ -183,7 +183,7 @@ const en = {
     howSub: "No sponsors are listed yet, because none have paid yet. The first four logos go in the Made Possible By band on the home page as soon as they land.",
     computeKicker: "Compute, through TokenFuel",
     computeH2: "Fuel the agents directly",
-    computeSub: "All compute money goes through TokenFuel. Your money becomes AI tokens, and the agents spend those tokens on the work itself: writing blocks of rules and running the checks on them. You pay by card, with no account to open, and the credit stays tied to this project, so the agents can only spend what backers put in. When you contribute, you become a TokenFuel Backer of this project, and your name goes on the backers page with everyone else who has fuelled the agents.",
+    computeSub: "Money given for compute goes through TokenFuel. Your money becomes AI tokens, and the agents spend those tokens on the work itself: writing blocks of rules and running the checks on them. You pay by card, with no account to open, and the credit stays tied to this project, so the agents can only spend what backers put in. When you contribute, you become a TokenFuel Backer of this project, and your name goes on the backers page with everyone else who has fuelled the agents.",
     computeCta: "Contribute compute on TokenFuel",
     computeBackersLink: "See the TokenFuel Backers",
     notKicker: "What sponsorship is not",
@@ -499,7 +499,7 @@ const fr: Dict = {
     backerFrom: "Le niveau Partisan commence à {price}, paiement unique. Le premier logo peut être le vôtre.",
     supportBtn: "Soutenir le projet",
     kofiBtn: "Soutenir sur Ko-fi",
-    supportText: "Gratuit pour tout le monde, payé par les commanditaires. La commandite paie l'hébergement et le temps d'examen, et chaque bloc est vérifié par le vérificateur de preuves de Lean, en public.",
+    supportText: "Gratuit pour tout le monde, payé par les commanditaires. La commandite paie l'hébergement, le calcul, le temps passé à vérifier les blocs et le temps passé à construire ce projet, et chaque bloc est vérifié par le vérificateur de preuves de Lean, en public.",
     supportBtnShort: "Soutenir",
     mapKicker: "Le portrait fédéral",
     mapH2: "Ce qui est fait, et ce qui reste à faire.",
@@ -521,7 +521,7 @@ const fr: Dict = {
   sponsors: {
     eyebrow: "Commanditaires",
     h1: "Aidez-moi à poursuivre ce projet.",
-    lead: "Bonjour, je suis Richardson. J'ai mis le droit fédéral canadien dans Lean, ses 269 084 articles, en anglais et en français. J'ajoute maintenant les règles par-dessus : la Loi de l'impôt sur le revenu d'abord, puis le Code criminel. Les commanditaires paient l'hébergement et mes heures de vérification des blocs. Le droit reste gratuit, et chaque vérification se fait en public. Le calcul est séparé : il passe par TokenFuel seulement.",
+    lead: "Bonjour, je suis Richardson. J'ai mis le droit fédéral canadien dans Lean, ses 269 084 articles, en anglais et en français. J'ajoute maintenant les règles par-dessus : la Loi de l'impôt sur le revenu d'abord, puis le Code criminel. Les commanditaires paient l'hébergement, le calcul que je fais rouler, mes heures de vérification des blocs et mon temps à construire ce projet. Le droit reste gratuit, et chaque vérification se fait en public. TokenFuel est un fonds séparé : l'argent donné là ne peut devenir que des jetons pour les agents.",
     tierCta: "Devenir {name} sur Ko-fi",
     tiers: [
       { name: "Partisan", price: "250 $", per: "paiement unique", rel: "Soutient votre travail", items: ["Votre logo et un lien vers votre site dans la bande Rendu possible par de la page d'accueil", "Votre logo et un lien sur cette page des commanditaires"] },
@@ -542,7 +542,7 @@ const fr: Dict = {
     howSub: "Aucun commanditaire n'est encore listé, parce qu'aucun n'a encore payé. Les quatre premiers logos vont dans la bande Rendu possible par de la page d'accueil dès qu'ils arrivent.",
     computeKicker: "Calcul, par TokenFuel",
     computeH2: "Alimentez les agents directement",
-    computeSub: "Tout l'argent de calcul passe par TokenFuel. Votre argent devient des jetons d'IA, et les agents dépensent ces jetons pour le travail lui-même : écrire les blocs de règles et faire les vérifications. Vous payez par carte, sans ouvrir de compte, et le crédit reste lié à ce projet, alors les agents ne peuvent dépenser que ce que les donateurs y mettent. Quand vous contribuez, vous devenez un donateur TokenFuel de ce projet, et votre nom paraît sur la page des donateurs, avec toutes les personnes qui ont alimenté les agents.",
+    computeSub: "L'argent donné pour le calcul passe par TokenFuel. Votre argent devient des jetons d'IA, et les agents dépensent ces jetons pour le travail lui-même : écrire les blocs de règles et faire les vérifications. Vous payez par carte, sans ouvrir de compte, et le crédit reste lié à ce projet, alors les agents ne peuvent dépenser que ce que les donateurs y mettent. Quand vous contribuez, vous devenez un donateur TokenFuel de ce projet, et votre nom paraît sur la page des donateurs, avec toutes les personnes qui ont alimenté les agents.",
     computeCta: "Contribuer du calcul sur TokenFuel",
     computeBackersLink: "Voir les donateurs TokenFuel",
     notKicker: "Ce que la commandite n'est pas",
