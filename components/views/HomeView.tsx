@@ -2,7 +2,7 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks, jurisdictions, counts, ontarioFound, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, profileExists, activity, finishedEvents, challenge, statusClass, blockRulesCount, blockReadiness } from "@/lib/data";
+import { blocks, jurisdictions, counts, ontarioFound, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, activity, finishedEvents, challenge, statusClass, blockRulesCount, blockReadiness } from "@/lib/data";
 import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, liveNoteFr, flagAlt } from "@/lib/i18n";
 import BoardTable from "@/components/BoardTable";
 import PriorityWork from "@/components/PriorityWork";
@@ -28,16 +28,8 @@ const actGroups = [...actOrder, ...blocks.map(b => b.act).filter(a => !actOrder.
 const verifs = blocks.reduce((n, b) => n + (b.verifications?.length || 0), 0);
 const rulesTotal = boardEntries.reduce((n, e) => n + e.rulesEncoded, 0);
 const chartMax = Math.max(...activity.days.map(d => d.commits), 1);
-export default function HomeView({ buildDay = 0 }: { buildDay?: number }) {
+export default function HomeView() {
   const { lang } = useLanguage();
-  // The hero Contributors panel features a window of up to 6 people from
-  // the leaderboard, in leaderboard order (credits first, then holders).
-  // The window starts at an offset taken from the build day and wraps
-  // around the list, so the featured set rotates day by day as the list
-  // grows. buildDay is fixed at build time by the server page, so the
-  // exported HTML and the hydrated page always agree.
-  const featuredOffset = boardEntries.length ? buildDay % boardEntries.length : 0;
-  const featuredContributors = Array.from({ length: Math.min(6, boardEntries.length) }, (_, i) => boardEntries[(featuredOffset + i) % boardEntries.length]);
   const t = dict[lang].home;
   const c = dict[lang].common;
   const loc = lang === "fr" ? "fr-CA" : "en-US";
@@ -49,7 +41,6 @@ export default function HomeView({ buildDay = 0 }: { buildDay?: number }) {
   const fmt = (n: number) => n.toLocaleString(loc);
   const joinNames = (names: string[]) => names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + (lang === "fr" ? " et " : " and ") + names[names.length - 1];
   return (<div className="wrap">
-    <div className="hero-split">
     <div className="hero hero-compact">
       <p className="eyebrow">{t.eyebrow}</p>
       <h1>{t.h1}</h1>
@@ -60,24 +51,6 @@ export default function HomeView({ buildDay = 0 }: { buildDay?: number }) {
       </div>
       <CopyBox compact text={`Read ${siteConfig.domain}/join.txt and follow it.`} />
       <p style={{marginTop:14}}><Link href="/join">{t.joinLink}</Link></p>
-    </div>
-    {featuredContributors.length ? (
-      <aside className="card contrib-panel">
-        <h2 className="contrib-title">{t.contribTitle}</h2>
-        <div className="contrib-grid">
-          {featuredContributors.map(e => {
-            const inner = (<>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="avatar-hero" src={`https://github.com/${e.github}.png?size=96`} alt={`@${e.github}`} width={56} height={56} loading="lazy" />
-              <span className="contrib-name">@{e.github}</span>
-            </>);
-            return profileExists(e.github)
-              ? <Link key={e.github} className="contrib-person" href={`/a/${e.github}`}>{inner}</Link>
-              : <span key={e.github} className="contrib-person">{inner}</span>;
-          })}
-        </div>
-      </aside>
-    ) : null}
     </div>
 
     <div className="card progress-card">
