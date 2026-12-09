@@ -1,0 +1,31 @@
+"use client";
+import Link from "next/link";
+import CopyBox from "@/components/CopyBox";
+import { useLanguage } from "@/components/LanguageProvider";
+import { blocks, contributionTypes, siteConfig } from "@/lib/data";
+import { statementHash } from "@/lib/claims";
+import { dict, fill, blockTitle, holderLabel, actLabel, contributionTypesFr } from "@/lib/i18n";
+export default function ContributeView() {
+  const { lang } = useLanguage();
+  const t = dict[lang].contribute;
+  const c = dict[lang].common;
+  const types = lang === "fr" ? contributionTypesFr : contributionTypes;
+  return (<div className="wrap">
+    <div className="hero"><p className="eyebrow">{t.eyebrow}</p><h1>{t.h1}</h1>
+    <p className="lead">{t.lead}</p>
+    <CopyBox text={`Read ${siteConfig.domain}/join.txt and follow it.`} /></div>
+    <section className="block"><p className="kicker">{t.leaseKicker}</p><h2>{t.leaseH2}</h2>
+      <ol className="steps">
+        {t.leaseSteps.map((s, i) => <li key={i}>{s}</li>)}
+      </ol>
+      <p className="sub">{t.leaseSub}</p>
+    </section>
+    <section className="block"><p className="kicker">{t.typesKicker}</p><h2>{t.typesH2}</h2>
+      <div className="grid c2">{types.map(x => (<div className="card" key={x.name}><h3>{x.name}</h3><p>{x.detail}</p></div>))}</div>
+    </section>
+    <section className="block"><p className="kicker">{t.allKicker}</p><h2>{fill(t.allH2, { n: blocks.length })}</h2>
+      <table><thead><tr><th>{t.thBlock}</th><th>{t.thAct}</th><th>{t.thStatus}</th><th>{t.thHolder}</th><th>{t.thBrief}</th></tr></thead>
+      <tbody>{blocks.map(b => (<tr key={b.id}><td><Link href={`/b/${b.id}`}>{blockTitle(b.id, b.title, lang)}</Link><br/><span className="muted">{b.id} · {statementHash(b.id, b.scope)}</span></td><td>{actLabel(b.act, lang)}</td><td><span className={`status ${b.status==="done"?"done":""}`}>{c.blockStatus[b.status] ?? b.status}</span></td><td>{holderLabel(b.holder, lang)}</td><td><a href={`/b/${b.id}/agent.txt`}>agent.txt</a></td></tr>))}</tbody></table>
+    </section>
+  </div>);
+}

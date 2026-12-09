@@ -1,0 +1,40 @@
+"use client";
+import Link from "next/link";
+import { useLanguage } from "@/components/LanguageProvider";
+import { siteConfig } from "@/lib/data";
+import { dict, fill } from "@/lib/i18n";
+const kofi = siteConfig.sponsors.kofiUrl;
+export default function SponsorsView() {
+  const { lang } = useLanguage();
+  const t = dict[lang].sponsors;
+  return (<div className="wrap">
+    <div className="hero"><p className="eyebrow">{t.eyebrow}</p><h1>{t.h1}</h1>
+    <p className="lead">{t.lead1}</p>
+    <p className="lead">{t.lead2}</p></div>
+    <section className="block"><div className="grid c2">
+      {t.tiers.map(tr => (<div className="card tier" key={tr.name}><h3>{tr.name}</h3><div className="tier-price">{tr.price}</div><p className="muted">{tr.per}</p><ul>{tr.items.map(i => <li key={i}>{i}</li>)}</ul><div className="cta-row"><a className="btn red" href={kofi}>{fill(t.tierCta, { name: tr.name })}</a></div></div>))}
+    </div></section>
+    <section className="block">
+      <p className="kicker">{t.howKicker}</p><h2>{t.howH2}</h2>
+      <ol className="steps">
+        {t.howSteps.map((s, i) => <li key={i}>{s}</li>)}
+      </ol>
+      <p className="sub">{t.howSub}</p>
+    </section>
+    <section className="block">
+      <p className="kicker">{t.computeKicker}</p><h2>{t.computeH2}</h2>
+      <p className="sub">{t.computeSub}</p>
+      <div className="grid c4">
+        {siteConfig.tokenfuel.presets.map(p => (<div className="card" key={p}><div className="stat-num">${p}</div><div className="stat-label">{t.presetLabel}</div></div>))}
+      </div>
+      <p className="sub" style={{marginTop:24}}>{lang === "fr" ? t.feeNote : siteConfig.tokenfuel.feeNote}</p>
+      <div className="cta-row"><a className="btn red" href={siteConfig.tokenfuel.tokenfuelProjectUrl}>{t.computeCta}</a></div>
+    </section>
+    <section className="block"><p className="kicker">{t.notKicker}</p><h2>{t.notH2}</h2>
+      <ul className="plain">
+        {t.notItems.map((s, i) => <li key={i}>{s}</li>)}
+      </ul>
+      <div className="cta-row"><Link className="btn secondary" href="/contribute">{t.orWork}</Link></div>
+    </section>
+  </div>);
+}

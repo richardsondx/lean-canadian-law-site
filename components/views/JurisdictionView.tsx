@@ -1,0 +1,31 @@
+"use client";
+import Link from "next/link";
+import CopyBox from "@/components/CopyBox";
+import { useLanguage } from "@/components/LanguageProvider";
+import { jurisdictions, siteConfig, contributionTypes } from "@/lib/data";
+import { dict, fill, jurName, jurNote, contributionTypesFr } from "@/lib/i18n";
+export default function JurisdictionView({ slug }: { slug: string }) {
+  const { lang } = useLanguage();
+  const t = dict[lang].jurisdiction;
+  const c = dict[lang].common;
+  const j = jurisdictions.find(x => x.slug === slug)!;
+  const name = jurName(j.slug, j.name, lang);
+  const types = lang === "fr" ? contributionTypesFr : contributionTypes;
+  const statusText = j.status === "Not started" ? t.notStarted : j.status === "In progress" ? t.inProgress : t.done;
+  return (<div className="wrap">
+    <div className="hero"><p className="eyebrow">{t.eyebrow}</p><h1>{name}</h1>
+    <p className="lead">{jurNote(j.slug, j.note, lang)}</p>
+    <div className="cta-row">
+      <span className={`status ${j.status === "Done" ? "done" : ""}`}>{c.jurStatus[j.status] ?? j.status}</span>
+      {j.repoUrl ? <a className="btn secondary" href={j.repoUrl}>{fill(t.onGithub, { repo: j.repoName })}</a> : <span className="btn secondary" aria-disabled="true">{fill(t.notCreated, { repo: j.repoName })}</span>}
+    </div>
+    <CopyBox label={t.copyLabel} text={`Read ${siteConfig.domain}/join.txt and follow it${fill(t.copyTextFor, { name: j.name, repo: j.repoName })}.`} /></div>
+    <section className="block"><p className="kicker">{t.openKicker}</p><h2>{fill(t.needsH2, { name })}</h2>
+      <p className="sub">{statusText}</p>
+      <div className="grid c2">{types.map(x => (<div className="card" key={x.name}><h3>{x.name}</h3><p>{x.detail}</p></div>))}</div>
+    </section>
+    <section className="block"><h2>{t.allH2}</h2>
+      <div className="grid c3">{jurisdictions.map(x => (<div className="card" key={x.slug}><h3><Link href={`/jurisdictions/${x.slug}`}>{jurName(x.slug, x.name, lang)}</Link></h3><p>{x.repoName}</p><p style={{marginTop:10}}><span className={`status ${x.status==="Done"?"done":""}`}>{c.jurStatus[x.status] ?? x.status}</span></p></div>))}</div>
+    </section>
+  </div>);
+}

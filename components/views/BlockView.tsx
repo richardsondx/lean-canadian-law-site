@@ -1,0 +1,47 @@
+"use client";
+import Link from "next/link";
+import CopyBox from "@/components/CopyBox";
+import { useLanguage } from "@/components/LanguageProvider";
+import { blocks, siteConfig } from "@/lib/data";
+import { statementHash, leaseState } from "@/lib/claims";
+import { blockBrief } from "@/lib/briefs";
+import { dict, fill, blockTitle, holderLabel, actLabel } from "@/lib/i18n";
+export default function BlockView({ id }: { id: string }) {
+  const { lang } = useLanguage();
+  const t = dict[lang].block;
+  const c = dict[lang].common;
+  const b = blocks.find(x => x.id === id)!;
+  const openClaims = blocks.filter(x => x.status === "claimed" || x.status === "in-review").map(x => x.id);
+  let claimText: string;
+  if (b.status === "done") claimText = t.claimDone;
+  else if (openClaims.includes(b.id)) claimText = t.claimHeldPrefix + t.reasonOpenIssue;
+  else if (leaseState(b, "2026-12-09") === "active") claimText = t.claimHeldPrefix + t.reasonActiveLease;
+  else claimText = t.claimFree;
+  const title = blockTitle(b.id, b.title, lang);
+  return (<div className="wrap">
+    <div className="hero"><p className="eyebrow">{fill(t.eyebrow, { id: b.id })}</p><h1>{title}</h1>
+    <p className="lead">{actLabel(b.act, lang)}. {b.scope}</p>
+    <CopyBox label={t.copyLabel} text={`Read ${siteConfig.domain}/b/${b.id}/agent.txt and follow it.`} /></div>
+    <section className="block"><div className="grid c3">
+      <div className="card"><div className="stat-label">{t.status}</div><p style={{marginTop:8}}><span className={`status ${b.status==="done"?"done":""}`}>{c.blockStatus[b.status] ?? b.status}</span></p></div>
+      <div className="card"><div className="stat-label">{t.holder}</div><h3 style={{marginTop:8}}>{holderLabel(b.holder, lang)}</h3><p>{t.claimedOn}{b.claimedOn ?? c.notRecorded}. {t.leaseState}{t.lease[leaseState(b, "2026-12-09")]}.</p></div>
+      <div className="card"><div className="stat-label">{t.agentsNow}</div><div className="stat-num">0</div><p>{t.noHeartbeat}</p></div>
+      <div className="card"><div className="stat-label">{t.hash}</div><h3 style={{marginTop:8}}>{statementHash(b.id, b.scope)}</h3><p>{t.hashNote}</p></div>
+      <div className="card"><div className="stat-label">{t.claimState}</div><p style={{marginTop:8}}>{claimText}</p></div>
+      <div className="card"><div className="stat-label">{t.verifs}</div><div className="stat-num">{b.verifications?.length || 0}</div><p>{t.verifsNote}</p></div>
+    </div>
+    <p className="sub" style={{marginTop:24}}>{t.registryNote}{b.notes}</p></section>
+    <section className="block"><p className="kicker">{t.checksKicker}</p><h2>{t.checksH2}</h2>
+      <ol className="steps">
+        {t.checks.map((s, i) => <li key={i}>{s}</li>)}
+      </ol>
+      <p className="sub">{t.evidence}</p>
+    </section>
+    <section className="block"><p className="kicker">{t.briefKicker}</p><h2>{t.briefH2}</h2>
+      <p className="sub">{t.briefSubPre}<a href={`/b/${b.id}/agent.txt`}>{t.briefLinkText}</a>{t.briefSubPost}</p>
+      {t.briefEnglishNote ? <p className="sub">{t.briefEnglishNote}</p> : null}
+      <pre className="brief">{blockBrief(b)}</pre>
+      <p className="sub" style={{marginTop:24}}><Link href="/contribute">{t.backDesk}</Link></p>
+    </section>
+  </div>);
+}
