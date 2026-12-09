@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
-import { jurisdictions } from "@/lib/data";
-import { dict, jurName, jurNote } from "@/lib/i18n";
+import { jurisdictions, flagSrc } from "@/lib/data";
+import { dict, jurName, jurNote, flagAlt } from "@/lib/i18n";
 export default function JurisdictionsView() {
   const { lang } = useLanguage();
   const t = dict[lang].jurisdictions;
@@ -17,7 +17,11 @@ export default function JurisdictionsView() {
       <div className="grid c3">
         {jurisdictions.map(j => (
           <div className="card" key={j.slug}>
-            <h3><Link href={`/jurisdictions/${j.slug}`}>{jurName(j.slug, j.name, lang)}</Link></h3>
+            <div className="jur-head">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="flag" src={flagSrc(j)} alt={flagAlt(j.slug, j.name, lang)} />
+              <h3><Link href={`/jurisdictions/${j.slug}`}>{jurName(j.slug, j.name, lang)}</Link></h3>
+            </div>
             <p style={{marginBottom:10}}>{j.repoName}</p>
             <p style={{marginBottom:14}}>{jurNote(j.slug, j.note, lang)}</p>
             <p style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>

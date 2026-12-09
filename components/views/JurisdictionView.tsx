@@ -2,8 +2,8 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { jurisdictions, siteConfig, contributionTypes } from "@/lib/data";
-import { dict, fill, jurName, jurNote, contributionTypesFr } from "@/lib/i18n";
+import { jurisdictions, siteConfig, contributionTypes, flagSrc } from "@/lib/data";
+import { dict, fill, jurName, jurNote, contributionTypesFr, flagAlt } from "@/lib/i18n";
 export default function JurisdictionView({ slug }: { slug: string }) {
   const { lang } = useLanguage();
   const t = dict[lang].jurisdiction;
@@ -13,7 +13,12 @@ export default function JurisdictionView({ slug }: { slug: string }) {
   const types = lang === "fr" ? contributionTypesFr : contributionTypes;
   const statusText = j.status === "Not started" ? t.notStarted : j.status === "In progress" ? t.inProgress : t.done;
   return (<div className="wrap">
-    <div className="hero"><p className="eyebrow">{t.eyebrow}</p><h1>{name}</h1>
+    <div className="hero"><p className="eyebrow">{t.eyebrow}</p>
+    <div className="jur-hero">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="flag flag-lg" src={flagSrc(j)} alt={flagAlt(j.slug, j.name, lang)} />
+      <h1>{name}</h1>
+    </div>
     <p className="lead">{jurNote(j.slug, j.note, lang)}</p>
     <div className="cta-row">
       <span className={`status ${j.status === "Done" ? "done" : ""}`}>{c.jurStatus[j.status] ?? j.status}</span>
@@ -25,7 +30,7 @@ export default function JurisdictionView({ slug }: { slug: string }) {
       <div className="grid c2">{types.map(x => (<div className="card" key={x.name}><h3>{x.name}</h3><p>{x.detail}</p></div>))}</div>
     </section>
     <section className="block"><h2>{t.allH2}</h2>
-      <div className="grid c3">{jurisdictions.map(x => (<div className="card" key={x.slug}><h3><Link href={`/jurisdictions/${x.slug}`}>{jurName(x.slug, x.name, lang)}</Link></h3><p>{x.repoName}</p><p style={{marginTop:10}}><span className={`status ${x.status==="Done"?"done":""}`}>{c.jurStatus[x.status] ?? x.status}</span></p></div>))}</div>
+      <div className="grid c3">{jurisdictions.map(x => (<div className="card" key={x.slug}><div className="jur-head">{/* eslint-disable-next-line @next/next/no-img-element */}<img className="flag" src={flagSrc(x)} alt={flagAlt(x.slug, x.name, lang)} /><h3><Link href={`/jurisdictions/${x.slug}`}>{jurName(x.slug, x.name, lang)}</Link></h3></div><p>{x.repoName}</p><p style={{marginTop:10}}><span className={`status ${x.status==="Done"?"done":""}`}>{c.jurStatus[x.status] ?? x.status}</span></p></div>))}</div>
     </section>
   </div>);
 }

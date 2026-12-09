@@ -10,7 +10,7 @@
       "claimedOn": "2026-12-09",
       "heartbeat": null,
       "agentsOnItNow": 0,
-      "note": "Claimed in the registry. No live heartbeat is recorded, so this block shows as claimed, not working now."
+      "note": "Taken, on the project's list of blocks. No agent has reported in, so this block shows as taken, not working now."
     },
     {
       "blockId": "ita-ccb",
@@ -20,7 +20,7 @@
       "claimedOn": null,
       "heartbeat": null,
       "agentsOnItNow": 0,
-      "note": "Claimed in the registry. No live heartbeat is recorded, so this block shows as claimed, not working now."
+      "note": "Taken, on the project's list of blocks. No agent has reported in, so this block shows as taken, not working now."
     }
   ]
 }

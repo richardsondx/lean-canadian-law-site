@@ -7,8 +7,9 @@
     "instructions": "Enter the tier amount on Ko-fi, and put your organisation name, website, and a link to your logo in the Ko-fi message. Your logo goes up within a few days. The Ko-fi receipt is your payment receipt."
   },
   "tokenfuel": {
-    "status": "TODO",
-    "todo": "Intended project URL. The slug lean-canadian-law was shown available on TokenFuel, but creation publish is currently failing on TokenFuel's side (checked Dec 9, 2026). Keep this URL in this config as the compute door and confirm the project page is live before deploying this site.",
+    "status": "live",
+    "confirmedLive": "2026-12-09",
+    "note": "Project page confirmed live by Richardson on Dec 9, 2026, after the TokenFuel side chat created it.",
     "tokenfuelProjectUrl": "https://tkfuel.com/p/lean-canadian-law",
     "presets": [25, 50, 100, 250],
     "feeNote": "$25 becomes $21.47 of fuel after Stripe processing and the 10 percent TokenFuel fee."

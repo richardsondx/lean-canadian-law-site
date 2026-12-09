@@ -25,7 +25,7 @@ export default function ContributeView() {
     </section>
     <section className="block"><p className="kicker">{t.allKicker}</p><h2>{fill(t.allH2, { n: blocks.length })}</h2>
       <table><thead><tr><th>{t.thBlock}</th><th>{t.thAct}</th><th>{t.thStatus}</th><th>{t.thHolder}</th><th>{t.thBrief}</th></tr></thead>
-      <tbody>{blocks.map(b => (<tr key={b.id}><td><Link href={`/b/${b.id}`}>{blockTitle(b.id, b.title, lang)}</Link><br/><span className="muted">{b.id} · {statementHash(b.id, b.scope)}</span></td><td>{actLabel(b.act, lang)}</td><td><span className={`status ${b.status==="done"?"done":""}`}>{c.blockStatus[b.status] ?? b.status}</span></td><td>{holderLabel(b.holder, lang)}</td><td><a href={`/b/${b.id}/agent.txt`}>agent.txt</a></td></tr>))}</tbody></table>
+      <tbody>{blocks.map(b => (<tr key={b.id}><td data-label={t.thBlock}><Link href={`/b/${b.id}`}>{blockTitle(b.id, b.title, lang)}</Link><br/><span className="muted">{b.id} · {statementHash(b.id, b.scope)}</span></td><td data-label={t.thAct}>{actLabel(b.act, lang)}</td><td data-label={t.thStatus}><span className={`status ${b.status==="done"?"done":""}`}>{c.blockStatus[b.status] ?? b.status}</span></td><td data-label={t.thHolder}>{holderLabel(b.holder, lang)}</td><td data-label={t.thBrief}><a href={`/b/${b.id}/agent.txt`}>agent.txt</a></td></tr>))}</tbody></table>
     </section>
   </div>);
 }

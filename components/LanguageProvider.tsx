@@ -14,6 +14,10 @@ function metaFor(pathname: string, lang: Lang): { title: string; desc: string } 
   if (pathname.startsWith("/sponsors")) return { title: m.sponsorsTitle, desc: m.sponsorsDesc };
   if (pathname.startsWith("/contribute")) return { title: m.contributeTitle, desc: m.contributeDesc };
   if (pathname.startsWith("/leaderboard")) return { title: m.leaderboardTitle, desc: m.leaderboardDesc };
+  if (pathname.startsWith("/a/")) {
+    const user = pathname.split("/").filter(Boolean)[1];
+    return { title: `${user} · Lean Canadian Law`, desc: m.profileDesc };
+  }
   if (pathname.startsWith("/b/")) {
     const id = pathname.split("/").filter(Boolean)[1];
     const b = blocks.find(x => x.id === id);

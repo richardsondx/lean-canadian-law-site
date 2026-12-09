@@ -2,8 +2,8 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks, jurisdictions, counts, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount } from "@/lib/data";
-import { dict, fill, jurName, blockTitle, holderLabel, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, boardDetailFr, liveNoteFr } from "@/lib/i18n";
+import { blocks, jurisdictions, counts, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries } from "@/lib/data";
+import { dict, fill, jurName, blockTitle, holderLabel, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, boardDetailFr, liveNoteFr, flagAlt } from "@/lib/i18n";
 const done = blocks.filter(b => b.status === "done");
 const claimed = blocks.filter(b => b.status === "claimed" || b.status === "in-review");
 const unclaimed = blocks.filter(b => b.status === "unclaimed");
@@ -153,7 +153,11 @@ export default function HomeView() {
       <div className="grid c3">
         {jurisdictions.map(j => (
           <div className="card" key={j.slug}>
-            <h3><Link href={`/jurisdictions/${j.slug}`}>{jurName(j.slug, j.name, lang)}</Link></h3>
+            <div className="jur-head">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="flag" src={flagSrc(j)} alt={flagAlt(j.slug, j.name, lang)} />
+              <h3><Link href={`/jurisdictions/${j.slug}`}>{jurName(j.slug, j.name, lang)}</Link></h3>
+            </div>
             <p style={{marginBottom:10}}>{j.repoName}</p>
             <span className={`status ${j.status === "Done" ? "done" : ""}`}>{c.jurStatus[j.status] ?? j.status}</span>
           </div>
@@ -198,7 +202,7 @@ export default function HomeView() {
       <h2>{t.boardH2}</h2>
       <p className="sub">{lang === "fr" ? rankingRuleFr : leaderboard.rankingRule}</p>
       <div className="grid c2">
-        {leaderboard.entries.map(e => (<div className="card" key={e.name}><div className="stat-num">#{e.rank}</div><h3 style={{marginTop:8}}>{holderLabel(e.name, lang)}</h3><p>{lang === "fr" ? (boardDetailFr[e.name] ?? e.detail) : e.detail}</p></div>))}
+        {boardEntries.map(e => (<div className="card" key={e.name}><div className="stat-num">#{e.rank}</div><h3 style={{marginTop:8}}><Link href={`/a/${e.github}`}>{holderLabel(e.name, lang)}</Link></h3><p>{lang === "fr" ? (boardDetailFr[e.name] ?? e.detail) : e.detail}</p></div>))}
       </div>
       <p className="sub" style={{marginTop:24}}><Link href="/leaderboard">{t.boardFull}</Link></p>
     </section>
