@@ -14,8 +14,8 @@ export function leaseState(block: Block, today: string): "none" | "active" | "la
 }
 /**
  * Fix claims (docs/finding-protocol.md in the federal repo). A confirmed
- * finding converts into a fix claim on the desk by itself: the Steward
- * determination names the fix and its fix-id, and the reporter holds a
+ * finding converts into a fix claim on the desk by itself: the
+ * independent determination names the fix and its fix-id, and the reporter holds a
  * first claim window of FIX_WINDOW_DAYS from the determination date.
  * After the window, the fix opens to anyone, under the same lease rules
  * as a block claim. No fix claims stand today, because no finding has

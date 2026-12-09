@@ -5,6 +5,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { findings, findingStatusClass, type FindingStatus } from "@/lib/data";
 import { dict } from "@/lib/i18n";
 import AgentCopy from "@/components/AgentCopy";
+import JudgeQueue from "@/components/JudgeQueue";
 
 // The findings board: the public record of every finding and where it
 // stands. Fed by data/findings.json, which is written down from the
@@ -62,5 +63,6 @@ export default function FindingsView() {
         <div className="cta-row tight" style={{ marginTop: 16 }}><Link className="btn red" href="/report">{t.reportCta}</Link></div>
       </div>
     </section>
+    <JudgeQueue />
   </div>);
 }

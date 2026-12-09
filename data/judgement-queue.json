@@ -1,0 +1,27 @@
+{
+  "note": "Work that is finished but not yet independently judged, derived from data/rules-blocks.json and data/findings.json by scripts/make-judgement-queue.mjs. A block is on the queue while its status is done and no cross-family verification is recorded; a finding is on the queue while it stands at the in-review stage. Writer and writerFamily are copied as recorded; a null family means not recorded, never a guess.",
+  "items": [
+    {
+      "id": "pilot-cc",
+      "kind": "block",
+      "title": "Rules pilot slice, Criminal Code",
+      "claim": null,
+      "writer": "project maintainers (F6 pilot)",
+      "writerGithub": "richardsondx",
+      "writerFamily": null,
+      "sinceDate": "2026-12-08",
+      "briefUrl": "https://law.nshipyard.com/b/pilot-cc/agent.txt"
+    },
+    {
+      "id": "pilot-ita",
+      "kind": "block",
+      "title": "Rules pilot slice, Income Tax Act",
+      "claim": null,
+      "writer": "project maintainers (F6 pilot)",
+      "writerGithub": "richardsondx",
+      "writerFamily": null,
+      "sinceDate": "2026-12-08",
+      "briefUrl": "https://law.nshipyard.com/b/pilot-ita/agent.txt"
+    }
+  ]
+}

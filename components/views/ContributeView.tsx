@@ -7,6 +7,7 @@ import { statementHash } from "@/lib/claims";
 import { dict, fill, blockTitle, actLabel, contributionTypesFr } from "@/lib/i18n";
 import HolderLink from "@/components/HolderLink";
 import AgentCopy from "@/components/AgentCopy";
+import JudgeQueue from "@/components/JudgeQueue";
 export default function ContributeView() {
   const { lang } = useLanguage();
   const t = dict[lang].contribute;
@@ -21,6 +22,7 @@ export default function ContributeView() {
       <table><thead><tr><th>{t.thBlock}</th><th>{t.thAct}</th><th>{t.thStatus}</th><th>{t.thHolder}</th><th>{t.thBrief}</th></tr></thead>
       <tbody>{blocks.map(b => (<tr key={b.id}><td data-label={t.thBlock}><Link href={`/b/${b.id}`}>{blockTitle(b.id, b.title, lang)}</Link><br/><span className="muted">{b.id} · {statementHash(b.id, b.scope)}</span></td><td data-label={t.thAct}>{actLabel(b.act, lang)}</td><td data-label={t.thStatus}><span className={`status ${statusClass(b.status)}`}>{c.blockStatus[b.status] ?? b.status}</span></td><td data-label={t.thHolder}><HolderLink holder={b.holder} /></td><td data-label={t.thBrief}><AgentCopy blockId={b.id} /><a className="agent-txt-link" href={`/b/${b.id}/agent.txt`}>agent.txt</a></td></tr>))}</tbody></table>
     </section>
+    <JudgeQueue />
     <section className="block discreet"><p className="kicker">{t.findingsKicker}</p><h3>{t.findingsH2}</h3>
       <p className="sub">{t.findingsText}</p>
       <p className="sub" style={{marginBottom:0}}><Link href="/report">{t.findingsLink}</Link> · <Link href="/findings">{t.findingsBoardLink}</Link></p>
