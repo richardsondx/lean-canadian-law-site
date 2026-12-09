@@ -641,7 +641,7 @@ const en = {
   },
   stats: {
     eyebrow: "The numbers",
-    h1: "The work, and what it finds, in numbers.",
+    h1: "This page collects the project's numbers: how much law has been turned into Lean, how far the rules work has got, and what the checking has found in the law itself.",
     lead: "Two kinds of numbers live on this page. The first kind counts the work: how much law is carried, how many rules are written, and what checking that work found. The second kind counts what the checking learns about the law itself. Every number comes from the project's own records, and each count says what it covers.",
     workH2: "The work in numbers",
     tileRulesDone: "Rules pieces finished and checked, of {total} on the list",
@@ -1336,7 +1336,7 @@ const fr: Dict = {
   },
   stats: {
     eyebrow: "Les chiffres",
-    h1: "Le travail, et ce qu'il trouve, en chiffres.",
+    h1: "Cette page rassemble les chiffres du projet : la quantité de loi convertie en Lean, l'avancement du travail sur les règles, et ce que la vérification a trouvé dans la loi elle-même.",
     lead: "Deux sortes de chiffres vivent sur cette page. La première compte le travail : la quantité de loi portée, le nombre de règles écrites, et ce que la vérification de ce travail a trouvé. La seconde compte ce que la vérification apprend sur la loi elle-même. Chaque nombre vient des dossiers mêmes du projet, et chaque compte dit ce qu'il couvre.",
     workH2: "Le travail en chiffres",
     tileRulesDone: "Morceaux de règles terminés et vérifiés, sur {total} dans la liste",
