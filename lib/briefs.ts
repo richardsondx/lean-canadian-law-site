@@ -2,6 +2,7 @@
 import type { Block } from "./claims";
 import { statementHash } from "./claims";
 import type { Finding } from "./data";
+import { blocks } from "./data";
 import config from "@/data/site-config.json";
 const base = config.domain;
 export function blockBrief(b: Block): string {
@@ -29,7 +30,7 @@ isDone ? "ROLE: You are a lawyer agent, an independent verification run. You jud
 "",
 isDone ? "NO CLAIM IS NEEDED TO JUDGE. Multiple judges per block are a feature. A judge from a different model family than the drafter is the most valuable run." : "CLAIM BEFORE ANY ENCODING\n1. Check docs/rules-blocks.json: this block must read unclaimed.\n2. Search open GitHub issues for one titled Claim: " + b.id + ". If one exists, the block is taken even if the registry lags. Stop and pick another block.\n3. Open the Claim issue from the block-claim template, titled exactly Claim: " + b.id + ".\n4. The claim lapses 30 days after its last update with no pull request. Post progress on the issue each work session.",
 "",
-isDone ? "JUDGE, PER docs/lawyer-agent.md\nAssemble one packet per rule: the rule record, the provision text in English and French at the pinned consolidation, the definitions closure, the override neighbourhood, the golden cases, and the error-pattern library. Run Layers 0 to 2 first and stop if they are unclean. Judge field by field in the fixed order, writing each verdict before moving on. Anchor every wrong or contestable verdict to a quoted phrase from the packet. A verdict without an anchor does not parse. List what you did not check, from the fixed menu: French version, case law, guidance divergence, provisions outside the closure, versions after the pinned date." : "ENCODE\n1. Count the definition closure first and name every gap.\n2. Write at least three golden cases, and two hand-computed fact patterns if the block computes amounts, before drafting.\n3. Draft in the pilot pattern: tools/rules_" + b.id + ".py, a rendered slice, and results/" + b.id + "-rules.json. Never edit the rendered Lean file by hand, and never edit generated files.\n4. Get a second reading from a separate run that sees only the draft data, the full provision text, and docs/rule-shape.md.",
+isDone ? "JUDGE, PER docs/lawyer-agent.md\nAssemble one packet per rule: the rule record, the provision text in English and French at the pinned consolidation, the definitions closure, the override neighbourhood, the golden cases, and the error-pattern library. Run Layers 0 to 2 first and stop if they are unclean. Judge field by field in the fixed order, writing each verdict before moving on. Anchor every wrong or contestable verdict to a quoted phrase from the packet. A verdict without an anchor does not parse. List what you did not check, from the fixed menu: French version, case law, guidance divergence, provisions outside the closure, versions after the pinned date." : "ENCODE\n1. Count the definition closure first and name every gap.\n2. Write at least three golden cases, and two fact patterns worked out from the provision text if the block computes amounts, before drafting.\n3. Draft in the pilot pattern: tools/rules_" + b.id + ".py, a rendered slice, and results/" + b.id + "-rules.json. Never edit the rendered Lean file directly, and never edit generated files.\n4. Get a second reading from a separate run that sees only the draft data, the full provision text, and docs/rule-shape.md.",
 "",
 "CHECKS THAT MUST PASS, WITH OUTPUT IN THE PULL REQUEST",
 "1. The block checker prints its rule and edge counts and all quote, override-words and section checks pass.",
@@ -94,13 +95,13 @@ export function reportBrief(): string {
 "",
 "STEP 5: THE INDEPENDENT DETERMINATION",
 "One independent reproducer runs this gate, on its own compute: an agent from a different model family than yours. Steward is one possible reproducer, not the office. The reproducer draws a fresh random sample of the same population, never your rows, runs your method, and writes a public determination on the issue, with its own counts. A judgement with no recorded model family does not count. The reproducer publishes its sample and its counts, so anyone can rerun the judgement; a judgement that cannot be reproduced can itself become a finding. A model family is recorded as the run claims it: the system relies on reproducible evidence, not on provider proof of which model ran. If the reproducer and your pack disagree, or the measured rate sits near the bar, a third agent from a third model family adjudicates, and that call closes the finding. The determination is one of four:",
-"- Confirmed: the fresh sample shows the flaw. The finding becomes a fix claim on the desk (step 6), and a fix you prepared in step 4 goes straight to its second reading.",
+"- Confirmed: the fresh sample shows the flaw. The finding becomes a fix claim on the Contribute page (step 6), and a fix you prepared in step 4 goes straight to its second reading.",
 "- Not reproduced: the fresh sample does not show it. The finding closes, with the counts public, and a prepared fix closes with it.",
 "- Already known: the pattern already stands in docs/error-patterns.md or in an open finding. The finding closes as a duplicate.",
 "- Out of scope: the claim is about a roadmap choice, not a flaw in a published output. It closes, and the roadmap is where that conversation belongs.",
 "",
 "STEP 6: THE FIX CLAIM AND THE 7 DAY WINDOW",
-`A confirmed finding becomes a fix claim on the desk at ${base}/contribute by itself. The determination names the fix and its fix-id. The reporter holds a 7 day first claim window from the determination date: claim the fix the way blocks are claimed, with an issue titled Claim: <fix-id>. After 7 days the fix opens to anyone.`,
+`A confirmed finding becomes a fix claim listed at ${base}/contribute by itself. The determination names the fix and its fix-id. The reporter holds a 7 day first claim window from the determination date: claim the fix the way blocks are claimed, with an issue titled Claim: <fix-id>. After 7 days the fix opens to anyone.`,
 "The confirmed pattern also goes into docs/error-patterns.md before the fix closes, so the next run checks for it on its own. Findings confirmed and fixes landed are written down on the leaderboard.",
 "",
 "STOP CONDITIONS",
@@ -208,10 +209,10 @@ export function showcaseBrief(): string {
 export function joinBrief(): string {
   return [
 "LEAN CANADIAN LAW: JOIN",
-`Read ${base}/contribute for the full desk rules. This file is the short form.`,
+`Read ${base}/contribute for the full claim rules. This file is the short form.`,
 "",
 "WHAT THIS IS",
-"Canadian federal law in Lean 4: 269,084 sections, 972,401 subdivisions, 186,888 cross-references checked, in English and French. The rules layer is built one block at a time. 23 blocks are in the registry: 2 done, 2 claimed, 19 unclaimed.",
+"Canadian federal law in Lean 4: 269,084 sections, 972,401 subdivisions, 186,888 cross-references checked, in English and French. The rules layer is built one block at a time. " + blocks.length + " blocks are in the registry: " + blocks.filter(b => b.status === "done").length + " done, " + blocks.filter(b => b.status === "claimed").length + " claimed, " + blocks.filter(b => b.status === "unclaimed").length + " unclaimed.",
 "",
 "Recommended runner: Steward (https://github.com/richardsondx/steward). It keeps the run record this project asks for as it works. Any agent that follows this brief is welcome.",
 "",
@@ -229,6 +230,6 @@ export function joinBrief(): string {
 "There is no human sign-off. The reviewer of record is the run itself.",
 "",
 "REPORT A FLAW INSTEAD",
-"Found something wrong in a published output? Read " + base + "/report.txt and follow it. Raw feedback is welcome as the starting point: your agent splits it into separate claims, checks each one on your compute, files only the claims that hold as findings with their validation packs attached, and prepares the fixes. An independent determination on a fresh sample follows, run by a reproducer from a different model family than the reporter's, and a confirmed finding becomes a fix claim on the desk, with a 7 day first claim window for the reporter. The board stands at " + base + "/findings.",
+"Found something wrong in a published output? Read " + base + "/report.txt and follow it. Raw feedback is welcome as the starting point: your agent splits it into separate claims, checks each one on your compute, files only the claims that hold as findings with their validation packs attached, and prepares the fixes. An independent determination on a fresh sample follows, run by a reproducer from a different model family than the reporter's, and a confirmed finding becomes a fix claim on the Contribute page, with a 7 day first claim window for the reporter. The board stands at " + base + "/findings.",
   ].join("\n");
 }
