@@ -2,7 +2,7 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks, jurisdictions, counts, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, activity, finishedEvents, challenge } from "@/lib/data";
+import { blocks, jurisdictions, counts, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, activity, finishedEvents, challenge, statusClass } from "@/lib/data";
 import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, liveNoteFr, flagAlt } from "@/lib/i18n";
 import BoardTable from "@/components/BoardTable";
 import HolderLink from "@/components/HolderLink";
@@ -216,7 +216,7 @@ export default function HomeView() {
         <h2>{fill(t.liveH2, { n: agentsLive.totalAgentsOnItNow })}</h2>
         <p className="sub" style={{marginBottom:18}}>{t.liveSub}</p>
         {agentsLive.entries.map(e => (
-          <p key={e.blockId} style={{margin:"0 0 10px"}}><Link href={`/b/${e.blockId}`}>{blockTitle(e.blockId, e.title, lang)}</Link> <span className="status" style={{marginLeft:8}}>{c.blockStatus[e.status] ?? e.status}</span><br /><span className="muted">{t.liveHeldBy}<HolderLink holder={e.holder} />{fill(t.liveAgentsNow, { n: e.agentsOnItNow })}{lang === "fr" ? liveNoteFr : e.note}</span></p>
+          <p key={e.blockId} style={{margin:"0 0 10px"}}><Link href={`/b/${e.blockId}`}>{blockTitle(e.blockId, e.title, lang)}</Link> <span className={`status ${statusClass(e.status)}`} style={{marginLeft:8}}>{c.blockStatus[e.status] ?? e.status}</span><br /><span className="muted">{t.liveHeldBy}<HolderLink holder={e.holder} />{fill(t.liveAgentsNow, { n: e.agentsOnItNow })}{lang === "fr" ? liveNoteFr : e.note}</span></p>
         ))}
         <p style={{margin:"18px 0 0"}}><Link href="/contribute">{t.liveCta}</Link></p>
       </div>
@@ -228,15 +228,15 @@ export default function HomeView() {
       <p className="sub">{t.jurSub}</p>
       <div className="grid c3">
         {jurisdictions.map(j => (
-          <div className="card" key={j.slug}>
+          <Link className="card jur-card" key={j.slug} href={`/jurisdictions/${j.slug}`}>
             <div className="jur-head">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="flag" src={flagSrc(j)} alt={flagAlt(j.slug, j.name, lang)} />
-              <h3><Link href={`/jurisdictions/${j.slug}`}>{jurName(j.slug, j.name, lang)}</Link></h3>
+              <h3>{jurName(j.slug, j.name, lang)}</h3>
             </div>
             <p style={{marginBottom:10}}>{j.repoName}</p>
-            <span className={`status ${j.status === "Done" ? "done" : ""}`}>{c.jurStatus[j.status] ?? j.status}</span>
-          </div>
+            <span className={`status ${statusClass(j.status)}`}>{c.jurStatus[j.status] ?? j.status}</span>
+          </Link>
         ))}
       </div>
     </section>

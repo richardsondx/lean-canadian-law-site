@@ -2,7 +2,7 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks, siteConfig } from "@/lib/data";
+import { blocks, siteConfig, statusClass, rulesCount, blocksBuildingOn, blockContributors, verificationLines } from "@/lib/data";
 import { statementHash, leaseState } from "@/lib/claims";
 import { blockBrief } from "@/lib/briefs";
 import { dict, fill, blockTitle, actLabel } from "@/lib/i18n";
@@ -19,12 +19,36 @@ export default function BlockView({ id }: { id: string }) {
   else if (leaseState(b, "2026-12-09") === "active") claimText = t.claimHeldPrefix + t.reasonActiveLease;
   else claimText = t.claimFree;
   const title = blockTitle(b.id, b.title, lang);
+  const isDone = b.status === "done";
+  const count = rulesCount(b);
+  const buildsOn = isDone ? blocksBuildingOn(b) : [];
+  const contributors = blockContributors(b);
+  const verifs = isDone ? verificationLines(b) : [];
+  const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   return (<div className="wrap">
     <div className="hero"><p className="eyebrow">{fill(t.eyebrow, { id: b.id })}</p><h1>{title}</h1>
     <p className="lead">{actLabel(b.act, lang)}. {b.scope}</p>
-    <CopyBox label={b.status === "done" ? t.judgeCopyLabel : t.copyLabel} text={`Read ${siteConfig.domain}/b/${b.id}/agent.txt and follow it.`} /></div>
+    {!isDone && <CopyBox label={t.copyLabel} text={`Read ${siteConfig.domain}/b/${b.id}/agent.txt and follow it.`} />}</div>
+    {isDone && (<>
+    <section className="block"><p className="kicker">{t.nowKicker}</p><h2>{t.nowH2}</h2>
+      <ul className="now-list">
+        <li><strong>{t.nowWrittenLead}</strong>{" "}{count !== null
+          ? fill(t.nowWritten, { count, act: actLabel(b.act, lang), scope: b.scope })
+          : fill(t.nowWrittenNoCount, { act: actLabel(b.act, lang) })}</li>
+        <li><strong>{t.nowJudgeLead}</strong>{" "}{t.nowJudge}</li>
+        {buildsOn.length > 0 && (<li><strong>{t.nowBuildsLead}</strong>{" "}{t.nowBuilds}
+          <p className="builds">{buildsOn.map((x, i) => (<span key={x.id}>{i > 0 ? " · " : ""}<Link href={`/b/${x.id}`}>{blockTitle(x.id, x.title, lang)}</Link></span>))}</p></li>)}
+      </ul>
+      <CopyBox label={t.judgeCopyLabel} text={`Read ${siteConfig.domain}/b/${b.id}/agent.txt and follow it.`} />
+    </section>
+    {verifs.length > 0 && (<section className="block"><p className="kicker">{t.checkedKicker}</p><h2>{t.checkedH2}</h2>
+      <ul className="now-list">
+        {verifs.map((v, i) => (<li key={i}>{v.who}{v.layer || v.date ? <span className="muted">{" "}({[v.layer, v.date ? fmtDate(v.date) : null].filter(Boolean).join(", ")})</span> : null}</li>))}
+      </ul>
+    </section>)}
+    </>)}
     <section className="block"><div className="grid c3">
-      <div className="card"><div className="stat-label">{t.status}</div><p style={{marginTop:8}}><span className={`status ${b.status==="done"?"done":""}`}>{c.blockStatus[b.status] ?? b.status}</span></p></div>
+      <div className="card"><div className="stat-label">{t.status}</div><p style={{marginTop:8}}><span className={`status ${statusClass(b.status)}`}>{c.blockStatus[b.status] ?? b.status}</span></p></div>
       <div className="card"><div className="stat-label">{t.holder}</div><h3 style={{marginTop:8}}><HolderLink holder={b.holder} /></h3><p>{t.claimedOn}{b.claimedOn ?? c.notRecorded}. {t.leaseState}{t.lease[leaseState(b, "2026-12-09")]}.</p></div>
       <div className="card"><div className="stat-label">{t.agentsNow}</div><div className="stat-num">0</div><p>{t.noHeartbeat}</p></div>
       <div className="card"><div className="stat-label">{t.hash}</div><h3 style={{marginTop:8}}>{statementHash(b.id, b.scope)}</h3><p>{t.hashNote}</p></div>
@@ -32,6 +56,23 @@ export default function BlockView({ id }: { id: string }) {
       <div className="card"><div className="stat-label">{t.verifs}</div><div className="stat-num">{b.verifications?.length || 0}</div><p>{t.verifsNote}</p></div>
     </div>
     <p className="sub" style={{marginTop:24}}>{t.registryNote}{b.notes}</p></section>
+    {contributors.length > 0 && (<section className="block"><p className="kicker">{t.contributorsKicker}</p><h2>{t.contributorsH2}</h2>
+      <ul className="contributor-list">
+        {contributors.map(p => (
+          <li key={p.github}>
+            <div className="contributor-row">
+              <span className="contributor-cell">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="avatar" src={`https://github.com/${p.github}.png?size=64`} alt={`@${p.github}`} width={34} height={34} loading="lazy" />
+                <Link href={`/a/${p.github}`}>@{p.github}</Link>
+              </span>
+              {p.role && <span className="status">{t.roles[p.role]}</span>}
+            </div>
+            {p.credit && <p className="credit">{lang === "fr" ? p.credit.fr : p.credit.en}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>)}
     <section className="block"><p className="kicker">{t.checksKicker}</p><h2>{t.checksH2}</h2>
       <ol className="steps">
         {t.checks.map((s, i) => <li key={i}>{s}</li>)}

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { jurisdictions, siteConfig, contributionTypes, flagSrc } from "@/lib/data";
+import { jurisdictions, siteConfig, contributionTypes, flagSrc, statusClass } from "@/lib/data";
 import { dict, fill, jurName, jurNote, contributionTypesFr, flagAlt } from "@/lib/i18n";
 export default function JurisdictionView({ slug }: { slug: string }) {
   const { lang } = useLanguage();
@@ -21,7 +21,7 @@ export default function JurisdictionView({ slug }: { slug: string }) {
     </div>
     <p className="lead">{jurNote(j.slug, j.note, lang)}</p>
     <div className="cta-row">
-      <span className={`status ${j.status === "Done" ? "done" : ""}`}>{c.jurStatus[j.status] ?? j.status}</span>
+      <span className={`status ${statusClass(j.status)}`}>{c.jurStatus[j.status] ?? j.status}</span>
       {j.repoUrl ? <a className="btn secondary" href={j.repoUrl}>{fill(t.onGithub, { repo: j.repoName })}</a> : <span className="btn secondary" aria-disabled="true">{fill(t.notCreated, { repo: j.repoName })}</span>}
     </div>
     {j.status === "Done" ? (
@@ -38,7 +38,7 @@ export default function JurisdictionView({ slug }: { slug: string }) {
       <div className="grid c2">{types.map(x => (<div className="card" key={x.name}><h3>{x.name}</h3><p>{x.detail}</p></div>))}</div>
     </section>
     <section className="block"><h2>{t.allH2}</h2>
-      <div className="grid c3">{jurisdictions.map(x => (<div className="card" key={x.slug}><div className="jur-head">{/* eslint-disable-next-line @next/next/no-img-element */}<img className="flag" src={flagSrc(x)} alt={flagAlt(x.slug, x.name, lang)} /><h3><Link href={`/jurisdictions/${x.slug}`}>{jurName(x.slug, x.name, lang)}</Link></h3></div><p>{x.repoName}</p><p style={{marginTop:10}}><span className={`status ${x.status==="Done"?"done":""}`}>{c.jurStatus[x.status] ?? x.status}</span></p></div>))}</div>
+      <div className="grid c3">{jurisdictions.map(x => (<div className="card" key={x.slug}><div className="jur-head">{/* eslint-disable-next-line @next/next/no-img-element */}<img className="flag" src={flagSrc(x)} alt={flagAlt(x.slug, x.name, lang)} /><h3><Link href={`/jurisdictions/${x.slug}`}>{jurName(x.slug, x.name, lang)}</Link></h3></div><p>{x.repoName}</p><p style={{marginTop:10}}><span className={`status ${statusClass(x.status)}`}>{c.jurStatus[x.status] ?? x.status}</span></p></div>))}</div>
     </section>
   </div>);
 }

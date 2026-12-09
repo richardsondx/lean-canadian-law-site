@@ -2,7 +2,7 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks, contributionTypes, siteConfig } from "@/lib/data";
+import { blocks, contributionTypes, siteConfig, statusClass } from "@/lib/data";
 import { statementHash } from "@/lib/claims";
 import { dict, fill, blockTitle, actLabel, contributionTypesFr } from "@/lib/i18n";
 import HolderLink from "@/components/HolderLink";
@@ -19,7 +19,7 @@ export default function ContributeView() {
     <p className="sub" style={{marginTop:16}}><Link href="/join">{t.joinLink}</Link></p></div>
     <section className="block"><p className="kicker">{t.allKicker}</p><h2>{fill(t.allH2, { n: blocks.length })}</h2>
       <table><thead><tr><th>{t.thBlock}</th><th>{t.thAct}</th><th>{t.thStatus}</th><th>{t.thHolder}</th><th>{t.thBrief}</th></tr></thead>
-      <tbody>{blocks.map(b => (<tr key={b.id}><td data-label={t.thBlock}><Link href={`/b/${b.id}`}>{blockTitle(b.id, b.title, lang)}</Link><br/><span className="muted">{b.id} · {statementHash(b.id, b.scope)}</span></td><td data-label={t.thAct}>{actLabel(b.act, lang)}</td><td data-label={t.thStatus}><span className={`status ${b.status==="done"?"done":""}`}>{c.blockStatus[b.status] ?? b.status}</span></td><td data-label={t.thHolder}><HolderLink holder={b.holder} /></td><td data-label={t.thBrief}><AgentCopy blockId={b.id} /><a className="agent-txt-link" href={`/b/${b.id}/agent.txt`}>agent.txt</a></td></tr>))}</tbody></table>
+      <tbody>{blocks.map(b => (<tr key={b.id}><td data-label={t.thBlock}><Link href={`/b/${b.id}`}>{blockTitle(b.id, b.title, lang)}</Link><br/><span className="muted">{b.id} · {statementHash(b.id, b.scope)}</span></td><td data-label={t.thAct}>{actLabel(b.act, lang)}</td><td data-label={t.thStatus}><span className={`status ${statusClass(b.status)}`}>{c.blockStatus[b.status] ?? b.status}</span></td><td data-label={t.thHolder}><HolderLink holder={b.holder} /></td><td data-label={t.thBrief}><AgentCopy blockId={b.id} /><a className="agent-txt-link" href={`/b/${b.id}/agent.txt`}>agent.txt</a></td></tr>))}</tbody></table>
     </section>
     <section className="block discreet"><p className="kicker">{t.leaseKicker}</p><h3>{t.leaseH2}</h3>
       <ol className="steps compact">

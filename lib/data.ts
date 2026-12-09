@@ -54,6 +54,59 @@ export function holderUsername(holder: string | null): string | null {
   if (/^[A-Za-z0-9-]+$/.test(base)) return base;
   return null;
 }
+// The status pill colour class, shared by jurisdiction and block statuses:
+// done reads pale red, work under way reads amber, untouched stays grey.
+export function statusClass(status: string): string {
+  if (status === "done" || status === "Done") return "done";
+  if (status === "In progress" || status === "claimed" || status === "in-review") return "progress";
+  return "";
+}
+// The rule count written down in a block's registry note ("32 rules, part
+// of the 63-rule F6 pilot..."), or null when the note gives no count.
+export function rulesCount(b: Block): number | null {
+  const m = b.notes.match(/(\d+)\s+rules/);
+  return m ? parseInt(m[1], 10) : null;
+}
+// Blocks whose registry note or scope names this block as already encoded
+// there: they extend this block's rules instead of writing them again.
+export function blocksBuildingOn(b: Block): Block[] {
+  return blocks.filter(x => x.id !== b.id && (x.notes + " " + x.scope).includes(b.id));
+}
+export type ContributorRole = "writer" | "holder" | "checker" | "judge";
+export interface BlockContributor { github: string; role: ContributorRole | null; credit: ProfileLine | null; }
+// Everyone written down for a block: its holder (the writer when the block
+// is done, the claim holder while it is held) plus anyone with a recorded
+// credit for the block on the leaderboard. Nothing beyond the record.
+export function blockContributors(b: Block): BlockContributor[] {
+  const out: BlockContributor[] = [];
+  const hu = holderUsername(b.holder);
+  if (hu) {
+    const role: ContributorRole | null = b.status === "done" ? "writer" : b.status === "claimed" || b.status === "in-review" ? "holder" : null;
+    out.push({ github: hu, role, credit: null });
+  }
+  for (const e of boardEntries) {
+    const cr = e.credits.find(c => c.blockId === b.id);
+    if (!cr) continue;
+    const ex = out.find(p => p.github === e.github);
+    if (ex) ex.credit = cr;
+    else out.push({ github: e.github, role: null, credit: cr });
+  }
+  return out;
+}
+export interface VerificationLine { who: string; layer: string | null; date: string | null; }
+// A block's recorded verification events, read defensively from the
+// registry: only entries that name who ran the check produce a line.
+export function verificationLines(b: Block): VerificationLine[] {
+  const out: VerificationLine[] = [];
+  for (const v of b.verifications ?? []) {
+    if (!v || typeof v !== "object") continue;
+    const r = v as Record<string, unknown>;
+    const who = typeof r.who === "string" ? r.who : null;
+    if (!who) continue;
+    out.push({ who, layer: typeof r.layer === "string" ? r.layer : null, date: typeof r.date === "string" ? r.date : null });
+  }
+  return out;
+}
 export interface FinishedEvent extends ActivityLine { github: string; }
 // Every recorded activity event across contributors, newest first. Dated
 // events come first, newest date first; events with no recorded date follow,
