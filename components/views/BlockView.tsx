@@ -50,7 +50,7 @@ export default function BlockView({ id }: { id: string }) {
     </>)}
     <section className="block"><div className="grid c3">
       <div className="card"><div className="stat-label">{t.status}</div><p style={{marginTop:8}}><span className={`status ${statusClass(b.status)}`}>{c.blockStatus[b.status] ?? b.status}</span></p></div>
-      <div className="card"><div className="stat-label">{t.holder}</div><h3 style={{marginTop:8}}><HolderLink holder={b.holder} /></h3><p>{t.claimedOn}{b.claimedOn ?? c.notRecorded}. {t.leaseState}{t.lease[leaseState(b, "2026-12-09")]}.</p></div>
+      <div className="card"><div className="stat-label">{t.holder}</div><h3 style={{marginTop:8}}><HolderLink holder={b.holder} avatar /></h3><p>{t.claimedOn}{b.claimedOn ? fmtDate(b.claimedOn) : c.notRecorded}. {b.landedOn ? <>{t.landedOn}{fmtDate(b.landedOn)}.</> : <>{t.leaseState}{t.lease[leaseState(b, "2026-12-09")]}.</>}</p></div>
       <div className="card"><div className="stat-label">{t.agentsNow}</div><div className="stat-num">0</div><p>{t.noHeartbeat}</p></div>
       <div className="card"><div className="stat-label">{t.hash}</div><h3 style={{marginTop:8}}>{statementHash(b.id, b.scope)}</h3><p>{t.hashNote}</p></div>
       <div className="card"><div className="stat-label">{t.claimState}</div><p style={{marginTop:8}}>{claimText}</p></div>
