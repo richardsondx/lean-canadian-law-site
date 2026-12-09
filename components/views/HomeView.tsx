@@ -2,11 +2,16 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks, jurisdictions, counts, agentsLive, leaderboard, contributionTypes, layers, siteConfig } from "@/lib/data";
+import { blocks, jurisdictions, counts, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount } from "@/lib/data";
 import { dict, fill, jurName, blockTitle, holderLabel, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, boardDetailFr, liveNoteFr } from "@/lib/i18n";
 const done = blocks.filter(b => b.status === "done");
 const claimed = blocks.filter(b => b.status === "claimed" || b.status === "in-review");
 const unclaimed = blocks.filter(b => b.status === "unclaimed");
+const familyIds = ["ita-cwb", "ita-ccb", "ita-gst-credit", "ita-non-refundable-credits", "ita-seniors-families"];
+const family = blocks.filter(b => familyIds.includes(b.id));
+const familyClaimed = family.filter(b => b.status === "claimed" || b.status === "in-review");
+const familyOpen = family.filter(b => b.status === "unclaimed");
+const jurNotStarted = jurisdictions.filter(j => j.status === "Not started");
 const verifs = blocks.reduce((n, b) => n + (b.verifications?.length || 0), 0);
 export default function HomeView() {
   const { lang } = useLanguage();
@@ -15,16 +20,55 @@ export default function HomeView() {
   const loc = lang === "fr" ? "fr-CA" : "en-US";
   const types = lang === "fr" ? contributionTypesFr : contributionTypes;
   const layerRows = lang === "fr" ? layersFr : layers;
+  const pctRaw = (done.length / blocks.length) * 100;
+  const pctStr = (lang === "fr" ? pctRaw.toFixed(1).replace(".", ",") + " %" : pctRaw.toFixed(1) + "%");
+  const segW = (n: number) => `${(n / blocks.length) * 100}%`;
+  const fmt = (n: number) => n.toLocaleString(loc);
   return (<div className="wrap">
-    <div className="hero">
+    <div className="hero hero-compact">
       <p className="eyebrow">{t.eyebrow}</p>
       <h1>{t.h1}</h1>
-      <p className="lead">{fill(t.lead, { sections: counts.sections.toLocaleString(loc), subdivisions: counts.subdivisions.toLocaleString(loc), refs: counts.refsChecked.toLocaleString(loc) })}</p>
+      <p className="lead">{fill(t.lead, { sections: fmt(counts.sections), subdivisions: fmt(counts.subdivisions), refs: fmt(counts.refsChecked) })}</p>
       <div className="cta-row">
         <Link className="btn red" href="/contribute">{t.ctaBlock}</Link>
         <Link className="btn secondary" href="/sponsors">{t.ctaSponsor}</Link>
       </div>
-      <CopyBox label={t.copyLabel} text={`Read ${siteConfig.domain}/join.txt and follow it.`} />
+      <CopyBox compact text={`Read ${siteConfig.domain}/join.txt and follow it.`} />
+    </div>
+
+    <div className="card progress-card">
+      <div className="progress-head">
+        <p className="progress-title">{fill(t.progressTitle, { done: done.length, total: blocks.length })}</p>
+        <p className="progress-pct">{fill(t.progressPct, { pct: pctStr })}</p>
+      </div>
+      <div className="segbar" role="img" aria-label={fill(t.progressTitle, { done: done.length, total: blocks.length })}>
+        <span className="seg seg-done" style={{ width: segW(done.length) }} />
+        <span className="seg seg-claimed" style={{ width: segW(claimed.length) }} />
+        <span className="seg seg-open" style={{ width: segW(unclaimed.length) }} />
+      </div>
+      <div className="legend">
+        <span><i className="sw sw-done" />{fill(t.legendDone, { n: done.length })}</span>
+        <span><i className="sw sw-claimed" />{fill(t.legendClaimed, { n: claimed.length })}</span>
+        <span><i className="sw sw-open" />{fill(t.legendOpen, { n: unclaimed.length })}</span>
+      </div>
+      <p className="milestone"><strong>{t.milestoneLabel}:</strong> {fill(t.milestoneText, { fam: family.length, claimed: familyClaimed.length, open: familyOpen.length })}</p>
+    </div>
+
+    <div className="sponsor-band">
+      <div className="band-head">
+        <p className="band-title">{fill(t.madeByCount, { n: sponsorCount })}</p>
+        <p className="band-note">{t.slotsNote}</p>
+      </div>
+      <div className="logo-slots" aria-hidden={sponsorCount > 0}>
+        {[0, 1, 2, 3].map(i => (<div className="logo-slot" key={i}>{i === 0 && sponsorCount === 0 ? t.firstLogoHere : ""}</div>))}
+      </div>
+      <div className="band-foot">
+        <p className="band-note" style={{ margin: 0 }}>{fill(t.backerFrom, { price: lang === "fr" ? "250 $" : "$250" })}</p>
+        <div className="cta-row tight">
+          <Link className="btn red" href="/sponsors">{t.supportBtn}</Link>
+          <a className="btn secondary" href={siteConfig.sponsors.kofiUrl}>{t.kofiBtn}</a>
+        </div>
+      </div>
     </div>
 
     <section className="block">
@@ -42,6 +86,52 @@ export default function HomeView() {
         <div className="card"><div className="stat-num">{counts.shards}</div><div className="stat-label">{t.statShards}</div></div>
       </div>
       <p className="sub" style={{marginTop:24}}>{t.faultPre}<a href="https://github.com/richardsondx/lean-canadian-law/tree/main/results">{t.faultLink}</a>{t.faultPost}</p>
+    </section>
+
+    <section className="block" id="federal-map">
+      <p className="kicker">{t.mapKicker}</p>
+      <h2>{t.mapH2}</h2>
+      <p className="sub">{t.mapSub}</p>
+      <div className="map-grid">
+        <div className="card map-panel">
+          <div className="map-panel-head"><h3>{t.structTitle}</h3><span className="status done">{t.structTag}</span></div>
+          <div className="fill-grid" aria-hidden="true">{Array.from({ length: 48 }).map((_, i) => (<span key={i} />))}</div>
+          <ul className="map-stats">
+            <li><strong>{fmt(counts.sections)}</strong>{t.structSections}</li>
+            <li><strong>{fmt(counts.instruments)}</strong>{fill(t.structInstruments, { acts: fmt(973), regs: fmt(4901) })}</li>
+            <li><strong>{fmt(counts.subdivisions)}</strong>{t.structSubdivisions}</li>
+            <li><strong>{fmt(counts.refsChecked)}</strong>{t.structRefs}</li>
+          </ul>
+          <p>{t.structNote}</p>
+        </div>
+        <div className="map-side">
+          <div className="card map-panel">
+            <h3>{fill(t.rulesTitle, { total: blocks.length })}</h3>
+            <div className="waffle">
+              {blocks.map(b => (<Link key={b.id} href={`/b/${b.id}`} className={`cell cell-${b.status}`} title={blockTitle(b.id, b.title, lang)} aria-label={blockTitle(b.id, b.title, lang)} />))}
+            </div>
+            <div className="legend">
+              <span><i className="sw sw-done" />{fill(t.legendDone, { n: done.length })}</span>
+              <span><i className="sw sw-claimed" />{fill(t.legendClaimed, { n: claimed.length })}</span>
+              <span><i className="sw sw-open" />{fill(t.legendOpen, { n: unclaimed.length })}</span>
+            </div>
+            <p style={{ marginTop: 12 }}>{t.rulesNote}</p>
+          </div>
+          <div className="card map-panel">
+            <h3>{fill(t.jurTilesTitle, { total: jurisdictions.length })}</h3>
+            <div className="tiles">
+              {jurisdictions.map(j => (
+                <Link key={j.slug} href={`/jurisdictions/${j.slug}`} className={`tile ${j.status === "Done" ? "tile-done" : j.status === "In progress" ? "tile-progress" : "tile-open"}`}>
+                  <span className="tile-name">{jurName(j.slug, j.name, lang)}</span>
+                  <span className="tile-status">{c.jurStatus[j.status] ?? j.status}</span>
+                </Link>
+              ))}
+            </div>
+            <p style={{ marginTop: 12 }}>{t.jurTilesNote}</p>
+          </div>
+        </div>
+      </div>
+      <p className="gap-line">{fill(t.gapLine, { open: unclaimed.length, total: blocks.length, jur: jurNotStarted.length, jurTotal: jurisdictions.length })} <Link href="/contribute">{t.gapCta}</Link></p>
     </section>
 
     <section className="block">
@@ -114,12 +204,9 @@ export default function HomeView() {
     </section>
 
     <section className="block">
-      <p className="kicker">{t.sponsorsKicker}</p>
-      <h2>{t.madeBy}</h2>
-      <div className="card big">
-        <h3>{t.noSponsors}</h3>
-        <p>{t.sponsorsText}</p>
-        <div className="cta-row"><Link className="btn red" href="/sponsors">{t.seeTiers}</Link><a className="btn secondary" href={siteConfig.sponsors.kofiUrl}>{t.sponsorKofi}</a></div>
+      <div className="support-banner">
+        <p>{t.supportText}</p>
+        <Link className="btn red" href="/sponsors">{t.supportBtnShort}</Link>
       </div>
     </section>
 

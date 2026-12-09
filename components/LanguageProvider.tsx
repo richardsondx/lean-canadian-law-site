@@ -20,6 +20,7 @@ function metaFor(pathname: string, lang: Lang): { title: string; desc: string } 
     if (b) return { title: `${blockTitle(b.id, b.title, lang)} · Lean Canadian Law`, desc: m.blockDesc };
     return { title: m.homeTitle, desc: m.blockDesc };
   }
+  if (pathname === "/jurisdictions") return { title: m.jurisdictionsTitle, desc: m.jurisdictionsDesc };
   if (pathname.startsWith("/jurisdictions/")) {
     const slug = pathname.split("/").filter(Boolean)[1];
     const j = jurisdictions.find(x => x.slug === slug);

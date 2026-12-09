@@ -3,6 +3,8 @@ import registry from "@/data/rules-blocks.json";
 import live from "@/data/agents-live.json";
 import board from "@/data/leaderboard.json";
 import config from "@/data/site-config.json";
+import sponsorsData from "@/data/sponsors.json";
+export const sponsorCount: number = (sponsorsData.supporters as unknown[]).length;
 import type { Block } from "./claims";
 export const blocks = registry.blocks as unknown as Block[];
 export const agentsLive = live;
