@@ -2,10 +2,11 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks, jurisdictions, counts, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, activity, finishedEvents } from "@/lib/data";
+import { blocks, jurisdictions, counts, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, activity, finishedEvents, challenge } from "@/lib/data";
 import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, liveNoteFr, flagAlt } from "@/lib/i18n";
 import BoardTable from "@/components/BoardTable";
 import HolderLink from "@/components/HolderLink";
+import AgentCopy from "@/components/AgentCopy";
 const done = blocks.filter(b => b.status === "done");
 const claimed = blocks.filter(b => b.status === "claimed" || b.status === "in-review");
 const unclaimed = blocks.filter(b => b.status === "unclaimed");
@@ -75,6 +76,29 @@ export default function HomeView() {
         </div>
       </div>
     </div>
+
+    {(() => {
+      const current = challenge.current;
+      const shownId = current?.blockId ?? challenge.exampleBlockId;
+      const shownBlock = blocks.find(b => b.id === shownId);
+      return (
+        <div className="card challenge-card">
+          <p className="kicker">{t.challengeKicker}</p>
+          {current ? (<>
+            <h3 className="challenge-title">{current.title}</h3>
+            <p className="muted" style={{margin:"0 0 4px"}}>{fill(t.challengeNamedBy, { sponsor: current.sponsor })}</p>
+          </>) : (<>
+            <p style={{margin:0}}><span className="challenge-example-label">{t.challengeExampleLabel}</span>{" "}
+            {shownBlock ? <Link href={`/b/${shownBlock.id}`}>{blockTitle(shownBlock.id, shownBlock.title, lang)}</Link> : shownId}</p>
+            <p style={{marginTop:10}}>{t.challengeExampleNote}</p>
+          </>)}
+          {shownBlock ? <div className="challenge-copy"><AgentCopy blockId={shownBlock.id} /></div> : null}
+          <div className="cta-row tight" style={{marginTop:16}}>
+            <Link className="btn red" href="/sponsors">{t.challengeNameBtn}</Link>
+          </div>
+        </div>
+      );
+    })()}
 
     <section className="block">
       <p className="kicker">{t.summaryKicker}</p>

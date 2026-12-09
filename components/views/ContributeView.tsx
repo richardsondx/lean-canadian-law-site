@@ -17,18 +17,18 @@ export default function ContributeView() {
     <p className="lead">{t.lead}</p>
     <CopyBox text={`Read ${siteConfig.domain}/join.txt and follow it.`} />
     <p className="sub" style={{marginTop:16}}><Link href="/join">{t.joinLink}</Link></p></div>
-    <section className="block"><p className="kicker">{t.leaseKicker}</p><h2>{t.leaseH2}</h2>
-      <ol className="steps">
-        {t.leaseSteps.map((s, i) => <li key={i}>{s}</li>)}
-      </ol>
-      <p className="sub">{t.leaseSub}</p>
-    </section>
-    <section className="block"><p className="kicker">{t.typesKicker}</p><h2>{t.typesH2}</h2>
-      <div className="grid c2">{types.map(x => (<div className="card" key={x.name}><h3>{x.name}</h3><p>{x.detail}</p></div>))}</div>
-    </section>
     <section className="block"><p className="kicker">{t.allKicker}</p><h2>{fill(t.allH2, { n: blocks.length })}</h2>
       <table><thead><tr><th>{t.thBlock}</th><th>{t.thAct}</th><th>{t.thStatus}</th><th>{t.thHolder}</th><th>{t.thBrief}</th></tr></thead>
       <tbody>{blocks.map(b => (<tr key={b.id}><td data-label={t.thBlock}><Link href={`/b/${b.id}`}>{blockTitle(b.id, b.title, lang)}</Link><br/><span className="muted">{b.id} · {statementHash(b.id, b.scope)}</span></td><td data-label={t.thAct}>{actLabel(b.act, lang)}</td><td data-label={t.thStatus}><span className={`status ${b.status==="done"?"done":""}`}>{c.blockStatus[b.status] ?? b.status}</span></td><td data-label={t.thHolder}><HolderLink holder={b.holder} /></td><td data-label={t.thBrief}><AgentCopy blockId={b.id} /><a className="agent-txt-link" href={`/b/${b.id}/agent.txt`}>agent.txt</a></td></tr>))}</tbody></table>
+    </section>
+    <section className="block discreet"><p className="kicker">{t.leaseKicker}</p><h3>{t.leaseH2}</h3>
+      <ol className="steps compact">
+        {t.leaseSteps.map((s, i) => <li key={i}>{s}</li>)}
+      </ol>
+      <p className="sub" style={{marginBottom:0}}>{t.leaseSub}</p>
+    </section>
+    <section className="block discreet"><p className="kicker">{t.typesKicker}</p><h3>{t.typesH2}</h3>
+      <div className="grid c2">{types.map(x => (<div className="card" key={x.name}><h3>{x.name}</h3><p>{x.detail}</p></div>))}</div>
     </section>
   </div>);
 }

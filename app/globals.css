@@ -98,6 +98,18 @@ pre.brief{background:var(--surface);border:1px solid var(--line);border-radius:1
 .logo-slot{border:1.5px dashed var(--line);border-radius:14px;min-height:48px;display:flex;align-items:center;justify-content:center;background:var(--paper-pure);color:var(--ink-soft);font-size:13px;font-weight:600;line-height:1;padding:6px 12px;text-align:center}
 .band-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
 .cta-row.tight{margin-top:0}
+.challenge-card{margin-top:16px;padding:24px}
+.challenge-card .kicker{margin-bottom:10px}
+.challenge-title{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:-.04em;margin:0 0 6px}
+.challenge-example-label{font-weight:700}
+.challenge-copy{margin-top:14px}
+.challenge-copy .agent-copy{max-width:520px}
+section.block.discreet{padding:30px 0}
+section.block.discreet>h3{font-size:21px;margin-bottom:10px}
+section.block.discreet .grid .card{padding:18px 24px}
+.finished-line{color:var(--ink-soft);font-size:17px;max-width:680px;margin:28px 0 0}
+ol.steps.compact{font-size:15px}
+ol.steps.compact li{margin-bottom:6px}
 .map-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .map-side{display:grid;gap:14px}
 .map-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}

@@ -8,9 +8,8 @@ export default function SponsorsView() {
   const { lang } = useLanguage();
   const t = dict[lang].sponsors;
   return (<div className="wrap">
-    <div className="hero"><p className="eyebrow">{t.eyebrow}</p><h1>{t.h1}</h1>
-    <p className="lead">{t.lead1}</p>
-    <p className="lead">{t.lead2}</p></div>
+    <div className="hero hero-compact"><p className="eyebrow">{t.eyebrow}</p><h1>{t.h1}</h1>
+    <p className="lead">{t.lead}</p></div>
     <section className="block"><div className="grid c2">
       {t.tiers.map(tr => (<div className="card tier" key={tr.name}><h3>{tr.name}</h3><div className="tier-price">{tr.price}</div><p className="muted">{tr.per}</p><p style={{marginTop:10,fontWeight:600}}>{tr.rel}</p><ul>{tr.items.map(i => <li key={i}>{i}</li>)}</ul><div className="cta-row"><a className="btn red" href={kofi}>{fill(t.tierCta, { name: tr.name })}</a></div></div>))}
     </div></section>

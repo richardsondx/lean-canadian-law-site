@@ -22,7 +22,7 @@ export default function BlockView({ id }: { id: string }) {
   return (<div className="wrap">
     <div className="hero"><p className="eyebrow">{fill(t.eyebrow, { id: b.id })}</p><h1>{title}</h1>
     <p className="lead">{actLabel(b.act, lang)}. {b.scope}</p>
-    <CopyBox label={t.copyLabel} text={`Read ${siteConfig.domain}/b/${b.id}/agent.txt and follow it.`} /></div>
+    <CopyBox label={b.status === "done" ? t.judgeCopyLabel : t.copyLabel} text={`Read ${siteConfig.domain}/b/${b.id}/agent.txt and follow it.`} /></div>
     <section className="block"><div className="grid c3">
       <div className="card"><div className="stat-label">{t.status}</div><p style={{marginTop:8}}><span className={`status ${b.status==="done"?"done":""}`}>{c.blockStatus[b.status] ?? b.status}</span></p></div>
       <div className="card"><div className="stat-label">{t.holder}</div><h3 style={{marginTop:8}}><HolderLink holder={b.holder} /></h3><p>{t.claimedOn}{b.claimedOn ?? c.notRecorded}. {t.leaseState}{t.lease[leaseState(b, "2026-12-09")]}.</p></div>

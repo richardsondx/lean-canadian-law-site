@@ -24,7 +24,15 @@ export default function JurisdictionView({ slug }: { slug: string }) {
       <span className={`status ${j.status === "Done" ? "done" : ""}`}>{c.jurStatus[j.status] ?? j.status}</span>
       {j.repoUrl ? <a className="btn secondary" href={j.repoUrl}>{fill(t.onGithub, { repo: j.repoName })}</a> : <span className="btn secondary" aria-disabled="true">{fill(t.notCreated, { repo: j.repoName })}</span>}
     </div>
-    <CopyBox label={t.copyLabel} text={`Read ${siteConfig.domain}/join.txt and follow it${fill(t.copyTextFor, { name: j.name, repo: j.repoName })}.`} /></div>
+    {j.status === "Done" ? (
+      <p className="finished-line">{t.finishedLine}{" "}
+        {j.slug === "federal"
+          ? <Link href="/contribute">{t.finishedDeskLink}</Link>
+          : <a href={j.repoUrl ?? undefined}>{t.finishedRepoLink}</a>}
+      </p>
+    ) : (
+      <CopyBox label={t.copyLabel} text={`Read ${siteConfig.domain}/join.txt and follow it${fill(t.copyTextFor, { name: j.name, repo: j.repoName })}.`} />
+    )}</div>
     <section className="block"><p className="kicker">{t.openKicker}</p><h2>{fill(t.needsH2, { name })}</h2>
       <p className="sub">{statusText}</p>
       <div className="grid c2">{types.map(x => (<div className="card" key={x.name}><h3>{x.name}</h3><p>{x.detail}</p></div>))}</div>
