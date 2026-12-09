@@ -105,6 +105,18 @@ pre.brief{background:var(--surface);border:1px solid var(--line);border-radius:1
 .challenge-example-label{font-weight:700}
 .challenge-copy{margin-top:14px}
 .challenge-copy .agent-copy{max-width:520px}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chipbtn{appearance:none;font:inherit;font-size:13px;font-weight:700;line-height:1;min-height:34px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--paper-pure);color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.chipbtn:hover{color:var(--ink);border-color:var(--ink-soft)}
+.chipbtn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chipbtn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.finding-list{display:grid;gap:14px}
+.finding-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.finding-head h3{margin:0;flex:1 1 auto}
+.finding-head .status{flex:0 0 auto}
+.finding-meta{color:var(--ink-soft);font-size:14px;margin:10px 0 12px}
+.finding-list .card p{margin:0 0 10px}
+.finding-label{font-weight:700;color:var(--ink)}
 section.block.discreet{padding:30px 0}
 section.block.discreet>h3{font-size:21px;margin-bottom:10px}
 section.block.discreet .grid .card{padding:18px 24px}

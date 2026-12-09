@@ -1,0 +1,60 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import { useLanguage } from "@/components/LanguageProvider";
+import { findings, findingStatusClass, type FindingStatus } from "@/lib/data";
+import { dict } from "@/lib/i18n";
+
+// The findings board: the public record of every finding and where it
+// stands. Fed by data/findings.json, which is written down from the
+// finding itself and its gate record. A rejected finding shows its
+// reason, the same way an accepted one shows its counts.
+const ORDER: FindingStatus[] = ["filed", "awaiting-validation", "in-review", "confirmed", "not-reproduced", "already-known", "fixed"];
+export default function FindingsView() {
+  const { lang } = useLanguage();
+  const t = dict[lang].findings;
+  const [filter, setFilter] = useState<string>("all");
+  const shown = filter === "all" ? findings : findings.filter(f => f.status === filter);
+  const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
+  return (<div className="wrap">
+    <div className="hero hero-compact"><p className="eyebrow">{t.eyebrow}</p><h1>{t.h1}</h1>
+    <p className="lead">{t.lead}</p></div>
+    <section className="block">
+      <div className="filter-row" role="group" aria-label={t.filterLabel}>
+        <button type="button" className={`chipbtn${filter === "all" ? " on" : ""}`} aria-pressed={filter === "all"} onClick={() => setFilter("all")}>{t.allLabel} · {findings.length}</button>
+        {ORDER.map(s => {
+          const n = findings.filter(f => f.status === s).length;
+          return <button key={s} type="button" className={`chipbtn${filter === s ? " on" : ""}`} aria-pressed={filter === s} onClick={() => setFilter(s)}>{t.statuses[s]} · {n}</button>;
+        })}
+      </div>
+      {shown.length ? (
+        <div className="finding-list">
+          {shown.map(f => (
+            <article className="card" key={f.id}>
+              <div className="finding-head">
+                <h3>{lang === "fr" ? f.claim.fr : f.claim.en}</h3>
+                <span className={`status ${findingStatusClass(f.status)}`}>{t.statuses[f.status]}</span>
+              </div>
+              <p className="finding-meta">
+                <a href={f.repoUrl}>{f.repo}</a> · {f.jurisdiction} · {t.filedLabel} {fmtDate(f.filedOn)} · {t.reporterLabel}{" "}
+                {f.reporterGithub ? <Link href={`/a/${f.reporterGithub}`}>@{f.reporterGithub}</Link> : t.reporterAnon}
+              </p>
+              <p><span className="finding-label">{t.sampleLabel}: </span>{lang === "fr" ? f.sample.fr : f.sample.en}</p>
+              <p><span className="finding-label">{t.sourceLabel}: </span>{lang === "fr" ? f.source.fr : f.source.en}</p>
+              <p className="finding-meta" style={{ marginBottom: 0 }}>
+                {f.issueUrl ? <a href={f.issueUrl}>{t.issueLink}</a> : t.noIssue}
+              </p>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div className="card"><p style={{ margin: 0 }}>{t.emptyFilter}</p></div>
+      )}
+      <div className="card" style={{ marginTop: 14 }}>
+        <h3>{t.reportCta}</h3>
+        <p>{t.reportText}</p>
+        <div className="cta-row tight" style={{ marginTop: 16 }}><Link className="btn red" href="/report">{t.reportCta}</Link></div>
+      </div>
+    </section>
+  </div>);
+}

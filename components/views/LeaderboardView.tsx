@@ -11,5 +11,6 @@ export default function LeaderboardView() {
   <section className="block">
     <BoardTable />
     <p className="sub" style={{marginTop:24}}>{t.sub}</p>
+    <p className="sub" style={{marginTop:0}}>{t.findingsNote}</p>
   </section></div>);
 }

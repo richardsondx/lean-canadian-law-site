@@ -83,7 +83,7 @@ export default function BlockView({ id }: { id: string }) {
       <p className="sub">{t.briefSubPre}<a href={`/b/${b.id}/agent.txt`}>{t.briefLinkText}</a>{t.briefSubPost}</p>
       {t.briefEnglishNote ? <p className="sub">{t.briefEnglishNote}</p> : null}
       <pre className="brief">{blockBrief(b)}</pre>
-      <p className="sub" style={{marginTop:24}}><Link href="/contribute">{t.backDesk}</Link></p>
+      <p className="sub" style={{marginTop:24}}><Link href="/contribute">{t.backDesk}</Link> · <Link href="/report">{t.reportFlaw}</Link></p>
     </section>
   </div>);
 }

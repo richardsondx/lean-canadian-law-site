@@ -7,6 +7,17 @@ import sponsorsData from "@/data/sponsors.json";
 import activityData from "@/data/activity.json";
 import challengeData from "@/data/challenge.json";
 import backersData from "@/data/tokenfuel-backers.json";
+import findingsData from "@/data/findings.json";
+export type FindingStatus = "filed" | "awaiting-validation" | "in-review" | "confirmed" | "not-reproduced" | "already-known" | "fixed";
+export interface Finding { id: string; claim: { en: string; fr: string }; repo: string; repoUrl: string; jurisdiction: string; reporterGithub: string | null; sampleSize: number | null; sample: { en: string; fr: string }; status: FindingStatus; filedOn: string; issueUrl: string | null; source: { en: string; fr: string }; }
+export const findings = (findingsData as { note: string; findings: Finding[] }).findings;
+// The findings board pill colours follow the site rule: confirmed and fixed
+// read as done (pale red), work under way reads amber, the rest stay grey.
+export function findingStatusClass(status: string): string {
+  if (status === "confirmed" || status === "fixed") return "done";
+  if (status === "awaiting-validation" || status === "in-review") return "progress";
+  return "";
+}
 export interface BackerContribution { name: string; amount: number; date: string; }
 export const tokenfuelBackers = backersData as { note: string; source: string; generatedAt: string; contributions: BackerContribution[] };
 // Newest contribution first. Rows are never merged or deduped by name: two

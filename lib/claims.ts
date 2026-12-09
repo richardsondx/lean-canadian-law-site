@@ -12,6 +12,17 @@ export function leaseState(block: Block, today: string): "none" | "active" | "la
   if (!block.claimedOn) return "active";
   return leaseExpiry(block.claimedOn, block.updated) >= today ? "active" : "lapsed";
 }
+/**
+ * Fix claims (docs/finding-protocol.md in the federal repo). A confirmed
+ * finding converts into a fix claim on the desk by itself: the Steward
+ * determination names the fix and its fix-id, and the reporter holds a
+ * first claim window of FIX_WINDOW_DAYS from the determination date.
+ * After the window, the fix opens to anyone, under the same lease rules
+ * as a block claim. No fix claims stand today, because no finding has
+ * been confirmed yet; this type is the shape they will arrive in.
+ */
+export const FIX_WINDOW_DAYS = 7;
+export interface FixClaim { fixId: string; findingId: string; title: string; repo: string; determinedOn: string; reporterGithub: string | null; }
 /** The desk refuses a second live claim on the same block. GitHub issues are the live desk; this site is its read model. */
 export function canClaim(block: Block, openClaimBlockIds: string[], today: string): { ok: boolean; reason: string } {
   if (block.status === "done") return { ok: false, reason: "Block is done. Verify it instead: a judge run needs no claim." };
