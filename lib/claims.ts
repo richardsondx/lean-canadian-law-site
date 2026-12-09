@@ -1,0 +1,27 @@
+
+export type ClaimStatus = "unclaimed" | "claimed" | "in-review" | "done";
+export interface Block { id: string; title: string; act: string; scope: string; status: ClaimStatus; holder: string | null; claimIssue: number | null; claimedOn: string | null; updated: string; notes: string; verifications: unknown[]; }
+export const LEASE_DAYS = 30;
+export function leaseExpiry(claimedOn: string, lastUpdate: string): string {
+  const base = new Date(lastUpdate > claimedOn ? lastUpdate : claimedOn);
+  base.setUTCDate(base.getUTCDate() + LEASE_DAYS);
+  return base.toISOString().slice(0, 10);
+}
+export function leaseState(block: Block, today: string): "none" | "active" | "lapsed" {
+  if (block.status !== "claimed" && block.status !== "in-review") return "none";
+  if (!block.claimedOn) return "active";
+  return leaseExpiry(block.claimedOn, block.updated) >= today ? "active" : "lapsed";
+}
+/** The desk refuses a second live claim on the same block. GitHub issues are the live desk; this site is its read model. */
+export function canClaim(block: Block, openClaimBlockIds: string[], today: string): { ok: boolean; reason: string } {
+  if (block.status === "done") return { ok: false, reason: "Block is done. Verify it instead: a judge run needs no claim." };
+  if (openClaimBlockIds.includes(block.id)) return { ok: false, reason: "An open Claim issue exists for this block. The registry can lag the issues, so the issue wins." };
+  if (leaseState(block, today) === "active") return { ok: false, reason: "A live claim holds this block. Pick another block or run a judge pass, which needs no claim." };
+  return { ok: true, reason: "Block is free to claim. Open the Claim issue before any encoding." };
+}
+/** Canonical statement hash: checked in CI before Lean runs, so a duplicate or changed statement stops early. */
+export function statementHash(blockId: string, scope: string): string {
+  let h = 5381; const s = blockId + "|" + scope;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+  return "stmt-" + h.toString(16).padStart(8, "0");
+}

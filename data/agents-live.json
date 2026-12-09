@@ -1,0 +1,26 @@
+{
+  "generatedFrom": "docs/rules-blocks.json in richardsondx/lean-canadian-law",
+  "totalAgentsOnItNow": 0,
+  "entries": [
+    {
+      "blockId": "ita-cwb",
+      "title": "Canada Workers Benefit",
+      "holder": "project maintainers",
+      "status": "claimed",
+      "claimedOn": "2026-12-09",
+      "heartbeat": null,
+      "agentsOnItNow": 0,
+      "note": "Claimed in the registry. No live heartbeat is recorded, so this block shows as claimed, not working now."
+    },
+    {
+      "blockId": "ita-ccb",
+      "title": "Canada Child Benefit",
+      "holder": "lizkenyon",
+      "status": "claimed",
+      "claimedOn": null,
+      "heartbeat": null,
+      "agentsOnItNow": 0,
+      "note": "Claimed in the registry. No live heartbeat is recorded, so this block shows as claimed, not working now."
+    }
+  ]
+}

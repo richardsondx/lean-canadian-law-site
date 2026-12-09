@@ -1,0 +1,21 @@
+{
+  "rankingRule": "Rank by verified blocks first, then recorded judge runs, then rules encoded. Raw pull request count is never used.",
+  "entries": [
+    {
+      "rank": 1,
+      "name": "project maintainers",
+      "verifiedBlocks": 2,
+      "judgeRuns": 0,
+      "rulesEncoded": 104,
+      "detail": "F6 pilot: 63 rules (Criminal Code 32, Income Tax Act 31). Stage 1 Canada Workers Benefit: 41 rules, second reading recorded."
+    },
+    {
+      "rank": 2,
+      "name": "lizkenyon",
+      "verifiedBlocks": 0,
+      "judgeRuns": 0,
+      "rulesEncoded": 0,
+      "detail": "Holder of the claimed Canada Child Benefit block (ita-ccb). No verified block recorded yet."
+    }
+  ]
+}
