@@ -16,6 +16,8 @@ const family = blocks.filter(b => familyIds.includes(b.id));
 const familyClaimed = family.filter(b => b.status === "claimed" || b.status === "in-review");
 const familyOpen = family.filter(b => b.status === "unclaimed");
 const jurNotStarted = jurisdictions.filter(j => j.status === "Not started");
+const jurDone = jurisdictions.filter(j => j.status === "Done");
+const jurInProgress = jurisdictions.filter(j => j.status === "In progress");
 // The rules layer grouped by Act, roadmap order first (Income Tax Act,
 // then Criminal Code), any later Act appended in registry order.
 const actOrder = ["Income Tax Act (I-3.3)", "Criminal Code (C-46)"];
@@ -37,6 +39,7 @@ export default function HomeView() {
   const pctStr = (lang === "fr" ? pctRaw.toFixed(1).replace(".", ",") + " %" : pctRaw.toFixed(1) + "%");
   const segW = (n: number) => `${(n / blocks.length) * 100}%`;
   const fmt = (n: number) => n.toLocaleString(loc);
+  const joinNames = (names: string[]) => names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + (lang === "fr" ? " et " : " and ") + names[names.length - 1];
   return (<div className="wrap">
     <div className="hero hero-compact">
       <p className="eyebrow">{t.eyebrow}</p>
@@ -52,20 +55,32 @@ export default function HomeView() {
 
     <div className="card progress-card">
       <div className="progress-head">
-        <p className="progress-title">{fill(t.progressTitle, { done: done.length, total: blocks.length })}</p>
-        <p className="progress-pct">{fill(t.progressPct, { pct: pctStr })}</p>
+        <p className="progress-title">{t.structureTitle}</p>
+        <p className="progress-pct">{t.structureState}</p>
       </div>
-      <div className="segbar" role="img" aria-label={fill(t.progressTitle, { done: done.length, total: blocks.length })}>
-        <span className="seg seg-done" style={{ width: segW(done.length) }} />
-        <span className="seg seg-claimed" style={{ width: segW(claimed.length) }} />
-        <span className="seg seg-open" style={{ width: segW(unclaimed.length) }} />
+      <div className="segbar" role="img" aria-label={t.structureTitle}>
+        <span className="seg seg-done" style={{ width: "100%" }} />
       </div>
-      <div className="legend">
-        <span><i className="sw sw-done" />{fill(t.legendDone, { n: done.length })}</span>
-        <span><i className="sw sw-claimed" />{fill(t.legendClaimed, { n: claimed.length })}</span>
-        <span><i className="sw sw-open" />{fill(t.legendOpen, { n: unclaimed.length })}</span>
+      <p className="milestone">{fill(t.structureNote, { sections: fmt(counts.sections), done: jurDone.length, total: jurisdictions.length, names: joinNames(jurDone.map(j => jurName(j.slug, j.name, lang))) })}{jurInProgress.length ? <> {fill(t.structureInProgress, { names: joinNames(jurInProgress.map(j => jurName(j.slug, j.name, lang))) })}</> : null}</p>
+      <div className="progress-rules">
+        <div className="progress-head">
+          <p className="progress-title">{fill(t.progressTitle, { done: done.length, total: blocks.length })}</p>
+          <p className="progress-pct">{fill(t.progressPct, { pct: pctStr })}</p>
+        </div>
+        <p className="milestone" style={{ marginTop: 6 }}>{t.progressDefine}</p>
+        <div className="segbar" role="img" aria-label={fill(t.progressTitle, { done: done.length, total: blocks.length })}>
+          <span className="seg seg-done" style={{ width: segW(done.length) }} />
+          <span className="seg seg-claimed" style={{ width: segW(claimed.length) }} />
+          <span className="seg seg-open" style={{ width: segW(unclaimed.length) }} />
+        </div>
+        <div className="legend">
+          <span><i className="sw sw-done" />{fill(t.legendDone, { n: done.length })}</span>
+          <span><i className="sw sw-claimed" />{fill(t.legendClaimed, { n: claimed.length })}</span>
+          <span><i className="sw sw-open" />{fill(t.legendOpen, { n: unclaimed.length })}</span>
+        </div>
+        <p className="milestone">{fill(t.progressFinished, { names: joinNames(done.map(b => blockTitle(b.id, b.title, lang))) })}</p>
+        <p className="milestone"><strong>{t.milestoneLabel}:</strong> {fill(t.milestoneText, { fam: family.length, claimed: familyClaimed.length, open: familyOpen.length })}</p>
       </div>
-      <p className="milestone"><strong>{t.milestoneLabel}:</strong> {fill(t.milestoneText, { fam: family.length, claimed: familyClaimed.length, open: familyOpen.length })}</p>
     </div>
 
     <div className="sponsor-band">
