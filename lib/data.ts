@@ -93,7 +93,16 @@ export const counts = {
   // placeholders, so 230,345 are in force.
   acts: 973, regs: 4901, liveSections: 230345, repealedSections: 38739,
 };
-export interface Jurisdiction { slug: string; name: string; repoName: string; status: string; repoUrl: string | null; note: string; }
+// Who is building (or built) a jurisdiction's structural layer, from the
+// record only. Author names and dates come from each repo's own git log,
+// checked December 9, 2026: the federal repo's commits are authored by
+// Richardson Dackam starting 2026-12-08; Ontario's and Alberta's are
+// authored by Richardson Dackam, all on 2026-12-09. British Columbia has
+// no git repo yet; its builder and start date come from the Steward
+// coordinator run building it, started December 9, 2026. A null finished
+// date means the record does not show one plainly, so none is printed.
+export interface JurisdictionBuilder { name: string; github: string | null; role: "maintainer" | "steward" | null; started: string | null; finished: string | null; }
+export interface Jurisdiction { slug: string; name: string; repoName: string; status: string; repoUrl: string | null; note: string; builder?: JurisdictionBuilder | null; }
 export function flagSrc(j: Jurisdiction): string { return `/flags/${j.slug === "federal" ? "canada" : j.slug}.svg`; }
 export interface ProfileLine { blockId: string; en: string; fr: string; }
 export interface ActivityLine extends ProfileLine { date: string | null; }
@@ -208,10 +217,10 @@ export const finishedEvents: FinishedEvent[] = boardEntries
   .flatMap(e => e.activity.map(a => ({ ...a, github: e.github })))
   .sort((a, b) => (a.date === b.date ? 0 : a.date ? (b.date ? (a.date < b.date ? 1 : -1) : -1) : 1));
 export const jurisdictions: Jurisdiction[] = [
-  { slug: "federal", name: "Federal", repoName: "lean-canadian-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-canadian-law", note: "Every federal Act and regulation in force, in English and French, plus the Constitution Acts and the Charter." },
-  { slug: "ontario", name: "Ontario", repoName: "lean-ontario-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-ontario-law", note: "Ontario statutes and regulations, built the same way as the federal part: a tool writes them, a checker checks them." },
-  { slug: "alberta", name: "Alberta", repoName: "lean-alberta-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-alberta-law", note: "Alberta statutes and regulations, built the same way as the federal part: a tool writes them, a checker checks them." },
-  { slug: "british-columbia", name: "British Columbia", repoName: "lean-british-columbia-law", status: "In progress", repoUrl: null, note: "The British Columbia build is running. Its repo links here once it exists." },
+  { slug: "federal", name: "Federal", repoName: "lean-canadian-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-canadian-law", note: "Every federal Act and regulation in force, in English and French, plus the Constitution Acts and the Charter.", builder: { name: "Richardson Dackam", github: "richardsondx", role: "maintainer", started: "2026-12-08", finished: null } },
+  { slug: "ontario", name: "Ontario", repoName: "lean-ontario-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-ontario-law", note: "Ontario statutes and regulations, built the same way as the federal part: a tool writes them, a checker checks them.", builder: { name: "Richardson Dackam", github: "richardsondx", role: "maintainer", started: "2026-12-09", finished: "2026-12-09" } },
+  { slug: "alberta", name: "Alberta", repoName: "lean-alberta-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-alberta-law", note: "Alberta statutes and regulations, built the same way as the federal part: a tool writes them, a checker checks them.", builder: { name: "Richardson Dackam", github: "richardsondx", role: "maintainer", started: "2026-12-09", finished: "2026-12-09" } },
+  { slug: "british-columbia", name: "British Columbia", repoName: "lean-british-columbia-law", status: "In progress", repoUrl: null, note: "The British Columbia build is running. Its repo links here once it exists.", builder: { name: "Steward", github: null, role: "steward", started: "2026-12-09", finished: null } },
   ...[["quebec","Quebec","lean-quebec-law"],["manitoba","Manitoba","lean-manitoba-law"],["saskatchewan","Saskatchewan","lean-saskatchewan-law"],["nova-scotia","Nova Scotia","lean-nova-scotia-law"],["new-brunswick","New Brunswick","lean-new-brunswick-law"],["newfoundland-and-labrador","Newfoundland and Labrador","lean-newfoundland-law"],["prince-edward-island","Prince Edward Island","lean-pei-law"],["yukon","Yukon","lean-yukon-law"],["northwest-territories","Northwest Territories","lean-northwest-territories-law"],["nunavut","Nunavut","lean-nunavut-law"]].map(([slug,name,repoName])=>({slug,name,repoName,status:"Not started",repoUrl:null,note:"Not started yet. Each place gets its own public code home, built one at a time, in the order listed in the federal repo."})),
 ];
 export const contributionTypes = [

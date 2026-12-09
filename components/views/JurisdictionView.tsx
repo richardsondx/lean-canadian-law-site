@@ -2,7 +2,7 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { jurisdictions, siteConfig, contributionTypes, flagSrc, statusClass } from "@/lib/data";
+import { jurisdictions, siteConfig, contributionTypes, flagSrc, statusClass, profileExists } from "@/lib/data";
 import { dict, fill, jurName, jurNote, contributionTypesFr, flagAlt } from "@/lib/i18n";
 export default function JurisdictionView({ slug }: { slug: string }) {
   const { lang } = useLanguage();
@@ -12,6 +12,8 @@ export default function JurisdictionView({ slug }: { slug: string }) {
   const name = jurName(j.slug, j.name, lang);
   const types = lang === "fr" ? contributionTypesFr : contributionTypes;
   const statusText = j.status === "Not started" ? t.notStarted : j.status === "In progress" ? t.inProgress : t.done;
+  const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
+  const b = j.builder ?? null;
   return (<div className="wrap">
     <div className="hero"><p className="eyebrow">{t.eyebrow}</p>
     <div className="jur-hero">
@@ -24,6 +26,17 @@ export default function JurisdictionView({ slug }: { slug: string }) {
       <span className={`status ${statusClass(j.status)}`}>{c.jurStatus[j.status] ?? j.status}</span>
       {j.repoUrl ? <a className="btn secondary" href={j.repoUrl}>{fill(t.onGithub, { repo: j.repoName })}</a> : <span className="btn secondary" aria-disabled="true">{fill(t.notCreated, { repo: j.repoName })}</span>}
     </div>
+    {b ? (
+      <p className="sub" style={{marginTop:16}}>
+        {j.status === "In progress" ? t.builderBeingBuiltBy : t.builderBuiltBy}{" "}
+        {b.github && profileExists(b.github) ? <Link href={`/a/${b.github}`}>@{b.github}</Link> : b.name}
+        {b.role ? <>, {b.role === "steward" ? t.builderRoleSteward : t.builderRoleMaintainer}</> : null}
+        {". "}
+        {b.started && b.finished && b.started === b.finished
+          ? fill(t.builderStartedFinished, { date: fmtDate(b.started) })
+          : <>{b.started ? fill(t.builderStarted, { date: fmtDate(b.started) }) : null}{b.started && b.finished ? " " : null}{b.finished ? fill(t.builderFinished, { date: fmtDate(b.finished) }) : null}</>}
+      </p>
+    ) : null}
     {j.status === "Done" ? (
       <p className="finished-line">{t.finishedLine}{" "}
         {j.slug === "federal"
