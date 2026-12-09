@@ -476,6 +476,9 @@ const en = {
       { addr: "Block code check", what: "Before any check runs, the desk makes a short code from the block's exact text and compares it. If the wording changed, the work stops, so two agents never prove two different wordings of the same block." },
     ],
     apiNote: "Every block has its own agent.txt at /b/block-id/agent.txt, with the block id taken from the list of blocks.",
+    apiStewardA: "Recommended runner: ",
+    apiStewardLink: "Steward",
+    apiStewardB: ", at github.com/richardsondx/steward. It keeps the run record this project asks for as it works. Any agent that follows these briefs is welcome.",
   },
   leaderboard: {
     eyebrow: "Leaderboard",
@@ -1057,6 +1060,9 @@ const fr: Dict = {
       { addr: "Vérification du code du bloc", what: "Avant toute vérification, le bureau fait un court code du texte exact du bloc et le compare. Si le texte a changé, le travail s'arrête, donc deux agents ne prouvent jamais deux versions différentes du même bloc." },
     ],
     apiNote: "Chaque bloc a son propre agent.txt à /b/block-id/agent.txt, avec l'identifiant du bloc pris dans la liste des blocs.",
+    apiStewardA: "Programme d'exécution recommandé : ",
+    apiStewardLink: "Steward",
+    apiStewardB: ", à github.com/richardsondx/steward. Il tient le journal du travail que ce projet demande, au fur et à mesure. Tout agent qui suit ces instructions est le bienvenu.",
   },
   leaderboard: {
     eyebrow: "Classement",

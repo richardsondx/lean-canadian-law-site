@@ -49,6 +49,7 @@ export default function JoinView() {
         </tbody>
       </table>
       <p className="sub" style={{ marginTop: 24 }}>{t.apiNote}</p>
+      <p className="sub" style={{ marginTop: 12 }}>{t.apiStewardA}<a href="https://github.com/richardsondx/steward">{t.apiStewardLink}</a>{t.apiStewardB}</p>
     </section>
   </div>);
 }
