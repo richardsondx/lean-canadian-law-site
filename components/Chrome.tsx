@@ -39,6 +39,10 @@ export function Header() {
             <span>{t.navGithub}</span>
           </a>
         </nav>
+        <div className="nav-actions">
+          <Link href="/join" className="btn secondary nav-btn">{t.navConnect}</Link>
+          <Link href="/sponsors" className="btn red nav-btn">{t.navSupport}</Link>
+        </div>
         <LangToggle />
       </div>
     </header>
