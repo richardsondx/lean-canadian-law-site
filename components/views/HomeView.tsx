@@ -2,7 +2,7 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks, jurisdictions, counts, ontarioFound, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, activity, finishedEvents, challenge, statusClass, blockRulesCount, blockReadiness } from "@/lib/data";
+import { blocks, jurisdictions, counts, ontarioFound, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, profileExists, activity, finishedEvents, challenge, statusClass, blockRulesCount, blockReadiness } from "@/lib/data";
 import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, liveNoteFr, flagAlt } from "@/lib/i18n";
 import BoardTable from "@/components/BoardTable";
 import PriorityWork from "@/components/PriorityWork";
@@ -30,6 +30,14 @@ const rulesTotal = boardEntries.reduce((n, e) => n + e.rulesEncoded, 0);
 const chartMax = Math.max(...activity.days.map(d => d.commits), 1);
 export default function HomeView() {
   const { lang } = useLanguage();
+  // Featuring as a contributor takes at least one recorded credit: a
+  // block checked, a check of another person's block, or rules written.
+  // This is the same rule the leaderboard ranks by (see BoardTable).
+  // A holder with no verified work yet is named where claims are shown,
+  // never in the contributor stack above the contribution summary.
+  const hasCredit = (e: (typeof boardEntries)[number]) => e.verifiedBlocks > 0 || e.judgeRuns > 0 || e.rulesEncoded > 0;
+  const creditedContributors = boardEntries.filter(hasCredit);
+  const stackFaces = creditedContributors.slice(0, 8);
   const t = dict[lang].home;
   const c = dict[lang].common;
   const loc = lang === "fr" ? "fr-CA" : "en-US";
@@ -41,6 +49,7 @@ export default function HomeView() {
   const fmt = (n: number) => n.toLocaleString(loc);
   const joinNames = (names: string[]) => names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + (lang === "fr" ? " et " : " and ") + names[names.length - 1];
   return (<div className="wrap">
+    <div className="hero-split">
     <div className="hero hero-compact">
       <p className="eyebrow">{t.eyebrow}</p>
       <h1>{t.h1}</h1>
@@ -51,6 +60,14 @@ export default function HomeView() {
       </div>
       <CopyBox compact text={`Read ${siteConfig.domain}/join.txt and follow it.`} />
       <p style={{marginTop:14}}><Link href="/join">{t.joinLink}</Link></p>
+    </div>
+    <aside className="card incentive-panel">
+      <h2 className="incentive-title">{t.incentiveTitle}</h2>
+      <ul className="incentive-list">
+        {t.incentiveLines.map((line, i) => <li key={i}>{line}</li>)}
+      </ul>
+      <Link className="incentive-cta" href="/contribute">{t.incentiveCta}</Link>
+    </aside>
     </div>
 
     <div className="card progress-card">
@@ -127,6 +144,22 @@ export default function HomeView() {
     <PriorityWork />
 
     <section className="block">
+      {creditedContributors.length ? (
+        <div className="stack-row">
+          <div className="avatar-stack">
+            {stackFaces.map((e, i) => {
+              const img = (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className="avatar-stack-img" src={`https://github.com/${e.github}.png?size=96`} alt={`@${e.github}`} width={40} height={40} loading="lazy" />
+              );
+              return profileExists(e.github)
+                ? <Link key={e.github} className="avatar-stack-item" style={{ zIndex: stackFaces.length - i }} href={`/a/${e.github}`} aria-label={`@${e.github}`}>{img}</Link>
+                : <span key={e.github} className="avatar-stack-item" style={{ zIndex: stackFaces.length - i }}>{img}</span>;
+            })}
+          </div>
+          <p className="stack-count">{fill(creditedContributors.length === 1 ? t.stackCountOne : t.stackCountMany, { n: creditedContributors.length })}</p>
+        </div>
+      ) : null}
       <p className="kicker">{t.summaryKicker}</p>
       <h2>{t.summaryH2}</h2>
       <p className="sub">{t.summarySub}</p>
