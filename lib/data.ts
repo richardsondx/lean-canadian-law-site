@@ -9,7 +9,7 @@ import challengeData from "@/data/challenge.json";
 import backersData from "@/data/tokenfuel-backers.json";
 import findingsData from "@/data/findings.json";
 export type FindingStatus = "filed" | "awaiting-validation" | "in-review" | "confirmed" | "not-reproduced" | "already-known" | "fixed";
-export interface Finding { id: string; claim: { en: string; fr: string }; repo: string; repoUrl: string; jurisdiction: string; reporterGithub: string | null; sampleSize: number | null; sample: { en: string; fr: string }; status: FindingStatus; filedOn: string; issueUrl: string | null; source: { en: string; fr: string }; }
+export interface Finding { id: string; claim: { en: string; fr: string }; repo: string; repoUrl: string; jurisdiction: string; reporterGithub: string | null; sampleSize: number | null; sample: { en: string; fr: string }; status: FindingStatus; filedOn: string; issueUrl: string | null; source: { en: string; fr: string }; fixedBy?: string | null; fixDate?: string | null; fixUrl?: string | null; determinationBy?: string | null; }
 export const findings = (findingsData as { note: string; findings: Finding[] }).findings;
 // The findings board pill colours follow the site rule: confirmed and fixed
 // read as done (pale red), work under way reads amber, the rest stay grey.

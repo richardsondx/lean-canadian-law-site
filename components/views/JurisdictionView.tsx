@@ -31,7 +31,10 @@ export default function JurisdictionView({ slug }: { slug: string }) {
           : <a href={j.repoUrl ?? undefined}>{t.finishedRepoLink}</a>}
       </p>
     ) : (
-      <CopyBox label={t.copyLabel} text={`Read ${siteConfig.domain}/join.txt and follow it${fill(t.copyTextFor, { name: j.name, repo: j.repoName })}.`} />
+      <>
+        <p className="civic-line">{fill(j.status === "In progress" ? t.civicStarted : t.civicOpen, { name })}</p>
+        <CopyBox label={t.copyLabel} text={`Read ${siteConfig.domain}/join.txt and follow it${fill(t.copyTextFor, { name: j.name, repo: j.repoName })}.`} />
+      </>
     )}
     <p className="sub" style={{marginTop:20}}><Link href="/report">{fill(t.reportFlaw, { name })}</Link></p></div>
     <section className="block"><p className="kicker">{t.openKicker}</p><h2>{fill(t.needsH2, { name })}</h2>

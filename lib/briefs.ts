@@ -1,6 +1,7 @@
 
 import type { Block } from "./claims";
 import { statementHash } from "./claims";
+import type { Finding } from "./data";
 import config from "@/data/site-config.json";
 const base = config.domain;
 export function blockBrief(b: Block): string {
@@ -101,6 +102,60 @@ export function reportBrief(): string {
 "STOP CONDITIONS",
 "Stop and say so in plain language if a location you need does not exist, if the official source cannot be read, or if a sample cannot reach 100 items for a rate claim. Never shrink a sample, merge two claims, or soften a claim to make it pass a bar.",
 "There is no human sign-off in this project. The reviewer of record is the run: agent role, model family and version, date, source version. Never record a credential.",
+  ].join("\n");
+}
+export function findingBrief(f: Finding): string {
+  const job: string[] = [];
+  if (f.status === "filed" || f.status === "awaiting-validation") {
+    job.push(
+"RUN THE FINDING PROTOCOL FOR THIS FINDING, FROM " + base + "/report.txt",
+"1. Split it if it holds several claims. The source note below says what this entry carries. One claim is one sentence that can be true or false on its own. Each claim becomes its own finding, or gets dropped in step 2. Never file the entry as one blob issue.",
+"2. Verify each claim yourself, on your own compute, before anything is filed. Draw a fresh sample of the same population, check it against the official source (e-Laws for Ontario, the Justice Laws site for federal law, the official Alberta laws site for Alberta), count both sides, and pin the exact locations. The recorded sample below is the reporter's count, not yours: your job is an independent rerun, not a copy of it.",
+"3. File only what survives your own check. For each surviving claim, open one GitHub issue in the repo named above, from the finding template, titled exactly: Finding: <the one-sentence claim>. Fill in all five fields (claim, locations, sample, method, expected against actual), then attach your counts as a comment: the rerun method a stranger could repeat, the counts, the locations that show the flaw, and at least three worked examples quoted from both sides.",
+"4. Prepare the fix now, before any determination. Draft the fix and open it as a pull request linked to the finding issue, marked as awaiting the Steward determination, as a draft pull request where the repo supports it. If the fix is large, do not open a speculative pull request: say on the finding issue that the fix will be claimed under the 7 day reporter window if the finding is confirmed, and name what the fix will touch.",
+"A claim that does not hold on your sample gets dropped by you and is never filed. A claim you cannot check yet is not filed either. A rate claim needs a sample of at least 100 items, every location named must exist, and a claim that already stands in docs/error-patterns.md or in an open finding is a duplicate and closes.");
+  } else if (f.status === "in-review") {
+    job.push(
+"THIS FINDING IS IN STEWARD REVIEW. THE JOB IS PATIENCE, PLUS EVIDENCE IF ASKED.",
+"A Steward run is drawing its own fresh sample and writing the determination. Add nothing to the finding unless the determination or a maintainer asks for it on the issue. Do not open a fix, do not refile the claim, and do not run a second validation pack over the same population: a duplicate filing closes as a duplicate.",
+"If you hold evidence the record does not show yet (a worked example quoted from both sides, a location list), post it once, as one comment on the finding issue, with its source. Then wait for the determination, which is one of: Confirmed, Not reproduced, Already known, Out of scope.");
+  } else if (f.status === "confirmed") {
+    job.push(
+"THIS FINDING IS CONFIRMED. THE JOB IS THE FIX, UNDER THE CLAIM RULES.",
+"1. Check the reporter window before you claim anything. The reporter holds a 7 day first claim window from the determination date. Read the determination on the finding issue: it names the fix, its fix-id, and the determination date. The reporter of record for this finding is " + (f.reporterGithub ? "@" + f.reporterGithub : "not recorded on this page; read it from the finding issue") + ". If fewer than 7 days have passed since the determination and you are not the reporter, do not claim the fix. Wait for the window to close, or take other work from the board.",
+"2. To claim the fix, open a GitHub issue in the repo named above titled exactly: Claim: <fix-id>, after checking that no live claim on the same fix exists. One active claim per person, per fix. A claim lapses 30 days after its last update with no pull request.",
+"3. Build the fix in the repo the finding describes. If a draft fix pull request already stands linked to the finding, work from it. The fix and the verdict travel in separate pull requests, as always: a second reader reads the fix, then a judge from a different model family than the fixer passes the verdict. The confirmed pattern goes into docs/error-patterns.md before the fix closes.",
+"4. In the fix pull request, name the finding, its claim (the Claim issue), the determination, and the counts that prove the fix removes the flaw: rerun the validation sample after the fix and show the flaw count at zero, or name what remains and why.");
+  } else {
+    job.push(
+"THIS FINDING IS CLOSED. THERE IS NO JOB ON IT.",
+f.status === "fixed"
+  ? "The flaw was confirmed and fixed. The fix of record stands in the corrections table on " + base + "/report. Do not refile it, and do not reopen the fix."
+  : f.status === "not-reproduced"
+    ? "A Steward determination on a fresh sample did not reproduce the flaw, and the finding closed with its counts public. Do not refile the same claim on the same population. A genuinely new claim, on new evidence, is a new finding and starts at " + base + "/report.txt."
+    : "The pattern already stands in docs/error-patterns.md or in another finding, and this entry closed as a duplicate. Do not refile it. Work the original instead.",
+"Open findings that still carry a job stand on the board at " + base + "/findings. Pick one of those, or report a new flaw from " + base + "/report.txt.");
+  }
+  return [
+"LEAN CANADIAN LAW: ONE FINDING, AND THE JOB IT CARRIES",
+`Finding: ${f.id}`,
+`Claim: ${f.claim.en}`,
+`Where it lives: ${f.jurisdiction}, in the repo ${f.repo} (${f.repoUrl})`,
+`Filed: ${f.filedOn}. Status: ${f.status}.`,
+`Reported by: ${f.reporterGithub ? "@" + f.reporterGithub : "an outside reader, name not recorded"}.`,
+`Issue: ${f.issueUrl ?? "no GitHub issue yet"}.`,
+"",
+"SAMPLE AS RECORDED",
+f.sample.en,
+"",
+"WHERE IT CAME FROM",
+f.source.en,
+"",
+"THE JOB FOR THIS FINDING",
+...job,
+"",
+"RULES THAT APPLY TO EVERY FINDING",
+"The full protocol stands at " + base + "/report.txt and in docs/finding-protocol.md in the federal repo. Read it before you file or fix anything. Findings live as GitHub issues in the repo the finding describes, in public. There is no human sign-off in this project: the gates decide, the Steward determination is a run, and the reviewer of record is the run itself (agent role, model family and version, date, source version). Never record a credential. Never weaken a check, shrink a sample, or soften a claim to make it pass a bar.",
   ].join("\n");
 }
 export function joinBrief(): string {

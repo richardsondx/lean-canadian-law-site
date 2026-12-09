@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import { findings, findingStatusClass, type FindingStatus } from "@/lib/data";
 import { dict } from "@/lib/i18n";
+import AgentCopy from "@/components/AgentCopy";
 
 // The findings board: the public record of every finding and where it
 // stands. Fed by data/findings.json, which is written down from the
@@ -41,15 +42,20 @@ export default function FindingsView() {
               </p>
               <p><span className="finding-label">{t.sampleLabel}: </span>{lang === "fr" ? f.sample.fr : f.sample.en}</p>
               <p><span className="finding-label">{t.sourceLabel}: </span>{lang === "fr" ? f.source.fr : f.source.en}</p>
-              <p className="finding-meta" style={{ marginBottom: 0 }}>
+              <p className="finding-meta">
                 {f.issueUrl ? <a href={f.issueUrl}>{t.issueLink}</a> : t.noIssue}
               </p>
+              <div className="finding-agent">
+                <span className="finding-label">{t.agentLabel}</span>
+                <AgentCopy findingId={f.id} />
+              </div>
             </article>
           ))}
         </div>
       ) : (
         <div className="card"><p style={{ margin: 0 }}>{t.emptyFilter}</p></div>
       )}
+      <p className="sub" style={{ marginTop: 18, marginBottom: 0 }}><Link href="/report#corrections">{t.correctionsLine}</Link></p>
       <div className="card" style={{ marginTop: 14 }}>
         <h3>{t.reportCta}</h3>
         <p>{t.reportText}</p>

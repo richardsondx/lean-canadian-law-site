@@ -5,13 +5,15 @@ import { siteConfig } from "@/lib/data";
 import { dict } from "@/lib/i18n";
 
 // Compact copy widget for the line a person pastes into their agent for
-// one block: a short mono preview of the line, then a Copy button. The
-// button copies the full line. Same copy behaviour as CopyBox.
-export default function AgentCopy({ blockId }: { blockId: string }) {
+// one block or one finding: a short mono preview of the line, then a Copy
+// button. The button copies the full line. Same copy behaviour as CopyBox.
+export default function AgentCopy({ blockId, findingId }: { blockId?: string; findingId?: string }) {
   const [done, setDone] = useState(false);
   const { lang } = useLanguage();
   const t = dict[lang].common;
-  const line = `Read ${siteConfig.domain}/b/${blockId}/agent.txt and follow it.`;
+  const line = findingId
+    ? `Read ${siteConfig.domain}/f/${findingId}/agent.txt and follow it.`
+    : `Read ${siteConfig.domain}/b/${blockId}/agent.txt and follow it.`;
   async function copy() {
     try { await navigator.clipboard.writeText(line); } catch {
       const ta = document.createElement("textarea"); ta.value = line; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();

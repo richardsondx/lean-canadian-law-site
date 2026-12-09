@@ -28,6 +28,7 @@ export default function BlockView({ id }: { id: string }) {
   return (<div className="wrap">
     <div className="hero"><p className="eyebrow">{fill(t.eyebrow, { id: b.id })}</p><h1>{title}</h1>
     <p className="lead">{actLabel(b.act, lang)}. {b.scope}</p>
+    {b.status === "unclaimed" && <p className="civic-line">{t.civicOpen}</p>}
     {!isDone && <CopyBox label={t.copyLabel} text={`Read ${siteConfig.domain}/b/${b.id}/agent.txt and follow it.`} />}</div>
     {isDone && (<>
     <section className="block"><p className="kicker">{t.nowKicker}</p><h2>{t.nowH2}</h2>

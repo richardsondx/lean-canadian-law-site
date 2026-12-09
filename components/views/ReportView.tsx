@@ -2,7 +2,7 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { siteConfig } from "@/lib/data";
+import { siteConfig, findings } from "@/lib/data";
 import { dict } from "@/lib/i18n";
 
 // The /report page: how raw feedback becomes findings, and findings
@@ -14,9 +14,17 @@ import { dict } from "@/lib/i18n";
 export default function ReportView() {
   const { lang } = useLanguage();
   const t = dict[lang].report;
+  // The corrections table is derived from data/findings.json, the single
+  // record: a finding at status "fixed" with its fix fields filled in
+  // produces one row. No second corrections file exists.
+  const corrections = findings
+    .filter(f => f.status === "fixed" && f.fixedBy && f.fixDate)
+    .sort((a, b) => (b.fixDate! < a.fixDate! ? -1 : 1));
+  const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   return (<div className="wrap">
     <div className="hero hero-compact"><p className="eyebrow">{t.eyebrow}</p><h1>{t.h1}</h1>
     <p className="lead">{t.lead}</p>
+    <p className="civic-line">{t.civicLine}</p>
     <CopyBox label={t.copyLabelWith} text={`Read ${siteConfig.domain}/report.txt and follow it with the feedback below it: check each claim yourself, file only the claims that hold as findings, and prepare the fix for each one.`} />
     <CopyBox compact label={t.copyLabelPlain} text={`Read ${siteConfig.domain}/report.txt and follow it.`} /></div>
     <section className="block"><p className="kicker">{t.splitKicker}</p><h2>{t.splitH2}</h2>
@@ -27,6 +35,29 @@ export default function ReportView() {
     </section>
     <section className="block"><p className="kicker">{t.gatesKicker}</p><h2>{t.gatesH2}</h2>
       <div className="grid c2">{t.gates.map(g => (<div className="card" key={g.lead}><h3>{g.lead}</h3><p>{g.text}</p></div>))}</div>
+    </section>
+    <section className="block" id="corrections"><p className="kicker">{t.correctionsKicker}</p><h2>{t.correctionsH2}</h2>
+      <p className="sub">{t.correctionsIntro}</p>
+      {corrections.length ? (
+        <table><thead><tr><th>{t.corrThDate}</th><th>{t.corrThWhat}</th><th>{t.corrThWhere}</th><th>{t.corrThBy}</th><th>{t.corrThFix}</th></tr></thead>
+        <tbody>{corrections.map(f => (
+          <tr key={f.id}>
+            <td data-label={t.corrThDate}>{fmtDate(f.fixDate!)}</td>
+            <td data-label={t.corrThWhat}>{lang === "fr" ? f.claim.fr : f.claim.en}</td>
+            <td data-label={t.corrThWhere}><a href={f.repoUrl}>{f.repo}</a> · {f.jurisdiction}</td>
+            <td data-label={t.corrThBy}>
+              <span className="contributor-cell">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="avatar" src={`https://github.com/${f.fixedBy}.png?size=64`} alt={`@${f.fixedBy}`} width={34} height={34} loading="lazy" />
+                <Link href={`/a/${f.fixedBy}`}>@{f.fixedBy}</Link>
+              </span>
+            </td>
+            <td data-label={t.corrThFix}>{f.fixUrl ? <a href={f.fixUrl}>{t.corrFixLink}</a> : t.corrFixLink}</td>
+          </tr>
+        ))}</tbody></table>
+      ) : (
+        <div className="card"><p style={{ margin: 0 }}>{t.correctionsEmpty}</p></div>
+      )}
     </section>
     <section className="block"><p className="kicker">{t.formatKicker}</p><h2>{t.formatH2}</h2>
       <table><thead><tr><th>{t.formatThField}</th><th>{t.formatThWhat}</th></tr></thead>
