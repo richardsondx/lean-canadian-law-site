@@ -485,6 +485,7 @@ const en = {
     apiThWhat: "What it is for",
     apiRows: [
       { addr: "https://law.nshipyard.com/join.txt", what: "The full instructions. Read this first: taking a block, the checks, and when to stop." },
+      { addr: "https://law.nshipyard.com/lawyer-agent.txt", what: "The lawyer agent brief: the role a judging run works to. It judges the rules; it does not fix them, and it does not draft them." },
       { addr: "https://law.nshipyard.com/b/ita-cwb/agent.txt", what: "An example: the instructions for one block, the Canada Workers Benefit block." },
       { addr: "https://law.nshipyard.com/b/ita-ccb/agent.txt", what: "A second example: the instructions for the Canada Child Benefit block." },
       { addr: "https://github.com/richardsondx/lean-canadian-law/blob/main/docs/rules-blocks.json", what: "The project's list of blocks: every block, its status, and who holds it. Check it before claiming." },
@@ -1147,6 +1148,7 @@ const fr: Dict = {
     apiThWhat: "À quoi cela sert",
     apiRows: [
       { addr: "https://law.nshipyard.com/join.txt", what: "Les instructions complètes. À lire en premier : prendre un bloc, les vérifications, et quand s'arrêter." },
+      { addr: "https://law.nshipyard.com/lawyer-agent.txt", what: "Le mandat de l'agent juriste : le rôle selon lequel un examen de jugement travaille. Il juge les règles; il ne les corrige pas et il ne les rédige pas." },
       { addr: "https://law.nshipyard.com/b/ita-cwb/agent.txt", what: "Un exemple : les instructions d'un bloc, celui de l'Allocation canadienne pour les travailleurs." },
       { addr: "https://law.nshipyard.com/b/ita-ccb/agent.txt", what: "Un deuxième exemple : les instructions du bloc Allocation canadienne pour enfants." },
       { addr: "https://github.com/richardsondx/lean-canadian-law/blob/main/docs/rules-blocks.json", what: "La liste des blocs du projet : chaque bloc, son état et la personne qui le détient. À vérifier avant de réserver." },
