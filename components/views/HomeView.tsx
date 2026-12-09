@@ -5,6 +5,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { blocks, jurisdictions, counts, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, activity, finishedEvents, challenge, statusClass } from "@/lib/data";
 import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, liveNoteFr, flagAlt } from "@/lib/i18n";
 import BoardTable from "@/components/BoardTable";
+import PriorityWork from "@/components/PriorityWork";
 import HolderLink from "@/components/HolderLink";
 import AgentCopy from "@/components/AgentCopy";
 const done = blocks.filter(b => b.status === "done");
@@ -99,6 +100,8 @@ export default function HomeView() {
         </div>
       );
     })()}
+
+    <PriorityWork />
 
     <section className="block">
       <p className="kicker">{t.summaryKicker}</p>
@@ -272,6 +275,7 @@ export default function HomeView() {
         {types.map(x => (<div className="card" key={x.name}><h3>{x.name}</h3><p>{x.detail}</p></div>))}
       </div>
       <p className="sub" style={{marginTop:24}}>{t.flawPre}<Link href="/report">{t.flawLink}</Link>{t.flawPost}</p>
+      <p className="sub" style={{marginTop:24}}>{t.showcasePre}<Link href="/showcase">{t.showcaseLink}</Link>{t.showcasePost}</p>
     </section>
 
     <section className="block">

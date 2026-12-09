@@ -1,7 +1,12 @@
 "use client";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
 import { dict } from "@/lib/i18n";
+
+function GithubMark() {
+  return (<svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>);
+}
 
 export function LangToggle() {
   const { lang, setLang } = useLanguage();
@@ -17,6 +22,15 @@ export function LangToggle() {
 export function Header() {
   const { lang } = useLanguage();
   const t = dict[lang].chrome;
+  const [open, setOpen] = useState(false);
+  // While the mobile menu is open, the page behind it does not scroll.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prev; };
+  }, [open ]);
+  const close = () => setOpen(false);
   return (<>
     <div className="trust-bar"><span className="dot" /> {t.trust}</div>
     <header className="nav">
@@ -31,10 +45,10 @@ export function Header() {
           <Link href="/contribute">{t.navContribute}</Link>
           <Link href="/jurisdictions">{t.navJurisdictionsShort}</Link>
           <Link href="/leaderboard">{t.navLeaderboard}</Link>
-          <Link href="/sponsors">{t.navSponsors}</Link>
+          <Link href="/showcase">{t.navShowcase}</Link>
           <Link href="/report">{t.navReportShort}</Link>
           <a className="gh-link" href="https://github.com/richardsondx/lean-canadian-law" target="_blank" rel="noreferrer" aria-label={t.navGithub}>
-            <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <GithubMark />
             <span>{t.navGithub}</span>
           </a>
         </nav>
@@ -43,8 +57,34 @@ export function Header() {
           <Link href="/sponsors" className="btn red nav-btn">{t.navSupport}</Link>
         </div>
         <LangToggle />
+        <button type="button" className="menu-btn" aria-label={t.menuLabel} aria-expanded={open} onClick={() => setOpen(true)}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </header>
+    {open ? (
+      <div className="mobile-menu" role="dialog" aria-modal="true" aria-label={t.menuLabel}>
+        <div className="mobile-menu-top">
+          <span className="brand">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/maple-leaf.svg" alt="" width={26} height={29} />
+            <span className="wordmark">{t.siteName}</span>
+          </span>
+          <button type="button" className="menu-btn menu-close" aria-label={t.closeLabel} onClick={close}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <nav className="mobile-menu-links">
+          <Link href="/join" onClick={close}>{t.navJoin}</Link>
+          <Link href="/contribute" onClick={close}>{t.navContribute}</Link>
+          <Link href="/jurisdictions" onClick={close}>{t.navJurisdictions}</Link>
+          <Link href="/leaderboard" onClick={close}>{t.navLeaderboard}</Link>
+          <Link href="/report" onClick={close}>{t.navReport}</Link>
+          <Link href="/showcase" onClick={close}>{t.navShowcase}</Link>
+          <a href="https://github.com/richardsondx/lean-canadian-law" target="_blank" rel="noreferrer" onClick={close}><GithubMark /><span>{t.navGithub}</span></a>
+        </nav>
+      </div>
+    ) : null}
   </>);
 }
 
@@ -56,7 +96,7 @@ export function Footer() {
       <div className="footer-inner">
         <p className="footer-brand">{t.siteName}</p>
         <p>{t.footerText}</p>
-        <p><Link href="/contribute">{t.footerDesk}</Link> · <Link href="/jurisdictions">{t.navJurisdictions}</Link> · <Link href="/sponsors">{t.footerTiers}</Link> · <Link href="/leaderboard">{t.footerLeaderboard}</Link> · <Link href="/backers">{t.footerBackers}</Link> · <Link href="/report">{t.footerReport}</Link> · <Link href="/findings">{t.footerFindings}</Link> · <a href="https://github.com/richardsondx/lean-canadian-law">{t.footerRepo}</a></p>
+        <p><Link href="/contribute">{t.footerDesk}</Link> · <Link href="/jurisdictions">{t.navJurisdictions}</Link> · <Link href="/sponsors">{t.footerTiers}</Link> · <Link href="/leaderboard">{t.footerLeaderboard}</Link> · <Link href="/backers">{t.footerBackers}</Link> · <Link href="/report">{t.footerReport}</Link> · <Link href="/findings">{t.footerFindings}</Link> · <Link href="/showcase">{t.footerShowcase}</Link> · <a href="https://github.com/richardsondx/lean-canadian-law">{t.footerRepo}</a></p>
         <div data-sponsor-slot="footer"><p className="muted">{t.footerSponsor}</p></div>
       </div>
     </footer>

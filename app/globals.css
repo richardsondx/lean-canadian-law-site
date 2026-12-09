@@ -154,6 +154,25 @@ ol.steps.compact li{margin-bottom:6px}
 .support-banner p{font-size:18px;color:var(--ink);max-width:660px;margin:0}
 @media(max-width:900px){.map-grid{grid-template-columns:1fr}.waffle{grid-template-columns:repeat(8,1fr)}}
 @media(max-width:560px){.logo-slots{grid-template-columns:repeat(2,1fr)}.tiles{grid-template-columns:repeat(2,1fr)}.fill-grid{grid-template-columns:repeat(8,1fr)}.progress-card,.sponsor-band{padding:20px}.support-banner{padding:20px}}
+/* Priority work rows on the home page: rows, not cards, one copy each */
+.priority-list{margin-top:4px}
+.priority-row{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line);min-width:0}
+.priority-row:first-child{border-top:0;padding-top:2px}
+.priority-main{min-width:0;flex:1 1 auto}
+.priority-kind{color:var(--red);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 5px;line-height:1}
+.priority-title{font-weight:700;font-size:17px;margin:0;line-height:1.3}
+.priority-why{color:var(--ink-soft);margin:4px 0 0;font-size:15px}
+.priority-row .agent-copy{flex:0 0 auto}
+@media(max-width:760px){.priority-row{flex-direction:column;align-items:stretch;gap:12px}.priority-row .agent-copy{max-width:none}}
+/* Showcase cards: the whole card goes to the project's own site */
+.showcase-card{position:relative;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+.showcase-card:hover{border-color:var(--ink-soft);box-shadow:0 2px 0 rgba(8,13,25,.05),0 22px 50px rgba(8,13,25,.12);transform:translateY(-2px)}
+.showcase-card:focus-within{outline:2px solid var(--red);outline-offset:3px}
+.showcase-main-link{text-decoration:none}
+.showcase-main-link:hover{text-decoration:underline;text-underline-offset:4px}
+.showcase-main-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.showcase-above{position:relative;z-index:1}
+.showcase-initial{width:44px;height:44px;border-radius:12px;background:var(--red-faint);color:var(--red-dark);font-family:var(--display);font-size:23px;line-height:1;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
 /* Flags on jurisdiction cards and page headers */
 .flag{height:40px;width:auto;max-width:84px;border:1px solid var(--line);border-radius:6px;background:#fff;flex:0 0 auto}
 .flag-lg{height:60px;max-width:120px;border-radius:8px}
@@ -200,6 +219,24 @@ ul.now-list .builds{margin:10px 0 0;font-size:16px}
 .credit-list li,.activity-list li{padding:14px 0;border-top:1px solid var(--line);font-size:16px}
 .credit-list li:first-child,.activity-list li:first-child{border-top:0;padding-top:2px}
 .activity-date{color:var(--ink-soft);font-size:14px;white-space:nowrap}
+/* Header collapse: at 1300px and under, the inline text nav retires.
+   Measured in French, the binding case: the header holds its normal
+   two rows (brand row, nav row) at 1320px and wider, and breaks into
+   a crowded third row at 1280px, where the text nav, the two action
+   buttons, and the language toggle no longer fit together. A menu
+   button takes over below that line. */
+.menu-btn{display:none;appearance:none;border:1px solid var(--line);background:var(--paper-pure);color:var(--ink);border-radius:999px;min-height:50px;min-width:50px;padding:12px;line-height:1;align-items:center;justify-content:center;cursor:pointer;font:inherit;flex:0 0 auto}
+.menu-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media(max-width:1300px){
+  .nav-links{display:none}
+  .menu-btn{display:inline-flex}
+}
+.mobile-menu{position:fixed;inset:0;z-index:60;background:var(--paper);overflow-y:auto;padding:0 var(--gutter) 32px}
+.mobile-menu-top{min-height:92px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.mobile-menu .menu-btn{display:inline-flex}
+.mobile-menu-links{display:flex;flex-direction:column}
+.mobile-menu-links a{display:flex;align-items:center;gap:9px;min-height:56px;padding:12px 4px;font-size:20px;font-weight:600;line-height:1.2;text-decoration:none;border-bottom:1px solid var(--line)}
+.mobile-menu-links a:first-child{border-top:1px solid var(--line)}
 /* Mobile: stacked tables, full-width buttons, thumb-size targets */
 img{max-width:100%}
 @media(max-width:760px){
