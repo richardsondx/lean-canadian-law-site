@@ -308,3 +308,17 @@ img{max-width:100%}
   .flag-lg{height:48px;max-width:96px}
   .hero{padding-top:44px}
 }
+/* TokenFuel partner panel on the sponsors page. The cream, the amber
+   (#F5A623), and the amber gradient button are TokenFuel's own brand
+   values from tkfuel.com, so the section reads as the partner's block
+   inside this site, not a mention of it. The logo file is TokenFuel's
+   production mark (public/tokenfuel-logo.svg). */
+:root{--tf-amber:#F5A623;--tf-panel:#FAF6EF;--tf-border:#EFD9A7;--tf-ink:#1A1A2E}
+@media (prefers-color-scheme:dark){:root{--tf-panel:#211A0E;--tf-border:#4A3A14;--tf-ink:#F6F4EF}}
+.partner-panel{background:var(--tf-panel);border:1px solid var(--tf-border);border-radius:28px;padding:clamp(24px,4vw,44px)}
+.partner-brand{display:flex;align-items:center;gap:12px;margin:0 0 26px}
+.partner-logo{width:38px;height:38px;flex:0 0 auto}
+.partner-wordmark{font-weight:800;font-size:27px;letter-spacing:-.03em;line-height:1;color:var(--tf-ink)}
+.partner-panel .sub{margin-bottom:12px}
+.partner-line{color:var(--ink-soft);font-size:16px;line-height:1.5;max-width:680px;margin:0}
+.btn.tf{background:linear-gradient(180deg,#FFC53D,#F5A623);border-color:#EE8F00;color:#1A1A2E}

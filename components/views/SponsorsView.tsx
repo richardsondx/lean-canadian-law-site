@@ -21,9 +21,13 @@ export default function SponsorsView() {
       <p className="sub">{t.howSub}</p>
     </section>
     <section className="block">
-      <p className="kicker">{t.computeKicker}</p><h2>{t.computeH2}</h2>
-      <p className="sub">{t.computeSub}</p>
-      <div className="cta-row"><a className="btn red" href={siteConfig.tokenfuel.tokenfuelProjectUrl}>{t.computeCta}</a><Link className="btn secondary" href="/backers">{t.computeBackersLink}</Link></div>
+      <div className="partner-panel">
+        <div className="partner-brand"><img className="partner-logo" src="/tokenfuel-logo.svg" alt="" width={38} height={38} /><span className="partner-wordmark">TokenFuel</span></div>
+        <p className="kicker">{t.computeKicker}</p><h2>{t.computeH2}</h2>
+        <p className="sub">{t.computeSub}</p>
+        <p className="partner-line">{t.computePartner}</p>
+        <div className="cta-row"><a className="btn tf" href={siteConfig.tokenfuel.tokenfuelProjectUrl}>{t.computeCta}</a><Link className="btn secondary" href="/backers">{t.computeBackersLink}</Link></div>
+      </div>
     </section>
     <section className="block"><p className="kicker">{t.notKicker}</p><h2>{t.notH2}</h2>
       <ul className="plain">
