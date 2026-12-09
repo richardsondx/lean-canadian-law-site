@@ -14,6 +14,9 @@ export default function JurisdictionView({ slug }: { slug: string }) {
   const statusText = j.status === "Not started" ? t.notStarted : j.status === "In progress" ? t.inProgress : t.done;
   const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   const b = j.builder ?? null;
+  const bDates = b ? (b.started && b.finished && b.started === b.finished
+    ? fill(t.builderStartedFinished, { date: fmtDate(b.started) })
+    : <>{b.started ? fill(t.builderStarted, { date: fmtDate(b.started) }) : null}{b.started && b.finished ? " " : null}{b.finished ? fill(t.builderFinished, { date: fmtDate(b.finished) }) : null}</>) : null;
   return (<div className="wrap">
     <div className="hero"><p className="eyebrow">{t.eyebrow}</p>
     <div className="jur-hero">
@@ -28,13 +31,9 @@ export default function JurisdictionView({ slug }: { slug: string }) {
     </div>
     {b ? (
       <p className="sub" style={{marginTop:16}}>
-        {j.status === "In progress" ? t.builderBeingBuiltBy : t.builderBuiltBy}{" "}
-        {b.github && profileExists(b.github) ? <Link href={`/a/${b.github}`}>@{b.github}</Link> : b.name}
-        {b.role ? <>, {b.role === "steward" ? t.builderRoleSteward : t.builderRoleMaintainer}</> : null}
-        {". "}
-        {b.started && b.finished && b.started === b.finished
-          ? fill(t.builderStartedFinished, { date: fmtDate(b.started) })
-          : <>{b.started ? fill(t.builderStarted, { date: fmtDate(b.started) }) : null}{b.started && b.finished ? " " : null}{b.finished ? fill(t.builderFinished, { date: fmtDate(b.finished) }) : null}</>}
+        {j.status === "In progress"
+          ? <>{t.builderBeingBuiltBy}{bDates ? <> {bDates}</> : null}</>
+          : <>{t.builderBuiltBy}{" "}{b.github && profileExists(b.github) ? <Link href={`/a/${b.github}`}>@{b.github}</Link> : b.name}{". "}{bDates}</>}
       </p>
     ) : null}
     {j.status === "Done" ? (
