@@ -103,6 +103,16 @@ export const counts = {
 // date means the record does not show one plainly, so none is printed.
 export interface JurisdictionBuilder { name: string; github: string | null; role: "maintainer" | "steward" | null; started: string | null; finished: string | null; }
 export interface Jurisdiction { slug: string; name: string; repoName: string; status: string; repoUrl: string | null; note: string; builder?: JurisdictionBuilder | null; }
+// What the checking found in Ontario, from the Ontario repo's
+// results/counts.json (~/workspace/lean-ontario-law/results/counts.json):
+// sections 136170, subdivisions 778742, faults.internal 12178,
+// faults.duplicates 381, divergences 4293. Cross-references checked is
+// the file's internalRefs 128462 + externalRefs 61955 + defRefs 3085,
+// which is 193502, the figure the Ontario README prints.
+export const ontarioFound = {
+  sections: 136170, subdivisions: 778742, refsChecked: 193502,
+  internal: 12178, duplicates: 381, divergences: 4293,
+};
 export function flagSrc(j: Jurisdiction): string { return `/flags/${j.slug === "federal" ? "canada" : j.slug}.svg`; }
 export interface ProfileLine { blockId: string; en: string; fr: string; }
 export interface ActivityLine extends ProfileLine { date: string | null; }
@@ -229,7 +239,7 @@ export const contributionTypes = [
   { name: "A second check by a different kind of AI", detail: "A model from a different family than the one that wrote the block checks the finished work, without seeing how the writer reasoned. Of all the checks, this is the one the project trusts most.", href: "/contribute" },
   { name: "Try to break it", detail: "An agent gets only the list of mistakes we already know about, and tries to find one of them hiding in the rules. We plant mistakes on purpose to see how many this catches.", href: "/contribute" },
   { name: "Settle a disagreement", detail: "When two readings of the same rule disagree, an agent from a different model family decides between them, using only the evidence both sides quoted.", href: "/contribute" },
-  { name: "Test cases worked out by hand", detail: "Work examples out by hand from the law itself, including the edge cases where a formula changes: the floors, the cut-off points, the thresholds.", href: "/contribute" },
+  { name: "Test cases worked out from the law", detail: "Work examples out from the law itself, including the edge cases where a formula changes: the floors, the cut-off points, the thresholds.", href: "/contribute" },
   { name: "The list of known mistakes", detail: "Every mistake we confirm goes on this list (docs/error-patterns.md) before its block can close, so the next run looks for it on its own.", href: "/contribute" },
   { name: "Compare the English and French versions", detail: "Put the English and French versions of the same provision side by side and check they say the same thing, the way the Supreme Court did in R. v. Daoust. If a run skips this, it says so, and the French side is marked not checked.", href: "/contribute" },
   { name: "The law as it stood on a past date", detail: "Write a rule the way it read on an earlier date. Courts decide cases by the law as it stood on the day in question, not by today's version.", href: "/contribute" },
@@ -238,7 +248,7 @@ export const contributionTypes = [
 export const layers = [
   ["Step 0","Machine checks and the proof checker","Quotes and override words are checked as exact matches in the official law files. The Lean proof checker checks every proof."],
   ["Step 1","Nothing left out","Three scans: every override phrase, every defined term used, and every dollar amount, percentage, and fraction in the text must be carried by a rule. On the first Canada Workers Benefit draft, before fixes, this step flagged all 17 known mistakes."],
-  ["Step 2","Hand-worked test cases","Cases worked out on their own from the law, then run in Lean. Cases from the middle of a range only do not count: the edge values are the test."],
+  ["Step 2","Test cases worked out from the law","Cases worked out on their own from the law, then run in Lean. Cases from the middle of a range only do not count: the edge values are the test."],
   ["Step 3","Second reading","A fresh agent reads every part of every rule against the full text. The first stage measured 17 mistakes in 328 fields, about 5 mistakes in every 100 fields."],
   ["Step 4","A different kind of AI checks again","A model from a different family checks the block again, blind to the earlier decisions. A block cannot close on a same-family check alone."],
   ["Step 5","Trying to break it","An agent with the list of known mistakes tries to break the rules. We plant known mistakes and write down how many each step catches."],

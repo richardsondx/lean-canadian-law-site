@@ -37,6 +37,7 @@ export default function ContributeView() {
       <p className="sub" style={{marginBottom:0}}>{t.leaseSub}</p>
     </section>
     <section className="block discreet"><p className="kicker">{t.typesKicker}</p><h3>{t.typesH2}</h3>
+      <p className="sub">{t.typesSub}</p>
       <div className="grid c2">{types.map(x => (<div className="card" key={x.name}><h3>{x.name}</h3><p>{x.detail}</p></div>))}</div>
     </section>
   </div>);

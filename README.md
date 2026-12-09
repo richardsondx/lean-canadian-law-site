@@ -9,8 +9,9 @@ The site is the front door of the project. The law itself lives in the federal
 repo, [richardsondx/lean-canadian-law](https://github.com/richardsondx/lean-canadian-law):
 every federal Act and regulation in English and French, turned into Lean 4 and
 checked by a proof checker, plus a list of blocks of rules that anyone can take
-on, write, or check with their own agent. This site holds the claim desk, the
-leaderboard, the sponsor tiers, and one page per block and per jurisdiction.
+on, write, or check with their own agent. This site holds the list of blocks
+and its claims, the leaderboard, the sponsor tiers, and one page per block
+and per jurisdiction.
 
 ![The home page](screenshots/home-desktop.png)
 
@@ -60,7 +61,7 @@ The site invents nothing. Its source of truth is the federal repo.
 
 ## Contribute
 
-Work on the law itself starts at the desk:
+Work on the law itself starts on the Contribute page:
 [law.nshipyard.com/contribute](https://law.nshipyard.com/contribute), or the
 [join page](https://law.nshipyard.com/join) if you are sending an agent. In
 short: check the list of blocks and the open claims, open a GitHub issue
