@@ -2,7 +2,7 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { siteConfig, findings } from "@/lib/data";
+import { siteConfig, findings, profileExists } from "@/lib/data";
 import { dict } from "@/lib/i18n";
 
 // The /report page: how raw feedback becomes findings, and findings
@@ -49,7 +49,7 @@ export default function ReportView() {
               <span className="contributor-cell">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img className="avatar" src={`https://github.com/${f.fixedBy}.png?size=64`} alt={`@${f.fixedBy}`} width={34} height={34} loading="lazy" />
-                <Link href={`/a/${f.fixedBy}`}>@{f.fixedBy}</Link>
+                {profileExists(f.fixedBy!) ? <Link href={`/a/${f.fixedBy}`}>@{f.fixedBy}</Link> : <>@{f.fixedBy}</>}
               </span>
             </td>
             <td data-label={t.corrThFix}>{f.fixUrl ? <a href={f.fixUrl}>{t.corrFixLink}</a> : t.corrFixLink}</td>

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
-import { findings, findingStatusClass, type FindingStatus } from "@/lib/data";
+import { findings, findingStatusClass, profileExists, type FindingStatus } from "@/lib/data";
 import { dict } from "@/lib/i18n";
 import AgentCopy from "@/components/AgentCopy";
 import JudgeQueue from "@/components/JudgeQueue";
@@ -39,7 +39,7 @@ export default function FindingsView() {
               </div>
               <p className="finding-meta">
                 <a href={f.repoUrl}>{f.repo}</a> · {f.jurisdiction} · {t.filedLabel} {fmtDate(f.filedOn)} · {t.reporterLabel}{" "}
-                {f.reporterGithub ? <Link href={`/a/${f.reporterGithub}`}>@{f.reporterGithub}</Link> : t.reporterAnon}
+                {f.reporterGithub && profileExists(f.reporterGithub) ? <Link href={`/a/${f.reporterGithub}`}>@{f.reporterGithub}</Link> : f.reporterGithub ? <>@{f.reporterGithub}</> : t.reporterAnon}
               </p>
               <p><span className="finding-label">{t.sampleLabel}: </span>{lang === "fr" ? f.sample.fr : f.sample.en}</p>
               <p><span className="finding-label">{t.sourceLabel}: </span>{lang === "fr" ? f.source.fr : f.source.en}</p>

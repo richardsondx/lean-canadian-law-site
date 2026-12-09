@@ -2,7 +2,7 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks, siteConfig, statusClass, rulesCount, blocksBuildingOn, blockContributors, verificationLines } from "@/lib/data";
+import { blocks, siteConfig, statusClass, rulesCount, blocksBuildingOn, blockContributors, verificationLines, profileExists } from "@/lib/data";
 import { statementHash, leaseState } from "@/lib/claims";
 import { blockBrief } from "@/lib/briefs";
 import { dict, fill, blockTitle, actLabel } from "@/lib/i18n";
@@ -65,7 +65,7 @@ export default function BlockView({ id }: { id: string }) {
               <span className="contributor-cell">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img className="avatar" src={`https://github.com/${p.github}.png?size=64`} alt={`@${p.github}`} width={34} height={34} loading="lazy" />
-                <Link href={`/a/${p.github}`}>@{p.github}</Link>
+                {profileExists(p.github) ? <Link href={`/a/${p.github}`}>@{p.github}</Link> : <>@{p.github}</>}
               </span>
               {p.role && <span className="status">{t.roles[p.role]}</span>}
             </div>
