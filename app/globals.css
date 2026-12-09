@@ -197,6 +197,7 @@ ol.steps.compact li{margin-bottom:6px}
 .showcase-main-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .showcase-above{position:relative;z-index:1}
 .showcase-initial{width:44px;height:44px;border-radius:12px;background:var(--red-faint);color:var(--red-dark);font-family:var(--display);font-size:23px;line-height:1;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.showcase-thumb{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:14px;border:1px solid var(--line);margin-bottom:16px;background:var(--red-faint)}
 /* Flags on jurisdiction cards and page headers */
 .flag{height:40px;width:auto;max-width:84px;border:1px solid var(--line);border-radius:6px;background:#fff;flex:0 0 auto}
 .flag-lg{height:60px;max-width:120px;border-radius:8px}

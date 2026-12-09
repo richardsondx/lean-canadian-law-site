@@ -16,9 +16,15 @@ export type FindingStatus = "filed" | "awaiting-validation" | "in-review" | "con
 export interface Finding { id: string; claim: { en: string; fr: string }; repo: string; repoUrl: string; jurisdiction: string; reporterGithub: string | null; sampleSize: number | null; sample: { en: string; fr: string }; status: FindingStatus; filedOn: string; issueUrl: string | null; source: { en: string; fr: string }; fixedBy?: string | null; fixDate?: string | null; fixUrl?: string | null; determinationBy?: string | null; }
 export const findings = (findingsData as { note: string; findings: Finding[] }).findings;
 // The showcase: civic projects built on this project's data or its
-// generator tool, listed only after a checker verifies the use claim.
-// An entry's French line is optional; the page falls back to English.
-export interface ShowcaseEntry { name: string; oneLine: { en: string; fr?: string }; url: string; repoUrl: string | null; usesWhat: { en: string; fr?: string }; builder: string | null; featured: boolean; dateAdded: string | null; }
+// generator tool, listed only after Steward reviews the submission and
+// approves it (docs/showcase.md in the federal repo). An entry's image
+// is a path under public/showcase/ on this site: at listing time the
+// reviewer records the project's own share image or a screenshot of
+// its home page into the repo, so the board never hotlinks a file that
+// can move. Null means no image recorded; the card shows the project's
+// initial instead. An entry's French line is optional; the page falls
+// back to English.
+export interface ShowcaseEntry { name: string; oneLine: { en: string; fr?: string }; url: string; repoUrl: string | null; usesWhat: { en: string; fr?: string }; builder: string | null; featured: boolean; dateAdded: string | null; image: string | null; }
 export const showcaseEntries = (showcaseData as { note: string; entries: ShowcaseEntry[] }).entries;
 // What the checking learns about the law itself, per finished jurisdiction,
 // copied from each repo's own results/counts.json into data/learned.json.
