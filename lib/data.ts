@@ -11,6 +11,7 @@ import findingsData from "@/data/findings.json";
 import judgeQueueData from "@/data/judgement-queue.json";
 import reviewQueueData from "@/data/review-queue.json";
 import showcaseData from "@/data/showcase.json";
+import learnedData from "@/data/learned.json";
 export type FindingStatus = "filed" | "awaiting-validation" | "in-review" | "confirmed" | "not-reproduced" | "already-known" | "fixed";
 export interface Finding { id: string; claim: { en: string; fr: string }; repo: string; repoUrl: string; jurisdiction: string; reporterGithub: string | null; sampleSize: number | null; sample: { en: string; fr: string }; status: FindingStatus; filedOn: string; issueUrl: string | null; source: { en: string; fr: string }; fixedBy?: string | null; fixDate?: string | null; fixUrl?: string | null; determinationBy?: string | null; }
 export const findings = (findingsData as { note: string; findings: Finding[] }).findings;
@@ -19,6 +20,19 @@ export const findings = (findingsData as { note: string; findings: Finding[] }).
 // An entry's French line is optional; the page falls back to English.
 export interface ShowcaseEntry { name: string; oneLine: { en: string; fr?: string }; url: string; repoUrl: string | null; usesWhat: { en: string; fr?: string }; builder: string | null; featured: boolean; dateAdded: string | null; }
 export const showcaseEntries = (showcaseData as { note: string; entries: ShowcaseEntry[] }).entries;
+// What the checking learns about the law itself, per finished jurisdiction,
+// copied from each repo's own results/counts.json into data/learned.json.
+// Every fault entry names its source field in that file, for audit.
+export interface LearnedFault { key: string; count: number; source: string; }
+export interface LearnedJurisdiction { slug: string; repo: string; repoUrl: string; instruments: number; sections: number; subdivisions: number; refsChecked: number; faults: LearnedFault[]; }
+export const learnedJurisdictions = (learnedData as unknown as { jurisdictions: LearnedJurisdiction[] }).jurisdictions;
+// Judgements that record a model family, from run records in the repos.
+// Today this holds one entry: the cross-family judge of the Canada Workers
+// Benefit block, recorded in the federal registry's verifications for that
+// block. Writer families for the pilot blocks are not recorded anywhere, so
+// no writer rows exist; rows appear here as runs write their family down.
+export interface JudgeRecord { blockId: string; family: string; model: string; via: string; date: string; rulesJudged: string; fieldsJudged: number; fieldsTotal: number; realDefects: number; ratePercent: number; stoppedEarly: boolean; unjudgedRules: number; source: string; }
+export const judgeRecords = (learnedData as unknown as { judgements: JudgeRecord[] }).judgements;
 // A contributor profile page exists only for people on the leaderboard.
 // A showcase builder links to their profile only when this returns true.
 export function profileExists(github: string): boolean {

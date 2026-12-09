@@ -259,6 +259,7 @@ export default function HomeView() {
           </li>
         ))}
       </ul>
+      <p style={{ marginTop: 16 }}><Link href="/stats">{t.statsLink}</Link></p>
     </section>
 
     <section className="block">
