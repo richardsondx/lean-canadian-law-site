@@ -1,0 +1,32 @@
+{
+  "note": "Baked copy of the federal repo CHANGELOG.md entries, newest first. The live source is CHANGELOG.md in richardsondx/lean-canadian-law; the site-data generator extension that keeps this file current on its own is Stage 1 of docs/design-plan.md in that repo. Until it lands, this file is updated in the same pull request that adds a changelog entry.",
+  "entries": [
+    {
+      "date": "2026-12-10",
+      "tag": "rules",
+      "title": { "en": "Design Plan v2 rules", "fr": "Règles du Plan de conception v2" },
+      "body": {
+        "en": "The rules for the upgrade stages were adopted ahead of the code they describe, in docs/design-plan.md. They bind claims and pull requests opened after this entry lands: core changes are additive only, conditions are typed Lean predicates and never string atoms, scoring weights live in one data file, and findings found by Lean are labelled by how they were found. Work already open, and the 15 blocks already done, are exempt.",
+        "fr": "Les règles des étapes de mise à niveau ont été adoptées avant le code qu'elles décrivent, dans docs/design-plan.md. Elles lient les demandes et les demandes de tirage ouvertes après cette entrée : les changements au noyau sont additifs seulement, les conditions sont des prédicats Lean typés et jamais des atomes de texte, les points du classement vivent dans un seul fichier de données, et les constats trouvés par Lean sont étiquetés selon la façon dont ils ont été trouvés. Le travail déjà ouvert, et les 15 blocs déjà terminés, sont exemptés."
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "tag": "data",
+      "title": { "en": "v0.2.0-data, the correction release", "fr": "v0.2.0-data, la version de correction" },
+      "body": {
+        "en": "Four modeling errors reported by Advocatus, plus the findings of a retroactive model audit, fixed in the generator and the whole corpus regenerated. Sections 269,084, references checked 186,888, proved dangling references 132, definition faults 5,631 at local scope and 4,315 at Act-family scope. The full account is in CORRECTIONS.md in the repository.",
+        "fr": "Quatre erreurs de modélisation signalées par Advocatus, plus les constats d'un audit rétroactif du modèle, corrigés dans le générateur et le corpus entier régénéré. Sections 269 084, renvois vérifiés 186 888, renvois pendants prouvés 132, fautes de définitions 5 631 à portée locale et 4 315 à portée de la famille de la loi. Le compte complet est dans CORRECTIONS.md dans le dépôt."
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "tag": "project",
+      "title": { "en": "Contribution system and CI", "fr": "Système de contribution et intégration continue" },
+      "body": {
+        "en": "CONTRIBUTING.md added: contributions change the generator or the hand-written core, never the generated files. GitHub Actions added: library build, sorry scan, golden corpus check, and counts-to-CSV agreement.",
+        "fr": "CONTRIBUTING.md ajouté : les contributions changent le générateur ou le noyau écrit à la main, jamais les fichiers générés. GitHub Actions ajouté : construction de la bibliothèque, balayage des sorry, vérification du corpus de référence, et accord entre les comptes et les CSV."
+      }
+    }
+  ]
+}

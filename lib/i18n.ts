@@ -64,6 +64,7 @@ const en = {
     footerFindings: "Findings board",
     footerSubmissions: "Submissions",
     footerShowcase: "Showcase",
+    footerChangelog: "Changelog",
     footerRepo: "Federal repo on GitHub",
     footerSponsor: "Sponsor logos appear in this footer. No sponsors yet.",
     footerSponsorSlot: "Your logo here",
@@ -446,6 +447,13 @@ const en = {
     emptyFilter: "No findings at this status yet.",
     reportCta: "Report a flaw",
     reportText: "Found something wrong yourself? A finding that proves it becomes a fix claim on the Contribute page, and the first claim on the fix is yours for 7 days.",
+  },
+  changelog: {
+    eyebrow: "Changelog",
+    h1: "What changed, and when",
+    lead: "Every change to the law data, the rules, and how this project is run, in date order. This page is generated from the changelog in the repository. It is never written by hand here.",
+    tags: { rules: "Rules", data: "Data", project: "Project" } as Record<string, string>,
+    note: "How this page stays current: the changelog in the repository is the source. A change appears here with the date it landed on main. That date is the one the grandfather clause in the Design Plan turns on.",
   },
   showcase: {
     eyebrow: "Showcase",
@@ -869,6 +877,7 @@ const fr: Dict = {
     footerFindings: "Tableau des constats",
     footerSubmissions: "Soumissions",
     footerShowcase: "Vitrine",
+    footerChangelog: "Journal des changements",
     footerRepo: "Dépôt fédéral sur GitHub",
     footerSponsor: "Les logos des commanditaires apparaissent dans ce pied de page. Aucun commanditaire pour le moment.",
     footerSponsorSlot: "Votre logo ici",
@@ -1251,6 +1260,13 @@ const fr: Dict = {
     emptyFilter: "Aucun constat à cet état pour le moment.",
     reportCta: "Signaler un défaut",
     reportText: "Vous avez trouvé une erreur vous-même ? Un constat qui la prouve devient une demande de correction sur la page Contribuer, et la première demande pour la correction est à vous pendant 7 jours.",
+  },
+  changelog: {
+    eyebrow: "Journal des changements",
+    h1: "Ce qui a changé, et quand",
+    lead: "Chaque changement aux données du droit, aux règles, et à la façon dont ce projet est mené, en ordre de date. Cette page est générée à partir du journal dans le dépôt. Elle n'est jamais écrite à la main ici.",
+    tags: { rules: "Règles", data: "Données", project: "Projet" } as Record<string, string>,
+    note: "Comment cette page reste à jour : le journal dans le dépôt est la source. Un changement paraît ici avec la date de son arrivée sur main. C'est cette date que la clause de droits acquis du Plan de conception utilise.",
   },
   showcase: {
     eyebrow: "Vitrine",
