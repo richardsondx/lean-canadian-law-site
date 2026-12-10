@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -14,6 +15,7 @@ import AgentCopy from "@/components/AgentCopy";
 import FoundCarousel from "@/components/FoundCarousel";
 
 export default function HomeView() {
+  const [doneOpen, setDoneOpen] = useState(false);
   const live = useSiteData();
   const blocks = live.blocks;
   const jurisdictions = live.jurisdictions;
@@ -126,20 +128,28 @@ export default function HomeView() {
         </div>
         {done.length > 0 && (
           <div className="done-block">
-            <p className="done-label"><strong>{t.progressFinishedLabel}</strong><span className="done-note"> · {t.progressGroupedByAct}</span></p>
-            {doneGroups.map(g => (
-              <div className="done-group" key={g.act}>
-                <p className="done-group-head">{actLabel(g.act, lang).replace(/\s*\([^)]*\)\s*$/, "")} · {g.items.length}</p>
-                <div className="done-chips">
-                  {g.items.map(b => (
-                    <span className="done-chip" key={b.id}><span className="done-check" aria-hidden="true">✓</span><span className="done-name">{blockTitle(b.id, b.title, lang)}</span></span>
-                  ))}
-                </div>
+            <button type="button" className="done-toggle" aria-expanded={doneOpen} aria-controls="done-breakdown" onClick={() => setDoneOpen(o => !o)}>
+              <span className="done-label"><strong>{t.progressFinishedLabel}</strong><span className="done-note"> · {t.progressGroupedByAct}</span></span>
+              <span className="done-summary-count">{fill(t.progressFinishedSummary, { done: done.length, acts: doneGroups.length })}</span>
+              <span className="done-toggle-action">{doneOpen ? t.progressHideBreakdown : t.progressShowBreakdown}<span className="done-chevron" aria-hidden="true">{doneOpen ? "▴" : "▾"}</span></span>
+            </button>
+            {doneOpen && (
+              <div id="done-breakdown">
+                {doneGroups.map(g => (
+                  <div className="done-group" key={g.act}>
+                    <p className="done-group-head">{actLabel(g.act, lang).replace(/\s*\([^)]*\)\s*$/, "")} · {g.items.length}</p>
+                    <div className="done-chips">
+                      {g.items.map(b => (
+                        <span className="done-chip" key={b.id}><span className="done-check" aria-hidden="true">✓</span><span className="done-name">{blockTitle(b.id, b.title, lang)}</span></span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
+            )}
           </div>
         )}
-        <p className="milestone"><strong>{t.milestoneLabel}:</strong> {fill(t.milestoneText, { fam: family.length, claimed: familyClaimed.length, open: familyOpen.length })}</p>
+        <p className="milestone next-milestone"><strong>{t.milestoneLabel}:</strong> {fill(t.milestoneText, { fam: family.length, claimed: familyClaimed.length, open: familyOpen.length })}</p>
         {updatedLabel(live.generatedAt, lang) ? <p className="muted" style={{marginTop:8}}>{updatedLabel(live.generatedAt, lang)}</p> : null}
       </div>
 
