@@ -66,6 +66,20 @@ tr:last-child td{border-bottom:0}
 .found-bar{height:6px;background:var(--surface);border-radius:99px;margin:12px 0 0;overflow:hidden}
 .found-bar span{display:block;height:100%;background:var(--red);border-radius:99px}
 .found-note{font-size:13.5px;color:var(--ink-soft);margin:10px 0 0}
+.found-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:0 0 14px}
+.found-head h2{margin:0}
+.found-stack{display:grid}
+.found-slide{grid-area:1/1;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .45s}
+.found-slide.active{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .45s ease}
+.found-nav{display:flex;align-items:center;gap:18px;margin-top:26px}
+.found-active-name{font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);min-width:96px}
+.found-dots{display:flex;align-items:center;gap:4px}
+.found-dot{display:inline-flex;align-items:center;justify-content:center;min-width:26px;min-height:26px;padding:6px;line-height:1;background:none;border:0;border-radius:999px;cursor:pointer}
+.found-dot span{display:block;width:10px;height:10px;border-radius:99px;background:var(--surface-strong)}
+.found-dot:hover span{background:var(--ink-soft)}
+.found-dot.active span{background:var(--red)}
+.found-dot:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.found-slide{transition:none}.found-slide.active{transition:none}}
 .report-top{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start;padding:30px 0 10px}
 .report-top h1{font-size:clamp(30px,3.1vw,42px);line-height:1.04}
 .report-top .eyebrow{margin-bottom:12px}

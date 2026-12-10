@@ -32,6 +32,12 @@ export const showcaseEntries = (showcaseData as { note: string; entries: Showcas
 export interface LearnedFault { key: string; count: number; source: string; }
 export interface LearnedJurisdiction { slug: string; repo: string; repoUrl: string; instruments: number; sections: number; subdivisions: number; refsChecked: number; faults: LearnedFault[]; }
 export const learnedJurisdictions = (learnedData as unknown as { jurisdictions: LearnedJurisdiction[] }).jurisdictions;
+// Alberta's external fault count is not carried in data/learned.json. It
+// comes straight from the Alberta repo's results/counts.json
+// (~/workspace/lean-alberta-law/results/counts.json): faults.external 2373,
+// every row in the externalBreakdown.notInIndex class. Verified against
+// that file by the Dec 9, 2026 fault review.
+export const albertaExternalUnresolved = 2373;
 // Judgements that record a model family, from run records in the repos.
 // Today this holds one entry: the cross-family judge of the Canada Workers
 // Benefit block, recorded in the federal registry's verifications for that

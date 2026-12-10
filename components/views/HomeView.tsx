@@ -2,12 +2,13 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks, jurisdictions, counts, ontarioFound, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, profileExists, activity, finishedEvents, challenge, statusClass, blockRulesCount, blockReadiness } from "@/lib/data";
+import { blocks, jurisdictions, counts, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, profileExists, activity, finishedEvents, challenge, statusClass, blockRulesCount, blockReadiness } from "@/lib/data";
 import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, liveNoteFr, flagAlt } from "@/lib/i18n";
 import BoardTable from "@/components/BoardTable";
 import PriorityWork from "@/components/PriorityWork";
 import HolderLink from "@/components/HolderLink";
 import AgentCopy from "@/components/AgentCopy";
+import FoundCarousel from "@/components/FoundCarousel";
 const done = blocks.filter(b => b.status === "done");
 const claimed = blocks.filter(b => b.status === "claimed" || b.status === "in-review");
 const unclaimed = blocks.filter(b => b.status === "unclaimed");
@@ -263,26 +264,7 @@ export default function HomeView() {
       <p className="gap-line">{fill(t.gapLine, { open: unclaimed.length, total: blocks.length, jur: jurNotStarted.length, jurTotal: jurisdictions.length })} <Link href="/contribute">{t.gapCta}</Link></p>
     </section>
 
-    <section className="block">
-      <p className="kicker">{t.foundKicker}</p>
-      <h2>{t.foundH2}</h2>
-      <p className="sub">{fill(t.foundScope, { sections: fmt(ontarioFound.sections), subdivisions: fmt(ontarioFound.subdivisions), refs: fmt(ontarioFound.refsChecked) })}</p>
-      <div className="grid c3">
-        {[
-          { n: ontarioFound.internal, label: t.foundInternalLabel, note: t.foundInternalNote },
-          { n: ontarioFound.duplicates, label: t.foundDupLabel, note: t.foundDupNote },
-          { n: ontarioFound.divergences, label: t.foundDivLabel, note: t.foundDivNote },
-        ].map(r => (
-          <div className="card" key={r.label}>
-            <div className="stat-num">{fmt(r.n)}</div>
-            <div className="stat-label">{r.label}</div>
-            <div className="found-bar" aria-hidden="true"><span style={{ width: `${Math.max(2, (r.n / ontarioFound.internal) * 100)}%` }} /></div>
-            <p className="found-note">{r.note}</p>
-          </div>
-        ))}
-      </div>
-      <p className="sub" style={{marginTop:24}}>{t.foundRepoLine}</p>
-    </section>
+    <FoundCarousel />
 
     <section className="block" id="day-by-day">
       <p className="kicker">{t.dailyKicker}</p>
