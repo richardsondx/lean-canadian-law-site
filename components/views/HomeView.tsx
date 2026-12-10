@@ -37,6 +37,9 @@ export default function HomeView() {
     .filter(g => g.items.length > 0);
   const verifs = blocks.reduce((n, b) => n + (b.verifications?.length || 0), 0);
   const rulesTotal = live.rulesWritten ?? boardEntries.reduce((n, e) => n + e.rulesEncoded, 0);
+  const blockRules = (b: (typeof blocks)[number]) => live.rulesByBlock[b.id] ?? blockRulesCount(b);
+  const doneRules = done.reduce((n, b) => n + (blockRules(b) ?? 0), 0);
+  const smallestUnclaimed = unclaimed.map(b => ({ b, r: blockRules(b) })).filter(x => x.r !== null).sort((a, z) => (a.r as number) - (z.r as number))[0]?.b ?? null;
   const chartMax = Math.max(...activity.days.map(d => d.commits), 1);
 
   const { lang } = useLanguage();
@@ -113,7 +116,7 @@ export default function HomeView() {
     </div>
 
     {(() => {
-      const dayOf = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto" }).format(new Date(iso));
+      const dayOf = (iso: string) => /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso : new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto" }).format(new Date(iso));
       const dayOrEmpty = (iso: string | null | undefined) => iso ? dayOf(iso) : "";
       const todayKey = dayOf(new Date().toISOString());
       const yKey = dayOf(new Date(Date.now() - 86400000).toISOString());
@@ -227,8 +230,8 @@ export default function HomeView() {
       <p className="sub">{t.summarySub}</p>
       <div className="grid c4">
         <div className="card"><div className="stat-num">{blocks.length}</div><div className="stat-label">{t.statBlocks}</div></div>
-        <div className="card"><div className="stat-num">{done.length}</div><div className="stat-label">{t.statDone}</div></div>
-        <div className="card"><div className="stat-num">{claimed.length}</div><div className="stat-label">{t.statClaimed}</div></div>
+        <div className="card"><div className="stat-num">{done.length}</div><div className="stat-label">{fill(t.statDone, { rules: doneRules })}</div></div>
+        <div className="card"><div className="stat-num">{claimed.length}</div><div className="stat-label">{fill(t.statClaimed, { names: joinNames(claimed.map(b => blockTitle(b.id, b.title, lang))) })}</div></div>
         <div className="card"><div className="stat-num">{unclaimed.length}</div><div className="stat-label">{t.statUnclaimed}</div></div>
         <div className="card"><div className="stat-num">{verifs}</div><div className="stat-label">{t.statVerifs}</div></div>
         <div className="card"><div className="stat-num">{counts.dangling}</div><div className="stat-label">{t.statDangling}</div></div>
@@ -458,7 +461,7 @@ export default function HomeView() {
 
     <section className="block">
       <h2>{t.startH2}</h2>
-      <p className="sub">{fill(t.startSub, { n: unclaimed.length })}</p>
+      <p className="sub">{smallestUnclaimed ? fill(t.startSub, { n: unclaimed.length, smallest: blockTitle(smallestUnclaimed.id, smallestUnclaimed.title, lang) }) : fill(t.startSubPlain, { n: unclaimed.length })}</p>
       <CopyBox text={`Read ${siteConfig.domain}/join.txt and follow it.`} />
     </section>
   </div>);
