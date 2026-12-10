@@ -41,7 +41,23 @@
       "status": "claimed",
       "title": "Canada Workers Benefit",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [
+        {
+          "artifact": "verifications/ita-cwb/google-gemini-4-neon-2026-12-09.md and verifications/ita-cwb/google-gemini-4-neon-2026-12-09.json",
+          "date": "2026-12-09",
+          "found": "Raw verdicts: 74 wrong, 3 missing of 248 fields (31.0 percent). Adjudicated against the full provision text in the official XML: 2 real defects, both defLinks (CWB-D-ESPOUSE is missing its link to CWB-D-EIND; CWB-D-DEI-1186 is missing a link for the qualifying student definition, whose target rule is itself unencoded). The other 75 flags are disputes: 62 packet-fragment artifacts (the packet carried a paragraph slice of the provision the rule encodes), 9 kind-taxonomy disputes (the judge proposes deeming/entitlement kinds the type system does not have), 3 field-classification disputes, 1 omission the stage 1 record names as a gap (Children's Special Allowances Act definitions). Adjudicated field error rate on the judged scope: 2 of 248 (0.81 percent). No rule was changed by this run; the 2 defects await a fix decision.",
+          "layer": "cross-family-judge",
+          "notChecked": [
+            "10 rules unjudged (CWB-122.7-12c, CWB-122.7-12d, CWB-122.71, CWB-122.72-1, CWB-122.72-2, CWB-122.72-3a, CWB-122.72-3b, CWB-122.72-5, CWB-122.72-6, CWB-122.72-7): OpenRouter balance exhausted mid-run",
+            "Golden cross-check: sent twice, empty response both times; the 9 golden amounts were not independently recomputed by this judge",
+            "French text: packets carried the English text only",
+            "Case law and CRA guidance: outside the packet by design"
+          ],
+          "scope": "31 of 41 rules, 248 of 328 fields, judged field by field against packet provision text; the run stopped at packet 32 of 41 when the OpenRouter credit balance ran out",
+          "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the src-data/laws-lois-xml snapshot 855cdfc (2026-11-16) held in the repo tree",
+          "who": "independent judge agent (Layer 4), google/gemini-4-neon (Google family) via OpenRouter; the drafter and the stage 1 second reader were a different model family and the judge was blind to their reasoning"
+        }
+      ]
     },
     {
       "act": "Income Tax Act (I-3.3)",
