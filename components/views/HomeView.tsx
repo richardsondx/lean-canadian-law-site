@@ -114,29 +114,37 @@ export default function HomeView() {
 
     {(() => {
       const dayOf = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto" }).format(new Date(iso));
+      const dayOrEmpty = (iso: string | null | undefined) => iso ? dayOf(iso) : "";
       const todayKey = dayOf(new Date().toISOString());
       const yKey = dayOf(new Date(Date.now() - 86400000).toISOString());
-      const evOn = (key: string, match: (en: string) => boolean) => live.finishedEvents.filter(e => e.date === key && match(e.en));
-      const mergedOn = (key: string) => live.submissions.mergedRecent.filter(p => p.mergedAt && dayOf(p.mergedAt) === key);
-      const claimsOn = (key: string) => live.submissions.claims.filter(cl => dayOf(cl.createdAt) === key);
+      // Monday of this week, Toronto. Day keys are en-CA (YYYY-MM-DD),
+      // so string comparison orders them.
+      const [ty, tm, td] = todayKey.split("-").map(Number);
+      const monday = new Date(Date.UTC(ty, tm - 1, td));
+      monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
+      const weekKey = monday.toISOString().slice(0, 10);
+      const inWeek = (key: string) => key >= weekKey && key <= todayKey;
+      const evOn = (key: string, match: (en: string) => boolean) => live.finishedEvents.filter(e => e.date === key && match(e.en)).length;
+      const evWeek = (match: (en: string) => boolean) => live.finishedEvents.filter(e => inWeek(dayOrEmpty(e.date)) && match(e.en)).length;
+      const mergedOn = (key: string) => live.submissions.mergedRecent.filter(p => p.mergedAt && dayOf(p.mergedAt) === key).length;
+      const mergedWeek = live.submissions.mergedRecent.filter(p => p.mergedAt && inWeek(dayOf(p.mergedAt))).length;
+      const claimsOn = (key: string) => live.submissions.claims.filter(cl => dayOrEmpty(cl.createdAt) === key).length;
+      const claimsWeek = live.submissions.claims.filter(cl => inWeek(dayOrEmpty(cl.createdAt))).length;
       const stats = [
-        { n: evOn(todayKey, en => en.includes("marked done")).length, y: evOn(yKey, en => en.includes("marked done")).length, label: t.todayBlocks },
-        { n: evOn(todayKey, en => en.includes("check of")).length, y: evOn(yKey, en => en.includes("check of")).length, label: t.todayChecks },
-        { n: mergedOn(todayKey).length, y: mergedOn(yKey).length, label: t.todayMerged },
-        { n: claimsOn(todayKey).length, y: claimsOn(yKey).length, label: t.todayClaims },
+        { w: evWeek(en => en.includes("marked done")), y: evOn(yKey, en => en.includes("marked done")), n: evOn(todayKey, en => en.includes("marked done")), label: t.todayBlocks },
+        { w: evWeek(en => en.includes("check of")), y: evOn(yKey, en => en.includes("check of")), n: evOn(todayKey, en => en.includes("check of")), label: t.todayChecks },
+        { w: mergedWeek, y: mergedOn(yKey), n: mergedOn(todayKey), label: t.todayMerged },
+        { w: claimsWeek, y: claimsOn(yKey), n: claimsOn(todayKey), label: t.todayClaims },
       ];
-      const doneNames = evOn(todayKey, en => en.includes("marked done")).map(e => { const b = blocks.find(x => x.id === e.blockId); return b ? blockTitle(b.id, b.title, lang) : e.blockId; });
-      const delta = (n: number, y: number) => n > y ? fill(t.todayMore, { n: n - y }) : n < y ? fill(t.todayFewer, { n: y - n }) : t.todaySame;
       return (
     <section className="block">
       <p className="kicker">{t.todayKicker}</p>
       <h2>{t.todayH2}</h2>
       <div className="grid c4">
         {stats.map((st, i) => (
-          <div className="card" key={i}><div className="stat-num">{st.n}</div><div className="stat-label">{st.label}</div><p className="finding-meta" style={{ margin: "6px 0 0" }}>{delta(st.n, st.y)}</p></div>
+          <div className="card" key={i}><div className="stat-num">{st.w}</div><div className="stat-label">{st.label}</div><p className="finding-meta" style={{ margin: "6px 0 0" }}>{fill(t.weekLine, { y: st.y, n: st.n })}</p></div>
         ))}
       </div>
-      {doneNames.length > 0 && <p className="sub" style={{ marginTop: 14 }}>{fill(t.todayNames, { names: joinNames(doneNames) })}</p>}
     </section>
       );
     })()}

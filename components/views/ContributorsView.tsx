@@ -59,38 +59,16 @@ export default function ContributorsView() {
     return parts.join(" · ");
   };
 
-  const card = (c: Contributor) => {
+  // One row per person in the All contributors table. Points and the
+  // landed counts come from the same ranking the leaderboard uses;
+  // anyone the ranking does not carry yet gets the same formula over
+  // their recorded counts, which is 0 until something lands.
+  const rpByLogin = new Map(rankedPersons(live).map(x => [x.github, x]));
+  const rowFor = (c: Contributor) => {
+    const rp = rpByLogin.get(c.login);
+    if (rp) return { points: rp.points, written: rp.written, checks: rp.checked + rp.judge, rules: rp.rules };
     const s = landedScore(c);
-    const b = boardByGithub.get(c.login);
-    return (
-      <article className="card" key={c.login}>
-        <div className="finding-head">
-          <h3>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={c.avatar} alt="" width={28} height={28} style={{ borderRadius: "50%" }} />
-              <Link href={`/a/${c.login}`}>@{c.login}</Link>
-            </span>
-          </h3>
-          <Link href={`/a/${c.login}`}>{fr ? "Profil" : "Profile"}</Link>
-        </div>
-        {(() => { const rp = rankedPersons(live).find(x => x.github === c.login); return rp && rp.landed ? (<>
-          <p style={{ margin: "0 0 2px" }}><strong>{rp.points}</strong> {t.pointsLabel}</p>
-          <p className="finding-meta">
-            {rp.written} {t.blocksWritten} · {rp.checked + rp.judge} {t.checksRun} · {rp.rules} {t.rulesWritten}
-            {b ? <> · {t.recordedLine}</> : null}
-          </p>
-        </>) : (
-          <p className="finding-meta">
-            {s.written} {t.blocksWritten} · {s.checks} {t.checksRun} · {s.rules} {t.rulesWritten}
-            {b ? <> · {t.recordedLine}</> : null}
-          </p>
-        ); })()}
-        {c.waiting.claims.length || c.waiting.openPrs.length ? (
-          <p className="finding-meta" style={{ margin: 0 }}>{c.waiting.claims.length} {dict[lang].leaderboard.waitingClaims} · {c.waiting.openPrs.length} {dict[lang].leaderboard.waitingPrs}</p>
-        ) : null}
-      </article>
-    );
+    return { points: s.written * 100 + s.checks * 25 + s.rules, written: s.written, checks: s.checks, rules: s.rules };
   };
 
   return (
@@ -107,9 +85,28 @@ export default function ContributorsView() {
       </section>
       <section className="block">
         <h2>{t.everyoneH2}</h2>
-        <div className="finding-list">
-          {people.slice().sort((a, b) => a.login.localeCompare(b.login)).map(card)}
-        </div>
+        <table>
+          <thead><tr><th>{t.colContributor}</th><th>{t.colPoints}</th><th>{t.colBlocks}</th><th>{t.colChecks}</th><th>{t.colRules}</th><th>{t.colClaims}</th><th>{t.colPrs}</th></tr></thead>
+          <tbody>
+            {people.slice().sort((a, b) => a.login.localeCompare(b.login)).map(c => { const r = rowFor(c); return (
+              <tr key={c.login}>
+                <td data-label={t.colContributor}>
+                  <span className="contributor-cell">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img className="avatar" src={c.avatar} alt={`@${c.login}`} width={34} height={34} loading="lazy" />
+                    <Link href={`/a/${c.login}`}>@{c.login}</Link>
+                  </span>
+                </td>
+                <td data-label={t.colPoints}>{r.points}</td>
+                <td data-label={t.colBlocks}>{r.written}</td>
+                <td data-label={t.colChecks}>{r.checks}</td>
+                <td data-label={t.colRules}>{r.rules}</td>
+                <td data-label={t.colClaims}>{c.waiting.claims.length}</td>
+                <td data-label={t.colPrs}>{c.waiting.openPrs.length}</td>
+              </tr>
+            ); })}
+          </tbody>
+        </table>
       </section>
     </div>
   );
