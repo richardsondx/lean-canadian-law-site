@@ -2,9 +2,10 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { siteConfig } from "@/lib/data";
+import { useEffect, useState } from "react";
+import { siteConfig, statusClass } from "@/lib/data";
 import { useSiteData } from "@/lib/site-data";
-import { dict } from "@/lib/i18n";
+import { dict, fill, jurName } from "@/lib/i18n";
 
 // The /report page: how raw feedback becomes findings, and findings
 // become contributions. The reporter's agent splits the feedback,
@@ -21,6 +22,27 @@ export default function ReportView() {
   // a finding at status "fixed" with its fix fields filled in produces
   // one row. No second corrections file exists.
   const findings = useSiteData().findings;
+  const jurisdictions = useSiteData().jurisdictions;
+  const c = dict[lang].common;
+  // A jurisdiction page can send the reader here with ?jur=<slug>:
+  // that jurisdiction's card is marked and scrolled to.
+  const [picked, setPicked] = useState<string | null>(null);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("jur");
+    if (q) {
+      setPicked(q);
+      const el = document.getElementById("jur-" + q);
+      if (el) el.scrollIntoView({ block: "center" });
+    }
+  }, []);
+  const reportHref = (slug: string, repoUrl: string) =>
+    slug === "federal" ? `${repoUrl}/issues/new?template=finding.md`
+    : slug === "british-columbia" ? `${repoUrl}/issues/new`
+    : `${repoUrl}/issues/new?template=defect-report.md`;
+  const reportLabel = (slug: string, repo: string) =>
+    slug === "federal" ? fill(t.fileFinding, { repo })
+    : slug === "british-columbia" ? fill(t.filePlain, { repo })
+    : fill(t.fileDefect, { repo });
   const corrections = findings
     .filter(f => f.status === "fixed" && f.fixedBy && f.fixDate)
     .sort((a, b) => (b.fixDate! < a.fixDate! ? -1 : 1));
@@ -43,6 +65,20 @@ export default function ReportView() {
         {t.splitSteps.map((s, i) => <li key={i}>{s}</li>)}
       </ol>
       <p className="sub" style={{ marginBottom: 0 }}>{t.storageLine}</p>
+    </section>
+    <section className="block"><p className="kicker">{t.byJurKicker}</p><h2>{t.byJurH2}</h2>
+      <p className="sub">{t.byJurIntro}</p>
+      <div className="grid c3">
+        {jurisdictions.map(j => (
+          <div className="card" key={j.slug} id={`jur-${j.slug}`} style={picked === j.slug ? { outline: "2px solid currentColor" } : undefined}>
+            <h3>{jurName(j.slug, j.name, lang)}</h3>
+            <p>{j.repoName}</p>
+            <p><span className={`status ${statusClass(j.status)}`}>{c.jurStatus[j.status] ?? j.status}</span></p>
+            {picked === j.slug ? <p className="muted">{t.pickedNote}</p> : null}
+            {j.repoUrl ? <p style={{ marginBottom: 0 }}><a href={reportHref(j.slug, j.repoUrl)}>{reportLabel(j.slug, j.repoName)}</a></p> : <p className="muted" style={{ marginBottom: 0 }}>{t.noRepoYet}</p>}
+          </div>
+        ))}
+      </div>
     </section>
     <section className="block"><p className="kicker">{t.gatesKicker}</p><h2>{t.gatesH2}</h2>
       <p className="sub">{t.gatesIntro}</p>

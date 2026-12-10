@@ -32,7 +32,8 @@ export default function JurisdictionView({ slug }: { slug: string }) {
       <span className={`status ${statusClass(j.status)}`}>{c.jurStatus[j.status] ?? j.status}</span>
       <JurPeople people={j.people} />
       {j.claimedBy ? <p className="muted" style={{marginTop:10}}>{dict[lang].home.liveHeldBy}<Link href={`/a/${j.claimedBy.login}`}>@{j.claimedBy.login}</Link></p> : null}
-      {j.repoUrl ? <a className="btn secondary" href={j.repoUrl}>{fill(t.onGithub, { repo: j.repoName })}</a> : <span className="btn secondary" aria-disabled="true">{fill(t.notCreated, { repo: j.repoName })}</span>}
+      {j.repoUrl ? <a className="btn secondary" href={j.repoUrl}>{fill(t.onGithub, { repo: j.repoName })}</a> : null}
+      {j.repoUrl ? <Link className="btn secondary" href={`/report/?jur=${j.slug}`}>{t.reportProblem}</Link> : null}
     </div>
     {b ? (
       <p className="sub" style={{marginTop:16}}>
