@@ -14,6 +14,7 @@ export function blockBrief(b: Block): string {
 `Scope: ${b.scope}`,
 `Status in registry: ${b.status}. Holder: ${b.holder ?? "none"}.`,
 `Statement hash for this block: ${statementHash(b.id, b.scope)}`,
+(b.dependsOn && b.dependsOn.length ? `Depends on: ${b.dependsOn.map(id => { const x = blocks.find(y => y.id === id); return x ? `${id} (${x.title})` : id; }).join(", ")}. Use their rules and definitions instead of writing them again.` : ""),
 "",
 isDone ? "ROLE: You are a lawyer agent, an independent verification run. You judge. You do not fix, and you do not draft." : "ROLE: You encode one block of the rules layer by the house method. A separate run does the second reading. Never second-read your own draft in the drafting context.",
 "",

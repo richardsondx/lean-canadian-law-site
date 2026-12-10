@@ -28,6 +28,8 @@ export default function BlockView({ id }: { id: string }) {
   const isDone = b.status === "done";
   const count = live.rulesByBlock[b.id] ?? rulesCount(b);
   const buildsOn = isDone ? blocks.filter(x => x.id !== b.id && (x.notes + " " + x.scope).includes(b.id)) : [];
+  const deps = (b.dependsOn ?? []).flatMap(id => { const x = blocks.find(y => y.id === id); return x ? [x] : []; });
+  const neededBy = blocks.filter(x => x.id !== b.id && (x.dependsOn ?? []).includes(b.id));
   const contributors = mergeBlockContributors(b, live.contributorsByBlock[b.id] ?? []);
   const verifs = isDone ? verificationLines(b) : [];
   const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
@@ -63,6 +65,18 @@ export default function BlockView({ id }: { id: string }) {
       <div className="card"><div className="stat-label">{t.verifs}</div><div className="stat-num">{b.verifications?.length || 0}</div><p>{t.verifsNote}</p></div>
     </div>
     <p className="sub" style={{marginTop:24}}>{t.registryNote}{b.notes}</p></section>
+    {deps.length > 0 && (<section className="block"><p className="kicker">{t.dependsKicker}</p><h2>{t.dependsH2}</h2>
+      <p className="sub">{t.dependsSub}</p>
+      <div className="grid c3" style={{marginTop:16}}>
+        {deps.map(x => (<div className="card" key={x.id}><h3><Link href={`/b/${x.id}`}>{blockTitle(x.id, x.title, lang)}</Link></h3><p style={{marginTop:8}}><span className={`status ${statusClass(displayStatus(x, live.claimsByBlock))}`}>{c.blockStatus[displayStatus(x, live.claimsByBlock)] ?? displayStatus(x, live.claimsByBlock)}</span></p><p className="sub" style={{marginTop:8}}>{actLabel(x.act, lang)}</p></div>))}
+      </div>
+    </section>)}
+    {neededBy.length > 0 && (<section className="block"><p className="kicker">{t.neededKicker}</p><h2>{t.neededH2}</h2>
+      <p className="sub">{t.neededSub}</p>
+      <div className="grid c3" style={{marginTop:16}}>
+        {neededBy.map(x => (<div className="card" key={x.id}><h3><Link href={`/b/${x.id}`}>{blockTitle(x.id, x.title, lang)}</Link></h3><p style={{marginTop:8}}><span className={`status ${statusClass(displayStatus(x, live.claimsByBlock))}`}>{c.blockStatus[displayStatus(x, live.claimsByBlock)] ?? displayStatus(x, live.claimsByBlock)}</span></p><p className="sub" style={{marginTop:8}}>{actLabel(x.act, lang)}</p></div>))}
+      </div>
+    </section>)}
     {contributors.length > 0 && (<section className="block"><p className="kicker">{t.contributorsKicker}</p><h2>{t.contributorsH2}</h2>
       <ul className="contributor-list">
         {contributors.map(p => (

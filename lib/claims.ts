@@ -1,6 +1,6 @@
 
 export type ClaimStatus = "unclaimed" | "claimed" | "in-review" | "done";
-export interface Block { id: string; title: string; act: string; scope: string; status: ClaimStatus; holder: string | null; claimIssue: number | null; claimedOn: string | null; landedOn: string | null; updated: string; notes: string; verifications: unknown[]; }
+export interface Block { id: string; title: string; act: string; scope: string; status: ClaimStatus; holder: string | null; claimIssue: number | null; claimedOn: string | null; landedOn: string | null; updated: string; notes: string; verifications: unknown[]; dependsOn?: string[]; }
 // The claim lease: 48 hours, renewed for 48 hours by each recorded
 // progress event. In this read model the registry entry's `updated`
 // date is the last recorded progress event, so the lease runs 48 hours
