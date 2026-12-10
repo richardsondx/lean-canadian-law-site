@@ -362,9 +362,10 @@ export default function HomeView() {
         <p style={{ margin: 0 }}>{fill(d.liftingLine, { done: federalPicture.layers.coverage.blocksDone, lifted: federalPicture.layers.lifting.blocksLifted, bilingual: federalPicture.layers.lifting.bilingualVerified })}</p>
         <div className="tiles" style={{ marginTop: 14 }}>
           {blocks.filter(b => b.status === "done").map(b => (
-            <span key={b.id} className="tile tile-done"><span className="tile-name">{blockTitle(b.id, b.title, lang)}</span><span className="tile-status">{blockStage(b.id) === "logic-lifted" ? d.stageLifted : blockStage(b.id) === "bilingual-m3-verified" ? d.stageBilingual : d.stageProse}</span></span>
+            <Link key={b.id} href={`/b/${b.id}`} className="tile tile-done"><span className="tile-name">{blockTitle(b.id, b.title, lang)}</span><span className="tile-status">{blockStage(b.id) === "logic-lifted" ? d.stageLifted : blockStage(b.id) === "bilingual-m3-verified" ? d.stageBilingual : d.stageProse}</span>{blockStage(b.id) === "prose-encoded" && <span className="tile-status">{d.nextLift} · {d.openingSoon}</span>}</Link>
           ))}
         </div>
+        <p style={{ marginTop: 14, marginBottom: 0 }}>{d.liftGate} <Link href="/contribute#tracks">{d.tracksLink}</Link> · <Link href="/faq">{d.faqStagesLink}</Link></p>
       </div>
       <p className="layer-label">{d.layer4}</p>
       <div className="card map-panel">
@@ -374,6 +375,7 @@ export default function HomeView() {
             <li key={i}><span className="badge">{f.foundBy === "audit" ? d.foundAudit : f.foundBy === "m2" ? d.foundM2 : f.foundBy === "m3" ? d.foundM3 : d.foundLean}</span> {lang === "fr" ? f.title.fr : f.title.en}</li>
           ))}
         </ul>
+        <p style={{ marginTop: 14, marginBottom: 0 }}><Link href="/findings">{d.seeFindings}</Link> · <Link href="/report">{d.reportFlawCta}</Link></p>
       </div>
       <p className="gap-line">{fill(t.gapLine, { open: unclaimed.length, total: blocks.length, jur: jurNotStarted.length, jurTotal: jurisdictions.length })} <Link href="/contribute">{t.gapCta}</Link></p>
     </section>
