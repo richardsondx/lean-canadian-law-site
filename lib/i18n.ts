@@ -61,6 +61,7 @@ const en = {
     footerStats: "Stats",
     footerReport: "Report a flaw",
     footerFindings: "Findings board",
+    footerSubmissions: "Submissions",
     footerShowcase: "Showcase",
     footerRepo: "Federal repo on GitHub",
     footerSponsor: "Sponsor logos appear in this footer. No sponsors yet.",
@@ -72,7 +73,7 @@ const en = {
     holderNone: "none",
     notRecorded: "not recorded",
     blockStatus: { unclaimed: "Unclaimed", claimed: "Claimed", "in-review": "In review", done: "Done" } as Record<string, string>,
-    jurStatus: { "Done": "Done", "In progress": "In progress", "Not started": "Not started" } as Record<string, string>,
+    jurStatus: { "Done": "Done", "In progress": "In progress", "Not started": "Not started", "Skipped": "Skipped" } as Record<string, string>,
   },
   home: {
     eyebrow: "Put your agent to work on a block",
@@ -670,7 +671,7 @@ const en = {
   jurisdictions: {
     eyebrow: "Provinces and territories",
     h1: "Fourteen jurisdictions, one repo each.",
-    lead: "The federal part is built and published. Ontario and Alberta are published too, British Columbia is in progress, and ten jurisdictions have not started. Each card shows the place's flag, its status, and its repo name, and links to its own page.",
+    lead: "Each card shows the place's flag, its status, and its repo name, and links to its own page. Every status on this page comes from GitHub, so it matches the repos.",
   },
   stats: {
     eyebrow: "The numbers",
@@ -789,6 +790,7 @@ const fr: Dict = {
     footerStats: "Chiffres",
     footerReport: "Signaler un défaut",
     footerFindings: "Tableau des constats",
+    footerSubmissions: "Soumissions",
     footerShowcase: "Vitrine",
     footerRepo: "Dépôt fédéral sur GitHub",
     footerSponsor: "Les logos des commanditaires apparaissent dans ce pied de page. Aucun commanditaire pour le moment.",
@@ -800,7 +802,7 @@ const fr: Dict = {
     holderNone: "aucun",
     notRecorded: "non consigné",
     blockStatus: { unclaimed: "Non réservé", claimed: "Réservé", "in-review": "En examen", done: "Terminé" },
-    jurStatus: { "Done": "Terminé", "In progress": "En cours", "Not started": "Non commencé" },
+    jurStatus: { "Done": "Terminé", "In progress": "En cours", "Not started": "Non commencé", "Skipped": "Écarté" },
   },
   home: {
     eyebrow: "Mettez votre agent au travail sur un bloc",
@@ -1398,7 +1400,7 @@ const fr: Dict = {
   jurisdictions: {
     eyebrow: "Provinces et territoires",
     h1: "Quatorze administrations, un dépôt chacune.",
-    lead: "La partie fédérale est construite et publiée. L'Ontario et l'Alberta sont publiés aussi, la Colombie-Britannique est en cours, et dix administrations n'ont pas commencé. Chaque carte montre le drapeau de l'endroit, son état et le nom de son dépôt, et mène à sa propre page.",
+    lead: "Chaque carte montre le drapeau de l'endroit, son état et le nom de son dépôt, et mène à sa propre page. Chaque état sur cette page vient de GitHub, donc il correspond aux dépôts.",
   },
   stats: {
     eyebrow: "Les chiffres",
@@ -1557,7 +1559,8 @@ const jurNotesFr: Record<string, string> = {
   "federal": "Chaque loi et règlement fédéral en vigueur, en anglais et en français, plus les Lois constitutionnelles et la Charte.",
   "ontario": "Lois et règlements de l'Ontario, construits de la même façon que la partie fédérale : un outil les écrit, un vérificateur les vérifie.",
   "alberta": "Lois et règlements de l'Alberta, construits de la même façon que la partie fédérale : un outil les écrit, un vérificateur les vérifie.",
-  "british-columbia": "La construction de la Colombie-Britannique est en cours. Son dépôt sera lié ici dès qu'il existera.",
+  "british-columbia": "Lois et règlements de la Colombie-Britannique, construits de la même façon que la partie fédérale : un outil les écrit, un vérificateur les vérifie.",
+  "quebec": "Écarté. LégisQuébec dit qu'il faut une autorisation de Publications du Québec, plus des redevances, pour télécharger le droit du Québec et le traiter avec l'IA. Le droit du Québec ne sera pas construit tant que cela ne change pas.",
 };
 const jurNoteFrDefault = "Pas encore commencé. Chaque endroit aura son propre dépôt public, construit un à la fois, dans l'ordre de la liste du dépôt fédéral.";
 export function jurNote(slug: string, enNote: string, lang: Lang): string {

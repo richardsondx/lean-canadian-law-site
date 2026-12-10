@@ -11,6 +11,11 @@ import findingsData from "@/data/findings.json";
 import judgeQueueData from "@/data/judgement-queue.json";
 import reviewQueueData from "@/data/review-queue.json";
 import showcaseData from "@/data/showcase.json";
+import submissionsData from "@/data/submissions.json";
+import jurisdictionsData from "@/data/jurisdictions.json";
+export interface Submission { number: number; title: string; author: string; avatar: string; url: string; createdAt: string; updatedAt: string; mergedAt: string | null; draft: boolean; kind: string; block: string | null; claimIssue: number | null; awaitingDetermination: boolean; stewardReviewed: boolean; stewardReviewedAt: string | null; stewardUrl: string | null; state: string; }
+export interface ClaimIssue { number: number; block: string; author: string; createdAt: string; url: string; }
+export const submissions = submissionsData as unknown as { note: string; generatedAt: string; repo: string; counts: { open: number; unreviewed: number; reviewed: number; mergedRecent: number; openClaims: number }; open: Submission[]; mergedRecent: Submission[]; claims: ClaimIssue[] };
 import learnedData from "@/data/learned.json";
 export type FindingStatus = "filed" | "awaiting-validation" | "in-review" | "confirmed" | "not-reproduced" | "already-known" | "fixed";
 export interface Finding { id: string; claim: { en: string; fr: string }; repo: string; repoUrl: string; jurisdiction: string; reporterGithub: string | null; sampleSize: number | null; sample: { en: string; fr: string }; status: FindingStatus; filedOn: string; issueUrl: string | null; source: { en: string; fr: string }; fixedBy?: string | null; fixDate?: string | null; fixUrl?: string | null; determinationBy?: string | null; }
@@ -108,17 +113,18 @@ export const counts = {
 // coordinator run building it, started December 9, 2026. A null finished
 // date means the record does not show one plainly, so none is printed.
 export interface JurisdictionBuilder { name: string; github: string | null; role: "maintainer" | "steward" | null; started: string | null; finished: string | null; }
-export interface Jurisdiction { slug: string; name: string; repoName: string; status: string; repoUrl: string | null; note: string; builder?: JurisdictionBuilder | null; }
+export interface Jurisdiction { slug: string; name: string; repoName: string; status: string; repoUrl: string | null; note: string; builder?: JurisdictionBuilder | null; counts?: { sections: number | null; subdivisions: number | null; instruments: number | null } | null; createdAt?: string | null; pushedAt?: string | null; reasonEn?: string; reasonFr?: string; }
 // What the checking found in Ontario, from the Ontario repo's
 // results/counts.json (~/workspace/lean-ontario-law/results/counts.json):
 // sections 136170, subdivisions 778742, faults.internal 12178,
 // faults.duplicates 381, divergences 4293. Cross-references checked is
 // the file's internalRefs 128462 + externalRefs 61955 + defRefs 3085,
 // which is 193502, the figure the Ontario README prints.
-export const ontarioFound = {
-  sections: 136170, subdivisions: 778742, refsChecked: 193502,
-  internal: 12178, duplicates: 381, divergences: 4293,
-};
+export const ontarioFound = (() => {
+  const g = (jurisdictionsData as unknown as { jurisdictions: Record<string, any>[] }).jurisdictions.find(x => x.slug === "ontario");
+  const c = g?.counts ?? {};
+  return { sections: c.sections ?? 136170, subdivisions: c.subdivisions ?? 778742, refsChecked: c.refsChecked ?? 193502, internal: c.faultsInternal ?? 12178, duplicates: c.duplicates ?? 381, divergences: c.divergences ?? 4293 };
+})();
 export function flagSrc(j: Jurisdiction): string { return `/flags/${j.slug === "federal" ? "canada" : j.slug}.svg`; }
 export interface ProfileLine { blockId: string; en: string; fr: string; }
 export interface ActivityLine extends ProfileLine { date: string | null; }
@@ -236,9 +242,24 @@ export const jurisdictions: Jurisdiction[] = [
   { slug: "federal", name: "Federal", repoName: "lean-canadian-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-canadian-law", note: "Every federal Act and regulation in force, in English and French, plus the Constitution Acts and the Charter.", builder: { name: "Richardson Dackam", github: "richardsondx", role: "maintainer", started: "2026-12-08", finished: null } },
   { slug: "ontario", name: "Ontario", repoName: "lean-ontario-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-ontario-law", note: "Ontario statutes and regulations, built the same way as the federal part: a tool writes them, a checker checks them.", builder: { name: "Richardson Dackam", github: "richardsondx", role: "maintainer", started: "2026-12-09", finished: "2026-12-09" } },
   { slug: "alberta", name: "Alberta", repoName: "lean-alberta-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-alberta-law", note: "Alberta statutes and regulations, built the same way as the federal part: a tool writes them, a checker checks them.", builder: { name: "Richardson Dackam", github: "richardsondx", role: "maintainer", started: "2026-12-09", finished: "2026-12-09" } },
-  { slug: "british-columbia", name: "British Columbia", repoName: "lean-british-columbia-law", status: "In progress", repoUrl: null, note: "The British Columbia build is running. Its repo links here once it exists.", builder: { name: "Steward", github: null, role: "steward", started: "2026-12-09", finished: null } },
+  { slug: "british-columbia", name: "British Columbia", repoName: "lean-british-columbia-law", status: "In progress", repoUrl: null, note: "British Columbia laws and regulations, built the same way as the federal part: a tool writes them, a checker checks them.", builder: { name: "Steward", github: null, role: "steward", started: "2026-12-09", finished: null } },
   ...[["quebec","Quebec","lean-quebec-law"],["manitoba","Manitoba","lean-manitoba-law"],["saskatchewan","Saskatchewan","lean-saskatchewan-law"],["nova-scotia","Nova Scotia","lean-nova-scotia-law"],["new-brunswick","New Brunswick","lean-new-brunswick-law"],["newfoundland-and-labrador","Newfoundland and Labrador","lean-newfoundland-law"],["prince-edward-island","Prince Edward Island","lean-pei-law"],["yukon","Yukon","lean-yukon-law"],["northwest-territories","Northwest Territories","lean-northwest-territories-law"],["nunavut","Nunavut","lean-nunavut-law"]].map(([slug,name,repoName])=>({slug,name,repoName,status:"Not started",repoUrl:null,note:"Not started yet. Each place gets its own public code home, built one at a time, in the order listed in the federal repo."})),
 ];
+
+// Status, repo link, counts and dates come from data/jurisdictions.json,
+// generated from GitHub by scripts/make-jurisdictions.mjs. The list above
+// only supplies names, notes and builder lines. A generated status always
+// wins, so a hand written status cannot drift again.
+for (const j of jurisdictions) {
+  const g = (jurisdictionsData as unknown as { jurisdictions: Record<string, unknown>[] }).jurisdictions.find(x => x.slug === j.slug);
+  if (!g) continue;
+  j.status = g.status as string;
+  j.repoUrl = (g.repoUrl as string | null) ?? null;
+  j.counts = (g.counts as Jurisdiction["counts"]) ?? null;
+  j.createdAt = (g.createdAt as string | null) ?? null;
+  j.pushedAt = (g.pushedAt as string | null) ?? null;
+  if (g.reasonEn) { j.reasonEn = g.reasonEn as string; j.reasonFr = g.reasonFr as string; j.note = g.reasonEn as string; }
+}
 export const contributionTypes = [
   { name: "Write a block of rules", detail: "Take a block, work out what every term in it means, write the test cases first, draft the rules, and have someone else read the result over.", href: "/contribute" },
   { name: "Read it over a second time", detail: "A fresh agent goes through every rule in the block and compares it with the full text of the law, one thing at a time: what kind of rule it is, who it covers, the conditions, the amounts, the formula, and the overrides.", href: "/contribute" },
