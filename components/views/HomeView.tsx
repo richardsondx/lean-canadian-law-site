@@ -21,12 +21,13 @@ export default function HomeView() {
   const agentsLive = live.agentsLive;
   const finishedEvents = live.finishedEvents;
   const done = blocks.filter(b => b.status === "done");
-  const claimed = blocks.filter(b => b.status === "claimed" || b.status === "in-review");
-  const unclaimed = blocks.filter(b => b.status === "unclaimed");
+  const taken = (b: (typeof blocks)[number]) => { const st = displayStatus(b, live.claimsByBlock); return st === "claimed" || st === "in-review" || st === "claim-waiting"; };
+  const claimed = blocks.filter(taken);
+  const unclaimed = blocks.filter(b => displayStatus(b, live.claimsByBlock) === "unclaimed");
   const familyIds = ["ita-cwb", "ita-ccb", "ita-gst-credit", "ita-non-refundable-credits", "ita-seniors-families"];
   const family = blocks.filter(b => familyIds.includes(b.id));
-  const familyClaimed = family.filter(b => b.status === "claimed" || b.status === "in-review");
-  const familyOpen = family.filter(b => b.status === "unclaimed");
+  const familyClaimed = family.filter(taken);
+  const familyOpen = family.filter(b => displayStatus(b, live.claimsByBlock) === "unclaimed");
   const jurNotStarted = jurisdictions.filter(j => j.status === "Not started");
   const jurDone = jurisdictions.filter(j => j.status === "Done");
   const jurInProgress = jurisdictions.filter(j => j.status === "In progress");

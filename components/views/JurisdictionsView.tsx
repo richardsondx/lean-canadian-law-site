@@ -27,7 +27,7 @@ export default function JurisdictionsView() {
               <h3>{jurName(j.slug, j.name, lang)}</h3>
             </div>
             <p style={{marginBottom:10}}>{j.repoName}</p>
-            <p style={{marginBottom:14}}>{j.status === "Claimed" ? t.claimedNote : jurNote(j.slug, j.note, lang)}</p>
+            <p style={{marginBottom:14}}>{j.status === "Claimed" ? t.claimedNote : j.status === "Skipped" && (lang === "fr" ? j.reasonFr : j.reasonEn) ? (lang === "fr" ? j.reasonFr : j.reasonEn) : jurNote(j.slug, j.note, lang)}</p>
             <span className={`status ${statusClass(j.status)}`}>{c.jurStatus[j.status] ?? j.status}</span>
             <JurPeople people={j.people} />
             {j.claimedBy ? <p className="muted" style={{marginTop:10, marginBottom:0}}>{dict[lang].home.liveHeldBy}<Link href={`/a/${j.claimedBy.login}`}>@{j.claimedBy.login}</Link></p> : null}
