@@ -36,12 +36,16 @@ jobs:
       - name: Refresh the blocks registry from the federal repo
         run: cp federal-src/docs/rules-blocks.json data/rules-blocks.json
       - name: Generate site data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           node scripts/make-judgement-queue.mjs
           ACTIVITY_REPO=federal-src node scripts/make-activity.mjs
           node scripts/make-submissions.mjs
           node scripts/make-jurisdictions.mjs
       - name: Check for mismatches against GitHub
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/check-mismatch.mjs
       - name: Commit and push if anything changed
         run: |
