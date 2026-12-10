@@ -454,6 +454,7 @@ const en = {
     lead: "Every change to the law data, the rules, and how this project is run, in date order. This page is generated from the changelog in the repository. It is never written by hand here.",
     tags: { rules: "Rules", data: "Data", project: "Project" } as Record<string, string>,
     note: "How this page stays current: the changelog in the repository is the source. A change appears here with the date it landed on main. That date is the one the grandfather clause in the Design Plan turns on.",
+  },
   design: {
     layer1: "Layer 1 · The shape of the law, and its closure",
     layer2: "Layer 2 · Rules block coverage",
@@ -1305,6 +1306,7 @@ const fr: Dict = {
     lead: "Chaque changement aux données du droit, aux règles, et à la façon dont ce projet est mené, en ordre de date. Cette page est générée à partir du journal dans le dépôt. Elle n'est jamais écrite à la main ici.",
     tags: { rules: "Règles", data: "Données", project: "Projet" } as Record<string, string>,
     note: "Comment cette page reste à jour : le journal dans le dépôt est la source. Un changement paraît ici avec la date de son arrivée sur main. C'est cette date que la clause de droits acquis du Plan de conception utilise.",
+  },
   design: {
     layer1: "Couche 1 · La forme du droit, et sa fermeture",
     layer2: "Couche 2 · Couverture des blocs de règles",
