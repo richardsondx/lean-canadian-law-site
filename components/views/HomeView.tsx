@@ -2,7 +2,7 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks as bakedBlocks, jurisdictions as bakedJurisdictions, counts as bakedCounts, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, profileExists, activity as bakedActivity, challenge, statusClass, blockRulesCount, blockReadiness, mergeBlockContributors } from "@/lib/data";
+import { blocks as bakedBlocks, jurisdictions as bakedJurisdictions, counts as bakedCounts, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, supporters, flagSrc, boardEntries, profileExists, activity as bakedActivity, challenge, statusClass, blockRulesCount, blockReadiness, mergeBlockContributors } from "@/lib/data";
 import AvatarFaces from "@/components/AvatarFaces";
 import { useSiteData, updatedLabel, displayStatus } from "@/lib/site-data";
 import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, liveNoteFr, flagAlt } from "@/lib/i18n";
@@ -151,14 +151,22 @@ export default function HomeView() {
 
     <div className="sponsor-band">
       <div className="band-head">
-        <p className="band-title">{fill(t.madeByCount, { n: sponsorCount })}</p>
+        <p className="band-title">{fill(sponsorCount === 1 ? t.madeByCountOne : t.madeByCount, { n: sponsorCount })}</p>
         <p className="band-note">{t.slotsNote}</p>
       </div>
-      <div className="logo-slots" aria-hidden={sponsorCount > 0}>
-        {[0, 1, 2, 3].map(i => (<div className="logo-slot" key={i}>{i === 0 && sponsorCount === 0 ? t.firstLogoHere : ""}</div>))}
+      <div className="logo-slots">
+        {[0, 1, 2, 3].map(i => {
+          const s = supporters[i];
+          return s ? (
+            <a className="logo-slot logo-filled" key={i} href={s.website} target="_blank" rel="noreferrer" aria-label={s.name}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={s.logo} alt={s.name} />
+            </a>
+          ) : (<div className="logo-slot" key={i}>{i === 0 && sponsorCount === 0 ? t.firstLogoHere : ""}</div>);
+        })}
       </div>
       <div className="band-foot">
-        <p className="band-note" style={{ margin: 0 }}>{fill(t.backerFrom, { price: lang === "fr" ? "250 $" : "$250" })}</p>
+        <p className="band-note" style={{ margin: 0 }}>{sponsorCount > 0 ? fill(t.backerFirst, { name: supporters[0].name }) : fill(t.backerFrom, { price: lang === "fr" ? "250 $" : "$250" })}</p>
         <div className="cta-row tight">
           <Link className="btn red" href="/sponsors">{t.supportBtn}</Link>
           <a className="btn secondary" href={siteConfig.sponsors.kofiUrl}>{t.kofiBtn}</a>
