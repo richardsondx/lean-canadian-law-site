@@ -399,6 +399,8 @@ export default function HomeView() {
             </div>
             <p style={{marginBottom:10}}>{j.repoName}</p>
             <span className={`status ${statusClass(j.status)}`}>{c.jurStatus[j.status] ?? j.status}</span>
+            {j.status === "Skipped" && (lang === "fr" ? j.reasonFr : j.reasonEn) ? <p style={{marginTop:10}}>{lang === "fr" ? j.reasonFr : j.reasonEn}</p> : null}
+            {j.status === "Claimed" ? <p style={{marginTop:10}}>{dict[lang].jurisdictions.claimedNote}</p> : null}
           </Link>
         ))}
       </div>

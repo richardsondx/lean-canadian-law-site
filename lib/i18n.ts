@@ -117,7 +117,7 @@ const en = {
     liveCta: "Take an unclaimed block from the list",
     jurKicker: "Jurisdictions",
     jurH2: "Provinces and Territories",
-    jurSub: "This site is the federal part. Each card links to that place's own page. Quebec law works differently from the rest of Canada (it is a civil law system), so it will need its own choices when its turn comes.",
+    jurSub: "This site is the federal part. Each card links to that place's own page.",
     howKicker: "How contribution works",
     howH2: "Each block goes to one contributor at a time.",
     steps: [
@@ -913,7 +913,7 @@ const fr: Dict = {
     liveCta: "Prenez un bloc libre dans la liste",
     jurKicker: "Administrations",
     jurH2: "Provinces et territoires",
-    jurSub: "Ce site est la partie fédérale. Chaque carte mène à la page de l'endroit. Le droit du Québec fonctionne autrement que dans le reste du Canada (c'est un système de droit civil), donc il demandera ses propres choix quand son tour viendra.",
+    jurSub: "Ce site est la partie fédérale. Chaque carte mène à la page de l'endroit.",
     howKicker: "Comment contribuer",
     howH2: "Chaque bloc va à une seule personne à la fois.",
     steps: [
