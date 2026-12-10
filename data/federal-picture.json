@@ -1,0 +1,16 @@
+{
+  "note": "Baked copy of the federalPicture section described in docs/design-plan.md (Stage 1) in richardsondx/lean-canadian-law. Numbers from that repo's results/counts.json and docs/rules-blocks.json as of Dec 10, 2026. When the generator extension lands, this file is produced by tools/make-site-data.mjs and never edited by hand.",
+  "schemaVersion": 1,
+  "layers": {
+    "structural": { "sections": 269084, "tablesResolved": 1692, "tablesTotal": 2871, "definitionsClosed": 8019, "definitionsTotal": 12334, "duplicatesFederal": 6, "danglingRefs": 132, "refsToTombstones": 149 },
+    "coverage": { "blocksDone": 15, "blocksTotal": 50 },
+    "lifting": { "blocksLifted": 0, "bilingualVerified": 0 },
+    "coherence": { "crossRegimeProofs": 0, "bilingualProofs": 0,
+      "findings": [
+        { "title": { "en": "Bill C-43 carries broken references to s. 122.72", "fr": "Le projet de loi C-43 contient des renvois brisés vers l'article 122.72" }, "foundBy": "audit" },
+        { "title": { "en": "Canada Workers Benefit: the abutment bounds where the two clawbacks meet", "fr": "Allocation canadienne pour les travailleurs : les bornes où les deux récupérations se rejoignent" }, "foundBy": "audit" },
+        { "title": { "en": "H-5.8: sections that exist only in English", "fr": "H-5.8 : des articles qui existent seulement en anglais" }, "foundBy": "audit" }
+      ] }
+  },
+  "blockStages": {}
+}
