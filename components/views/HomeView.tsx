@@ -158,7 +158,7 @@ export default function HomeView() {
         {[0, 1, 2, 3].map(i => {
           const s = supporters[i];
           return s ? (
-            <a className="logo-slot logo-filled" key={i} href={s.website} target="_blank" rel="noreferrer" aria-label={s.name}>
+            <a className="logo-slot logo-filled" key={i} href={s.link ?? s.website} target="_blank" rel="noreferrer" aria-label={s.name}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={s.logo} alt={s.name} />
             </a>

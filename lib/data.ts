@@ -86,7 +86,7 @@ export const backerTotals = {
 };
 export interface NamedChallenge { title: string; sponsor: string; blockId: string | null; }
 export const challenge = challengeData as { note: string; current: NamedChallenge | null; exampleBlockId: string };
-export interface Supporter { name: string; website: string; logo: string; tier: string; amount: number; date: string; message: string; }
+export interface Supporter { name: string; website: string; link?: string; logo: string; tier: string; amount: number; date: string; message: string; }
 export const supporters = sponsorsData.supporters as unknown as Supporter[];
 export const sponsorCount: number = supporters.length;
 export interface DayActivity { date: string; commits: number; }

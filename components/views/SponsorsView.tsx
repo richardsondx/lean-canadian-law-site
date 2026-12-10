@@ -11,7 +11,7 @@ export default function SponsorsView() {
     <div className="hero hero-compact"><p className="eyebrow">{t.eyebrow}</p><h1>{t.h1}</h1>
     <p className="lead">{t.lead}</p></div>
     {supporters.length > 0 && (<section className="block"><div className="grid c2">
-      {supporters.map((s, i) => (<div className="card tier" key={s.name}><p className="muted" style={{margin:"0 0 10px"}}>{s.tier} #{i + 1}</p><a href={s.website} target="_blank" rel="noreferrer">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={s.logo} alt={s.name} style={{maxWidth:260,width:"100%",height:"auto",display:"block"}} /></a><p style={{marginTop:12}}>{s.message}</p><p style={{marginTop:8}}><a href={s.website}>{s.website.replace("https://", "")}</a></p></div>))}
+      {supporters.map((s, i) => (<div className="card tier" key={s.name}><p className="muted" style={{margin:"0 0 10px"}}>{s.tier} #{i + 1}</p><a href={s.link ?? s.website} target="_blank" rel="noreferrer">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={s.logo} alt={s.name} style={{maxWidth:260,width:"100%",height:"auto",display:"block"}} /></a><p style={{marginTop:12}}>{s.message}</p><p style={{marginTop:8}}><a href={s.link ?? s.website}>{s.website.replace("https://", "")}</a></p></div>))}
     </div></section>)}
     <section className="block"><div className="grid c2">
       {t.tiers.map(tr => (<div className="card tier" key={tr.name}><h3>{tr.name}</h3><div className="tier-price">{tr.price}</div><p className="muted">{tr.per}</p><p style={{marginTop:10,fontWeight:600}}>{tr.rel}</p><ul>{tr.items.map(i => <li key={i}>{i}</li>)}</ul><div className="cta-row"><a className="btn red" href={kofi}>{fill(t.tierCta, { name: tr.name })}</a></div></div>))}
