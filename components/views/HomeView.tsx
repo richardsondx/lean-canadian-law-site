@@ -212,20 +212,6 @@ export default function HomeView() {
     <PriorityWork />
 
     <section className="block">
-      {creditedContributors.length ? (
-        <div className="stack-row">
-          <div className="avatar-stack">
-            {stackFaces.map((e, i) => {
-              const img = (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img className="avatar-stack-img" src={`https://github.com/${e.github}.png?size=96`} alt={`@${e.github}`} width={40} height={40} loading="lazy" />
-              );
-              return <Link key={e.github} className="avatar-stack-item" style={{ zIndex: stackFaces.length - i }} href={`/a/${e.github}`} aria-label={`@${e.github}`}>{img}</Link>;
-            })}
-          </div>
-          <p className="stack-count">{fill(creditedContributors.length === 1 ? t.stackCountOne : t.stackCountMany, { n: creditedContributors.length })}</p>
-        </div>
-      ) : null}
       <p className="kicker">{t.summaryKicker}</p>
       <h2>{t.summaryH2}</h2>
       <p className="sub">{t.summarySub}</p>
