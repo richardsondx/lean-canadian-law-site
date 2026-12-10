@@ -1,0 +1,5 @@
+{
+  "note": "Mirror of docs/scoring-v2.json in richardsondx/lean-canadian-law, the single source. Edit that file; this copy follows it.",
+  "version": 2,
+  "weights": { "newBlock": 100, "liftBlock": 75, "bilingualProof": 50, "anomalyFinding": 40, "independentCheck": 30, "machinery": 150, "perRule": 1, "perTypedRuleBonus": 1 }
+}

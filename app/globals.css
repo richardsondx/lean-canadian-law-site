@@ -385,3 +385,5 @@ img{max-width:100%}
 .changelog-date strong{color:var(--ink);font-size:15px}
 .changelog-note{margin-top:12px;max-width:820px}
 @media (max-width:640px){.changelog-entry{grid-template-columns:1fr;gap:10px}}
+.layer-label{color:var(--red);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:34px 0 14px}
+.layer-label:first-of-type{margin-top:6px}

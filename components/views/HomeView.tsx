@@ -2,7 +2,7 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks as bakedBlocks, jurisdictions as bakedJurisdictions, counts as bakedCounts, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, supporters, flagSrc, boardEntries, profileExists, activity as bakedActivity, statusClass, blockRulesCount, blockReadiness, mergeBlockContributors } from "@/lib/data";
+import { blocks as bakedBlocks, jurisdictions as bakedJurisdictions, counts as bakedCounts, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, supporters, flagSrc, boardEntries, profileExists, activity as bakedActivity, statusClass, blockRulesCount, blockReadiness, mergeBlockContributors, federalPicture, blockStage } from "@/lib/data";
 import { MILESTONE_FAMILY_IDS } from "@/lib/priority";
 import AvatarFaces from "@/components/AvatarFaces";
 import { useSiteData, updatedLabel, displayStatus } from "@/lib/site-data";
@@ -54,6 +54,7 @@ export default function HomeView() {
   const creditedContributors = boardEntries.filter(hasCredit);
   const stackFaces = creditedContributors.slice(0, 8);
   const t = dict[lang].home;
+  const d = dict[lang].design;
   const c = dict[lang].common;
   const loc = lang === "fr" ? "fr-CA" : "en-US";
   const types = lang === "fr" ? contributionTypesFr : contributionTypes;
@@ -255,6 +256,7 @@ export default function HomeView() {
       <p className="kicker">{t.mapKicker}</p>
       <h2>{t.mapH2}</h2>
       <p className="sub">{t.mapSub}</p>
+      <p className="layer-label">{d.layer1}</p>
       <div className="map-grid">
         <div className="card map-panel">
           <div className="map-panel-head"><h3>{t.structTitle}</h3><span className="status done">{t.structTag}</span></div>
@@ -283,6 +285,21 @@ export default function HomeView() {
               </div>
             </div>
             <p className="shape-caption">{t.structNote}</p>
+            <div className="shape-group">
+              <p className="shape-label">{d.tablesLabel}</p>
+              <div className="shape-bar" role="img" aria-label={`${d.tablesLabel}: ${fmt(federalPicture.layers.structural.tablesResolved)} / ${fmt(federalPicture.layers.structural.tablesTotal)}`}>
+                <span className="shape-seg seg-red" style={{ width: `${(federalPicture.layers.structural.tablesResolved / federalPicture.layers.structural.tablesTotal) * 100}%` }} />
+              </div>
+              <p className="shape-note">{fmt(federalPicture.layers.structural.tablesResolved)} / {fmt(federalPicture.layers.structural.tablesTotal)}</p>
+            </div>
+            <div className="shape-group">
+              <p className="shape-label">{d.defsLabel}</p>
+              <div className="shape-bar" role="img" aria-label={`${d.defsLabel}: ${fmt(federalPicture.layers.structural.definitionsClosed)} / ${fmt(federalPicture.layers.structural.definitionsTotal)}`}>
+                <span className="shape-seg seg-red" style={{ width: `${(federalPicture.layers.structural.definitionsClosed / federalPicture.layers.structural.definitionsTotal) * 100}%` }} />
+              </div>
+              <p className="shape-note">{fmt(federalPicture.layers.structural.definitionsClosed)} / {fmt(federalPicture.layers.structural.definitionsTotal)}</p>
+            </div>
+            <p className="shape-caption">{fill(d.dupLine, { n: fmt(federalPicture.layers.structural.duplicatesFederal) })}<br />{fill(d.danglingLine, { n: fmt(federalPicture.layers.structural.danglingRefs), m: fmt(federalPicture.layers.structural.refsToTombstones) })}</p>
           </div>
           <ul className="map-stats">
             <li><strong>{fmt(counts.sections)}</strong>{t.structSections}</li>
@@ -304,6 +321,7 @@ export default function HomeView() {
           <p style={{ marginTop: 12 }}>{t.jurTilesNote}</p>
         </div>
       </div>
+      <p className="layer-label">{d.layer2}</p>
       <div className="card map-panel rules-panel">
         <h3>{t.rulesTitle}</h3>
         <p className="rules-intro">{t.rulesNote}</p>
@@ -329,6 +347,7 @@ export default function HomeView() {
                       <span className="btile-name">{blockTitle(b.id, b.title, lang)}</span>
                       <span className="btile-meta"><span className={`status ${statusClass(displayStatus(b, live.claimsByBlock))}`}>{c.blockStatus[displayStatus(b, live.claimsByBlock)] ?? displayStatus(b, live.claimsByBlock)}</span>{rules !== null && <span className="btile-count">{fill(t.tileRules, { n: rules })}</span>}</span>
                       {ready && <span className="btile-ready">{ready}</span>}
+                      {b.status === "done" && <span className="btile-ready">{blockStage(b.id) === "logic-lifted" ? d.stageLifted : blockStage(b.id) === "bilingual-m3-verified" ? d.stageBilingual : d.stageProse}</span>}
                       {people.length > 0 && <AvatarFaces people={people} links={false} />}
                     </Link>
                   );
@@ -337,6 +356,24 @@ export default function HomeView() {
             </div>
           );
         })}
+      </div>
+      <p className="layer-label">{d.layer3}</p>
+      <div className="card map-panel">
+        <p style={{ margin: 0 }}>{fill(d.liftingLine, { done: federalPicture.layers.coverage.blocksDone, lifted: federalPicture.layers.lifting.blocksLifted, bilingual: federalPicture.layers.lifting.bilingualVerified })}</p>
+        <div className="tiles" style={{ marginTop: 14 }}>
+          {blocks.filter(b => b.status === "done").map(b => (
+            <span key={b.id} className="tile tile-done"><span className="tile-name">{blockTitle(b.id, b.title, lang)}</span><span className="tile-status">{blockStage(b.id) === "logic-lifted" ? d.stageLifted : blockStage(b.id) === "bilingual-m3-verified" ? d.stageBilingual : d.stageProse}</span></span>
+          ))}
+        </div>
+      </div>
+      <p className="layer-label">{d.layer4}</p>
+      <div className="card map-panel">
+        <p style={{ margin: 0 }}>{fill(d.coherenceLine, { m3: federalPicture.layers.coherence.crossRegimeProofs, b: federalPicture.layers.coherence.bilingualProofs })}</p>
+        <ul className="activity-list" style={{ marginTop: 12 }}>
+          {federalPicture.layers.coherence.findings.map((f, i) => (
+            <li key={i}><span className="badge">{f.foundBy === "audit" ? d.foundAudit : f.foundBy === "m2" ? d.foundM2 : f.foundBy === "m3" ? d.foundM3 : d.foundLean}</span> {lang === "fr" ? f.title.fr : f.title.en}</li>
+          ))}
+        </ul>
       </div>
       <p className="gap-line">{fill(t.gapLine, { open: unclaimed.length, total: blocks.length, jur: jurNotStarted.length, jurTotal: jurisdictions.length })} <Link href="/contribute">{t.gapCta}</Link></p>
     </section>

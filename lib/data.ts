@@ -14,6 +14,7 @@ import reviewQueueData from "@/data/review-queue.json";
 import showcaseData from "@/data/showcase.json";
 import submissionsData from "@/data/submissions.json";
 import jurisdictionsData from "@/data/jurisdictions.json";
+import federalPictureData from "@/data/federal-picture.json";
 export interface Submission { number: number; title: string; author: string; avatar: string; url: string; createdAt: string; updatedAt: string; mergedAt: string | null; draft: boolean; kind: string; block: string | null; claimIssue: number | null; awaitingDetermination: boolean; stewardReviewed: boolean; stewardReviewedAt: string | null; stewardUrl: string | null; state: string; checks?: string; }
 export interface ClaimIssue { number: number; block: string; author: string; avatar?: string; createdAt: string; url: string; }
 export const submissions = submissionsData as unknown as { note: string; generatedAt: string; repo: string; counts: { open: number; unreviewed: number; reviewed: number; mergedRecent: number; openClaims: number }; open: Submission[]; mergedRecent: Submission[]; claims: ClaimIssue[] };
@@ -24,6 +25,12 @@ export const findings = (findingsData as { note: string; findings: Finding[] }).
 
 export type ChangelogEntry = { date: string; tag: string; title: { en: string; fr: string }; body: { en: string; fr: string } };
 export const changelogEntries = (changelogData as { note: string; entries: ChangelogEntry[] }).entries;
+export type BlockStage = "prose-encoded" | "logic-lifted" | "bilingual-m3-verified";
+export type FoundBy = "lean-decide" | "m2" | "m3" | "audit";
+export interface FederalPicture { schemaVersion: number; layers: { structural: { sections: number; tablesResolved: number; tablesTotal: number; definitionsClosed: number; definitionsTotal: number; duplicatesFederal: number; danglingRefs: number; refsToTombstones: number }; coverage: { blocksDone: number; blocksTotal: number }; lifting: { blocksLifted: number; bilingualVerified: number }; coherence: { crossRegimeProofs: number; bilingualProofs: number; findings: { title: { en: string; fr: string }; foundBy: FoundBy }[] } }; blockStages: Record<string, BlockStage> }
+export const federalPicture = federalPictureData as unknown as FederalPicture;
+// A block with no overlay entry is prose-encoded (Design Plan v2, Stage 1).
+export const blockStage = (id: string): BlockStage => federalPicture.blockStages[id] ?? "prose-encoded";
 // The showcase: civic projects built on this project's data or its
 // generator tool, listed only after Steward reviews the submission and
 // approves it (docs/showcase.md in the federal repo). An entry's image

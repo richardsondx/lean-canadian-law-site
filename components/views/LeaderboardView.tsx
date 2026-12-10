@@ -3,7 +3,8 @@ import { useLanguage } from "@/components/LanguageProvider";
 import BoardTable from "@/components/BoardTable";
 import { leaderboard } from "@/lib/data";
 import { useSiteData } from "@/lib/site-data";
-import { dict, rankingRuleFr } from "@/lib/i18n";
+import { dict, fill, rankingRuleFr } from "@/lib/i18n";
+import scoring from "@/lib/scoring.json";
 export default function LeaderboardView() {
   const { lang } = useLanguage();
   const t = dict[lang].leaderboard;
@@ -14,6 +15,20 @@ export default function LeaderboardView() {
     <BoardTable />
     <p className="sub" style={{marginTop:24}}>{t.sub}</p>
     <p className="sub" style={{marginTop:0}}>{t.findingsNote}</p>
+  </section>
+  <section className="block">
+    <h2>{dict[lang].design.scoringTitle}</h2>
+    <p className="sub">{dict[lang].design.scoringNote}</p>
+    <ul className="activity-list">
+      <li>{dict[lang].design.scNewBlock}: <strong>{fill(dict[lang].design.pts, { n: scoring.weights.newBlock })}</strong></li>
+      <li>{dict[lang].design.scLift}: <strong>{fill(dict[lang].design.pts, { n: scoring.weights.liftBlock })}</strong></li>
+      <li>{dict[lang].design.scBilingual}: <strong>{fill(dict[lang].design.pts, { n: scoring.weights.bilingualProof })}</strong></li>
+      <li>{dict[lang].design.scFinding}: <strong>{fill(dict[lang].design.pts, { n: scoring.weights.anomalyFinding })}</strong></li>
+      <li>{dict[lang].design.scCheck}: <strong>{fill(dict[lang].design.pts, { n: scoring.weights.independentCheck })}</strong></li>
+      <li>{dict[lang].design.scMachinery}: <strong>{fill(dict[lang].design.pts, { n: scoring.weights.machinery })}</strong></li>
+      <li>{dict[lang].design.scPerRule}: <strong>{fill(dict[lang].design.pts, { n: scoring.weights.perRule })}</strong></li>
+      <li>{dict[lang].design.scPerTyped}: <strong>{fill(dict[lang].design.pts, { n: scoring.weights.perTypedRuleBonus })}</strong></li>
+    </ul>
   </section>
   {waiting.length > 0 ? (<section className="block">
     <h2>{t.waitingH2}</h2>
