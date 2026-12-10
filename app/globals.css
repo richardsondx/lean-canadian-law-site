@@ -141,6 +141,15 @@ a.avatar-stack-item:hover .avatar-stack-img{border-color:var(--red)}
 .seg-open{background:var(--surface-strong)}
 .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--ink-soft)}
 .legend span{display:inline-flex;align-items:center;line-height:1}
+.done-block{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.done-label{margin:0;font-size:16px}
+.done-note{color:var(--ink-soft);font-weight:400}
+.done-group{margin-top:14px}
+.done-group-head{margin:0;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--red);line-height:1.2}
+.done-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.done-chip{display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1;min-height:26px;padding:6px 12px;border-radius:999px;background:var(--red-faint);border:1px solid color-mix(in srgb,var(--red) 28%,transparent);color:var(--ink);font-size:15px;max-width:100%}
+.done-check{color:var(--red);font-weight:700;flex:none}
+.done-name{min-width:0;overflow-wrap:break-word}
 .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;flex:0 0 auto}
 .sw-done{background:var(--red)}
 .sw-claimed{background:color-mix(in srgb,var(--red) 38%,var(--surface))}

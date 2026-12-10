@@ -37,6 +37,19 @@ export default function HomeView() {
     .filter((a, i, arr) => arr.indexOf(a) === i)
     .map(act => ({ act, items: blocks.filter(b => b.act === act) }))
     .filter(g => g.items.length > 0);
+  // Finished blocks grouped by Act: largest group first, ties keep the
+  // order the Acts first appear in the registry data.
+  const doneGroups = (() => {
+    const byAct = new Map<string, typeof done>();
+    for (const b of done) {
+      if (!byAct.has(b.act)) byAct.set(b.act, []);
+      byAct.get(b.act)!.push(b);
+    }
+    return [...byAct.entries()]
+      .map(([act, items], i) => ({ act, items, first: i }))
+      .sort((a, b) => b.items.length - a.items.length || a.first - b.first)
+      .map(({ act, items }) => ({ act, items }));
+  })();
   const verifs = blocks.reduce((n, b) => n + (b.verifications?.length || 0), 0);
   const rulesTotal = live.rulesWritten ?? boardEntries.reduce((n, e) => n + e.rulesEncoded, 0);
   const blockRules = (b: (typeof blocks)[number]) => live.rulesByBlock[b.id] ?? blockRulesCount(b);
@@ -111,7 +124,21 @@ export default function HomeView() {
           <span><i className="sw sw-claimed" />{fill(t.legendClaimed, { n: claimed.length })}</span>
           <span><i className="sw sw-open" />{fill(t.legendOpen, { n: unclaimed.length })}</span>
         </div>
-        <p className="milestone">{fill(t.progressFinished, { names: joinNames(done.map(b => blockTitle(b.id, b.title, lang))) })}</p>
+        {done.length > 0 && (
+          <div className="done-block">
+            <p className="done-label"><strong>{t.progressFinishedLabel}</strong><span className="done-note"> · {t.progressGroupedByAct}</span></p>
+            {doneGroups.map(g => (
+              <div className="done-group" key={g.act}>
+                <p className="done-group-head">{actLabel(g.act, lang).replace(/\s*\([^)]*\)\s*$/, "")} · {g.items.length}</p>
+                <div className="done-chips">
+                  {g.items.map(b => (
+                    <span className="done-chip" key={b.id}><span className="done-check" aria-hidden="true">✓</span><span className="done-name">{blockTitle(b.id, b.title, lang)}</span></span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
         <p className="milestone"><strong>{t.milestoneLabel}:</strong> {fill(t.milestoneText, { fam: family.length, claimed: familyClaimed.length, open: familyOpen.length })}</p>
         {updatedLabel(live.generatedAt, lang) ? <p className="muted" style={{marginTop:8}}>{updatedLabel(live.generatedAt, lang)}</p> : null}
       </div>
