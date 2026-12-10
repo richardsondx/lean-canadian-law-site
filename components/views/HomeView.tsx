@@ -4,7 +4,7 @@ import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
 import { blocks as bakedBlocks, jurisdictions as bakedJurisdictions, counts as bakedCounts, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, profileExists, activity as bakedActivity, challenge, statusClass, blockRulesCount, blockReadiness, mergeBlockContributors } from "@/lib/data";
 import AvatarFaces from "@/components/AvatarFaces";
-import { useSiteData, updatedLabel } from "@/lib/site-data";
+import { useSiteData, updatedLabel, displayStatus } from "@/lib/site-data";
 import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, liveNoteFr, flagAlt } from "@/lib/i18n";
 import BoardTable from "@/components/BoardTable";
 import PriorityWork from "@/components/PriorityWork";
@@ -111,6 +111,35 @@ export default function HomeView() {
       </div>
 
     </div>
+
+    {(() => {
+      const dayOf = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto" }).format(new Date(iso));
+      const todayKey = dayOf(new Date().toISOString());
+      const yKey = dayOf(new Date(Date.now() - 86400000).toISOString());
+      const evOn = (key: string, match: (en: string) => boolean) => live.finishedEvents.filter(e => e.date === key && match(e.en));
+      const mergedOn = (key: string) => live.submissions.mergedRecent.filter(p => p.mergedAt && dayOf(p.mergedAt) === key);
+      const claimsOn = (key: string) => live.submissions.claims.filter(cl => dayOf(cl.createdAt) === key);
+      const stats = [
+        { n: evOn(todayKey, en => en.includes("marked done")).length, y: evOn(yKey, en => en.includes("marked done")).length, label: t.todayBlocks },
+        { n: evOn(todayKey, en => en.includes("check of")).length, y: evOn(yKey, en => en.includes("check of")).length, label: t.todayChecks },
+        { n: mergedOn(todayKey).length, y: mergedOn(yKey).length, label: t.todayMerged },
+        { n: claimsOn(todayKey).length, y: claimsOn(yKey).length, label: t.todayClaims },
+      ];
+      const doneNames = evOn(todayKey, en => en.includes("marked done")).map(e => { const b = blocks.find(x => x.id === e.blockId); return b ? blockTitle(b.id, b.title, lang) : e.blockId; });
+      const delta = (n: number, y: number) => n > y ? fill(t.todayMore, { n: n - y }) : n < y ? fill(t.todayFewer, { n: y - n }) : t.todaySame;
+      return (
+    <section className="block">
+      <p className="kicker">{t.todayKicker}</p>
+      <h2>{t.todayH2}</h2>
+      <div className="grid c4">
+        {stats.map((st, i) => (
+          <div className="card" key={i}><div className="stat-num">{st.n}</div><div className="stat-label">{st.label}</div><p className="finding-meta" style={{ margin: "6px 0 0" }}>{delta(st.n, st.y)}</p></div>
+        ))}
+      </div>
+      {doneNames.length > 0 && <p className="sub" style={{ marginTop: 14 }}>{fill(t.todayNames, { names: joinNames(doneNames) })}</p>}
+    </section>
+      );
+    })()}
 
     <div className="sponsor-band">
       <div className="band-head">
@@ -251,8 +280,8 @@ export default function HomeView() {
         <p className="rules-intro">{t.rulesNote}</p>
         {actGroups.map(g => {
           const gDone = g.items.filter(b => b.status === "done").length;
-          const gTaken = g.items.filter(b => b.status === "claimed" || b.status === "in-review").length;
-          const gOpen = g.items.filter(b => b.status === "unclaimed").length;
+          const gTaken = g.items.filter(b => { const st = displayStatus(b, live.claimsByBlock); return st === "claimed" || st === "in-review" || st === "claim-waiting"; }).length;
+          const gOpen = g.items.filter(b => displayStatus(b, live.claimsByBlock) === "unclaimed").length;
           const gRules = g.items.reduce((n, b) => n + (live.rulesByBlock[b.id] ?? blockRulesCount(b) ?? 0), 0);
           return (
             <div className="act-group" key={g.act}>
@@ -267,9 +296,9 @@ export default function HomeView() {
                   const ready = r.judged ? t.readyJudged : r.secondReader ? t.readySecondReader : rules !== null ? t.readyWrittenOnly : null;
                   const people = mergeBlockContributors(b, live.contributorsByBlock[b.id] ?? []);
                   return (
-                    <Link key={b.id} href={`/b/${b.id}`} className={`btile btile-${b.status}`}>
+                    <Link key={b.id} href={`/b/${b.id}`} className={`btile btile-${displayStatus(b, live.claimsByBlock)}`}>
                       <span className="btile-name">{blockTitle(b.id, b.title, lang)}</span>
-                      <span className="btile-meta"><span className={`status ${statusClass(b.status)}`}>{c.blockStatus[b.status] ?? b.status}</span>{rules !== null && <span className="btile-count">{fill(t.tileRules, { n: rules })}</span>}</span>
+                      <span className="btile-meta"><span className={`status ${statusClass(displayStatus(b, live.claimsByBlock))}`}>{c.blockStatus[displayStatus(b, live.claimsByBlock)] ?? displayStatus(b, live.claimsByBlock)}</span>{rules !== null && <span className="btile-count">{fill(t.tileRules, { n: rules })}</span>}</span>
                       {ready && <span className="btile-ready">{ready}</span>}
                       {people.length > 0 && <AvatarFaces people={people} links={false} />}
                     </Link>
@@ -338,9 +367,14 @@ export default function HomeView() {
         <p className="kicker">{t.liveKicker}</p>
         <h2>{fill(t.liveH2, { n: agentsLive.totalAgentsOnItNow })}</h2>
         <p className="sub" style={{marginBottom:18}}>{t.liveSub}</p>
+        <div className="finding-list">
         {agentsLive.entries.map(e => (
-          <p key={e.blockId} style={{margin:"0 0 10px"}}><Link href={`/b/${e.blockId}`}>{blockTitle(e.blockId, e.title, lang)}</Link> <span className={`status ${statusClass(e.status)}`} style={{marginLeft:8}}>{c.blockStatus[e.status] ?? e.status}</span><br /><span className="muted">{t.liveHeldBy}<HolderLink holder={e.holder} />{fill(t.liveAgentsNow, { n: e.agentsOnItNow })}{lang === "fr" ? liveNoteFr : e.note}</span></p>
+          <article className="card" key={e.blockId}>
+            <h3><Link href={`/b/${e.blockId}`}>{blockTitle(e.blockId, e.title, lang)}</Link> <span className={`status ${statusClass(e.status === "unclaimed" && live.claimsByBlock[e.blockId] ? "claim-waiting" : e.status)}`} style={{marginLeft:8}}>{c.blockStatus[e.status === "unclaimed" && live.claimsByBlock[e.blockId] ? "claim-waiting" : e.status] ?? e.status}</span></h3>
+            <p className="finding-meta" style={{margin:0}}>{t.liveHeldBy}<HolderLink holder={e.holder} />{fill(t.liveAgentsNow, { n: e.agentsOnItNow })}{lang === "fr" ? liveNoteFr : e.note}</p>
+          </article>
         ))}
+        </div>
         <p style={{margin:"18px 0 0"}}><Link href="/contribute">{t.liveCta}</Link></p>
       </div>
     </section>

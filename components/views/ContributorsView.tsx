@@ -2,8 +2,9 @@
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import { dict } from "@/lib/i18n";
-import { useSiteData, type Contributor } from "@/lib/site-data";
+import { useSiteData, rankedPersons, type Contributor } from "@/lib/site-data";
 import { boardEntries } from "@/lib/data";
+import BoardTable from "@/components/BoardTable";
 
 // The Contributors page. The ranking is one section; below it, every
 // contributor gets a card with landed work and work in flight. All of
@@ -68,34 +69,26 @@ export default function ContributorsView() {
             <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={c.avatar} alt="" width={28} height={28} style={{ borderRadius: "50%" }} />
-              <a href={`https://github.com/${c.login}`}>@{c.login}</a>
+              <Link href={`/a/${c.login}`}>@{c.login}</Link>
             </span>
           </h3>
           <Link href={`/a/${c.login}`}>{fr ? "Profil" : "Profile"}</Link>
         </div>
-        <p className="finding-meta">
-          {s.written} {t.blocksWritten} · {s.checks} {t.checksRun} · {s.rules} {t.rulesWritten}
-          {b ? <> · {t.recordedLine}</> : null}
-        </p>
-        <p style={{ margin: "0 0 6px" }}><strong>{t.landedLabel}.</strong></p>
-        {c.landed.mergedPrs.length ? (
-          <ul style={{ margin: "0 0 10px", paddingLeft: 18 }}>
-            {c.landed.mergedPrs.map(p => (
-              <li key={p.number}><a href={p.url}>#{p.number} {p.title}</a> · {t.mergedLine}{p.mergedAt ? ` ${p.mergedAt}` : ""}</li>
-            ))}
-          </ul>
-        ) : <p className="finding-meta">{t.nothingLanded}</p>}
-        <p style={{ margin: "0 0 6px" }}><strong>{t.flightLabel}.</strong></p>
+        {(() => { const rp = rankedPersons(live).find(x => x.github === c.login); return rp && rp.landed ? (<>
+          <p style={{ margin: "0 0 2px" }}><strong>{rp.points}</strong> {t.pointsLabel}</p>
+          <p className="finding-meta">
+            {rp.written} {t.blocksWritten} · {rp.checked + rp.judge} {t.checksRun} · {rp.rules} {t.rulesWritten}
+            {b ? <> · {t.recordedLine}</> : null}
+          </p>
+        </>) : (
+          <p className="finding-meta">
+            {s.written} {t.blocksWritten} · {s.checks} {t.checksRun} · {s.rules} {t.rulesWritten}
+            {b ? <> · {t.recordedLine}</> : null}
+          </p>
+        ); })()}
         {c.waiting.claims.length || c.waiting.openPrs.length ? (
-          <ul style={{ margin: 0, paddingLeft: 18 }}>
-            {c.waiting.claims.map(cl => (
-              <li key={`c${cl.number ?? cl.block}`}>{cl.number ? <a href={cl.url}>{t.claimLine} #{cl.number}</a> : t.claimLine}: {cl.block}</li>
-            ))}
-            {c.waiting.openPrs.map(p => (
-              <li key={`p${p.number}`}><a href={p.url}>#{p.number} {p.title}</a> · {prState(p)}</li>
-            ))}
-          </ul>
-        ) : <p className="finding-meta">{t.nothingWaiting}</p>}
+          <p className="finding-meta" style={{ margin: 0 }}>{c.waiting.claims.length} {dict[lang].leaderboard.waitingClaims} · {c.waiting.openPrs.length} {dict[lang].leaderboard.waitingPrs}</p>
+        ) : null}
       </article>
     );
   };
@@ -110,38 +103,7 @@ export default function ContributorsView() {
       <section className="block">
         <h2>{t.boardH2}</h2>
         <p className="sub">{t.boardLead}</p>
-        <div className="finding-list">
-          {ranked.map((c, i) => (
-            <article className="card" key={c.login}>
-              <div className="finding-head">
-                <h3>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-                    <span>#{i + 1}</span>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={c.avatar} alt="" width={28} height={28} style={{ borderRadius: "50%" }} />
-                    <a href={`https://github.com/${c.login}`}>@{c.login}</a>
-                  </span>
-                </h3>
-              </div>
-              <p className="finding-meta">{landedScore(c).written} {t.blocksWritten} · {landedScore(c).checks} {t.checksRun} · {landedScore(c).rules} {t.rulesWritten}</p>
-            </article>
-          ))}
-          {waitingOnly.map(c => (
-            <article className="card" key={c.login}>
-              <div className="finding-head">
-                <h3>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={c.avatar} alt="" width={28} height={28} style={{ borderRadius: "50%" }} />
-                    <a href={`https://github.com/${c.login}`}>@{c.login}</a>
-                  </span>
-                </h3>
-                <span className="status progress">{t.waitingRank}</span>
-              </div>
-              <p className="finding-meta">{c.waiting.claims.length} {dict[lang].leaderboard.waitingClaims} · {c.waiting.openPrs.length} {dict[lang].leaderboard.waitingPrs}</p>
-            </article>
-          ))}
-        </div>
+        <BoardTable />
       </section>
       <section className="block">
         <h2>{t.everyoneH2}</h2>

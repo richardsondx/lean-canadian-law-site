@@ -2,7 +2,8 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { siteConfig, findings, profileExists } from "@/lib/data";
+import { siteConfig } from "@/lib/data";
+import { useSiteData } from "@/lib/site-data";
 import { dict } from "@/lib/i18n";
 
 // The /report page: how raw feedback becomes findings, and findings
@@ -14,9 +15,12 @@ import { dict } from "@/lib/i18n";
 export default function ReportView() {
   const { lang } = useLanguage();
   const t = dict[lang].report;
-  // The corrections table is derived from data/findings.json, the single
-  // record: a finding at status "fixed" with its fix fields filled in
-  // produces one row. No second corrections file exists.
+  // The corrections table is derived from the findings record, read
+  // live from the site-data JSON like everything else on the site (the
+  // baked data/findings.json is only the fallback before it arrives):
+  // a finding at status "fixed" with its fix fields filled in produces
+  // one row. No second corrections file exists.
+  const findings = useSiteData().findings;
   const corrections = findings
     .filter(f => f.status === "fixed" && f.fixedBy && f.fixDate)
     .sort((a, b) => (b.fixDate! < a.fixDate! ? -1 : 1));

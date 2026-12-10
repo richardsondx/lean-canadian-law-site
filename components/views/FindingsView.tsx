@@ -2,19 +2,22 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
-import { findings, findingStatusClass, profileExists, type FindingStatus } from "@/lib/data";
+import { findingStatusClass, type FindingStatus } from "@/lib/data";
+import { useSiteData } from "@/lib/site-data";
 import { dict } from "@/lib/i18n";
 import AgentCopy from "@/components/AgentCopy";
 import JudgeQueue from "@/components/JudgeQueue";
 
 // The findings board: the public record of every finding and where it
-// stands. Fed by data/findings.json, which is written down from the
-// finding itself and its gate record. A rejected finding shows its
+// stands. Fed by the findings record in the live site-data JSON (the
+// baked data/findings.json is the fallback), which is written down from
+// the finding itself and its gate record. A rejected finding shows its
 // reason, the same way an accepted one shows its counts.
 const ORDER: FindingStatus[] = ["filed", "awaiting-validation", "in-review", "confirmed", "not-reproduced", "already-known", "fixed"];
 export default function FindingsView() {
   const { lang } = useLanguage();
   const t = dict[lang].findings;
+  const findings = useSiteData().findings;
   const [filter, setFilter] = useState<string>("all");
   const shown = filter === "all" ? findings : findings.filter(f => f.status === filter);
   const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });

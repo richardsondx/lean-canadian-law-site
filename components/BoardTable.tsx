@@ -44,7 +44,7 @@ export default function BoardTable() {
   return (
     <>
     <table>
-      <thead><tr><th>{t.thRank}</th><th>{t.thContributor}</th><th>{t.thVerified}</th><th>{t.thJudge}</th><th>{t.thRules}</th><th>{t.thLastActive}</th></tr></thead>
+      <thead><tr><th>{t.thRank}</th><th>{t.thContributor}</th><th>{t.thVerified}</th><th>{t.thJudge}</th><th>{t.thRules}</th><th>{t.thPoints}</th><th>{t.thLastActive}</th></tr></thead>
       <tbody>
         {ranked.map((p, i) => (
           <tr key={p.github}>
@@ -59,16 +59,34 @@ export default function BoardTable() {
             <td data-label={t.thVerified}>{p.checked}</td>
             <td data-label={t.thJudge}>{p.judge}</td>
             <td data-label={t.thRules}>{p.rules}</td>
+            <td data-label={t.thPoints}><strong>{p.points}</strong></td>
             <td data-label={t.thLastActive}>{p.last ? fmtDate(p.last) : "-"}</td>
           </tr>
         ))}
       </tbody>
     </table>
-    {holding.map(u => (
-      <p className="sub" key={u.github + u.block.id} style={{ marginTop: 14 }}>
-        {t.holdingLine} <Link href={`/a/${u.github}`}>@{u.github}</Link> ({blockTitle(u.block.id, u.block.title, lang)})
-      </p>
-    ))}
+    {holding.length > 0 && (
+    <table style={{ marginTop: 28 }}>
+      <thead><tr><th>{t.thContributor}</th><th>{t.thBlockHeld}</th><th>{t.thClaim}</th></tr></thead>
+      <tbody>
+        {holding.map(u => {
+          const claim = live.submissions.claims.find(cl => cl.author === u.github && cl.block === u.block.id) ?? null;
+          return (
+          <tr key={u.github + u.block.id}>
+            <td data-label={t.thContributor}>
+              <span className="contributor-cell">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="avatar" src={`https://github.com/${u.github}.png?size=64`} alt={`@${u.github}`} width={34} height={34} loading="lazy" />
+                <Link href={`/a/${u.github}`}>@{u.github}</Link>
+              </span>
+            </td>
+            <td data-label={t.thBlockHeld}><Link href={`/b/${u.block.id}`}>{blockTitle(u.block.id, u.block.title, lang)}</Link></td>
+            <td data-label={t.thClaim}>{claim ? <><a href={claim.url}>#{claim.number}</a> · {fmtDate(claim.createdAt)} · {t.waitingState}</> : t.inRegistry}</td>
+          </tr>);
+        })}
+      </tbody>
+    </table>
+    )}
     </>
   );
 }

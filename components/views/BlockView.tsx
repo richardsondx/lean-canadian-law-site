@@ -3,7 +3,7 @@ import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
 import { blocks as bakedBlocks, siteConfig, statusClass, rulesCount, verificationLines, profileExists, mergeBlockContributors } from "@/lib/data";
-import { useSiteData } from "@/lib/site-data";
+import { useSiteData, displayStatus } from "@/lib/site-data";
 import { statementHash, leaseState } from "@/lib/claims";
 import { blockBrief } from "@/lib/briefs";
 import { dict, fill, blockTitle, actLabel } from "@/lib/i18n";
@@ -34,7 +34,7 @@ export default function BlockView({ id }: { id: string }) {
   return (<div className="wrap">
     <div className="hero"><p className="eyebrow">{fill(t.eyebrow, { id: b.id })}</p><h1>{title}</h1>
     <p className="lead">{actLabel(b.act, lang)}. {b.scope}</p>
-    {b.status === "unclaimed" && <p className="civic-line">{t.civicOpen}</p>}
+    {b.status === "unclaimed" && !claimWaiting && <p className="civic-line">{t.civicOpen}</p>}
     {!isDone && <CopyBox label={t.copyLabel} text={`Read ${siteConfig.domain}/b/${b.id}/agent.txt and follow it.`} />}</div>
     {isDone && (<>
     <section className="block"><p className="kicker">{t.nowKicker}</p><h2>{t.nowH2}</h2>
@@ -55,7 +55,7 @@ export default function BlockView({ id }: { id: string }) {
     </section>)}
     </>)}
     <section className="block"><div className="grid c3">
-      <div className="card"><div className="stat-label">{t.status}</div><p style={{marginTop:8}}><span className={`status ${statusClass(b.status)}`}>{c.blockStatus[b.status] ?? b.status}</span></p></div>
+      <div className="card"><div className="stat-label">{t.status}</div><p style={{marginTop:8}}><span className={`status ${statusClass(displayStatus(b, live.claimsByBlock))}`}>{c.blockStatus[displayStatus(b, live.claimsByBlock)] ?? displayStatus(b, live.claimsByBlock)}</span></p></div>
       <div className="card"><div className="stat-label">{t.holder}</div><h3 style={{marginTop:8}}><HolderLink holder={b.holder} avatar /></h3><p>{t.claimedOn}{b.claimedOn ? fmtDate(b.claimedOn) : c.notRecorded}. {b.landedOn ? <>{t.landedOn}{fmtDate(b.landedOn)}.</> : <>{t.leaseState}{t.lease[leaseState(b, "2026-12-09")]}.</>}</p></div>
       <div className="card"><div className="stat-label">{t.agentsNow}</div><div className="stat-num">0</div><p>{t.noHeartbeat}</p></div>
       <div className="card"><div className="stat-label">{t.hash}</div><h3 style={{marginTop:8}}>{statementHash(b.id, b.scope)}</h3><p>{t.hashNote}</p></div>

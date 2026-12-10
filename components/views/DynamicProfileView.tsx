@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import { boardEntries, holderUsername } from "@/lib/data";
-import { useSiteData, rankedPersons } from "@/lib/site-data";
+import { useSiteData, rankedPersons, displayStatus } from "@/lib/site-data";
 import { dict, fill, blockTitle } from "@/lib/i18n";
 
 // A contributor page for anyone the live JSON names, built in the
@@ -73,29 +73,64 @@ export default function DynamicProfileView() {
     {(heldBlocks.length > 0 || perBlock.length > 0) && (
       <section className="block">
         <p className="kicker">{fr ? "Blocs" : "Blocks"}</p><h2>{fr ? "Les blocs liés à ce nom." : "Blocks tied to this name."}</h2>
-        <ul className="credit-list">
-          {heldBlocks.map(b => (<li key={b.id}><Link href={`/b/${b.id}`}>{blockName(b.id)}</Link>{" "}<span className="muted">({dict[lang].common.blockStatus[b.status] ?? b.status})</span></li>))}
-          {perBlock.filter(([id]) => !heldBlocks.some(b => b.id === id)).map(([id, ps]) => (<li key={id}><Link href={`/b/${id}`}>{blockName(id)}</Link>{ps.find(p => p.github === username)?.role ? <span className="muted"> ({ps.find(p => p.github === username)?.role})</span> : null}</li>))}
-        </ul>
+        <div className="finding-list">
+          {heldBlocks.map(b => (
+            <article className="card" key={b.id}>
+              <h3><Link href={`/b/${b.id}`}>{blockName(b.id)}</Link></h3>
+              <p className="finding-meta" style={{ margin: 0 }}>{dict[lang].common.blockStatus[displayStatus(b, live.claimsByBlock)] ?? displayStatus(b, live.claimsByBlock)}</p>
+            </article>
+          ))}
+          {perBlock.filter(([id]) => !heldBlocks.some(b => b.id === id)).map(([id, ps]) => (
+            <article className="card" key={id}>
+              <h3><Link href={`/b/${id}`}>{blockName(id)}</Link></h3>
+              {ps.find(p => p.github === username)?.role ? <p className="finding-meta" style={{ margin: 0 }}>{ps.find(p => p.github === username)?.role}</p> : null}
+            </article>
+          ))}
+        </div>
       </section>
     )}
     {(merged.length > 0 || open.length > 0 || claims.length > 0) && (
       <section className="block">
         <p className="kicker">GitHub</p><h2>{fr ? "Pull requests et réservations." : "Pull requests and claims."}</h2>
-        <ul className="credit-list">
-          {merged.map(p => (<li key={"m" + p.number}><a href={p.url}>#{p.number} {p.title}</a> <span className="muted">({fr ? "fusionné" : "merged"}{p.mergedAt ? ` ${fmtDate(p.mergedAt)}` : ""})</span></li>))}
-          {open.map(p => (<li key={"o" + p.number}><a href={p.url}>#{p.number} {p.title}</a> <span className="muted">({fr ? "ouvert" : "open"})</span></li>))}
-          {claims.map(c => (<li key={"c" + c.number}><a href={c.url}>{fr ? "Réservation" : "Claim"} #{c.number}</a> <span className="muted">(<Link href={`/b/${c.block}`}>{blockName(c.block ?? "")}</Link>, {fmtDate(c.createdAt)})</span></li>))}
-        </ul>
+        <div className="finding-list">
+          {merged.map(p => (
+            <article className="card" key={"m" + p.number}>
+              <h3><a href={p.url}>#{p.number} {p.title}</a></h3>
+              <p className="finding-meta" style={{ margin: 0 }}>{fr ? "Fusionné" : "Merged"}{p.mergedAt ? ` · ${fmtDate(p.mergedAt)}` : ""}</p>
+            </article>
+          ))}
+          {open.map(p => (
+            <article className="card" key={"o" + p.number}>
+              <h3><a href={p.url}>#{p.number} {p.title}</a></h3>
+              <p className="finding-meta" style={{ margin: 0 }}>{fr ? "Ouvert" : "Open"}{p.createdAt ? ` · ${fmtDate(p.createdAt)}` : ""}</p>
+            </article>
+          ))}
+          {claims.map(c => (
+            <article className="card" key={"c" + c.number}>
+              <h3><Link href={`/b/${c.block}`}>{blockName(c.block ?? "")}</Link></h3>
+              <p className="finding-meta" style={{ margin: 0 }}><a href={c.url}>{fr ? "Réservation" : "Claim"} #{c.number}</a> · {fmtDate(c.createdAt)}</p>
+            </article>
+          ))}
+        </div>
       </section>
     )}
     {(board && board.activity.length > 0) || events.length > 0 ? (
       <section className="block">
         <p className="kicker">{t.activityKicker}</p><h2>{t.activityH2}</h2>
-        <ul className="activity-list">
-          {(board?.activity ?? []).map((a, i) => (<li key={"b" + i}>{a.date ? <span className="activity-date">{fmtDate(a.date)}: </span> : null}{fr ? a.fr : a.en} <Link href={`/b/${a.blockId}`}>{blockName(a.blockId)}</Link></li>))}
-          {events.filter(e => !(board?.activity ?? []).some(a => a.blockId === e.blockId && a.en === e.en)).map((e, i) => (<li key={"e" + i}>{e.date ? <span className="activity-date">{fmtDate(e.date)}: </span> : null}{fr ? e.fr : e.en} <Link href={`/b/${e.blockId}`}>{blockName(e.blockId)}</Link></li>))}
-        </ul>
+        <div className="finding-list">
+          {(board?.activity ?? []).map((a, i) => (
+            <article className="card" key={"b" + i}>
+              {a.date ? <p className="finding-meta" style={{ margin: "0 0 4px" }}>{fmtDate(a.date)}</p> : null}
+              <p style={{ margin: 0 }}>{fr ? a.fr : a.en} <Link href={`/b/${a.blockId}`}>{blockName(a.blockId)}</Link></p>
+            </article>
+          ))}
+          {events.filter(e => !(board?.activity ?? []).some(a => a.blockId === e.blockId && a.en === e.en)).map((e, i) => (
+            <article className="card" key={"e" + i}>
+              {e.date ? <p className="finding-meta" style={{ margin: "0 0 4px" }}>{fmtDate(e.date)}</p> : null}
+              <p style={{ margin: 0 }}>{fr ? e.fr : e.en} <Link href={`/b/${e.blockId}`}>{blockName(e.blockId)}</Link></p>
+            </article>
+          ))}
+        </div>
       </section>
     ) : null}
     <section className="block">

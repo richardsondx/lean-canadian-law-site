@@ -10,7 +10,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import {
   blocks as bakedBlocks, jurisdictions as bakedJurisdictions, counts as bakedCounts,
   ontarioFound as bakedOntario, submissions as bakedSubmissions, activity as bakedActivity,
-  waitingContributors as bakedWaiting, holderUsername, boardEntries as bakedBoard, lastActive as boardLastActive,
+  waitingContributors as bakedWaiting, holderUsername, boardEntries as bakedBoard, lastActive as boardLastActive, findings as bakedFindings, type Finding,
   type Jurisdiction, type Submission, type ClaimIssue, agentsLive as bakedAgentsLive, finishedEvents as bakedEvents, learnedJurisdictions as bakedLearned, judgeQueue as bakedQueue, albertaExternalUnresolved as bakedAlbertaExternal,
 } from "@/lib/data";
 import type { Block } from "@/lib/claims";
@@ -47,6 +47,8 @@ export interface SiteData {
   rulesByBlock: Record<string, number>;
   contributorsByBlock: ContributorsByBlock;
   contributors: Contributor[] | null;
+  claimsByBlock: Record<string, ClaimIssue>;
+  findings: Finding[];
 }
 
 interface SubsLike { open: { author: string; avatar?: string; block: string | null; title?: string }[]; mergedRecent: { author: string; avatar?: string; block: string | null; title?: string }[]; claims: { author: string; avatar?: string; block: string | null }[] }
@@ -91,6 +93,8 @@ export const bakedSiteData: SiteData = {
   rulesByBlock: {},
   contributorsByBlock: buildContributors(bakedBlocks, bakedSubmissions, bakedEvents),
   contributors: null,
+  claimsByBlock: Object.fromEntries(bakedSubmissions.claims.filter(c => c.block).map(c => [c.block as string, c])),
+  findings: bakedFindings,
 };
 
 interface LiveBlock { id: string; status: string; holder: string | null; claimedOn: string | null; landedOn?: string | null; updated: string | null; verifications?: unknown[]; title?: string; act?: string; claimIssue?: number | null }
@@ -108,6 +112,13 @@ function merge(raw: Record<string, unknown>): SiteData {
   }
   const lbx = raw.blocks as (LiveBlock & { rules?: number | null })[] | undefined;
   if (Array.isArray(lbx)) for (const b of lbx) if (typeof b.rules === "number") d.rulesByBlock[b.id] = b.rules;
+  const lf = raw.findings as Finding[] | undefined;
+  if (Array.isArray(lf)) {
+    // Live findings replace baked ones with the same id; baked records
+    // the JSON does not carry yet stay, so nothing ever disappears.
+    const liveIds = new Set(lf.map(f => f.id));
+    d.findings = [...lf, ...bakedFindings.filter(f => !liveIds.has(f.id))];
+  }
   const lq = raw.judgementQueue as typeof bakedQueue | undefined;
   if (Array.isArray(lq)) d.judgeQueue = lq;
   const ll = raw.learned as (typeof bakedLearned[number] & { externalUnresolved?: number | null })[] | undefined;
@@ -161,21 +172,38 @@ function merge(raw: Record<string, unknown>): SiteData {
     d.waiting = lw.map(w => ({ author: w.author, avatar: w.avatar, claimsCount: (w.claims || []).length, prsCount: (w.prs || []).length, registryClaimsCount: (w.registryClaims || []).length, blocks: w.blocks || [], reviewed: w.reviewed || 0 }));
   }
   d.contributorsByBlock = buildContributors(d.blocks, d.submissions, d.finishedEvents);
+  d.claimsByBlock = Object.fromEntries(d.submissions.claims.filter(c => c.block).map(c => [c.block as string, c]));
   return d;
 }
 
-export interface RankedPerson { github: string; avatar: string; checked: number; judge: number; written: number; rules: number; last: string | null; landed: boolean }
+// The status a block shows. A block the registry still calls
+// unclaimed is not shown as unclaimed when a claim issue is open on
+// it: it is taken, and reads "claim-waiting" until the registry
+// catches up. Every status pill on the site goes through this.
+export function displayStatus(b: Block, claimsByBlock: Record<string, ClaimIssue>): string {
+  if (b.status === "unclaimed" && claimsByBlock[b.id]) return "claim-waiting";
+  return b.status;
+}
+
+export interface RankedPerson { github: string; avatar: string; checked: number; judge: number; written: number; rules: number; points: number; last: string | null; landed: boolean }
 // The ranking, computed from the live data every time it is shown:
 // the recorded board is the starting point, merged pull requests from
 // the JSON are counted in as they land (a rules block adds its block
 // and its rule count, a verification run adds a check), and open work
 // still moves the last-active date. One computation for the home
 // leaderboard section, the Contributors page, and profile pages, so
-// they can never disagree.
+// they can never disagree. The order is by points, Richardson's
+// weights from Dec 10, 2026: a block written is 100, a check run is
+// 25, a rule written is 1. A block counts as written only when it
+// stands done, so the two pilot blocks credit richardsondx (they
+// landed before pull requests) and the claimed Workers Benefit block
+// does not count yet.
 export function rankedPersons(d: SiteData): RankedPerson[] {
   const byName = new Map<string, RankedPerson>();
+  const writtenBlocks = new Map<string, Set<string>>();
   const get = (github: string, avatar?: string) => {
-    if (!byName.has(github)) byName.set(github, { github, avatar: avatar || `https://github.com/${github}.png?size=64`, checked: 0, judge: 0, written: 0, rules: 0, last: null, landed: false });
+    if (!writtenBlocks.has(github)) writtenBlocks.set(github, new Set());
+    if (!byName.has(github)) byName.set(github, { github, avatar: avatar || `https://github.com/${github}.png?size=64`, checked: 0, judge: 0, written: 0, rules: 0, points: 0, last: null, landed: false });
     const p = byName.get(github)!;
     if (avatar) p.avatar = avatar;
     return p;
@@ -186,7 +214,7 @@ export function rankedPersons(d: SiteData): RankedPerson[] {
     p.checked = Math.max(p.checked, e.verifiedBlocks);
     p.judge = Math.max(p.judge, e.judgeRuns);
     p.rules = Math.max(p.rules, e.rulesEncoded);
-    p.written = Math.max(p.written, new Set(e.credits.map(c => c.blockId)).size);
+    for (const c of e.credits) writtenBlocks.get(p.github)!.add(c.blockId);
     if (e.verifiedBlocks > 0 || e.judgeRuns > 0 || e.rulesEncoded > 0) p.landed = true;
     bump(p, boardLastActive(e));
   }
@@ -194,13 +222,18 @@ export function rankedPersons(d: SiteData): RankedPerson[] {
     if (pr.author.endsWith("[bot]")) continue;
     const p = get(pr.author, pr.avatar);
     p.landed = true;
-    if (/^rules block/i.test(pr.title)) { p.written += 1; if (pr.block) p.rules += d.rulesByBlock[pr.block] ?? 0; }
+    if (/^rules block/i.test(pr.title)) { if (pr.block) { writtenBlocks.get(p.github)!.add(pr.block); p.rules += d.rulesByBlock[pr.block] ?? 0; } }
     if (/^verification/i.test(pr.title)) p.judge += 1;
     bump(p, pr.mergedAt);
   }
   for (const pr of d.submissions.open) { if (!pr.author.endsWith("[bot]")) bump(get(pr.author, pr.avatar), pr.updatedAt?.slice(0, 10)); }
   for (const cl of d.submissions.claims) { if (!cl.author.endsWith("[bot]")) bump(get(cl.author, cl.avatar), cl.createdAt); }
-  return [...byName.values()].sort((a, b) => b.checked - a.checked || b.judge - a.judge || b.written - a.written || b.rules - a.rules || a.github.localeCompare(b.github));
+  const statusById = new Map(d.blocks.map(b => [b.id, b.status]));
+  for (const p of byName.values()) {
+    p.written = [...(writtenBlocks.get(p.github) ?? [])].filter(id => statusById.get(id) === "done").length;
+    p.points = p.written * 100 + (p.checked + p.judge) * 25 + p.rules;
+  }
+  return [...byName.values()].sort((a, b) => b.points - a.points || (b.checked + b.judge) - (a.checked + a.judge) || b.rules - a.rules || a.github.localeCompare(b.github));
 }
 
 const Ctx = createContext<SiteData>(bakedSiteData);
