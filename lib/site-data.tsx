@@ -10,7 +10,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import {
   blocks as bakedBlocks, jurisdictions as bakedJurisdictions, counts as bakedCounts,
   ontarioFound as bakedOntario, submissions as bakedSubmissions, activity as bakedActivity,
-  waitingContributors as bakedWaiting,
+  waitingContributors as bakedWaiting, holderUsername, boardEntries as bakedBoard, lastActive as boardLastActive,
   type Jurisdiction, type Submission, type ClaimIssue, agentsLive as bakedAgentsLive, finishedEvents as bakedEvents, learnedJurisdictions as bakedLearned, judgeQueue as bakedQueue, albertaExternalUnresolved as bakedAlbertaExternal,
 } from "@/lib/data";
 import type { Block } from "@/lib/claims";
@@ -20,6 +20,15 @@ export const SITE_DATA_URL = process.env.NEXT_PUBLIC_SITE_DATA_URL
 
 export interface LiveCounts { sections: number; subdivisions: number; refsChecked: number }
 export interface WaitingRow { author: string; avatar: string; claimsCount: number; prsCount: number; registryClaimsCount: number; blocks: string[]; reviewed: number }
+export interface BlockPerson { github: string; avatar: string; role: "writer" | "holder" | "checker" | "claimant" | null }
+// Everyone the record names for one block, built from the same JSON
+// every status comes from: the block holder, the authors of merged and
+// open pull requests for the block, open claim authors, and recorded
+// finished events. One list for the cards, the block page, and every
+// other place, so a face can never show on one page and miss on another.
+export type ContributorsByBlock = Record<string, BlockPerson[]>;
+export interface ContributorPr { number: number; title: string; block: string | null; kind: string; mergedAt?: string; draft?: boolean; stewardReviewed?: boolean; checks?: string; url: string }
+export interface Contributor { login: string; avatar: string; landed: { mergedPrs: ContributorPr[]; blocksWritten: string[]; checksRun: string[]; rulesWritten: number }; waiting: { claims: ClaimIssue[]; openPrs: ContributorPr[] } }
 export interface SiteData {
   generatedAt: string | null;
   counts: typeof bakedCounts;
@@ -36,6 +45,29 @@ export interface SiteData {
   albertaExternal: number;
   judgeQueue: typeof bakedQueue;
   rulesByBlock: Record<string, number>;
+  contributorsByBlock: ContributorsByBlock;
+  contributors: Contributor[] | null;
+}
+
+interface SubsLike { open: { author: string; avatar?: string; block: string | null; title?: string }[]; mergedRecent: { author: string; avatar?: string; block: string | null; title?: string }[]; claims: { author: string; avatar?: string; block: string | null }[] }
+export function buildContributors(blocks: Block[], subs: SubsLike, events: { blockId: string; github: string }[]): ContributorsByBlock {
+  const out: ContributorsByBlock = {};
+  const add = (blockId: string | null, github: string | null, avatar: string | undefined, role: BlockPerson["role"]) => {
+    if (!blockId || !github || github.endsWith("[bot]")) return;
+    const list = (out[blockId] ??= []);
+    const ex = list.find(p => p.github === github);
+    if (ex) { if (!ex.role && role) ex.role = role; return; }
+    list.push({ github, avatar: avatar || `https://github.com/${github}.png?size=64`, role });
+  };
+  for (const b of blocks) {
+    const hu = holderUsername(b.holder);
+    if (hu) add(b.id, hu, undefined, b.status === "done" ? "writer" : b.status === "claimed" || b.status === "in-review" ? "holder" : null);
+  }
+  for (const pr of subs.mergedRecent) add(pr.block, pr.author, pr.avatar, /^verification/i.test(pr.title ?? "") ? "checker" : null);
+  for (const pr of subs.open) add(pr.block, pr.author, pr.avatar, /^verification/i.test(pr.title ?? "") ? "checker" : null);
+  for (const cl of subs.claims) add(cl.block, cl.author, cl.avatar, "claimant");
+  for (const ev of events) add(ev.blockId, ev.github, undefined, null);
+  return out;
 }
 
 function bakedWaitingRows(): WaitingRow[] {
@@ -57,9 +89,11 @@ export const bakedSiteData: SiteData = {
   albertaExternal: bakedAlbertaExternal,
   judgeQueue: bakedQueue,
   rulesByBlock: {},
+  contributorsByBlock: buildContributors(bakedBlocks, bakedSubmissions, bakedEvents),
+  contributors: null,
 };
 
-interface LiveBlock { id: string; status: string; holder: string | null; claimedOn: string | null; landedOn?: string | null; updated: string | null; verifications?: unknown[] }
+interface LiveBlock { id: string; status: string; holder: string | null; claimedOn: string | null; landedOn?: string | null; updated: string | null; verifications?: unknown[]; title?: string; act?: string; claimIssue?: number | null }
 interface LiveJur { slug: string; status: string; repoUrl: string | null; counts: { sections: number | null; subdivisions: number | null; refsChecked?: number; faultsInternal?: number | null; duplicates?: number | null; divergences?: number | null } | null; createdAt: string | null; pushedAt: string | null; reasonEn?: string; reasonFr?: string }
 
 function merge(raw: Record<string, unknown>): SiteData {
@@ -88,9 +122,11 @@ function merge(raw: Record<string, unknown>): SiteData {
   const lb = raw.blocks as LiveBlock[] | undefined;
   if (Array.isArray(lb) && lb.length) {
     const byId = new Map(lb.map(b => [b.id, b]));
+    // The live JSON decides every status field. The baked entry only
+    // supplies the text the JSON does not carry (scope and notes).
     d.blocks = bakedBlocks.map(b => {
       const l = byId.get(b.id);
-      return l ? { ...b, status: l.status as Block["status"], holder: l.holder, claimedOn: l.claimedOn ?? b.claimedOn, landedOn: l.landedOn ?? b.landedOn, verifications: Array.isArray(l.verifications) ? l.verifications : b.verifications, updated: l.updated ?? b.updated } : b;
+      return l ? { ...b, title: l.title ?? b.title, act: l.act ?? b.act, claimIssue: l.claimIssue ?? b.claimIssue, status: l.status as Block["status"], holder: l.holder, claimedOn: l.claimedOn ?? b.claimedOn, landedOn: l.landedOn ?? b.landedOn, verifications: Array.isArray(l.verifications) ? l.verifications : b.verifications, updated: l.updated ?? b.updated } : b;
     });
   }
   const lj = raw.jurisdictions as LiveJur[] | undefined;
@@ -118,11 +154,53 @@ function merge(raw: Record<string, unknown>): SiteData {
   if (lag && Array.isArray(lag.entries)) d.agentsLive = lag;
   const lev = raw.finishedEvents as typeof bakedEvents | undefined;
   if (Array.isArray(lev)) d.finishedEvents = lev;
+  const lct = raw.contributors as Contributor[] | undefined;
+  if (Array.isArray(lct)) d.contributors = lct;
   const lw = raw.waitingContributors as { author: string; avatar: string; claims: number[]; registryClaims: string[]; prs: number[]; blocks: string[]; reviewed: number }[] | undefined;
   if (Array.isArray(lw)) {
     d.waiting = lw.map(w => ({ author: w.author, avatar: w.avatar, claimsCount: (w.claims || []).length, prsCount: (w.prs || []).length, registryClaimsCount: (w.registryClaims || []).length, blocks: w.blocks || [], reviewed: w.reviewed || 0 }));
   }
+  d.contributorsByBlock = buildContributors(d.blocks, d.submissions, d.finishedEvents);
   return d;
+}
+
+export interface RankedPerson { github: string; avatar: string; checked: number; judge: number; written: number; rules: number; last: string | null; landed: boolean }
+// The ranking, computed from the live data every time it is shown:
+// the recorded board is the starting point, merged pull requests from
+// the JSON are counted in as they land (a rules block adds its block
+// and its rule count, a verification run adds a check), and open work
+// still moves the last-active date. One computation for the home
+// leaderboard section, the Contributors page, and profile pages, so
+// they can never disagree.
+export function rankedPersons(d: SiteData): RankedPerson[] {
+  const byName = new Map<string, RankedPerson>();
+  const get = (github: string, avatar?: string) => {
+    if (!byName.has(github)) byName.set(github, { github, avatar: avatar || `https://github.com/${github}.png?size=64`, checked: 0, judge: 0, written: 0, rules: 0, last: null, landed: false });
+    const p = byName.get(github)!;
+    if (avatar) p.avatar = avatar;
+    return p;
+  };
+  const bump = (p: RankedPerson, dt: string | null | undefined) => { if (dt && (!p.last || dt > p.last)) p.last = dt; };
+  for (const e of bakedBoard) {
+    const p = get(e.github);
+    p.checked = Math.max(p.checked, e.verifiedBlocks);
+    p.judge = Math.max(p.judge, e.judgeRuns);
+    p.rules = Math.max(p.rules, e.rulesEncoded);
+    p.written = Math.max(p.written, new Set(e.credits.map(c => c.blockId)).size);
+    if (e.verifiedBlocks > 0 || e.judgeRuns > 0 || e.rulesEncoded > 0) p.landed = true;
+    bump(p, boardLastActive(e));
+  }
+  for (const pr of d.submissions.mergedRecent) {
+    if (pr.author.endsWith("[bot]")) continue;
+    const p = get(pr.author, pr.avatar);
+    p.landed = true;
+    if (/^rules block/i.test(pr.title)) { p.written += 1; if (pr.block) p.rules += d.rulesByBlock[pr.block] ?? 0; }
+    if (/^verification/i.test(pr.title)) p.judge += 1;
+    bump(p, pr.mergedAt);
+  }
+  for (const pr of d.submissions.open) { if (!pr.author.endsWith("[bot]")) bump(get(pr.author, pr.avatar), pr.updatedAt?.slice(0, 10)); }
+  for (const cl of d.submissions.claims) { if (!cl.author.endsWith("[bot]")) bump(get(cl.author, cl.avatar), cl.createdAt); }
+  return [...byName.values()].sort((a, b) => b.checked - a.checked || b.judge - a.judge || b.written - a.written || b.rules - a.rules || a.github.localeCompare(b.github));
 }
 
 const Ctx = createContext<SiteData>(bakedSiteData);

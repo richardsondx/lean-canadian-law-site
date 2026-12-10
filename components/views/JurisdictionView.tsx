@@ -35,7 +35,7 @@ export default function JurisdictionView({ slug }: { slug: string }) {
       <p className="sub" style={{marginTop:16}}>
         {j.status === "In progress"
           ? <>{t.builderBeingBuiltBy}{bDates ? <> {bDates}</> : null}</>
-          : <>{t.builderBuiltBy}{" "}{b.github && profileExists(b.github) ? <Link href={`/a/${b.github}`}>@{b.github}</Link> : b.name}{". "}{bDates}</>}
+          : <>{t.builderBuiltBy}{" "}{b.github ? <Link href={`/a/${b.github}`}>@{b.github}</Link> : b.name}{". "}{bDates}</>}
       </p>
     ) : null}
     {j.status === "Done" ? (

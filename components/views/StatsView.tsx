@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks, jurisdictions, counts, boardEntries, learnedJurisdictions, judgeRecords } from "@/lib/data";
+import { boardEntries, learnedJurisdictions, judgeRecords } from "@/lib/data";
+import { useSiteData } from "@/lib/site-data";
 import { dict, fill, jurName } from "@/lib/i18n";
 
 // The stats page: two kinds of numbers. Section 1 counts the work, from
@@ -17,9 +18,13 @@ export default function StatsView() {
   const fmt = (n: number) => n.toLocaleString(loc);
   const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(loc, { year: "numeric", month: "long", day: "numeric" });
 
+  const live = useSiteData();
+  const blocks = live.blocks;
+  const jurisdictions = live.jurisdictions;
+  const counts = live.counts;
   const rulesDone = blocks.filter(b => b.status === "done").length;
   const jurDone = jurisdictions.filter(j => j.status === "Done").length;
-  const rulesWritten = boardEntries.reduce((n, e) => n + e.rulesEncoded, 0);
+  const rulesWritten = live.rulesWritten ?? boardEntries.reduce((n, e) => n + e.rulesEncoded, 0);
   const jurBySlug = new Map(jurisdictions.map(j => [j.slug, j]));
 
   return (<div className="wrap">

@@ -33,7 +33,7 @@ export default function JudgeQueue() {
               </div>
               <p className="finding-meta">
                 {t.writerLabel}{" "}
-                {item.writerGithub && profileExists(item.writerGithub) ? <Link href={`/a/${item.writerGithub}`}>@{item.writerGithub}</Link> : item.writerGithub ? <>@{item.writerGithub}</> : (item.writer ?? t.writerUnknown)}
+                {item.writerGithub ? <Link href={`/a/${item.writerGithub}`}>@{item.writerGithub}</Link> : (item.writer ?? t.writerUnknown)}
                 {" · "}{t.familyLabel}{" "}{item.writerFamily ?? t.familyUnknown}
                 {item.sinceDate ? <>{" · "}{t.sinceLabel} {fmtDate(item.sinceDate)}</> : null}
               </p>

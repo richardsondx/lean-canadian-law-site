@@ -2,7 +2,7 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks, contributionTypes, siteConfig, statusClass } from "@/lib/data";
+import { contributionTypes, siteConfig, statusClass } from "@/lib/data";
 import { useSiteData } from "@/lib/site-data";
 import { statementHash } from "@/lib/claims";
 import { dict, fill, blockTitle, actLabel, contributionTypesFr } from "@/lib/i18n";
@@ -17,6 +17,7 @@ export default function ContributeView() {
   const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "short", day: "numeric" });
   const types = lang === "fr" ? contributionTypesFr : contributionTypes;
   const liveSubs = useSiteData().submissions;
+  const blocks = useSiteData().blocks;
   const blockClaimWaiting = (id: string) => liveSubs.claims.find(cl => cl.block === id) ?? null;
   const blockPrsWaiting = (id: string) => liveSubs.open.filter(pr => pr.block === id);
   return (<div className="wrap">

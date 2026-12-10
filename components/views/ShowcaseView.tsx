@@ -29,7 +29,7 @@ export default function ShowcaseView() {
       {e.repoUrl ? <p className="finding-meta" style={{ marginBottom: 0 }}><span className="finding-label">{t.codeLabel}</span> {e.repoUrl.replace("https://", "")}</p> : null}
       {e.builder ? (
         <p className="finding-meta showcase-above" style={{ marginBottom: 0 }}>{t.builtByLabel}{" "}
-          {profileExists(e.builder) ? <Link href={`/a/${e.builder}`}>@{e.builder}</Link> : `@${e.builder}`}
+          <Link href={`/a/${e.builder}`}>@{e.builder}</Link>
         </p>
       ) : null}
       {e.dateAdded ? <p className="finding-meta" style={{ marginBottom: 0 }}>{t.addedLabel} {fmtDate(e.dateAdded)}</p> : null}

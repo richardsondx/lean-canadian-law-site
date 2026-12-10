@@ -39,7 +39,7 @@ export default function FindingsView() {
               </div>
               <p className="finding-meta">
                 <a href={f.repoUrl}>{f.repo}</a> · {f.jurisdiction} · {t.filedLabel} {fmtDate(f.filedOn)} · {t.reporterLabel}{" "}
-                {f.reporterGithub && profileExists(f.reporterGithub) ? <Link href={`/a/${f.reporterGithub}`}>@{f.reporterGithub}</Link> : f.reporterGithub ? <>@{f.reporterGithub}</> : t.reporterAnon}
+                {f.reporterGithub ? <Link href={`/a/${f.reporterGithub}`}>@{f.reporterGithub}</Link> : t.reporterAnon}
               </p>
               <p><span className="finding-label">{t.sampleLabel}: </span>{lang === "fr" ? f.sample.fr : f.sample.en}</p>
               <p><span className="finding-label">{t.sourceLabel}: </span>{lang === "fr" ? f.source.fr : f.source.en}</p>

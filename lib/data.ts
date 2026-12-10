@@ -217,6 +217,20 @@ export function blockContributors(b: Block): BlockContributor[] {
   }
   return out;
 }
+// A block's people from every source, in one list: the record in this
+// file (holder and leaderboard credits) plus any extra people the live
+// JSON names (pull request and claim authors, recorded events). The
+// first source to name a person sets their role; a later source can
+// fill a role the first one left blank, never replace one.
+export function mergeBlockContributors(b: Block, extra: { github: string; avatar?: string; role: string | null }[]): (BlockContributor & { avatar: string })[] {
+  const out: (BlockContributor & { avatar: string })[] = blockContributors(b).map(p => ({ ...p, avatar: `https://github.com/${p.github}.png?size=64` }));
+  for (const p of extra) {
+    const ex = out.find(x => x.github === p.github);
+    if (ex) { if (!ex.role && (p.role === "writer" || p.role === "holder" || p.role === "checker")) ex.role = p.role; if (p.avatar) ex.avatar = p.avatar; }
+    else out.push({ github: p.github, role: (p.role === "writer" || p.role === "holder" || p.role === "checker") ? p.role : null, credit: null, avatar: p.avatar || `https://github.com/${p.github}.png?size=64` });
+  }
+  return out;
+}
 export interface VerificationLine { who: string; layer: string | null; date: string | null; }
 // A block's recorded verification events, read defensively from the
 // registry: only entries that name who ran the check produce a line.

@@ -2,7 +2,8 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks, siteConfig, statusClass, rulesCount, blocksBuildingOn, blockContributors, verificationLines, profileExists } from "@/lib/data";
+import { blocks as bakedBlocks, siteConfig, statusClass, rulesCount, verificationLines, profileExists, mergeBlockContributors } from "@/lib/data";
+import { useSiteData } from "@/lib/site-data";
 import { statementHash, leaseState } from "@/lib/claims";
 import { blockBrief } from "@/lib/briefs";
 import { dict, fill, blockTitle, actLabel } from "@/lib/i18n";
@@ -11,18 +12,23 @@ export default function BlockView({ id }: { id: string }) {
   const { lang } = useLanguage();
   const t = dict[lang].block;
   const c = dict[lang].common;
-  const b = blocks.find(x => x.id === id)!;
-  const openClaims = blocks.filter(x => x.status === "claimed" || x.status === "in-review").map(x => x.id);
+  // Status, holder, checks and contributors all come from the live
+  // site-data JSON, the same source the home page cards read. The
+  // baked entry is only the starting point before the JSON arrives.
+  const live = useSiteData();
+  const blocks = live.blocks;
+  const b = blocks.find(x => x.id === id) ?? bakedBlocks.find(x => x.id === id)!;
+  const claimWaiting = live.submissions.claims.find(cl => cl.block === b.id) ?? null;
   let claimText: string;
   if (b.status === "done") claimText = t.claimDone;
-  else if (openClaims.includes(b.id)) claimText = t.claimHeldPrefix + t.reasonOpenIssue;
+  else if (b.status === "claimed" || b.status === "in-review" || claimWaiting) claimText = t.claimHeldPrefix + t.reasonOpenIssue;
   else if (leaseState(b, "2026-12-09") === "active") claimText = t.claimHeldPrefix + t.reasonActiveLease;
   else claimText = t.claimFree;
   const title = blockTitle(b.id, b.title, lang);
   const isDone = b.status === "done";
-  const count = rulesCount(b);
-  const buildsOn = isDone ? blocksBuildingOn(b) : [];
-  const contributors = blockContributors(b);
+  const count = live.rulesByBlock[b.id] ?? rulesCount(b);
+  const buildsOn = isDone ? blocks.filter(x => x.id !== b.id && (x.notes + " " + x.scope).includes(b.id)) : [];
+  const contributors = mergeBlockContributors(b, live.contributorsByBlock[b.id] ?? []);
   const verifs = isDone ? verificationLines(b) : [];
   const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   return (<div className="wrap">
@@ -64,8 +70,8 @@ export default function BlockView({ id }: { id: string }) {
             <div className="contributor-row">
               <span className="contributor-cell">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="avatar" src={`https://github.com/${p.github}.png?size=64`} alt={`@${p.github}`} width={34} height={34} loading="lazy" />
-                {profileExists(p.github) ? <Link href={`/a/${p.github}`}>@{p.github}</Link> : <>@{p.github}</>}
+                <img className="avatar" src={p.avatar} alt={`@${p.github}`} width={34} height={34} loading="lazy" />
+                <Link href={`/a/${p.github}`}>@{p.github}</Link>
               </span>
               {p.role && <span className="status">{t.roles[p.role]}</span>}
             </div>

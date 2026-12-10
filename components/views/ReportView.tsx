@@ -57,7 +57,7 @@ export default function ReportView() {
               <span className="contributor-cell">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img className="avatar" src={`https://github.com/${f.fixedBy}.png?size=64`} alt={`@${f.fixedBy}`} width={34} height={34} loading="lazy" />
-                {profileExists(f.fixedBy!) ? <Link href={`/a/${f.fixedBy}`}>@{f.fixedBy}</Link> : <>@{f.fixedBy}</>}
+                <Link href={`/a/${f.fixedBy}`}>@{f.fixedBy}</Link>
               </span>
             </td>
             <td data-label={t.corrThFix}>{f.fixUrl ? <a href={f.fixUrl}>{t.corrFixLink}</a> : t.corrFixLink}</td>

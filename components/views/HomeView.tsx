@@ -2,7 +2,8 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks as bakedBlocks, jurisdictions as bakedJurisdictions, counts as bakedCounts, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, profileExists, activity as bakedActivity, challenge, statusClass, blockRulesCount, blockReadiness } from "@/lib/data";
+import { blocks as bakedBlocks, jurisdictions as bakedJurisdictions, counts as bakedCounts, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, profileExists, activity as bakedActivity, challenge, statusClass, blockRulesCount, blockReadiness, mergeBlockContributors } from "@/lib/data";
+import AvatarFaces from "@/components/AvatarFaces";
 import { useSiteData, updatedLabel } from "@/lib/site-data";
 import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, liveNoteFr, flagAlt } from "@/lib/i18n";
 import BoardTable from "@/components/BoardTable";
@@ -10,6 +11,7 @@ import PriorityWork from "@/components/PriorityWork";
 import HolderLink from "@/components/HolderLink";
 import AgentCopy from "@/components/AgentCopy";
 import FoundCarousel from "@/components/FoundCarousel";
+
 export default function HomeView() {
   const live = useSiteData();
   const blocks = live.blocks;
@@ -127,6 +129,14 @@ export default function HomeView() {
       </div>
     </div>
 
+    <section className="block">
+      <p className="kicker">{t.boardKicker}</p>
+      <h2>{t.boardH2}</h2>
+      <p className="sub">{lang === "fr" ? rankingRuleFr : leaderboard.rankingRule}</p>
+      <BoardTable />
+      <p className="sub" style={{marginTop:24}}><Link href="/contributors">{t.boardFull}</Link></p>
+    </section>
+
     {(() => {
       const current = challenge.current;
       const shownId = current?.blockId ?? challenge.exampleBlockId;
@@ -161,9 +171,7 @@ export default function HomeView() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img className="avatar-stack-img" src={`https://github.com/${e.github}.png?size=96`} alt={`@${e.github}`} width={40} height={40} loading="lazy" />
               );
-              return profileExists(e.github)
-                ? <Link key={e.github} className="avatar-stack-item" style={{ zIndex: stackFaces.length - i }} href={`/a/${e.github}`} aria-label={`@${e.github}`}>{img}</Link>
-                : <span key={e.github} className="avatar-stack-item" style={{ zIndex: stackFaces.length - i }}>{img}</span>;
+              return <Link key={e.github} className="avatar-stack-item" style={{ zIndex: stackFaces.length - i }} href={`/a/${e.github}`} aria-label={`@${e.github}`}>{img}</Link>;
             })}
           </div>
           <p className="stack-count">{fill(creditedContributors.length === 1 ? t.stackCountOne : t.stackCountMany, { n: creditedContributors.length })}</p>
@@ -255,12 +263,15 @@ export default function HomeView() {
               <div className="bt-grid">
                 {g.items.map(b => {
                   const r = blockReadiness(b);
-                  const ready = r.judged ? t.readyJudged : r.secondReader ? t.readySecondReader : r.rules !== null ? t.readyWrittenOnly : null;
+                  const rules = live.rulesByBlock[b.id] ?? r.rules;
+                  const ready = r.judged ? t.readyJudged : r.secondReader ? t.readySecondReader : rules !== null ? t.readyWrittenOnly : null;
+                  const people = mergeBlockContributors(b, live.contributorsByBlock[b.id] ?? []);
                   return (
                     <Link key={b.id} href={`/b/${b.id}`} className={`btile btile-${b.status}`}>
                       <span className="btile-name">{blockTitle(b.id, b.title, lang)}</span>
-                      <span className="btile-meta"><span className={`status ${statusClass(b.status)}`}>{c.blockStatus[b.status] ?? b.status}</span>{r.rules !== null && <span className="btile-count">{fill(t.tileRules, { n: r.rules })}</span>}</span>
+                      <span className="btile-meta"><span className={`status ${statusClass(b.status)}`}>{c.blockStatus[b.status] ?? b.status}</span>{rules !== null && <span className="btile-count">{fill(t.tileRules, { n: rules })}</span>}</span>
                       {ready && <span className="btile-ready">{ready}</span>}
+                      {people.length > 0 && <AvatarFaces people={people} links={false} />}
                     </Link>
                   );
                 })}
@@ -386,14 +397,6 @@ export default function HomeView() {
       </div>
       <p className="sub" style={{marginTop:24}}>{t.flawPre}<Link href="/report">{t.flawLink}</Link>{t.flawPost}</p>
       <p className="sub" style={{marginTop:24}}>{t.showcasePre}<Link href="/showcase">{t.showcaseLink}</Link>{t.showcasePost}</p>
-    </section>
-
-    <section className="block">
-      <p className="kicker">{t.boardKicker}</p>
-      <h2>{t.boardH2}</h2>
-      <p className="sub">{lang === "fr" ? rankingRuleFr : leaderboard.rankingRule}</p>
-      <BoardTable />
-      <p className="sub" style={{marginTop:24}}><Link href="/leaderboard">{t.boardFull}</Link></p>
     </section>
 
     <section className="block">

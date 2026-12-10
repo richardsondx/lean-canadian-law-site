@@ -1,0 +1,7 @@
+# Contributor pages are dynamic: a static page exists for every person
+# on the recorded board, and any other /a/<name> is served by the live
+# profile page, which reads the name from the address and builds the
+# page from the site-data JSON in the browser. A new contributor gets
+# a working page with no deploy. Static files win over this rule, so
+# the recorded board pages are served as themselves.
+/a/*  /a/live/  200

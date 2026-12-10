@@ -16,7 +16,7 @@ export default function HolderLink({ holder, avatar = false }: { holder: string 
   const { lang } = useLanguage();
   const u = holderUsername(holder);
   if (u) {
-    const name = profileExists(u) ? <Link href={`/a/${u}`}>@{u}</Link> : <>@{u}</>;
+    const name = <Link href={`/a/${u}`}>@{u}</Link>;
     if (!avatar) return name;
     return (
       <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
