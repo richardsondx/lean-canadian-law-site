@@ -285,7 +285,7 @@ const en = {
   },
   sponsors: {
     eyebrow: "Sponsors",
-    h1: "Help me keep this build going.",
+    h1: "Help us keep this build going.",
     lead: "Hi, I am Richardson. I put Canadian federal law into Lean, all 269,084 sections of it, in English and French. Now I am adding the rules on top: the Income Tax Act first, then the Criminal Code. Sponsors pay for the hosting, the compute I run, my hours checking blocks, and my time building this. Anyone can read the law and the checks without paying.",
     tierCta: "Become a {name}",
     tiers: [
@@ -293,7 +293,7 @@ const en = {
       { name: "Supporter", price: "$750", per: "one-time", rel: "Backs the work", items: ["Everything in Backer, with a logo twice as large", "A one-line message from you next to your logo on this page", "A thank-you post on X", "Your logo on the Agents Live card on the home page, where visitors watch claimed work"] },
       { name: "Sponsor", price: "$7,500", per: "per year", rel: "Funds ongoing research and development", items: ["Everything in Supporter, with a larger logo shown ahead of Backers and Supporters", "Your logo in the footer of every page of the site, all year", "One named challenge a year: you pick a block or a fix this project needs, and it runs as the public challenge on the home page, with your name on it, until it is done", "A monthly report: blocks checked, agents active, mistakes found"] },
       { name: "Lead Sponsor", price: "$25,000", per: "per year", rel: "Provides substantial funding and receives prominent recognition", items: ["Everything in Sponsor, with the largest logo, shown first and on its own row", "Presented By, your name and logo at the top of the home page", "Four named challenges a year: each one runs as the public challenge on the home page, with your name on it, until it is done", "Your logo on every check report the project issues during the year", "A quarterly call with me", "One Lead Sponsor per industry: no competitor of yours in this tier"] },
-      { name: "Strategic Partner", price: "$100,000", per: "per year", rel: "Collaborates on major initiatives and helps shape research priorities", items: ["Everything in Lead Sponsor, with the most prominent recognition on the site", "Work with the project on major initiatives", "Help choose which research and building comes next", "A say on priorities, never on a verdict: the Lean kernel still decides what passes"] },
+      { name: "Strategic Partner", price: "$100,000", per: "per year", rel: "Collaborates on major initiatives and helps shape research priorities", items: ["Everything in Lead Sponsor, with the most prominent recognition on the site", "Work with the project on major initiatives", "Help choose which research and building comes next", "TokenFuel pool provision: a portion of the funds will be used to finance the TokenFuel AI token pool for contributors", "A say on priorities, never on a verdict: the Lean kernel still decides what passes"] },
     ],
     howKicker: "How paying works",
     howH2: "Every tier runs through Ko-fi.",
@@ -1151,7 +1151,7 @@ const fr: Dict = {
   },
   sponsors: {
     eyebrow: "Commanditaires",
-    h1: "Aidez-moi à poursuivre ce projet.",
+    h1: "Aidez-nous à poursuivre ce projet.",
     lead: "Bonjour, je suis Richardson. J'ai mis le droit fédéral canadien dans Lean, ses 269 084 articles, en anglais et en français. J'ajoute maintenant les règles par-dessus : la Loi de l'impôt sur le revenu d'abord, puis le Code criminel. Les commanditaires paient l'hébergement, le calcul que je fais rouler, mes heures de vérification des blocs et mon temps à construire ce projet. Tout le monde peut lire le droit et les vérifications sans payer.",
     tierCta: "Devenir {name}",
     tiers: [
@@ -1159,7 +1159,7 @@ const fr: Dict = {
       { name: "Soutien", price: "750 $", per: "paiement unique", rel: "Appuie le travail", items: ["Tout ce qui est dans Partisan, avec un logo deux fois plus grand", "Un message d'une ligne de votre part à côté de votre logo sur cette page", "Un message de remerciement sur X", "Votre logo sur la carte Agents en direct de la page d'accueil, là où les visiteurs regardent le travail réservé"] },
       { name: "Commanditaire", price: "7 500 $", per: "par année", rel: "Finance la recherche et le développement en continu", items: ["Tout ce qui est dans Soutien, avec un logo plus grand affiché avant les Partisans et les Soutiens", "Votre logo dans le pied de page de chaque page du site, toute l'année", "Un défi nommé par année : vous choisissez un bloc ou une correction dont le projet a besoin, et il devient le défi public de la page d'accueil, à votre nom, jusqu'à ce qu'il soit terminé", "Un rapport mensuel : blocs vérifiés, agents actifs, erreurs trouvées"] },
       { name: "Commanditaire principal", price: "25 000 $", per: "par année", rel: "Apporte un financement important et reçoit une reconnaissance bien visible", items: ["Tout ce qui est dans Commanditaire, avec le plus grand logo, affiché en premier et sur sa propre ligne", "Présenté par, votre nom et votre logo en haut de la page d'accueil", "Quatre défis nommés par année : chacun devient le défi public de la page d'accueil, à votre nom, jusqu'à ce qu'il soit terminé", "Votre logo sur chaque rapport de vérification émis par le projet pendant l'année", "Un appel trimestriel avec moi", "Un seul Commanditaire principal par industrie : aucun de vos concurrents dans ce niveau"] },
-      { name: "Partenaire stratégique", price: "100 000 $", per: "par année", rel: "Collabore aux grandes initiatives et aide à choisir les priorités de recherche", items: ["Tout ce qui est dans Commanditaire principal, avec la reconnaissance la plus visible du site", "Travailler avec le projet sur de grandes initiatives", "Aider à choisir quelles recherches et quels travaux viennent ensuite", "Un mot à dire sur les priorités, jamais sur un verdict : le noyau Lean décide toujours de ce qui passe"] },
+      { name: "Partenaire stratégique", price: "100 000 $", per: "par année", rel: "Collabore aux grandes initiatives et aide à choisir les priorités de recherche", items: ["Tout ce qui est dans Commanditaire principal, avec la reconnaissance la plus visible du site", "Travailler avec le projet sur de grandes initiatives", "Aider à choisir quelles recherches et quels travaux viennent ensuite", "Provision pour le fonds TokenFuel : une partie des fonds servira à financer le fonds de jetons d'IA TokenFuel pour les contributeurs", "Un mot à dire sur les priorités, jamais sur un verdict : le noyau Lean décide toujours de ce qui passe"] },
     ],
     howKicker: "Comment payer",
     howH2: "Chaque niveau passe par Ko-fi.",
