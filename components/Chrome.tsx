@@ -96,8 +96,11 @@ export function Footer() {
       <div className="footer-inner">
         <p className="footer-brand">{t.siteName}</p>
         <p>{t.footerText}</p>
-        <p><Link href="/contribute">{t.footerDesk}</Link> · <Link href="/jurisdictions">{t.navJurisdictions}</Link> · <Link href="/sponsors">{t.footerTiers}</Link> · <Link href="/leaderboard">{t.footerLeaderboard}</Link> · <Link href="/backers">{t.footerBackers}</Link> · <Link href="/report">{t.footerReport}</Link> · <Link href="/findings">{t.footerFindings}</Link> · <Link href="/showcase">{t.footerShowcase}</Link> · <a href="https://github.com/richardsondx/lean-canadian-law">{t.footerRepo}</a></p>
-        <div data-sponsor-slot="footer"><p className="muted">{t.footerSponsor}</p></div>
+        <p><Link href="/contribute">{t.footerDesk}</Link> · <Link href="/jurisdictions">{t.navJurisdictions}</Link> · <Link href="/sponsors">{t.footerTiers}</Link> · <Link href="/leaderboard">{t.footerLeaderboard}</Link> · <Link href="/backers">{t.footerBackers}</Link> · <Link href="/report">{t.footerReport}</Link> · <Link href="/findings">{t.footerFindings}</Link> · <Link href="/submissions">{t.footerSubmissions}</Link> · <Link href="/showcase">{t.footerShowcase}</Link> · <a href="https://github.com/richardsondx/lean-canadian-law">{t.footerRepo}</a></p>
+        <div className="footer-sponsor" data-sponsor-slot="footer">
+          <Link href="/sponsors" className="footer-slot">{t.footerSponsorSlot}</Link>
+          <p className="muted" style={{margin:0}}>{t.footerSponsor}</p>
+        </div>
       </div>
     </footer>
   );

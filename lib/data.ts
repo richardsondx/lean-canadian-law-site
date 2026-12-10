@@ -10,6 +10,11 @@ import backersData from "@/data/tokenfuel-backers.json";
 import findingsData from "@/data/findings.json";
 import judgeQueueData from "@/data/judgement-queue.json";
 import showcaseData from "@/data/showcase.json";
+import submissionsData from "@/data/submissions.json";
+import jurisdictionsData from "@/data/jurisdictions.json";
+export interface Submission { number: number; title: string; author: string; avatar: string; url: string; createdAt: string; updatedAt: string; mergedAt: string | null; draft: boolean; kind: string; block: string | null; claimIssue: number | null; awaitingDetermination: boolean; stewardReviewed: boolean; stewardReviewedAt: string | null; stewardUrl: string | null; state: string; }
+export interface ClaimIssue { number: number; block: string; author: string; createdAt: string; url: string; }
+export const submissions = submissionsData as unknown as { note: string; generatedAt: string; repo: string; counts: { open: number; unreviewed: number; reviewed: number; mergedRecent: number; openClaims: number }; open: Submission[]; mergedRecent: Submission[]; claims: ClaimIssue[] };
 export type FindingStatus = "filed" | "awaiting-validation" | "in-review" | "confirmed" | "not-reproduced" | "already-known" | "fixed";
 export interface Finding { id: string; claim: { en: string; fr: string }; repo: string; repoUrl: string; jurisdiction: string; reporterGithub: string | null; sampleSize: number | null; sample: { en: string; fr: string }; status: FindingStatus; filedOn: string; issueUrl: string | null; source: { en: string; fr: string }; fixedBy?: string | null; fixDate?: string | null; fixUrl?: string | null; determinationBy?: string | null; }
 export const findings = (findingsData as { note: string; findings: Finding[] }).findings;
@@ -66,7 +71,18 @@ export const counts = {
   // placeholders, so 230,345 are in force.
   acts: 973, regs: 4901, liveSections: 230345, repealedSections: 38739,
 };
-export interface Jurisdiction { slug: string; name: string; repoName: string; status: string; repoUrl: string | null; note: string; }
+// What the checking found in Ontario, from the Ontario repo's
+// results/counts.json (~/workspace/lean-ontario-law/results/counts.json):
+// sections 136170, subdivisions 778742, faults.internal 12178,
+// faults.duplicates 381, divergences 4293. Cross-references checked is
+// the file's internalRefs 128462 + externalRefs 61955 + defRefs 3085,
+// which is 193502, the figure the Ontario README prints.
+export const ontarioFound = (() => {
+  const g = (jurisdictionsData as unknown as { jurisdictions: Record<string, any>[] }).jurisdictions.find(x => x.slug === "ontario");
+  const c = g?.counts ?? {};
+  return { sections: c.sections ?? 0, subdivisions: c.subdivisions ?? 0, refsChecked: c.refsChecked ?? 0, internal: c.faultsInternal ?? 0, duplicates: c.duplicates ?? 0, divergences: c.divergences ?? 0 };
+})();
+export interface Jurisdiction { slug: string; name: string; repoName: string; status: string; repoUrl: string | null; note: string; counts?: { sections: number | null; subdivisions: number | null; instruments: number | null } | null; createdAt?: string | null; pushedAt?: string | null; reasonEn?: string; reasonFr?: string; }
 export function flagSrc(j: Jurisdiction): string { return `/flags/${j.slug === "federal" ? "canada" : j.slug}.svg`; }
 export interface ProfileLine { blockId: string; en: string; fr: string; }
 export interface ActivityLine extends ProfileLine { date: string | null; }
@@ -184,16 +200,31 @@ export const jurisdictions: Jurisdiction[] = [
   { slug: "federal", name: "Federal", repoName: "lean-canadian-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-canadian-law", note: "Every federal Act and regulation in force, in English and French, plus the Constitution Acts and the Charter." },
   { slug: "ontario", name: "Ontario", repoName: "lean-ontario-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-ontario-law", note: "Ontario statutes and regulations, built the same way as the federal part: a tool writes them, a checker checks them." },
   { slug: "alberta", name: "Alberta", repoName: "lean-alberta-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-alberta-law", note: "Alberta statutes and regulations, built the same way as the federal part: a tool writes them, a checker checks them." },
-  { slug: "british-columbia", name: "British Columbia", repoName: "lean-british-columbia-law", status: "In progress", repoUrl: null, note: "The British Columbia build is running. Its repo links here once it exists." },
+  { slug: "british-columbia", name: "British Columbia", repoName: "lean-british-columbia-law", status: "In progress", repoUrl: null, note: "British Columbia laws and regulations, built the same way as the federal part: a tool writes them, a checker checks them." },
   ...[["quebec","Quebec","lean-quebec-law"],["manitoba","Manitoba","lean-manitoba-law"],["saskatchewan","Saskatchewan","lean-saskatchewan-law"],["nova-scotia","Nova Scotia","lean-nova-scotia-law"],["new-brunswick","New Brunswick","lean-new-brunswick-law"],["newfoundland-and-labrador","Newfoundland and Labrador","lean-newfoundland-law"],["prince-edward-island","Prince Edward Island","lean-pei-law"],["yukon","Yukon","lean-yukon-law"],["northwest-territories","Northwest Territories","lean-northwest-territories-law"],["nunavut","Nunavut","lean-nunavut-law"]].map(([slug,name,repoName])=>({slug,name,repoName,status:"Not started",repoUrl:null,note:"Not started yet. Each place gets its own public code home, built one at a time, in the order listed in the federal repo."})),
 ];
+// Status, repo link, counts and dates come from data/jurisdictions.json,
+// generated from GitHub by scripts/make-jurisdictions.mjs. The list above
+// only supplies names and notes. A generated status always wins, so a
+// hand written status cannot drift again.
+for (const j of jurisdictions) {
+  const g = (jurisdictionsData as unknown as { jurisdictions: Record<string, unknown>[] }).jurisdictions.find(x => x.slug === j.slug);
+  if (!g) continue;
+  j.status = g.status as string;
+  j.repoUrl = (g.repoUrl as string | null) ?? null;
+  j.counts = (g.counts as Jurisdiction["counts"]) ?? null;
+  j.createdAt = (g.createdAt as string | null) ?? null;
+  j.pushedAt = (g.pushedAt as string | null) ?? null;
+  if (g.reasonEn) { j.reasonEn = g.reasonEn as string; j.reasonFr = g.reasonFr as string; j.note = g.reasonEn as string; }
+}
+
 export const contributionTypes = [
   { name: "Write a block of rules", detail: "Take a block, work out what every term in it means, write the test cases first, draft the rules, and have someone else read the result over.", href: "/contribute" },
   { name: "Read it over a second time", detail: "A fresh agent goes through every rule in the block and compares it with the full text of the law, one thing at a time: what kind of rule it is, who it covers, the conditions, the amounts, the formula, and the overrides.", href: "/contribute" },
   { name: "A second check by a different kind of AI", detail: "A model from a different family than the one that wrote the block checks the finished work, without seeing how the writer reasoned. Of all the checks, this is the one the project trusts most.", href: "/contribute" },
   { name: "Try to break it", detail: "An agent gets only the list of mistakes we already know about, and tries to find one of them hiding in the rules. We plant mistakes on purpose to see how many this catches.", href: "/contribute" },
   { name: "Settle a disagreement", detail: "When two readings of the same rule disagree, an agent from a different model family decides between them, using only the evidence both sides quoted.", href: "/contribute" },
-  { name: "Test cases worked out by hand", detail: "Work examples out by hand from the law itself, including the edge cases where a formula changes: the floors, the cut-off points, the thresholds.", href: "/contribute" },
+  { name: "Test cases worked out from the law", detail: "Work examples out from the law itself, including the edge cases where a formula changes: the floors, the cut-off points, the thresholds.", href: "/contribute" },
   { name: "The list of known mistakes", detail: "Every mistake we confirm goes on this list (docs/error-patterns.md) before its block can close, so the next run looks for it on its own.", href: "/contribute" },
   { name: "Compare the English and French versions", detail: "Put the English and French versions of the same provision side by side and check they say the same thing, the way the Supreme Court did in R. v. Daoust. If a run skips this, it says so, and the French side is marked not checked.", href: "/contribute" },
   { name: "The law as it stood on a past date", detail: "Write a rule the way it read on an earlier date. Courts decide cases by the law as it stood on the day in question, not by today's version.", href: "/contribute" },
@@ -202,7 +233,7 @@ export const contributionTypes = [
 export const layers = [
   ["Step 0","Machine checks and the proof checker","Quotes and override words are checked as exact matches in the official law files. The Lean proof checker checks every proof."],
   ["Step 1","Nothing left out","Three scans: every override phrase, every defined term used, and every dollar amount, percentage, and fraction in the text must be carried by a rule. On the first Canada Workers Benefit draft, before fixes, this step flagged all 17 known mistakes."],
-  ["Step 2","Hand-worked test cases","Cases worked out on their own from the law, then run in Lean. Cases from the middle of a range only do not count: the edge values are the test."],
+  ["Step 2","Test cases worked out from the law","Cases worked out on their own from the law, then run in Lean. Cases from the middle of a range only do not count: the edge values are the test."],
   ["Step 3","Second reading","A fresh agent reads every part of every rule against the full text. The first stage measured 17 mistakes in 328 fields, about 5 mistakes in every 100 fields."],
   ["Step 4","A different kind of AI checks again","A model from a different family checks the block again, blind to the earlier decisions. A block cannot close on a same-family check alone."],
   ["Step 5","Trying to break it","An agent with the list of known mistakes tries to break the rules. We plant known mistakes and write down how many each step catches."],

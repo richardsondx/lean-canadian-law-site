@@ -1,0 +1,182 @@
+{
+  "note": "Jurisdiction status generated from GitHub by scripts/make-jurisdictions.mjs. Repo exists plus results/counts.json means Done. Quebec is Skipped for the reason recorded in this file's generator.",
+  "generatedAt": "2026-12-10T03:31:21.328Z",
+  "jurisdictions": [
+    {
+      "slug": "federal",
+      "repo": "lean-canadian-law",
+      "status": "Done",
+      "repoUrl": "https://github.com/richardsondx/lean-canadian-law",
+      "counts": {
+        "sections": 269084,
+        "subdivisions": 972401,
+        "instruments": 11748,
+        "internalRefs": 49037,
+        "externalRefs": 125328,
+        "defRefs": 12334,
+        "refsChecked": 186699,
+        "faultsInternal": 101,
+        "duplicates": 6,
+        "divergences": 13,
+        "shards": 125
+      },
+      "createdAt": "2026-12-08",
+      "pushedAt": "2026-12-09"
+    },
+    {
+      "slug": "ontario",
+      "repo": "lean-ontario-law",
+      "status": "Done",
+      "repoUrl": "https://github.com/richardsondx/lean-ontario-law",
+      "counts": {
+        "sections": 137426,
+        "subdivisions": 779210,
+        "instruments": 5528,
+        "internalRefs": 137727,
+        "externalRefs": 70412,
+        "defRefs": 3085,
+        "refsChecked": 211224,
+        "faultsInternal": 8756,
+        "duplicates": 381,
+        "divergences": 3987,
+        "shards": 81
+      },
+      "createdAt": "2026-12-09",
+      "pushedAt": "2026-12-10"
+    },
+    {
+      "slug": "alberta",
+      "repo": "lean-alberta-law",
+      "status": "Done",
+      "repoUrl": "https://github.com/richardsondx/lean-alberta-law",
+      "counts": {
+        "sections": 48716,
+        "subdivisions": 291024,
+        "instruments": 1355,
+        "internalRefs": 44189,
+        "externalRefs": 14956,
+        "defRefs": 36,
+        "refsChecked": 59181,
+        "faultsInternal": 2150,
+        "duplicates": 81,
+        "divergences": null,
+        "shards": 27
+      },
+      "createdAt": "2026-12-09",
+      "pushedAt": "2026-12-09"
+    },
+    {
+      "slug": "british-columbia",
+      "repo": "lean-british-columbia-law",
+      "status": "Done",
+      "repoUrl": "https://github.com/richardsondx/lean-british-columbia-law",
+      "counts": {
+        "sections": 56078,
+        "subdivisions": 368253,
+        "instruments": 6926,
+        "internalRefs": 59525,
+        "externalRefs": 23890,
+        "defRefs": 4139,
+        "refsChecked": 87554,
+        "faultsInternal": 3060,
+        "duplicates": 64,
+        "divergences": null,
+        "shards": 37
+      },
+      "createdAt": "2026-12-09",
+      "pushedAt": "2026-12-09"
+    },
+    {
+      "slug": "quebec",
+      "repo": "lean-quebec-law",
+      "status": "Skipped",
+      "reasonEn": "Skipped. LegisQuebec says authorization from Publications du Quebec, plus royalties, is needed to download Quebec law and process it with AI. Quebec law will not be built until that changes.",
+      "reasonFr": "Écarté. LégisQuébec dit qu'il faut une autorisation de Publications du Québec, plus des redevances, pour télécharger le droit du Québec et le traiter avec l'IA. Le droit du Québec ne sera pas construit tant que cela ne change pas.",
+      "repoUrl": null,
+      "counts": null,
+      "createdAt": null,
+      "pushedAt": null
+    },
+    {
+      "slug": "manitoba",
+      "repo": "lean-manitoba-law",
+      "status": "Not started",
+      "repoUrl": null,
+      "counts": null,
+      "createdAt": null,
+      "pushedAt": null
+    },
+    {
+      "slug": "saskatchewan",
+      "repo": "lean-saskatchewan-law",
+      "status": "Not started",
+      "repoUrl": null,
+      "counts": null,
+      "createdAt": null,
+      "pushedAt": null
+    },
+    {
+      "slug": "nova-scotia",
+      "repo": "lean-nova-scotia-law",
+      "status": "Not started",
+      "repoUrl": null,
+      "counts": null,
+      "createdAt": null,
+      "pushedAt": null
+    },
+    {
+      "slug": "new-brunswick",
+      "repo": "lean-new-brunswick-law",
+      "status": "Not started",
+      "repoUrl": null,
+      "counts": null,
+      "createdAt": null,
+      "pushedAt": null
+    },
+    {
+      "slug": "newfoundland-and-labrador",
+      "repo": "lean-newfoundland-law",
+      "status": "Not started",
+      "repoUrl": null,
+      "counts": null,
+      "createdAt": null,
+      "pushedAt": null
+    },
+    {
+      "slug": "prince-edward-island",
+      "repo": "lean-pei-law",
+      "status": "Not started",
+      "repoUrl": null,
+      "counts": null,
+      "createdAt": null,
+      "pushedAt": null
+    },
+    {
+      "slug": "yukon",
+      "repo": "lean-yukon-law",
+      "status": "Not started",
+      "repoUrl": null,
+      "counts": null,
+      "createdAt": null,
+      "pushedAt": null
+    },
+    {
+      "slug": "northwest-territories",
+      "repo": "lean-northwest-territories-law",
+      "status": "Not started",
+      "repoUrl": null,
+      "counts": null,
+      "createdAt": null,
+      "pushedAt": null
+    },
+    {
+      "slug": "nunavut",
+      "repo": "lean-nunavut-law",
+      "status": "Not started",
+      "repoUrl": null,
+      "counts": null,
+      "createdAt": null,
+      "pushedAt": null
+    }
+  ]
+}

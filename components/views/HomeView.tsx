@@ -2,7 +2,7 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks, jurisdictions, counts, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, activity, finishedEvents, challenge, statusClass, blockRulesCount, blockReadiness } from "@/lib/data";
+import { blocks, jurisdictions, counts, ontarioFound, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, activity, finishedEvents, challenge, statusClass, blockRulesCount, blockReadiness } from "@/lib/data";
 import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, liveNoteFr, flagAlt } from "@/lib/i18n";
 import BoardTable from "@/components/BoardTable";
 import PriorityWork from "@/components/PriorityWork";
@@ -66,6 +66,8 @@ export default function HomeView() {
         <span><i className="sw sw-open" />{fill(t.legendOpen, { n: unclaimed.length })}</span>
       </div>
       <p className="milestone"><strong>{t.milestoneLabel}:</strong> {fill(t.milestoneText, { fam: family.length, claimed: familyClaimed.length, open: familyOpen.length })}</p>
+      <p style={{marginTop:12}}>{t.progressDefine}</p>
+      {done.length > 0 && <p style={{marginTop:6}}>{fill(t.progressDoneNames, { names: done.map(b => blockTitle(b.id, b.title, lang)).join(lang === "fr" ? " et " : " and ") })}</p>}
     </div>
 
     <div className="sponsor-band">
@@ -214,6 +216,27 @@ export default function HomeView() {
       <p className="gap-line">{fill(t.gapLine, { open: unclaimed.length, total: blocks.length, jur: jurNotStarted.length, jurTotal: jurisdictions.length })} <Link href="/contribute">{t.gapCta}</Link></p>
     </section>
 
+    <section className="block">
+      <p className="kicker">{t.foundKicker}</p>
+      <h2>{t.foundH2}</h2>
+      <p className="sub">{fill(t.foundScope, { sections: fmt(ontarioFound.sections), subdivisions: fmt(ontarioFound.subdivisions), refs: fmt(ontarioFound.refsChecked) })}</p>
+      <div className="grid c3">
+        {[
+          { n: ontarioFound.internal, label: t.foundInternalLabel, note: t.foundInternalNote },
+          { n: ontarioFound.duplicates, label: t.foundDupLabel, note: t.foundDupNote },
+          { n: ontarioFound.divergences, label: t.foundDivLabel, note: t.foundDivNote },
+        ].map(r => (
+          <div className="card" key={r.label}>
+            <div className="stat-num">{fmt(r.n)}</div>
+            <div className="stat-label">{r.label}</div>
+            <div className="found-bar" aria-hidden="true"><span style={{ width: `${Math.max(2, (r.n / ontarioFound.internal) * 100)}%` }} /></div>
+            <p className="found-note">{r.note}</p>
+          </div>
+        ))}
+      </div>
+      <p className="sub" style={{marginTop:24}}>{t.foundRepoLine}</p>
+    </section>
+
     <section className="block" id="day-by-day">
       <p className="kicker">{t.dailyKicker}</p>
       <h2>{t.dailyH2}</h2>
@@ -319,6 +342,7 @@ export default function HomeView() {
     <section className="block">
       <p className="kicker">{t.waysKicker}</p>
       <h2>{t.waysH2}</h2>
+      <p className="sub">{t.waysSub}</p>
       <div className="grid c2">
         {types.map(x => (<div className="card" key={x.name}><h3>{x.name}</h3><p>{x.detail}</p></div>))}
       </div>

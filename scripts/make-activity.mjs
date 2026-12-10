@@ -9,7 +9,7 @@ import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "lean-canadian-law");
+const repo = process.env.ACTIVITY_REPO || join(dirname(fileURLToPath(import.meta.url)), "..", "..", "lean-canadian-law");
 const out = execFileSync("git", ["-C", repo, "log", "--date=short", "--pretty=%ad"], { encoding: "utf8" });
 const counts = new Map();
 for (const line of out.split("\n")) {
