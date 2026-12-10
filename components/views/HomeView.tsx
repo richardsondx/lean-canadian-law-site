@@ -240,11 +240,11 @@ export default function HomeView() {
               <p className="shape-label">{t.shapeInstLabel}</p>
               <div className="shape-bar" role="img" aria-label={`${t.shapeInstLabel}: ${fill(t.shapeActsLabel, { n: fmt(counts.acts) })}, ${fill(t.shapeRegsLabel, { n: fmt(counts.regs) })}`}>
                 <span className="shape-seg seg-ink" style={{ width: `${(counts.acts / (counts.acts + counts.regs)) * 100}%` }} />
-                <span className="shape-seg seg-grey" style={{ width: `${(counts.regs / (counts.acts + counts.regs)) * 100}%` }} />
+                <span className="shape-seg seg-gold" style={{ width: `${(counts.regs / (counts.acts + counts.regs)) * 100}%` }} />
               </div>
               <div className="legend shape-legend">
                 <span><i className="sw sw-ink" />{fill(t.shapeActsLabel, { n: fmt(counts.acts) })}</span>
-                <span><i className="sw sw-open" />{fill(t.shapeRegsLabel, { n: fmt(counts.regs) })}</span>
+                <span><i className="sw sw-gold" />{fill(t.shapeRegsLabel, { n: fmt(counts.regs) })}</span>
               </div>
               <p className="shape-note">{fill(t.shapeInstNote, { total: fmt(counts.instruments) })}</p>
             </div>
@@ -252,11 +252,11 @@ export default function HomeView() {
               <p className="shape-label">{t.shapeSecLabel}</p>
               <div className="shape-bar" role="img" aria-label={`${t.shapeSecLabel}: ${fill(t.shapeLiveLabel, { n: fmt(counts.liveSections) })}, ${fill(t.shapeRepealedLabel, { n: fmt(counts.repealedSections) })}`}>
                 <span className="shape-seg seg-red" style={{ width: `${(counts.liveSections / counts.sections) * 100}%` }} />
-                <span className="shape-seg seg-grey" style={{ width: `${(counts.repealedSections / counts.sections) * 100}%` }} />
+                <span className="shape-seg seg-slate" style={{ width: `${(counts.repealedSections / counts.sections) * 100}%` }} />
               </div>
               <div className="legend shape-legend">
                 <span><i className="sw sw-done" />{fill(t.shapeLiveLabel, { n: fmt(counts.liveSections) })}</span>
-                <span><i className="sw sw-open" />{fill(t.shapeRepealedLabel, { n: fmt(counts.repealedSections) })}</span>
+                <span><i className="sw sw-slate" />{fill(t.shapeRepealedLabel, { n: fmt(counts.repealedSections) })}</span>
               </div>
             </div>
             <p className="shape-caption">{t.structNote}</p>

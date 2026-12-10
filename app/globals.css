@@ -154,6 +154,9 @@ a.avatar-stack-item:hover .avatar-stack-img{border-color:var(--red)}
 .logo-slot{border:1.5px dashed var(--line);border-radius:14px;min-height:48px;display:flex;align-items:center;justify-content:center;background:var(--paper-pure);color:var(--ink-soft);font-size:13px;font-weight:600;line-height:1;padding:6px 12px;text-align:center}
 .logo-slot.logo-filled{padding:10px 16px;text-decoration:none}
 .logo-slot.logo-filled img{max-width:100%;max-height:44px;width:auto;height:auto;display:block}
+.supporter-cards{display:flex;gap:12px;flex-wrap:wrap}
+.supporter-card{background:var(--paper-pure);border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;max-width:280px;box-shadow:var(--shadow)}
+.supporter-card img{max-width:170px;width:100%;height:auto;display:block}
 .band-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
 .cta-row.tight{margin-top:0}
 .challenge-card{margin-top:16px;padding:24px}
@@ -194,6 +197,11 @@ ol.steps.compact li{margin-bottom:6px}
 .seg-ink{background:var(--ink)}
 .seg-red{background:var(--red)}
 .seg-grey{background:var(--surface-strong)}
+.seg-gold{background:#cf921f}
+.seg-slate{background:#64748b}
+.sw-gold{background:#cf921f}
+.sw-slate{background:#64748b}
+@media (prefers-color-scheme:dark){.seg-gold,.sw-gold{background:#f5bc4a}.seg-slate,.sw-slate{background:#94a3b8}}
 .shape-legend{margin-top:9px}
 .shape-note{font-size:14px;color:var(--ink-soft);margin:9px 0 0}
 .shape-caption{margin:0 0 6px}
