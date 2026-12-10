@@ -59,7 +59,7 @@ export const bakedSiteData: SiteData = {
   rulesByBlock: {},
 };
 
-interface LiveBlock { id: string; status: string; holder: string | null; claimedOn: string | null; updated: string | null }
+interface LiveBlock { id: string; status: string; holder: string | null; claimedOn: string | null; landedOn?: string | null; updated: string | null; verifications?: unknown[] }
 interface LiveJur { slug: string; status: string; repoUrl: string | null; counts: { sections: number | null; subdivisions: number | null; refsChecked?: number; faultsInternal?: number | null; duplicates?: number | null; divergences?: number | null } | null; createdAt: string | null; pushedAt: string | null; reasonEn?: string; reasonFr?: string }
 
 function merge(raw: Record<string, unknown>): SiteData {
@@ -90,7 +90,7 @@ function merge(raw: Record<string, unknown>): SiteData {
     const byId = new Map(lb.map(b => [b.id, b]));
     d.blocks = bakedBlocks.map(b => {
       const l = byId.get(b.id);
-      return l ? { ...b, status: l.status as Block["status"], holder: l.holder, claimedOn: l.claimedOn ?? b.claimedOn, updated: l.updated ?? b.updated } : b;
+      return l ? { ...b, status: l.status as Block["status"], holder: l.holder, claimedOn: l.claimedOn ?? b.claimedOn, landedOn: l.landedOn ?? b.landedOn, verifications: Array.isArray(l.verifications) ? l.verifications : b.verifications, updated: l.updated ?? b.updated } : b;
     });
   }
   const lj = raw.jurisdictions as LiveJur[] | undefined;
