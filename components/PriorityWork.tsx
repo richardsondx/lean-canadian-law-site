@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
-import { priorityItems, type PriorityItem } from "@/lib/priority";
+import { derivePriority, type PriorityItem } from "@/lib/priority";
+import { useSiteData } from "@/lib/site-data";
 import { dict, fill, blockTitle } from "@/lib/i18n";
 import AgentCopy from "@/components/AgentCopy";
 
@@ -13,6 +14,8 @@ import AgentCopy from "@/components/AgentCopy";
 export default function PriorityWork() {
   const { lang } = useLanguage();
   const t = dict[lang].home;
+  const live = useSiteData();
+  const priorityItems = derivePriority(live.blocks, live.judgeQueue);
   const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   const title = (item: PriorityItem) => {
     if (item.kind === "finding") return lang === "fr" ? item.claim?.fr ?? item.id : item.claim?.en ?? item.id;

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import LanguageProvider from "@/components/LanguageProvider";
+import { SiteDataProvider } from "@/lib/site-data";
 import { Header, Footer } from "@/components/Chrome";
 import { OG_IMAGE_ALT, OG_IMAGE_URL, SITE_NAME, SITE_URL } from "@/lib/meta";
 
@@ -33,9 +34,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <LanguageProvider>
+        <SiteDataProvider>
           <Header />
           <main>{children}</main>
           <Footer />
+        </SiteDataProvider>
         </LanguageProvider>
       </body>
     </html>

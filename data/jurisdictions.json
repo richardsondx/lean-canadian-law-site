@@ -1,6 +1,6 @@
 {
   "note": "Jurisdiction status generated from GitHub by scripts/make-jurisdictions.mjs. Repo exists plus results/counts.json means Done. Quebec is Skipped for the reason recorded in this file's generator.",
-  "generatedAt": "2026-12-10T03:45:58.987Z",
+  "generatedAt": "2026-12-10T04:44:22.542Z",
   "jurisdictions": [
     {
       "slug": "federal",

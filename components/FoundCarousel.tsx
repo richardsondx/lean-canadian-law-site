@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
-import { jurisdictions, learnedJurisdictions, albertaExternalUnresolved, flagSrc } from "@/lib/data";
+import { flagSrc } from "@/lib/data";
+import { useSiteData } from "@/lib/site-data";
 import { dict, fill, jurName, flagAlt } from "@/lib/i18n";
 
 // "What the checking found", as a carousel: one slide per jurisdiction
@@ -21,6 +22,10 @@ export default function FoundCarousel() {
   const loc = lang === "fr" ? "fr-CA" : "en-US";
   const fmt = (n: number) => n.toLocaleString(loc);
 
+  const live = useSiteData();
+  const jurisdictions = live.jurisdictions;
+  const learnedJurisdictions = live.learned;
+  const albertaExternalUnresolved = live.albertaExternal;
   const bySlug = new Map(learnedJurisdictions.map(l => [l.slug, l]));
   const fault = (slug: string, key: string) => bySlug.get(slug)?.faults.find(f => f.key === key)?.count ?? 0;
   const corpus = (slug: string) => {

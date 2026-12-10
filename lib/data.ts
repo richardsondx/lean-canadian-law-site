@@ -13,8 +13,8 @@ import reviewQueueData from "@/data/review-queue.json";
 import showcaseData from "@/data/showcase.json";
 import submissionsData from "@/data/submissions.json";
 import jurisdictionsData from "@/data/jurisdictions.json";
-export interface Submission { number: number; title: string; author: string; avatar: string; url: string; createdAt: string; updatedAt: string; mergedAt: string | null; draft: boolean; kind: string; block: string | null; claimIssue: number | null; awaitingDetermination: boolean; stewardReviewed: boolean; stewardReviewedAt: string | null; stewardUrl: string | null; state: string; }
-export interface ClaimIssue { number: number; block: string; author: string; createdAt: string; url: string; }
+export interface Submission { number: number; title: string; author: string; avatar: string; url: string; createdAt: string; updatedAt: string; mergedAt: string | null; draft: boolean; kind: string; block: string | null; claimIssue: number | null; awaitingDetermination: boolean; stewardReviewed: boolean; stewardReviewedAt: string | null; stewardUrl: string | null; state: string; checks?: string; }
+export interface ClaimIssue { number: number; block: string; author: string; avatar?: string; createdAt: string; url: string; }
 export const submissions = submissionsData as unknown as { note: string; generatedAt: string; repo: string; counts: { open: number; unreviewed: number; reviewed: number; mergedRecent: number; openClaims: number }; open: Submission[]; mergedRecent: Submission[]; claims: ClaimIssue[] };
 import learnedData from "@/data/learned.json";
 export type FindingStatus = "filed" | "awaiting-validation" | "in-review" | "confirmed" | "not-reproduced" | "already-known" | "fixed";
@@ -260,6 +260,48 @@ for (const j of jurisdictions) {
   j.pushedAt = (g.pushedAt as string | null) ?? null;
   if (g.reasonEn) { j.reasonEn = g.reasonEn as string; j.reasonFr = g.reasonFr as string; j.note = g.reasonEn as string; }
 }
+
+// Waiting work, derived from the generated submissions data: open pull
+// requests and open claim issues on GitHub. Waiting work is shown as
+// waiting. It never counts as checked or written work, which only a
+// merged, recorded landing earns.
+export interface WaitingContributor { author: string; avatar: string; claims: ClaimIssue[]; registryClaims: string[]; prs: Submission[]; blocks: string[]; reviewed: number; }
+export const waitingContributors: WaitingContributor[] = (() => {
+  const byAuthor = new Map<string, WaitingContributor>();
+  const get = (author: string, avatar: string) => {
+    if (!byAuthor.has(author)) byAuthor.set(author, { author, avatar, claims: [], registryClaims: [], prs: [], blocks: [], reviewed: 0 });
+    return byAuthor.get(author)!;
+  };
+  for (const pr of submissions.open) {
+    if (pr.author.endsWith("[bot]")) continue;
+    const w = get(pr.author, pr.avatar);
+    w.prs.push(pr);
+    if (pr.stewardReviewed) w.reviewed++;
+    if (pr.block && !w.blocks.includes(pr.block)) w.blocks.push(pr.block);
+  }
+  for (const cl of submissions.claims) {
+    if (cl.author.endsWith("[bot]")) continue;
+    const w = get(cl.author, `https://github.com/${cl.author}.png?size=64`);
+    w.claims.push(cl);
+    if (cl.block && !w.blocks.includes(cl.block)) w.blocks.push(cl.block);
+  }
+  for (const b of blocks) {
+    if (b.status !== "claimed" && b.status !== "in-review") continue;
+    const u = holderUsername(b.holder);
+    if (!u || u === "richardsondx") continue;
+    const w = get(u, `https://github.com/${u}.png?size=64`);
+    if (!w.registryClaims.includes(b.id)) w.registryClaims.push(b.id);
+    if (!w.blocks.includes(b.id)) w.blocks.push(b.id);
+  }
+  return [...byAuthor.values()].sort((a, b) => (b.prs.length + b.claims.length + b.registryClaims.length) - (a.prs.length + a.claims.length + a.registryClaims.length));
+})();
+export function blockClaimWaiting(blockId: string): ClaimIssue | null {
+  return submissions.claims.find(cl => cl.block === blockId) ?? null;
+}
+export function blockPrsWaiting(blockId: string): Submission[] {
+  return submissions.open.filter(pr => pr.block === blockId);
+}
+
 export const contributionTypes = [
   { name: "Write a block of rules", detail: "Take a block, work out what every term in it means, write the test cases first, draft the rules, and have someone else read the result over.", href: "/contribute" },
   { name: "Read it over a second time", detail: "A fresh agent goes through every rule in the block and compares it with the full text of the law, one thing at a time: what kind of rule it is, who it covers, the conditions, the amounts, the formula, and the overrides.", href: "/contribute" },

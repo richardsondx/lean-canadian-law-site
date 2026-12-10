@@ -2,34 +2,41 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks, jurisdictions, counts, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, profileExists, activity, finishedEvents, challenge, statusClass, blockRulesCount, blockReadiness } from "@/lib/data";
+import { blocks as bakedBlocks, jurisdictions as bakedJurisdictions, counts as bakedCounts, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, profileExists, activity as bakedActivity, challenge, statusClass, blockRulesCount, blockReadiness } from "@/lib/data";
+import { useSiteData, updatedLabel } from "@/lib/site-data";
 import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, liveNoteFr, flagAlt } from "@/lib/i18n";
 import BoardTable from "@/components/BoardTable";
 import PriorityWork from "@/components/PriorityWork";
 import HolderLink from "@/components/HolderLink";
 import AgentCopy from "@/components/AgentCopy";
 import FoundCarousel from "@/components/FoundCarousel";
-const done = blocks.filter(b => b.status === "done");
-const claimed = blocks.filter(b => b.status === "claimed" || b.status === "in-review");
-const unclaimed = blocks.filter(b => b.status === "unclaimed");
-const familyIds = ["ita-cwb", "ita-ccb", "ita-gst-credit", "ita-non-refundable-credits", "ita-seniors-families"];
-const family = blocks.filter(b => familyIds.includes(b.id));
-const familyClaimed = family.filter(b => b.status === "claimed" || b.status === "in-review");
-const familyOpen = family.filter(b => b.status === "unclaimed");
-const jurNotStarted = jurisdictions.filter(j => j.status === "Not started");
-const jurDone = jurisdictions.filter(j => j.status === "Done");
-const jurInProgress = jurisdictions.filter(j => j.status === "In progress");
-// The rules layer grouped by Act, roadmap order first (Income Tax Act,
-// then Criminal Code), any later Act appended in registry order.
-const actOrder = ["Income Tax Act (I-3.3)", "Criminal Code (C-46)"];
-const actGroups = [...actOrder, ...blocks.map(b => b.act).filter(a => !actOrder.includes(a))]
-  .filter((a, i, arr) => arr.indexOf(a) === i)
-  .map(act => ({ act, items: blocks.filter(b => b.act === act) }))
-  .filter(g => g.items.length > 0);
-const verifs = blocks.reduce((n, b) => n + (b.verifications?.length || 0), 0);
-const rulesTotal = boardEntries.reduce((n, e) => n + e.rulesEncoded, 0);
-const chartMax = Math.max(...activity.days.map(d => d.commits), 1);
 export default function HomeView() {
+  const live = useSiteData();
+  const blocks = live.blocks;
+  const jurisdictions = live.jurisdictions;
+  const counts = live.counts;
+  const activity = live.activity;
+  const agentsLive = live.agentsLive;
+  const finishedEvents = live.finishedEvents;
+  const done = blocks.filter(b => b.status === "done");
+  const claimed = blocks.filter(b => b.status === "claimed" || b.status === "in-review");
+  const unclaimed = blocks.filter(b => b.status === "unclaimed");
+  const familyIds = ["ita-cwb", "ita-ccb", "ita-gst-credit", "ita-non-refundable-credits", "ita-seniors-families"];
+  const family = blocks.filter(b => familyIds.includes(b.id));
+  const familyClaimed = family.filter(b => b.status === "claimed" || b.status === "in-review");
+  const familyOpen = family.filter(b => b.status === "unclaimed");
+  const jurNotStarted = jurisdictions.filter(j => j.status === "Not started");
+  const jurDone = jurisdictions.filter(j => j.status === "Done");
+  const jurInProgress = jurisdictions.filter(j => j.status === "In progress");
+  const actOrder = ["Income Tax Act (I-3.3)", "Criminal Code (C-46)"];
+  const actGroups = [...actOrder, ...blocks.map(b => b.act).filter(a => !actOrder.includes(a))]
+    .filter((a, i, arr) => arr.indexOf(a) === i)
+    .map(act => ({ act, items: blocks.filter(b => b.act === act) }))
+    .filter(g => g.items.length > 0);
+  const verifs = blocks.reduce((n, b) => n + (b.verifications?.length || 0), 0);
+  const rulesTotal = live.rulesWritten ?? boardEntries.reduce((n, e) => n + e.rulesEncoded, 0);
+  const chartMax = Math.max(...activity.days.map(d => d.commits), 1);
+
   const { lang } = useLanguage();
   // Featuring as a contributor takes at least one recorded credit: a
   // block checked, a check of another person's block, or rules written.
@@ -98,6 +105,7 @@ export default function HomeView() {
         </div>
         <p className="milestone">{fill(t.progressFinished, { names: joinNames(done.map(b => blockTitle(b.id, b.title, lang))) })}</p>
         <p className="milestone"><strong>{t.milestoneLabel}:</strong> {fill(t.milestoneText, { fam: family.length, claimed: familyClaimed.length, open: familyOpen.length })}</p>
+        {updatedLabel(live.generatedAt, lang) ? <p className="muted" style={{marginTop:8}}>{updatedLabel(live.generatedAt, lang)}</p> : null}
       </div>
 
     </div>
@@ -237,7 +245,7 @@ export default function HomeView() {
           const gDone = g.items.filter(b => b.status === "done").length;
           const gTaken = g.items.filter(b => b.status === "claimed" || b.status === "in-review").length;
           const gOpen = g.items.filter(b => b.status === "unclaimed").length;
-          const gRules = g.items.reduce((n, b) => n + (blockRulesCount(b) ?? 0), 0);
+          const gRules = g.items.reduce((n, b) => n + (live.rulesByBlock[b.id] ?? blockRulesCount(b) ?? 0), 0);
           return (
             <div className="act-group" key={g.act}>
               <div className="act-head">

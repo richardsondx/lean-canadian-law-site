@@ -1,17 +1,20 @@
 "use client";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
-import { jurisdictions, flagSrc, statusClass } from "@/lib/data";
+import { flagSrc, statusClass } from "@/lib/data";
+import { useSiteData, updatedLabel } from "@/lib/site-data";
 import { dict, jurName, jurNote, flagAlt } from "@/lib/i18n";
 export default function JurisdictionsView() {
   const { lang } = useLanguage();
   const t = dict[lang].jurisdictions;
   const c = dict[lang].common;
+  const jurisdictions = useSiteData().jurisdictions;
+  const live = useSiteData();
   return (<div className="wrap">
     <div className="hero hero-compact">
       <p className="eyebrow">{t.eyebrow}</p>
       <h1>{t.h1}</h1>
-      <p className="lead">{t.lead}</p>
+      <p className="lead">{t.lead}</p>{updatedLabel(live.generatedAt, lang) ? <p className="muted" style={{marginTop:10}}>{updatedLabel(live.generatedAt, lang)}</p> : null}
     </div>
     <section className="block">
       <div className="grid c3">

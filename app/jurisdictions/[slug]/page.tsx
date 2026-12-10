@@ -8,6 +8,7 @@ const STATUS_WORDS: Record<string, string> = {
   Done: "This build is finished",
   "In progress": "This build is under way",
   "Not started": "This build has not started",
+  Skipped: "This build is skipped",
 };
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;

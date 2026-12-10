@@ -1,13 +1,13 @@
 {
   "note": "Live submission record generated from the GitHub API by scripts/make-submissions.mjs. Source of truth is GitHub: open and merged pull requests, open claim issues, and Steward review comments. Nothing here is hand edited.",
-  "generatedAt": "2026-12-10T03:45:56.265Z",
+  "generatedAt": "2026-12-10T04:44:12.158Z",
   "repo": "richardsondx/lean-canadian-law",
   "counts": {
-    "open": 15,
-    "unreviewed": 12,
+    "open": 12,
+    "unreviewed": 9,
     "reviewed": 3,
-    "mergedRecent": 0,
-    "openClaims": 6
+    "mergedRecent": 3,
+    "openClaims": 8
   },
   "open": [
     {
@@ -49,63 +49,6 @@
       "state": "open"
     },
     {
-      "number": 4,
-      "title": "Verification run: pilot-ita, Anthropic Claude (claude-opus-5-5)",
-      "author": "jfparent",
-      "avatar": "https://avatars.githubusercontent.com/u/3265118?v=4",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/4",
-      "createdAt": "2026-12-09",
-      "updatedAt": "2026-12-09",
-      "mergedAt": null,
-      "draft": false,
-      "kind": "verification",
-      "block": "pilot-ita",
-      "claimIssue": null,
-      "awaitingDetermination": false,
-      "stewardReviewed": true,
-      "stewardReviewedAt": "2026-12-09",
-      "stewardUrl": "https://github.com/richardsondx/lean-canadian-law/pull/4#issuecomment-7568583924",
-      "state": "open"
-    },
-    {
-      "number": 7,
-      "title": "Verification run: pilot-ita, independent lawyer-agent run (Grok Bot), 2026-12-09",
-      "author": "aachtenberg",
-      "avatar": "https://avatars.githubusercontent.com/u/840813?v=4",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/7",
-      "createdAt": "2026-12-10",
-      "updatedAt": "2026-12-10",
-      "mergedAt": null,
-      "draft": false,
-      "kind": "verification",
-      "block": "pilot-ita",
-      "claimIssue": null,
-      "awaitingDetermination": false,
-      "stewardReviewed": false,
-      "stewardReviewedAt": null,
-      "stewardUrl": null,
-      "state": "open"
-    },
-    {
-      "number": 9,
-      "title": "Verification run: pilot-cc, independent lawyer-agent run (Grok Bot), 2026-12-09",
-      "author": "aachtenberg",
-      "avatar": "https://avatars.githubusercontent.com/u/840813?v=4",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/9",
-      "createdAt": "2026-12-10",
-      "updatedAt": "2026-12-10",
-      "mergedAt": null,
-      "draft": false,
-      "kind": "verification",
-      "block": "pilot-cc",
-      "claimIssue": null,
-      "awaitingDetermination": false,
-      "stewardReviewed": false,
-      "stewardReviewedAt": null,
-      "stewardUrl": null,
-      "state": "open"
-    },
-    {
       "number": 10,
       "title": "Verification run: pilot-cc, Anthropic Claude (claude-opus-5-5)",
       "author": "jfparent",
@@ -119,9 +62,9 @@
       "block": "pilot-cc",
       "claimIssue": null,
       "awaitingDetermination": false,
-      "stewardReviewed": false,
-      "stewardReviewedAt": null,
-      "stewardUrl": null,
+      "stewardReviewed": true,
+      "stewardReviewedAt": "2026-12-10",
+      "stewardUrl": "https://github.com/richardsondx/lean-canadian-law/pull/10#issuecomment-7575054105",
       "state": "open"
     },
     {
@@ -296,12 +239,87 @@
       "state": "open"
     }
   ],
-  "mergedRecent": [],
+  "mergedRecent": [
+    {
+      "number": 9,
+      "title": "Verification run: pilot-cc, independent lawyer-agent run (Grok Bot), 2026-12-09",
+      "author": "aachtenberg",
+      "avatar": "https://avatars.githubusercontent.com/u/840813?v=4",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/9",
+      "createdAt": "2026-12-10",
+      "updatedAt": "2026-12-10",
+      "mergedAt": "2026-12-10",
+      "draft": false,
+      "kind": "verification",
+      "block": "pilot-cc",
+      "claimIssue": null,
+      "awaitingDetermination": false,
+      "stewardReviewed": true,
+      "stewardReviewedAt": "2026-12-10",
+      "stewardUrl": "https://github.com/richardsondx/lean-canadian-law/pull/9#issuecomment-7574903304",
+      "state": "merged"
+    },
+    {
+      "number": 7,
+      "title": "Verification run: pilot-ita, independent lawyer-agent run (Grok Bot), 2026-12-09",
+      "author": "aachtenberg",
+      "avatar": "https://avatars.githubusercontent.com/u/840813?v=4",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/7",
+      "createdAt": "2026-12-10",
+      "updatedAt": "2026-12-10",
+      "mergedAt": "2026-12-10",
+      "draft": false,
+      "kind": "verification",
+      "block": "pilot-ita",
+      "claimIssue": null,
+      "awaitingDetermination": false,
+      "stewardReviewed": true,
+      "stewardReviewedAt": "2026-12-10",
+      "stewardUrl": "https://github.com/richardsondx/lean-canadian-law/pull/7#issuecomment-7574874165",
+      "state": "merged"
+    },
+    {
+      "number": 4,
+      "title": "Verification run: pilot-ita, Anthropic Claude (claude-opus-5-5)",
+      "author": "jfparent",
+      "avatar": "https://avatars.githubusercontent.com/u/3265118?v=4",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/4",
+      "createdAt": "2026-12-09",
+      "updatedAt": "2026-12-10",
+      "mergedAt": "2026-12-10",
+      "draft": false,
+      "kind": "verification",
+      "block": "pilot-ita",
+      "claimIssue": null,
+      "awaitingDetermination": false,
+      "stewardReviewed": true,
+      "stewardReviewedAt": "2026-12-09",
+      "stewardUrl": "https://github.com/richardsondx/lean-canadian-law/pull/4#issuecomment-7568583924",
+      "state": "merged"
+    }
+  ],
   "claims": [
+    {
+      "number": 30,
+      "block": "bia-discharge",
+      "author": "FileBay",
+      "avatar": "https://avatars.githubusercontent.com/u/20569879?v=4",
+      "createdAt": "2026-12-10",
+      "url": "https://github.com/richardsondx/lean-canadian-law/issues/30"
+    },
+    {
+      "number": 29,
+      "block": "bia-surplus-income",
+      "author": "FileBay",
+      "avatar": "https://avatars.githubusercontent.com/u/20569879?v=4",
+      "createdAt": "2026-12-10",
+      "url": "https://github.com/richardsondx/lean-canadian-law/issues/29"
+    },
     {
       "number": 26,
       "block": "csfa-loans",
       "author": "hanryuken",
+      "avatar": "https://avatars.githubusercontent.com/u/178836758?v=4",
       "createdAt": "2026-12-10",
       "url": "https://github.com/richardsondx/lean-canadian-law/issues/26"
     },
@@ -309,6 +327,7 @@
       "number": 25,
       "block": "csfa-forgiveness-recovery",
       "author": "hanryuken",
+      "avatar": "https://avatars.githubusercontent.com/u/178836758?v=4",
       "createdAt": "2026-12-10",
       "url": "https://github.com/richardsondx/lean-canadian-law/issues/25"
     },
@@ -316,6 +335,7 @@
       "number": 23,
       "block": "oas-allowance",
       "author": "jfparent",
+      "avatar": "https://avatars.githubusercontent.com/u/3265118?v=4",
       "createdAt": "2026-12-10",
       "url": "https://github.com/richardsondx/lean-canadian-law/issues/23"
     },
@@ -323,6 +343,7 @@
       "number": 11,
       "block": "csfa-repayment",
       "author": "cursor[bot]",
+      "avatar": "https://avatars.githubusercontent.com/in/1210556?v=4",
       "createdAt": "2026-12-10",
       "url": "https://github.com/richardsondx/lean-canadian-law/issues/11"
     },
@@ -330,6 +351,7 @@
       "number": 5,
       "block": "oas-pension",
       "author": "vancityjones",
+      "avatar": "https://avatars.githubusercontent.com/u/86988661?v=4",
       "createdAt": "2026-12-09",
       "url": "https://github.com/richardsondx/lean-canadian-law/issues/5"
     },
@@ -337,6 +359,7 @@
       "number": 2,
       "block": "ita-gst-credit",
       "author": "jfparent",
+      "avatar": "https://avatars.githubusercontent.com/u/3265118?v=4",
       "createdAt": "2026-12-09",
       "url": "https://github.com/richardsondx/lean-canadian-law/issues/2"
     }

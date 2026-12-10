@@ -2,13 +2,15 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { jurisdictions, siteConfig, contributionTypes, flagSrc, statusClass, profileExists } from "@/lib/data";
+import { jurisdictions as bakedJurisdictions, siteConfig, contributionTypes, flagSrc, statusClass, profileExists } from "@/lib/data";
+import { useSiteData } from "@/lib/site-data";
 import { dict, fill, jurName, jurNote, contributionTypesFr, flagAlt } from "@/lib/i18n";
 export default function JurisdictionView({ slug }: { slug: string }) {
   const { lang } = useLanguage();
   const t = dict[lang].jurisdiction;
   const c = dict[lang].common;
-  const j = jurisdictions.find(x => x.slug === slug)!;
+  const jurisdictions = useSiteData().jurisdictions;
+  const j = jurisdictions.find(x => x.slug === slug) ?? bakedJurisdictions.find(x => x.slug === slug)!;
   const name = jurName(j.slug, j.name, lang);
   const types = lang === "fr" ? contributionTypesFr : contributionTypes;
   const statusText = j.status === "Skipped" ? (lang === "fr" ? j.reasonFr ?? j.note : j.reasonEn ?? j.note) : j.status === "Not started" ? t.notStarted : j.status === "In progress" ? t.inProgress : t.done;

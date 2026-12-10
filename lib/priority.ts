@@ -31,7 +31,8 @@ export interface PriorityItem {
   sampleSize: number | null;
 }
 
-function derive(): PriorityItem[] {
+export function derivePriority(blocksArg = blocks, queueArg = judgeQueue): PriorityItem[] {
+  const blocks = blocksArg; const judgeQueue = queueArg;
   const items: PriorityItem[] = [];
 
   // a. The current named challenge, when a sponsor has named one.
@@ -121,4 +122,5 @@ function derive(): PriorityItem[] {
   return items.slice(0, 4);
 }
 
-export const priorityItems: PriorityItem[] = derive();
+
+export const priorityItems = derivePriority();
