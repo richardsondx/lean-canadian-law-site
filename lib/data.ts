@@ -9,6 +9,7 @@ import challengeData from "@/data/challenge.json";
 import backersData from "@/data/tokenfuel-backers.json";
 import findingsData from "@/data/findings.json";
 import changelogData from "@/data/changelog.json";
+import faqData from "@/data/faq.json";
 import judgeQueueData from "@/data/judgement-queue.json";
 import reviewQueueData from "@/data/review-queue.json";
 import showcaseData from "@/data/showcase.json";
@@ -31,6 +32,9 @@ export interface FederalPicture { schemaVersion: number; layers: { structural: {
 export const federalPicture = federalPictureData as unknown as FederalPicture;
 // A block with no overlay entry is prose-encoded (Design Plan v2, Stage 1).
 export const blockStage = (id: string): BlockStage => federalPicture.blockStages[id] ?? "prose-encoded";
+
+export interface FaqEntry { q: { en: string; fr: string }; a: { en: string; fr: string } }
+export const faqEntries = (faqData as { note: string; entries: FaqEntry[] }).entries;
 // The showcase: civic projects built on this project's data or its
 // generator tool, listed only after Steward reviews the submission and
 // approves it (docs/showcase.md in the federal repo). An entry's image

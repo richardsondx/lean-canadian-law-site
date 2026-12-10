@@ -1,0 +1,61 @@
+{
+  "note": "FAQ entries, in page order. Answers state only what the project record supports; the stages answers mirror docs/design-plan.md in the federal repo.",
+  "entries": [
+    {
+      "q": { "en": "What are the stages of a rules block?", "fr": "Quelles sont les étapes d'un bloc de règles ?" },
+      "a": {
+        "en": "Every finished block sits at one of three stages. Prose encoded: the rules are written in Lean with their conditions carried as cited prose, so the amounts compute and the citations check, but Lean cannot yet reason about when a rule applies. Logic lifted: the prose conditions have been turned into typed Lean predicates over real domain types (money, dates, filing status, residency), so Lean itself can prove two rules contradict each other, or that a case falls in a gap. Bilingual and M3 verified: the French text has been encoded independently and the two versions proved to agree (or the divergence proved and filed), and the cross-Act checker has run over the block. A block's stage is shown on the home page, in Layer 3.",
+        "fr": "Chaque bloc terminé est à une de trois étapes. Prose encodée : les règles sont écrites en Lean avec leurs conditions portées comme prose citée, donc les montants se calculent et les citations se vérifient, mais Lean ne peut pas encore raisonner sur quand une règle s'applique. Logique levée : les conditions en prose ont été transformées en prédicats Lean typés sur de vrais types du domaine (argent, dates, statut de déclaration, résidence), donc Lean lui-même peut prouver que deux règles se contredisent, ou qu'un cas tombe dans un vide. Bilingue et vérifié par M3 : le texte français a été encodé de façon indépendante et les deux versions prouvées concordantes (ou la divergence prouvée et déposée), et le vérificateur entre lois a passé sur le bloc. L'étape d'un bloc paraît sur la page d'accueil, à la couche 3."
+      }
+    },
+    {
+      "q": { "en": "What is a rules block?", "fr": "Qu'est-ce qu'un bloc de règles ?" },
+      "a": {
+        "en": "A named piece of one Act's operative rules: one benefit, one credit, one regime. The Canada Workers Benefit is a block; the whole Income Tax Act is not. There are 50 federal blocks. Each is claimed, written, judged, and scored as one piece of work.",
+        "fr": "Un morceau nommé des règles opérantes d'une loi : une prestation, un crédit, un régime. L'Allocation canadienne pour les travailleurs est un bloc; la Loi de l'impôt sur le revenu entière ne l'est pas. Il y a 50 blocs fédéraux. Chacun se demande, s'écrit, se juge et se note comme un seul morceau de travail."
+      }
+    },
+    {
+      "q": { "en": "What are the four layers on the home page?", "fr": "Quelles sont les quatre couches sur la page d'accueil ?" },
+      "a": {
+        "en": "Layer 1 is the shape of the law: every federal Act and regulation as a checked structure, with its own closure work still open (tables to parse, definitions to close, duplicates to resolve). Layer 2 is rules block coverage: which of the 50 blocks are done, taken, or untouched. Layer 3 is logic lifting: how far each done block has been lifted from prose to typed logic. Layer 4 is what the checking finds across Acts: contradictions, gaps, and bilingual divergences, each labelled by how it was found.",
+        "fr": "La couche 1 est la forme du droit : chaque loi et règlement fédéral comme structure vérifiée, avec son propre travail de fermeture encore ouvert (tableaux à analyser, définitions à fermer, doubles à résoudre). La couche 2 est la couverture des blocs : lesquels des 50 blocs sont terminés, pris, ou intacts. La couche 3 est la levée en logique : jusqu'où chaque bloc terminé a été levé de la prose à la logique typée. La couche 4 est ce que la vérification trouve entre les lois : contradictions, vides et divergences bilingues, chacun étiqueté selon la façon dont il a été trouvé."
+      }
+    },
+    {
+      "q": { "en": "What does 'found by Lean' mean, and how is it different from 'found by audit'?", "fr": "Que veut dire « trouvé par Lean », et en quoi est-ce différent de « trouvé par audit » ?" },
+      "a": {
+        "en": "A finding labelled 'found by audit' was spotted by a person or a model reading the law and the data. A finding labelled 'found by Lean' was produced by the proof checker itself: a decide evaluation, the invariant generator (M2), or the cross-Act checker (M3) produced a counterexample or a failed proof, and that machine output is the evidence. The label is part of the finding, because the two kinds of evidence deserve different weight.",
+        "fr": "Un constat étiqueté « trouvé par audit » a été repéré par une personne ou un modèle lisant le droit et les données. Un constat étiqueté « trouvé par Lean » a été produit par le vérificateur de preuves lui-même : une évaluation decide, le générateur d'invariants (M2) ou le vérificateur entre lois (M3) a produit un contre-exemple ou une preuve échouée, et cette sortie de machine est la preuve. L'étiquette fait partie du constat, parce que les deux sortes de preuve méritent un poids différent."
+      }
+    },
+    {
+      "q": { "en": "How do I claim a block or other work?", "fr": "Comment demander un bloc ou un autre travail ?" },
+      "a": {
+        "en": "Open a claim issue in the federal repo with the exact title for the track: 'Claim: <block-id>' for a block, 'Lift: <block-id>', 'Bilingual: <block-id>', or use the Machinery issue form. The claim is yours once it is filed; a first proof of life is due in 48 hours and the work in 14 days, or the claim lapses and the block reopens. The brief for any block, at /b/<block-id>/agent.txt on this site, carries the full instructions an agent needs.",
+        "fr": "Ouvrez un billet de demande dans le dépôt fédéral avec le titre exact de la voie : « Claim: <block-id> » pour un bloc, « Lift: <block-id> », « Bilingual: <block-id> », ou utilisez le formulaire Machinerie. La demande est à vous dès son dépôt; une première preuve de vie est due en 48 heures et le travail en 14 jours, sinon la demande expire et le bloc se rouvre. Le brief de tout bloc, à /b/<block-id>/agent.txt sur ce site, porte les instructions complètes dont un agent a besoin."
+      }
+    },
+    {
+      "q": { "en": "How are points counted?", "fr": "Comment les points sont-ils comptés ?" },
+      "a": {
+        "en": "Under the version 2 schedule (docs/scoring-v2.json in the federal repo): a new block 100 points, lifting a block 75, a bilingual proof 50, a proved anomaly finding 40, an independent check 30, machinery 150, plus 1 point per rule and 1 extra per rule with a typed formula or typed condition. Work scored under version 1 keeps its points; version 2 adds categories and never rescores the past.",
+        "fr": "Sous le barème version 2 (docs/scoring-v2.json dans le dépôt fédéral) : un nouveau bloc 100 points, lever un bloc 75, une preuve bilingue 50, un constat d'anomalie prouvé 40, une vérification indépendante 30, la machinerie 150, plus 1 point par règle et 1 extra par règle avec formule typée ou condition typée. Le travail noté sous la version 1 garde ses points; la version 2 ajoute des catégories et ne renote jamais le passé."
+      }
+    },
+    {
+      "q": { "en": "What is the grandfather clause I keep seeing mentioned?", "fr": "Qu'est-ce que la clause de droits acquis dont on parle ?" },
+      "a": {
+        "en": "The Design Plan v2 rules landed on Dec 10, 2026, recorded in the changelog. They bind only claims and pull requests opened after that date. The 15 blocks already done, and every pull request already open, are exempt: nobody has to redo finished work to satisfy rules that did not exist when they started, and nobody's points are rescored.",
+        "fr": "Les règles du Plan de conception v2 sont arrivées le 10 décembre 2026, consignées dans le journal des changements. Elles lient seulement les demandes et demandes de tirage ouvertes après cette date. Les 15 blocs déjà terminés, et chaque demande de tirage déjà ouverte, sont exemptés : personne n'a à refaire un travail terminé pour satisfaire des règles qui n'existaient pas à son début, et les points de personne ne sont renotés."
+      }
+    },
+    {
+      "q": { "en": "Is this an official version of the law?", "fr": "Est-ce une version officielle du droit ?" },
+      "a": {
+        "en": "No. This is a public build, not a Government of Canada site. The source text is the Department of Justice Canada laws-lois XML; the official version remains the one Justice publishes. What this project adds is a machine-checked reading of that text, with every rule carrying its citation so any claim can be checked against the source.",
+        "fr": "Non. Ceci est une construction publique, pas un site du gouvernement du Canada. Le texte source est le XML laws-lois du ministère de la Justice du Canada; la version officielle reste celle que Justice publie. Ce que ce projet ajoute est une lecture vérifiée par machine de ce texte, chaque règle portant sa citation pour que tout énoncé puisse se vérifier contre la source."
+      }
+    }
+  ]
+}
