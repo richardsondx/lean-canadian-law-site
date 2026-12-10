@@ -28,67 +28,71 @@
       "verifications": []
     },
     {
-        "act": "Income Tax Act (I-3.3)",
-        "boundary": "suite-passing",
-        "claimIssue": null,
-        "claimedOn": "2026-12-09",
-        "comparators": "run-clean",
-        "dependsOn": [
-          "ita-income-basics"
-        ],
-        "holder": "project maintainers",
-        "id": "ita-cwb",
-        "landedOn": "2026-12-09",
-        "notes": "Stage 1 measurement regime, encoded by the maintainers by the machine-draft route: machine-drafted first pass, full independent second reading (5.2 percent field error rate), fix cycle, golden cases and combination findings in results/stage1-cwb-summary.json. Completed Dec 10, 2026: the cross-family judge's 2 adjudicated defects fixed (a definition link added on CWB-D-ESPOUSE; the s. 118.6(1) qualifying student definition encoded as CWB-D-QSTUD-1186 and linked from CWB-D-DEI-1186), the judge's scope closed over all 41 original rules, and the golden cross-check partially completed. 42 rules, 91 definition links.",
-        "properties": "limits-recorded",
-        "propertiesNote": "Proved over the full input range in CaLaw/Rules/CanadaWorkersBenefitProperties.lean: floor, monotonicity, abutment, band, and no-netting.\nLimit recorded: the 15 percent combined clawback bound rests on grid evidence only, and the excess Lipschitz lemma it needs is missing.",
-        "scope": "s. 122.7, including the disability supplement and advance payments, closed over the definitions it uses",
-        "status": "done",
-        "title": "Canada Workers Benefit",
-        "updated": "2026-12-10",
-        "verifications": [
-          {
-            "artifact": "verifications/ita-cwb/google-gemini-4-neon-2026-12-09.md and verifications/ita-cwb/google-gemini-4-neon-2026-12-09.json",
-            "date": "2026-12-09 (completion rerun 2026-12-10)",
-            "found": "Raw verdicts over the full scope: 233 ok, 90 wrong, 5 missing of 328 fields (28.96 percent). Adjudicated against the full provision text in the official XML: 2 real defects, both defLinks (CWB-D-ESPOUSE missing its link to CWB-D-EIND; CWB-D-DEI-1186 missing a link for the qualifying student definition, whose target rule was itself unencoded). Both defects were fixed on Dec 10, 2026. The Dec 9 flags were 62 packet-fragment artifacts, 9 kind-taxonomy disputes, 3 field-classification disputes and 1 recorded gap; the Dec 10 rerun's 18 flags were 5 kind-taxonomy, 5 packet-scope (three of them the s. 122.72(4) specified-month link, added by the stage 1 fix cycle as a correction) and 8 field-classification disputes, with 2 recorded as contestable classification points (CWB-122.72-3a formula, CWB-122.72-3b kind). Adjudicated field error rate over the full scope: 2 of 328 (0.61 percent). Golden cross-check partially completed on the rerun: 4 of 9 cases independently recomputed and agreed, none contradicted; the rest are unverifiable from the packet, which omits the numeric fact patterns.",
-            "layer": "cross-family-judge",
-            "notChecked": [
-              "CWB-D-QSTUD-1186 (added Dec 10, 2026 by the fix): not judged by this judge; covered by the fix run's second reading and the kernel checks",
-              "Golden cross-check partially completed: 4 of 9 cases independently recomputed and agreed, none contradicted; the remaining cases are unverifiable from the packet, which omits the numeric fact patterns",
-              "French text: packets carried the English text only",
-              "Case law and CRA guidance: outside the packet by design"
-            ],
-            "scope": "41 of 41 rules of the original slice, 328 of 328 fields, judged field by field: 31 rules on Dec 9, 2026 against paragraph-slice packets, the remaining 10 on Dec 10, 2026 against rebuilt full-provision packets (whole subsection, chapeau and all paragraphs). The slice has since gained a 42nd rule (CWB-D-QSTUD-1186) through the fix; that rule was not judged by this judge.",
-            "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the src-data/laws-lois-xml snapshot 855cdfc (2026-11-16) held in the repo tree",
-            "who": "independent judge agent (Layer 4), google/gemini-4-neon (Google family) via OpenRouter; the drafter and the stage 1 second reader were a different model family and the judge was blind to their reasoning"
-          },
-          {
-            "layer": "second-reading",
-            "who": "maintainer fix run (same family as the drafter), Dec 10, 2026: a fresh pass over the changed rules only, after the edits, judged against the full provision text in the official XML",
-            "date": "2026-12-10",
-            "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the src-data/laws-lois-xml snapshot 855cdfc (2026-11-16) held in the repo tree",
-            "scope": "3 rules (the 2 fixed rules and the 1 new rule), 24 of 24 fields",
-            "found": "All 24 fields ok on the final text. One correction was made during the reading itself: the new rule CWB-D-QSTUD-1186 first omitted the subparagraph (a)(ii) carve-out (\"not described in subparagraph (i)\") from its statement and its (a)(ii) condition; both now carry it and were re-read ok. The two adjudicated judge defects are closed: CWB-D-ESPOUSE links CWB-D-EIND, CWB-D-IIND and CWB-D-COHAB (every defined term its text uses); CWB-D-DEI-1186 links CWB-D-QSTUD-1186, whose own links resolve to CWB-D-DEI-1186. Mechanical state after the fix: Layer 0 checker passes (42 rules, 36 override edges, 91 definition links, every quote verbatim in the official XML); lake build CaLaw passes; comparator accounting 0 unaccounted; the accounting layer reports the same 2 recorded false positives as before the fix and no new flags; the boundary suite (312 theorems) and the golden corpus pass.",
-            "artifact": "CHARTER.md stage 1 unit record, completion addendum (Dec 10, 2026); results/stage1-cwb-summary.json; run record SECOND-READING-FIX-2026-12-10.md in the judge workspace",
-            "notChecked": [
-              "The other 39 rules: unchanged by the fix and not re-read in this run",
-              "French text of the new rule's provision"
-            ]
-          }
-        ]
+      "act": "Income Tax Act (I-3.3)",
+      "boundary": "suite-passing",
+      "claimIssue": null,
+      "claimedOn": "2026-12-09",
+      "comparators": "run-clean",
+      "dependsOn": [
+        "ita-income-basics"
+      ],
+      "holder": "project maintainers",
+      "id": "ita-cwb",
+      "landedOn": "2026-12-09",
+      "notes": "Stage 1 measurement regime, encoded by the maintainers by the machine-draft route: machine-drafted first pass, full independent second reading (5.2 percent field error rate), fix cycle, golden cases and combination findings in results/stage1-cwb-summary.json. Completed Dec 10, 2026: the cross-family judge's 2 adjudicated defects fixed (a definition link added on CWB-D-ESPOUSE; the s. 118.6(1) qualifying student definition encoded as CWB-D-QSTUD-1186 and linked from CWB-D-DEI-1186), the judge's scope closed over all 41 original rules, and the golden cross-check partially completed. 42 rules, 91 definition links.",
+      "properties": "limits-recorded",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/CanadaWorkersBenefitProperties.lean: floor, monotonicity, abutment, band, and no-netting.\nLimit recorded: the 15 percent combined clawback bound rests on grid evidence only, and the excess Lipschitz lemma it needs is missing.",
+      "scope": "s. 122.7, including the disability supplement and advance payments, closed over the definitions it uses",
+      "status": "done",
+      "title": "Canada Workers Benefit",
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "artifact": "verifications/ita-cwb/google-gemini-4-neon-2026-12-09.md and verifications/ita-cwb/google-gemini-4-neon-2026-12-09.json",
+          "date": "2026-12-09 (completion rerun 2026-12-10)",
+          "found": "Raw verdicts over the full scope: 233 ok, 90 wrong, 5 missing of 328 fields (28.96 percent). Adjudicated against the full provision text in the official XML: 2 real defects, both defLinks (CWB-D-ESPOUSE missing its link to CWB-D-EIND; CWB-D-DEI-1186 missing a link for the qualifying student definition, whose target rule was itself unencoded). Both defects were fixed on Dec 10, 2026. The Dec 9 flags were 62 packet-fragment artifacts, 9 kind-taxonomy disputes, 3 field-classification disputes and 1 recorded gap; the Dec 10 rerun's 18 flags were 5 kind-taxonomy, 5 packet-scope (three of them the s. 122.72(4) specified-month link, added by the stage 1 fix cycle as a correction) and 8 field-classification disputes, with 2 recorded as contestable classification points (CWB-122.72-3a formula, CWB-122.72-3b kind). Adjudicated field error rate over the full scope: 2 of 328 (0.61 percent). Golden cross-check partially completed on the rerun: 4 of 9 cases independently recomputed and agreed, none contradicted; the rest are unverifiable from the packet, which omits the numeric fact patterns.",
+          "layer": "cross-family-judge",
+          "notChecked": [
+            "CWB-D-QSTUD-1186 (added Dec 10, 2026 by the fix): not judged by this judge; covered by the fix run's second reading and the kernel checks",
+            "Golden cross-check partially completed: 4 of 9 cases independently recomputed and agreed, none contradicted; the remaining cases are unverifiable from the packet, which omits the numeric fact patterns",
+            "French text: packets carried the English text only",
+            "Case law and CRA guidance: outside the packet by design"
+          ],
+          "scope": "41 of 41 rules of the original slice, 328 of 328 fields, judged field by field: 31 rules on Dec 9, 2026 against paragraph-slice packets, the remaining 10 on Dec 10, 2026 against rebuilt full-provision packets (whole subsection, chapeau and all paragraphs). The slice has since gained a 42nd rule (CWB-D-QSTUD-1186) through the fix; that rule was not judged by this judge.",
+          "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the src-data/laws-lois-xml snapshot 855cdfc (2026-11-16) held in the repo tree",
+          "who": "independent judge agent (Layer 4), google/gemini-4-neon (Google family) via OpenRouter; the drafter and the stage 1 second reader were a different model family and the judge was blind to their reasoning"
+        },
+        {
+          "layer": "second-reading",
+          "who": "maintainer fix run (same family as the drafter), Dec 10, 2026: a fresh pass over the changed rules only, after the edits, judged against the full provision text in the official XML",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the src-data/laws-lois-xml snapshot 855cdfc (2026-11-16) held in the repo tree",
+          "scope": "3 rules (the 2 fixed rules and the 1 new rule), 24 of 24 fields",
+          "found": "All 24 fields ok on the final text. One correction was made during the reading itself: the new rule CWB-D-QSTUD-1186 first omitted the subparagraph (a)(ii) carve-out (\"not described in subparagraph (i)\") from its statement and its (a)(ii) condition; both now carry it and were re-read ok. The two adjudicated judge defects are closed: CWB-D-ESPOUSE links CWB-D-EIND, CWB-D-IIND and CWB-D-COHAB (every defined term its text uses); CWB-D-DEI-1186 links CWB-D-QSTUD-1186, whose own links resolve to CWB-D-DEI-1186. Mechanical state after the fix: Layer 0 checker passes (42 rules, 36 override edges, 91 definition links, every quote verbatim in the official XML); lake build CaLaw passes; comparator accounting 0 unaccounted; the accounting layer reports the same 2 recorded false positives as before the fix and no new flags; the boundary suite (312 theorems) and the golden corpus pass.",
+          "artifact": "CHARTER.md stage 1 unit record, completion addendum (Dec 10, 2026); results/stage1-cwb-summary.json; run record SECOND-READING-FIX-2026-12-10.md in the judge workspace",
+          "notChecked": [
+            "The other 39 rules: unchanged by the fix and not re-read in this run",
+            "French text of the new rule's provision"
+          ]
+        }
+      ]
     },
     {
       "act": "Income Tax Act (I-3.3)",
       "claimIssue": null,
       "claimedOn": null,
-      "holder": "lizkenyon",
+      "holder": null,
       "id": "ita-ccb",
-      "notes": "Head start: s. 122.61 hand-encoded downstream by the holder; the regime is expected to land through her rebased PR #1 (module layout) or a later maintainer batch. Claim recognised in this registry on Dec 9, 2026; PR #1 predates the registry. If the claim lapses under the 30-day rule the block returns to unclaimed like any other.",
+      "landedOn": null,
+      "notes": "Was shown as claimed by lizkenyon on a maintainer recognition dated Dec 9, 2026, but no claim issue was ever opened for this block and no rules were submitted. Returned to unclaimed on Dec 10, 2026 on the project owner's instruction. Head start: s. 122.61 was hand-encoded downstream by lizkenyon in her own project (her issue #8); the regime itself has not landed here.",
       "scope": "ss. 122.6 to 122.64, closed over the definitions they use",
-      "status": "claimed",
+      "status": "unclaimed",
       "title": "Canada Child Benefit",
-      "updated": "2026-12-09",
-      "verifications": []
+      "updated": "2026-12-10",
+      "verifications": [],
+      "dependsOn": [
+        "ita-income-basics"
+      ]
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -336,8 +340,7 @@
       "title": "Procedure and sentencing",
       "updated": "2026-12-09",
       "verifications": []
-    }
-,
+    },
     {
       "act": "Employment Insurance Act (E-5.6)",
       "claimIssue": null,
