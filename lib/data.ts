@@ -131,7 +131,7 @@ export function flagSrc(j: Jurisdiction): string { return `/flags/${j.slug === "
 export interface ProfileLine { blockId: string; en: string; fr: string; }
 export interface ActivityLine extends ProfileLine { date: string | null; }
 export interface BoardEntry { rank: number; name: string; github: string; verifiedBlocks: number; judgeRuns: number; rulesEncoded: number; detail: string; credits: ProfileLine[]; activity: ActivityLine[]; }
-export const boardEntries = leaderboard.entries as unknown as BoardEntry[];
+export const boardEntries = (leaderboard.entries as unknown as BoardEntry[]).map(e => ({ ...e, activity: e.activity.map(a => ({ ...a, date: cleanDay(a.date) })) }));
 // The newest recorded activity date for a contributor, or null when no
 // activity carries a date. Nothing is guessed: no date recorded, no date shown.
 export function lastActive(e: BoardEntry): string | null {
@@ -247,12 +247,24 @@ export function verificationLines(b: Block): VerificationLine[] {
   }
   return out;
 }
+// A recorded date is a day, YYYY-MM-DD. Hand-written records sometimes
+// carry a note after the day ("2026-12-09 (completion rerun ...)"); the
+// site keeps the day and drops the note. Anything that does not start
+// with a day counts as no date recorded. Every hand-written date goes
+// through this before it is shown or compared: an unparseable date
+// throws in Safari's date formatter (Chrome parses it loosely instead),
+// and one bad record took the whole home page down on iPhones.
+export function cleanDay(d: string | null | undefined): string | null {
+  if (!d) return null;
+  const m = /^(\d{4}-\d{2}-\d{2})/.exec(d);
+  return m ? m[1] : null;
+}
 export interface FinishedEvent extends ActivityLine { github: string; }
 // Every recorded activity event across contributors, newest first. Dated
 // events come first, newest date first; events with no recorded date follow,
 // in the order they are written down.
 export const finishedEvents: FinishedEvent[] = boardEntries
-  .flatMap(e => e.activity.map(a => ({ ...a, github: e.github })))
+  .flatMap(e => e.activity.map(a => ({ ...a, date: cleanDay(a.date), github: e.github })))
   .sort((a, b) => (a.date === b.date ? 0 : a.date ? (b.date ? (a.date < b.date ? 1 : -1) : -1) : 1));
 export const jurisdictions: Jurisdiction[] = [
   { slug: "federal", name: "Federal", repoName: "lean-canadian-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-canadian-law", note: "Every federal Act and regulation in force, in English and French, plus the Constitution Acts and the Charter.", builder: { name: "Richardson Dackam", github: "richardsondx", role: "maintainer", started: "2026-12-08", finished: null } },

@@ -10,7 +10,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import {
   blocks as bakedBlocks, jurisdictions as bakedJurisdictions, counts as bakedCounts,
   ontarioFound as bakedOntario, submissions as bakedSubmissions, activity as bakedActivity,
-  waitingContributors as bakedWaiting, holderUsername, boardEntries as bakedBoard, lastActive as boardLastActive, findings as bakedFindings, type Finding,
+  waitingContributors as bakedWaiting, holderUsername, cleanDay, boardEntries as bakedBoard, lastActive as boardLastActive, findings as bakedFindings, type Finding,
   type Jurisdiction, type Submission, type ClaimIssue, agentsLive as bakedAgentsLive, finishedEvents as bakedEvents, learnedJurisdictions as bakedLearned, judgeQueue as bakedQueue, albertaExternalUnresolved as bakedAlbertaExternal,
 } from "@/lib/data";
 import type { Block } from "@/lib/claims";
@@ -164,7 +164,7 @@ function merge(raw: Record<string, unknown>): SiteData {
   const lag = raw.agentsLive as typeof bakedAgentsLive | undefined;
   if (lag && Array.isArray(lag.entries)) d.agentsLive = lag;
   const lev = raw.finishedEvents as typeof bakedEvents | undefined;
-  if (Array.isArray(lev)) d.finishedEvents = lev;
+  if (Array.isArray(lev)) d.finishedEvents = lev.map(e => ({ ...e, date: cleanDay(e.date) }));
   const lct = raw.contributors as Contributor[] | undefined;
   if (Array.isArray(lct)) d.contributors = lct;
   const lw = raw.waitingContributors as { author: string; avatar: string; claims: number[]; registryClaims: string[]; prs: number[]; blocks: string[]; reviewed: number }[] | undefined;
@@ -252,6 +252,8 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
 export function useSiteData(): SiteData { return useContext(Ctx); }
 export function updatedLabel(generatedAt: string | null, lang: string): string | null {
   if (!generatedAt) return null;
-  const when = new Date(generatedAt).toLocaleString(lang === "fr" ? "fr-CA" : "en-US", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+  const t = new Date(generatedAt).getTime();
+  if (!Number.isFinite(t)) return null;
+  const when = new Date(t).toLocaleString(lang === "fr" ? "fr-CA" : "en-US", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
   return lang === "fr" ? `Mis à jour ${when}, depuis GitHub.` : `Updated ${when}, from GitHub.`;
 }

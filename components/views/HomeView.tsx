@@ -117,7 +117,15 @@ export default function HomeView() {
     </div>
 
     {(() => {
-      const dayOf = (iso: string) => /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso : new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto" }).format(new Date(iso));
+      // Never throws: a value that does not parse as a date yields "",
+      // which matches no day. Safari throws on an unparseable date here
+      // where Chrome formats it loosely, so an unguarded call can take
+      // the whole page down on iPhones only.
+      const dayOf = (iso: string) => {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+        const t = new Date(iso).getTime();
+        return Number.isFinite(t) ? new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto" }).format(t) : "";
+      };
       const dayOrEmpty = (iso: string | null | undefined) => iso ? dayOf(iso) : "";
       const todayKey = dayOf(new Date().toISOString());
       const yKey = dayOf(new Date(Date.now() - 86400000).toISOString());
