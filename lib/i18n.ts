@@ -565,7 +565,7 @@ const en = {
   },
   leaderboard: {
     eyebrow: "Leaderboard",
-    h1: "Checked work, in order.",
+    h1: "Contributor leaderboard",
     leadTail: " Someone with fifty pull requests and no checked block ranks below someone with one checked block.",
     thRank: "Rank",
     thContributor: "Contributor",
@@ -1307,7 +1307,7 @@ const fr: Dict = {
   },
   leaderboard: {
     eyebrow: "Classement",
-    h1: "Le travail vérifié, en ordre.",
+    h1: "Classement des contributeurs",
     leadTail: " Quelqu'un avec cinquante demandes de tirage et aucun bloc vérifié se classe sous quelqu'un avec un seul bloc vérifié.",
     thRank: "Rang",
     thContributor: "Contributeur",
