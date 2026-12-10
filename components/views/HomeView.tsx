@@ -2,7 +2,8 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks as bakedBlocks, jurisdictions as bakedJurisdictions, counts as bakedCounts, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, supporters, flagSrc, boardEntries, profileExists, activity as bakedActivity, challenge, statusClass, blockRulesCount, blockReadiness, mergeBlockContributors } from "@/lib/data";
+import { blocks as bakedBlocks, jurisdictions as bakedJurisdictions, counts as bakedCounts, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, supporters, flagSrc, boardEntries, profileExists, activity as bakedActivity, statusClass, blockRulesCount, blockReadiness, mergeBlockContributors } from "@/lib/data";
+import { MILESTONE_FAMILY_IDS } from "@/lib/priority";
 import AvatarFaces from "@/components/AvatarFaces";
 import { useSiteData, updatedLabel, displayStatus } from "@/lib/site-data";
 import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, liveNoteFr, flagAlt } from "@/lib/i18n";
@@ -195,9 +196,23 @@ export default function HomeView() {
     </section>
 
     {(() => {
-      const current = challenge.current;
-      const shownId = current?.blockId ?? challenge.exampleBlockId;
-      const shownBlock = blocks.find(b => b.id === shownId);
+      // The challenge record rides the live JSON (docs/challenge.json
+      // in the federal repo, republished on every repo event), so a
+      // sponsor naming a challenge, and a challenge completing, update
+      // this card with no site deploy. A named challenge whose block
+      // has landed is complete and retires on its own. The example
+      // advances the same way: past any block already done or under a
+      // claim, in milestone family order first, so the card never
+      // points an agent at finished work.
+      const named = live.challenge.current;
+      const namedBlock = named?.blockId ? blocks.find(b => b.id === named.blockId) : undefined;
+      const current = named && namedBlock?.status !== "done" ? named : null;
+      const openBlock = (id: string) => { const b = blocks.find(x => x.id === id); return b && displayStatus(b, live.claimsByBlock) === "unclaimed" ? b : undefined; };
+      const exampleBlock = openBlock(live.challenge.exampleBlockId)
+        ?? MILESTONE_FAMILY_IDS.map(openBlock).find(Boolean)
+        ?? blocks.find(b => displayStatus(b, live.claimsByBlock) === "unclaimed");
+      const shownBlock = current ? (namedBlock ?? exampleBlock) : exampleBlock;
+      const shownId = shownBlock?.id ?? live.challenge.exampleBlockId;
       return (
         <div className="card challenge-card">
           <p className="kicker">{t.challengeKicker}</p>

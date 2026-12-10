@@ -15,7 +15,7 @@ export default function PriorityWork() {
   const { lang } = useLanguage();
   const t = dict[lang].home;
   const live = useSiteData();
-  const priorityItems = derivePriority(live.blocks, live.judgeQueue);
+  const priorityItems = derivePriority(live.blocks, live.judgeQueue, { findings: live.findings, challenge: live.challenge, claimsByBlock: live.claimsByBlock });
   const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   const title = (item: PriorityItem) => {
     if (item.kind === "finding") return lang === "fr" ? item.claim?.fr ?? item.id : item.claim?.en ?? item.id;

@@ -12,6 +12,7 @@ import {
   ontarioFound as bakedOntario, submissions as bakedSubmissions, activity as bakedActivity,
   waitingContributors as bakedWaiting, holderUsername, cleanDay, boardEntries as bakedBoard, lastActive as boardLastActive, findings as bakedFindings, type Finding,
   type Jurisdiction, type Submission, type ClaimIssue, agentsLive as bakedAgentsLive, finishedEvents as bakedEvents, learnedJurisdictions as bakedLearned, judgeQueue as bakedQueue, albertaExternalUnresolved as bakedAlbertaExternal,
+  challenge as bakedChallenge, type NamedChallenge,
 } from "@/lib/data";
 import type { Block } from "@/lib/claims";
 
@@ -49,6 +50,7 @@ export interface SiteData {
   contributors: Contributor[] | null;
   claimsByBlock: Record<string, ClaimIssue>;
   findings: Finding[];
+  challenge: { note: string; current: NamedChallenge | null; exampleBlockId: string };
 }
 
 interface SubsLike { open: { author: string; avatar?: string; block: string | null; title?: string }[]; mergedRecent: { author: string; avatar?: string; block: string | null; title?: string }[]; claims: { author: string; avatar?: string; block: string | null }[] }
@@ -95,6 +97,7 @@ export const bakedSiteData: SiteData = {
   contributors: null,
   claimsByBlock: Object.fromEntries(bakedSubmissions.claims.filter(c => c.block).map(c => [c.block as string, c])),
   findings: bakedFindings,
+  challenge: bakedChallenge,
 };
 
 interface LiveBlock { id: string; status: string; holder: string | null; claimedOn: string | null; landedOn?: string | null; updated: string | null; verifications?: unknown[]; title?: string; act?: string; claimIssue?: number | null; dependsOn?: string[] }
@@ -121,6 +124,21 @@ function merge(raw: Record<string, unknown>): SiteData {
   }
   const lq = raw.judgementQueue as typeof bakedQueue | undefined;
   if (Array.isArray(lq)) d.judgeQueue = lq;
+  // The challenge record (a sponsor naming a challenge, the example
+  // block) rides the same JSON as everything else, from
+  // docs/challenge.json in the federal repo, so naming or retiring a
+  // challenge never needs a site deploy. Read defensively: a malformed
+  // record leaves the baked one in place.
+  const lch = raw.challenge as { current?: unknown; exampleBlockId?: unknown } | undefined;
+  if (lch && typeof lch === "object" && typeof lch.exampleBlockId === "string" && lch.exampleBlockId) {
+    let current: NamedChallenge | null = null;
+    const cur = lch.current as { title?: unknown; sponsor?: unknown; blockId?: unknown } | null;
+    if (cur && typeof cur === "object" && typeof cur.title === "string" && typeof cur.sponsor === "string"
+      && (typeof cur.blockId === "string" || cur.blockId === null)) {
+      current = { title: cur.title, sponsor: cur.sponsor, blockId: cur.blockId as string | null };
+    }
+    d.challenge = { note: bakedChallenge.note, current, exampleBlockId: lch.exampleBlockId };
+  }
   const ll = raw.learned as (typeof bakedLearned[number] & { externalUnresolved?: number | null })[] | undefined;
   if (Array.isArray(ll) && ll.length) {
     d.learned = bakedLearned.map(b => {
