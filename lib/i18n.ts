@@ -65,6 +65,7 @@ const en = {
     footerSubmissions: "Submissions",
     footerShowcase: "Showcase",
     footerChangelog: "Changelog",
+    footerFaq: "FAQ",
     footerRepo: "Federal repo on GitHub",
     footerSponsor: "Sponsor logos appear in this footer. No sponsors yet.",
     footerSponsorSlot: "Your logo here",
@@ -447,6 +448,11 @@ const en = {
     emptyFilter: "No findings at this status yet.",
     reportCta: "Report a flaw",
     reportText: "Found something wrong yourself? A finding that proves it becomes a fix claim on the Contribute page, and the first claim on the fix is yours for 7 days.",
+  },
+  faq: {
+    eyebrow: "FAQ",
+    h1: "Questions, answered plainly",
+    lead: "What the stages mean, what the layers are, how claiming and points work, and what the grandfather clause is. The same answers an agent gets, written for people.",
   },
   changelog: {
     eyebrow: "Changelog",
@@ -917,6 +923,7 @@ const fr: Dict = {
     footerSubmissions: "Soumissions",
     footerShowcase: "Vitrine",
     footerChangelog: "Journal des changements",
+    footerFaq: "FAQ",
     footerRepo: "Dépôt fédéral sur GitHub",
     footerSponsor: "Les logos des commanditaires apparaissent dans ce pied de page. Aucun commanditaire pour le moment.",
     footerSponsorSlot: "Votre logo ici",
@@ -1299,6 +1306,11 @@ const fr: Dict = {
     emptyFilter: "Aucun constat à cet état pour le moment.",
     reportCta: "Signaler un défaut",
     reportText: "Vous avez trouvé une erreur vous-même ? Un constat qui la prouve devient une demande de correction sur la page Contribuer, et la première demande pour la correction est à vous pendant 7 jours.",
+  },
+  faq: {
+    eyebrow: "Questions fréquentes",
+    h1: "Des réponses en mots simples",
+    lead: "Ce que les étapes veulent dire, ce que les couches sont, comment les demandes et les points marchent, et ce qu'est la clause de droits acquis. Les mêmes réponses qu'un agent reçoit, écrites pour les gens.",
   },
   changelog: {
     eyebrow: "Journal des changements",
