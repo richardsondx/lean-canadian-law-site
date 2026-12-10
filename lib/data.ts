@@ -113,7 +113,7 @@ export const counts = {
 // coordinator run building it, started December 9, 2026. A null finished
 // date means the record does not show one plainly, so none is printed.
 export interface JurisdictionBuilder { name: string; github: string | null; role: "maintainer" | "steward" | null; started: string | null; finished: string | null; }
-export interface Jurisdiction { slug: string; name: string; repoName: string; status: string; repoUrl: string | null; note: string; builder?: JurisdictionBuilder | null; counts?: { sections: number | null; subdivisions: number | null; instruments: number | null } | null; createdAt?: string | null; pushedAt?: string | null; reasonEn?: string; reasonFr?: string; }
+export interface Jurisdiction { slug: string; name: string; repoName: string; status: string; repoUrl: string | null; note: string; claimedBy?: { login: string; avatar: string } | null; people?: { login: string; avatar: string }[]; builder?: JurisdictionBuilder | null; counts?: { sections: number | null; subdivisions: number | null; instruments: number | null } | null; createdAt?: string | null; pushedAt?: string | null; reasonEn?: string; reasonFr?: string; }
 // What the checking found in Ontario, from the Ontario repo's
 // results/counts.json (~/workspace/lean-ontario-law/results/counts.json):
 // sections 136170, subdivisions 778742, faults.internal 12178,
@@ -151,7 +151,7 @@ export function holderUsername(holder: string | null): string | null {
 // done reads pale red, work under way reads amber, untouched stays grey.
 export function statusClass(status: string): string {
   if (status === "done" || status === "Done") return "done";
-  if (status === "In progress" || status === "claimed" || status === "in-review" || status === "claim-waiting") return "progress";
+  if (status === "In progress" || status === "Claimed" || status === "claimed" || status === "in-review" || status === "claim-waiting") return "progress";
   return "";
 }
 // The rule count written down in a block's registry note ("32 rules, part

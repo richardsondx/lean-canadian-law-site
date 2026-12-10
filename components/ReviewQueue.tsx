@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
-import { reviewQueue } from "@/lib/data";
+import { reviewQueue as bakedQueue, type ReviewQueueItem } from "@/lib/data";
+import { useSiteData } from "@/lib/site-data";
 import { dict, blockTitle } from "@/lib/i18n";
 
 // The review queue: one live pull request per block, reviewed by
@@ -11,6 +12,17 @@ import { dict, blockTitle } from "@/lib/i18n";
 export default function ReviewQueue() {
   const { lang } = useLanguage();
   const t = dict[lang].reviewQueue;
+  const live = useSiteData();
+  // The queue, derived live: open pull requests that pass the stated
+  // gate (not a draft, checks green, no Steward review yet, block
+  // named), one per block, first in first out.
+  const byBlock = new Map<string, ReviewQueueItem>();
+  for (const p of live.submissions.open.filter(p => !p.draft && p.checks === "green" && !p.stewardReviewed && p.block).sort((a, b) => (a.createdAt < b.createdAt ? -1 : 1))) {
+    if (byBlock.has(p.block!)) continue;
+    const blk = live.blocks.find(b => b.id === p.block);
+    byBlock.set(p.block!, { id: p.block!, title: blk?.title ?? p.title, holder: blk?.holder ?? p.author, holderGithub: p.author, sinceDate: p.createdAt } as ReviewQueueItem);
+  }
+  const reviewQueue: ReviewQueueItem[] = live.generatedAt ? [...byBlock.values()] : bakedQueue;
   const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   return (
     <section className="block discreet">

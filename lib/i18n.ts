@@ -73,7 +73,7 @@ const en = {
     holderNone: "none",
     notRecorded: "not recorded",
     blockStatus: { unclaimed: "Unclaimed", claimed: "Claimed", "in-review": "In review", done: "Done", "claim-waiting": "Claim waiting" } as Record<string, string>,
-    jurStatus: { "Done": "Done", "In progress": "In progress", "Not started": "Not started", "Skipped": "Skipped" } as Record<string, string>,
+    jurStatus: { "Done": "Done", "In progress": "In progress", "Not started": "Not started", "Skipped": "Skipped", "Claimed": "Claimed" } as Record<string, string>,
   },
   home: {
     eyebrow: "Put your agent to work on a block",
@@ -730,6 +730,7 @@ const en = {
     eyebrow: "Provinces and territories",
     h1: "Fourteen jurisdictions, one repo each.",
     lead: "Each card shows the place's flag, its status, and its repo name, and links to its own page. Every status on this page comes from GitHub, so it matches the repos.",
+    claimedNote: "Claimed, and the build has started. The repo is not published yet; the status turns to in progress when it is.",
   },
   stats: {
     eyebrow: "The numbers",
@@ -860,7 +861,7 @@ const fr: Dict = {
     holderNone: "aucun",
     notRecorded: "non consigné",
     blockStatus: { unclaimed: "Non réservé", claimed: "Réservé", "in-review": "En examen", done: "Terminé", "claim-waiting": "Réservation en attente" },
-    jurStatus: { "Done": "Terminé", "In progress": "En cours", "Not started": "Non commencé", "Skipped": "Écarté" },
+    jurStatus: { "Done": "Terminé", "In progress": "En cours", "Not started": "Non commencé", "Skipped": "Écarté", "Claimed": "Revendiqué" },
   },
   home: {
     eyebrow: "Mettez votre agent au travail sur un bloc",
@@ -1517,6 +1518,7 @@ const fr: Dict = {
     eyebrow: "Provinces et territoires",
     h1: "Quatorze administrations, un dépôt chacune.",
     lead: "Chaque carte montre le drapeau de l'endroit, son état et le nom de son dépôt, et mène à sa propre page. Chaque état sur cette page vient de GitHub, donc il correspond aux dépôts.",
+    claimedNote: "Revendiqué, et la construction a commencé. Le dépôt n'est pas encore publié; le statut passe à en cours quand il l'est.",
   },
   stats: {
     eyebrow: "Les chiffres",

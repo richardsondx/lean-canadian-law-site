@@ -3,6 +3,7 @@ import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
 import { jurisdictions as bakedJurisdictions, siteConfig, contributionTypes, flagSrc, statusClass, profileExists } from "@/lib/data";
+import JurPeople from "@/components/JurPeople";
 import { useSiteData } from "@/lib/site-data";
 import { dict, fill, jurName, jurNote, contributionTypesFr, flagAlt } from "@/lib/i18n";
 export default function JurisdictionView({ slug }: { slug: string }) {
@@ -26,9 +27,11 @@ export default function JurisdictionView({ slug }: { slug: string }) {
       <img className="flag flag-lg" src={flagSrc(j)} alt={flagAlt(j.slug, j.name, lang)} />
       <h1>{name}</h1>
     </div>
-    <p className="lead">{jurNote(j.slug, j.note, lang)}</p>
+    <p className="lead">{j.status === "Claimed" ? dict[lang].jurisdictions.claimedNote : jurNote(j.slug, j.note, lang)}</p>
     <div className="cta-row">
       <span className={`status ${statusClass(j.status)}`}>{c.jurStatus[j.status] ?? j.status}</span>
+      <JurPeople people={j.people} />
+      {j.claimedBy ? <p className="muted" style={{marginTop:10}}>{dict[lang].home.liveHeldBy}<Link href={`/a/${j.claimedBy.login}`}>@{j.claimedBy.login}</Link></p> : null}
       {j.repoUrl ? <a className="btn secondary" href={j.repoUrl}>{fill(t.onGithub, { repo: j.repoName })}</a> : <span className="btn secondary" aria-disabled="true">{fill(t.notCreated, { repo: j.repoName })}</span>}
     </div>
     {b ? (
@@ -59,7 +62,7 @@ export default function JurisdictionView({ slug }: { slug: string }) {
       <div className="grid c2">{types.map(x => (<div className="card" key={x.name}><h3>{x.name}</h3><p>{x.detail}</p></div>))}</div>
     </section>)}
     <section className="block"><h2>{t.allH2}</h2>
-      <div className="grid c3">{jurisdictions.map(x => (<Link className="card jur-card" key={x.slug} href={`/jurisdictions/${x.slug}`}><div className="jur-head">{/* eslint-disable-next-line @next/next/no-img-element */}<img className="flag" src={flagSrc(x)} alt={flagAlt(x.slug, x.name, lang)} /><h3>{jurName(x.slug, x.name, lang)}</h3></div><p>{x.repoName}</p><p style={{marginTop:10}}><span className={`status ${statusClass(x.status)}`}>{c.jurStatus[x.status] ?? x.status}</span></p></Link>))}</div>
+      <div className="grid c3">{jurisdictions.map(x => (<Link className="card jur-card" key={x.slug} href={`/jurisdictions/${x.slug}`}><div className="jur-head">{/* eslint-disable-next-line @next/next/no-img-element */}<img className="flag" src={flagSrc(x)} alt={flagAlt(x.slug, x.name, lang)} /><h3>{jurName(x.slug, x.name, lang)}</h3></div><p>{x.repoName}</p><p style={{marginTop:10}}><span className={`status ${statusClass(x.status)}`}>{c.jurStatus[x.status] ?? x.status}</span><JurPeople people={x.people} /></p></Link>))}</div>
     </section>
   </div>);
 }

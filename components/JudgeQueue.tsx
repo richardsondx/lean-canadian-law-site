@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
-import { judgeQueue, profileExists } from "@/lib/data";
+import { profileExists } from "@/lib/data";
+import { useSiteData } from "@/lib/site-data";
 import { dict, blockTitle } from "@/lib/i18n";
 import AgentCopy from "@/components/AgentCopy";
 
@@ -13,6 +14,7 @@ import AgentCopy from "@/components/AgentCopy";
 export default function JudgeQueue() {
   const { lang } = useLanguage();
   const t = dict[lang].judgeQueue;
+  const judgeQueue = useSiteData().judgeQueue;
   const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   return (
     <section className="block discreet">

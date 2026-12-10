@@ -21,7 +21,7 @@ export default function ContributeView() {
   const blockClaimWaiting = (id: string) => liveSubs.claims.find(cl => cl.block === id) ?? null;
   const blockPrsWaiting = (id: string) => liveSubs.open.filter(pr => pr.block === id);
   return (<div className="wrap">
-    <div className="hero"><p className="eyebrow">{t.eyebrow}</p><h1>{t.h1}</h1>
+    <div className="hero hero-compact"><p className="eyebrow">{t.eyebrow}</p><h1>{t.h1}</h1>
     <p className="lead">{t.lead}</p>
     <CopyBox text={`Read ${siteConfig.domain}/join.txt and follow it.`} />
     <p className="sub" style={{marginTop:16}}><Link href="/join">{t.joinLink}</Link></p></div>

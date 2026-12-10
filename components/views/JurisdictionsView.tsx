@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import { flagSrc, statusClass } from "@/lib/data";
+import JurPeople from "@/components/JurPeople";
 import { useSiteData, updatedLabel } from "@/lib/site-data";
 import { dict, jurName, jurNote, flagAlt } from "@/lib/i18n";
 export default function JurisdictionsView() {
@@ -26,8 +27,10 @@ export default function JurisdictionsView() {
               <h3>{jurName(j.slug, j.name, lang)}</h3>
             </div>
             <p style={{marginBottom:10}}>{j.repoName}</p>
-            <p style={{marginBottom:14}}>{jurNote(j.slug, j.note, lang)}</p>
+            <p style={{marginBottom:14}}>{j.status === "Claimed" ? t.claimedNote : jurNote(j.slug, j.note, lang)}</p>
             <span className={`status ${statusClass(j.status)}`}>{c.jurStatus[j.status] ?? j.status}</span>
+            <JurPeople people={j.people} />
+            {j.claimedBy ? <p className="muted" style={{marginTop:10, marginBottom:0}}>{dict[lang].home.liveHeldBy}<Link href={`/a/${j.claimedBy.login}`}>@{j.claimedBy.login}</Link></p> : null}
           </Link>
         ))}
       </div>
