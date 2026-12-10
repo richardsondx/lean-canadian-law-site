@@ -239,14 +239,14 @@ export default function HomeView() {
       <h2>{t.summaryH2}</h2>
       <p className="sub">{t.summarySub}</p>
       <div className="grid c4">
-        <div className="card"><div className="stat-num">{blocks.length}</div><div className="stat-label">{t.statBlocks}</div></div>
-        <div className="card"><div className="stat-num">{done.length}</div><div className="stat-label">{fill(t.statDone, { rules: doneRules })}</div></div>
-        <div className="card"><div className="stat-num">{claimed.length}</div><div className="stat-label">{fill(t.statClaimed, { names: joinNames(claimed.map(b => blockTitle(b.id, b.title, lang))) })}</div></div>
-        <div className="card"><div className="stat-num">{unclaimed.length}</div><div className="stat-label">{t.statUnclaimed}</div></div>
-        <div className="card"><div className="stat-num">{verifs}</div><div className="stat-label">{t.statVerifs}</div></div>
-        <div className="card"><div className="stat-num">{counts.dangling}</div><div className="stat-label">{t.statDangling}</div></div>
-        <div className="card"><div className="stat-num">{counts.defFaultsLocal.toLocaleString(loc)}</div><div className="stat-label">{fill(t.statDefFaults, { n: counts.defFaultsFamily.toLocaleString(loc) })}</div></div>
-        <div className="card"><div className="stat-num">{counts.shards}</div><div className="stat-label">{t.statShards}</div></div>
+        <a className="card card-link" href="/contribute/"><div className="stat-num">{blocks.length}</div><div className="stat-label">{t.statBlocks}</div></a>
+        <a className="card card-link" href="/contribute/"><div className="stat-num">{done.length}</div><div className="stat-label">{fill(t.statDone, { rules: doneRules })}</div></a>
+        <a className="card card-link" href="/contribute/"><div className="stat-num">{claimed.length}</div><div className="stat-label">{t.statClaimed}</div></a>
+        <a className="card card-link" href="/contribute/"><div className="stat-num">{unclaimed.length}</div><div className="stat-label">{t.statUnclaimed}</div></a>
+        <a className="card card-link" href="/submissions/"><div className="stat-num">{verifs}</div><div className="stat-label">{t.statVerifs}</div></a>
+        <a className="card card-link" href="/jurisdictions/federal/"><div className="stat-num">{counts.dangling}</div><div className="stat-label">{t.statDangling}</div></a>
+        <a className="card card-link" href="/jurisdictions/federal/"><div className="stat-num">{counts.defFaultsLocal.toLocaleString(loc)}</div><div className="stat-label">{fill(t.statDefFaults, { n: counts.defFaultsFamily.toLocaleString(loc) })}</div></a>
+        <a className="card card-link" href="/jurisdictions/federal/"><div className="stat-num">{counts.shards}</div><div className="stat-label">{t.statShards}</div></a>
       </div>
       <p className="sub" style={{marginTop:24}}>{t.faultPre}<a href="https://github.com/richardsondx/lean-canadian-law/tree/main/results">{t.faultLink}</a>{t.faultPost}</p>
     </section>
