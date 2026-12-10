@@ -190,7 +190,7 @@ export default function HomeView() {
       <p className="kicker">{t.boardKicker}</p>
       <h2>{t.boardH2}</h2>
       <p className="sub">{lang === "fr" ? rankingRuleFr : leaderboard.rankingRule}</p>
-      <BoardTable />
+      <BoardTable limit={10} />
       <p className="sub" style={{marginTop:24}}><Link href="/contributors">{t.boardFull}</Link></p>
     </section>
 

@@ -17,15 +17,16 @@ import { dict, blockTitle } from "@/lib/i18n";
 // rule count, a verification run adds a check). A person with a claim
 // and no landed work yet is not ranked: they stand in an unranked line
 // under the table, named with the block they hold, until a credit lands.
-export default function BoardTable() {
+export default function BoardTable({ limit }: { limit?: number } = {}) {
   const { lang } = useLanguage();
   const t = dict[lang].leaderboard;
   const live = useSiteData();
   const loc = lang === "fr" ? "fr-CA" : "en-US";
   const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(loc, { year: "numeric", month: "short", day: "numeric" });
 
-  const ranked = rankedPersons(live).filter(p => p.landed);
-  const rankedNames = new Set(ranked.map(p => p.github));
+  const allRanked = rankedPersons(live).filter(p => p.landed);
+  const ranked = limit ? allRanked.slice(0, limit) : allRanked;
+  const rankedNames = new Set(allRanked.map(p => p.github));
 
   const holding: { block: (typeof live.blocks)[number]; github: string }[] = [];
   const seenHold = new Set<string>();

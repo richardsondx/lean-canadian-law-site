@@ -198,7 +198,7 @@ export function blockReadiness(b: Block): BlockReadiness {
 export function blocksBuildingOn(b: Block): Block[] {
   return blocks.filter(x => x.id !== b.id && (x.notes + " " + x.scope).includes(b.id));
 }
-export type ContributorRole = "writer" | "holder" | "checker" | "judge";
+export type ContributorRole = "writer" | "holder" | "checker" | "judge" | "claimant";
 export interface BlockContributor { github: string; role: ContributorRole | null; credit: ProfileLine | null; }
 // Everyone written down for a block: its holder (the writer when the block
 // is done, the claim holder while it is held) plus anyone with a recorded
@@ -226,10 +226,15 @@ export function blockContributors(b: Block): BlockContributor[] {
 // fill a role the first one left blank, never replace one.
 export function mergeBlockContributors(b: Block, extra: { github: string; avatar?: string; role: string | null }[]): (BlockContributor & { avatar: string })[] {
   const out: (BlockContributor & { avatar: string })[] = blockContributors(b).map(p => ({ ...p, avatar: `https://github.com/${p.github}.png?size=64` }));
+  // Every role the live list can carry is kept, claimant included: a
+  // person whose only record is an open claim issue (the registry does
+  // not name them holder until their pull request lands) must still
+  // show with that role, not as a bare name with no role at all.
+  const keep = (r: string | null): ContributorRole | null => (r === "writer" || r === "holder" || r === "checker" || r === "judge" || r === "claimant") ? r : null;
   for (const p of extra) {
     const ex = out.find(x => x.github === p.github);
-    if (ex) { if (!ex.role && (p.role === "writer" || p.role === "holder" || p.role === "checker")) ex.role = p.role; if (p.avatar) ex.avatar = p.avatar; }
-    else out.push({ github: p.github, role: (p.role === "writer" || p.role === "holder" || p.role === "checker") ? p.role : null, credit: null, avatar: p.avatar || `https://github.com/${p.github}.png?size=64` });
+    if (ex) { if (!ex.role) ex.role = keep(p.role); if (p.avatar) ex.avatar = p.avatar; }
+    else out.push({ github: p.github, role: keep(p.role), credit: null, avatar: p.avatar || `https://github.com/${p.github}.png?size=64` });
   }
   return out;
 }
