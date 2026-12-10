@@ -38,6 +38,7 @@ const en = {
   chrome: {
     trust: "A public build. Not an official Government of Canada site.",
     siteName: "Lean Canadian Law",
+    navHome: "Home",
     navJoin: "Join",
     navContribute: "Contribute",
     navJurisdictions: "Provinces and territories",
@@ -832,6 +833,7 @@ const fr: Dict = {
   chrome: {
     trust: "Un projet public. Ce site n'est pas un site officiel du gouvernement du Canada.",
     siteName: "Le droit canadien en Lean",
+    navHome: "Accueil",
     navJoin: "Rejoindre",
     navContribute: "Contribuer",
     navJurisdictions: "Provinces et territoires",

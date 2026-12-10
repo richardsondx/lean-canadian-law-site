@@ -41,6 +41,7 @@ export function Header() {
       </Link>
       <div className="nav-right">
         <nav className="nav-links">
+          <Link href="/">{t.navHome}</Link>
           <Link href="/join">{t.navJoin}</Link>
           <Link href="/contribute">{t.navContribute}</Link>
           <Link href="/jurisdictions">{t.navJurisdictionsShort}</Link>
@@ -75,6 +76,7 @@ export function Header() {
           </button>
         </div>
         <nav className="mobile-menu-links">
+          <Link href="/" onClick={close}>{t.navHome}</Link>
           <Link href="/join" onClick={close}>{t.navJoin}</Link>
           <Link href="/contribute" onClick={close}>{t.navContribute}</Link>
           <Link href="/jurisdictions" onClick={close}>{t.navJurisdictions}</Link>
