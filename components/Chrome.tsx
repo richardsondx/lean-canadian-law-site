@@ -101,12 +101,14 @@ export function Footer() {
         <p>{t.footerText}</p>
         <p><Link href="/contribute">{t.footerDesk}</Link> · <Link href="/jurisdictions">{t.navJurisdictions}</Link> · <Link href="/sponsors">{t.footerTiers}</Link> · <Link href="/contributors">{t.footerLeaderboard}</Link> · <Link href="/backers">{t.footerBackers}</Link> · <Link href="/stats">{t.footerStats}</Link> · <Link href="/report">{t.footerReport}</Link> · <Link href="/findings">{t.footerFindings}</Link> · <Link href="/submissions">{t.footerSubmissions}</Link> · <Link href="/showcase">{t.footerShowcase}</Link> · <Link href="/changelog">{t.footerChangelog}</Link> · <Link href="/faq">{t.footerFaq}</Link> · <a href="https://github.com/richardsondx/lean-canadian-law">{t.footerRepo}</a></p>
         <div className="footer-sponsor" data-sponsor-slot="footer">
-          {supporters.filter(s => s.tier === "Sponsor" || s.tier === "Lead Sponsor").length > 0 ? (<>
+          {supporters.filter(s => s.tier === "Sponsor" || s.tier === "Lead Sponsor").length > 0 ? (<div style={{display:"flex",flexDirection:"column",gap:10}}>
+            <p className="band-title" style={{margin:0}}>{supporters.filter(s => s.tier === "Sponsor" || s.tier === "Lead Sponsor").length === 1 ? t.footerSponsor : t.footerSponsorPlural}</p>
+            <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
             {supporters.filter(s => s.tier === "Sponsor" || s.tier === "Lead Sponsor").map(s => (
               <a key={s.name} href={s.link ?? s.website} target="_blank" rel="noreferrer" aria-label={s.name} className="footer-slot footer-slot-filled" style={s.background ? { background: s.background, borderColor: s.background } : undefined}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={s.logo} alt={s.name} /></a>
             ))}
-            <p className="muted" style={{margin:0}}>{t.footerSponsor}</p>
-          </>) : (<>
+            </div>
+          </div>) : (<>
             <Link href="/sponsors" className="footer-slot">{t.footerSponsorSlot}</Link>
             <p className="muted" style={{margin:0}}>{t.footerSponsor}</p>
           </>)}
