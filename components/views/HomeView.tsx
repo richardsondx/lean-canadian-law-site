@@ -414,6 +414,16 @@ export default function HomeView() {
       <div className="card map-panel rules-panel">
         <h3>{t.rulesTitle}</h3>
         <p className="rules-intro">{t.rulesNote}</p>
+        <div className="segbar" role="img" aria-label={fill(t.progressTitle, { done: done.length, total: blocks.length })} style={{ marginTop: 14 }}>
+          <span className="seg seg-done" style={{ width: segW(done.length) }} />
+          <span className="seg seg-claimed" style={{ width: segW(claimed.length) }} />
+          <span className="seg seg-open" style={{ width: segW(unclaimed.length) }} />
+        </div>
+        <div className="legend">
+          <span><i className="sw sw-done" />{fill(t.legendDone, { n: done.length })}</span>
+          <span><i className="sw sw-claimed" />{fill(t.legendClaimed, { n: claimed.length })}</span>
+          <span><i className="sw sw-open" />{fill(t.legendOpen, { n: unclaimed.length })}</span>
+        </div>
         {actGroups.map(g => {
           const gDone = g.items.filter(b => b.status === "done").length;
           const gTaken = g.items.filter(b => { const st = displayStatus(b, live.claimsByBlock); return st === "claimed" || st === "in-review" || st === "claim-waiting"; }).length;
@@ -485,7 +495,7 @@ export default function HomeView() {
                     const rules = blockRules(b);
                     const lc = stage === "prose-encoded" ? liftClaimFor(picture, b.id) : null;
                     return (
-                      <Link key={b.id} href={`/b/${b.id}`} className="btile btile-done">
+                      <Link key={b.id} href={`/b/${b.id}`} className={stage !== "prose-encoded" ? "btile btile-done" : lc ? "btile btile-claimed" : "btile btile-unclaimed"}>
                         <span className="btile-name">{blockTitle(b.id, b.title, lang)}</span>
                         <span className="btile-meta">{stage !== "prose-encoded" ? <span className="status done">{stage === "logic-lifted" ? d.stageLifted : d.stageBilingual}</span> : lc ? <span className="status progress">{d.liftPillClaimed}</span> : <span className={`status ${statusClass("unclaimed")}`}>{d.liftUnclaimed}</span>}{rules !== null && <span className="btile-count">{fill(t.tileRules, { n: rules })}</span>}</span>
                         {stage === "prose-encoded" && <span className="btile-ready">{d.stageProse}</span>}
