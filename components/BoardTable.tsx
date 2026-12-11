@@ -48,7 +48,7 @@ export default function BoardTable({ limit, showHolding = true }: { limit?: numb
   return (
     <>
     <table>
-      <thead><tr><th>{t.thRank}</th><th>{t.thContributor}</th><th>{t.thVerified}</th><th>{t.thJudge}</th><th>{t.thRules}</th><th>{t.thPoints}</th><th>{t.thLastActive}</th></tr></thead>
+      <thead><tr><th>{t.thRank}</th><th>{t.thContributor}</th><th>{t.thWritten}</th><th>{t.thChecks}</th><th>{t.thRules}</th><th>{t.thPoints}</th><th>{t.thLastActive}</th></tr></thead>
       <tbody>
         {ranked.map((p, i) => (
           <tr key={p.github}>
@@ -60,8 +60,8 @@ export default function BoardTable({ limit, showHolding = true }: { limit?: numb
                 <Link href={`/a/${p.github}`}>@{p.github}</Link>
               </span>
             </td>
-            <td data-label={t.thVerified}>{p.checked}</td>
-            <td data-label={t.thJudge}>{p.judge}</td>
+            <td data-label={t.thWritten}>{p.written}</td>
+            <td data-label={t.thChecks}>{p.checked + p.judge}</td>
             <td data-label={t.thRules}>{p.rules}</td>
             <td data-label={t.thPoints}><strong>{p.points}</strong></td>
             <td data-label={t.thLastActive}>{p.last ? fmtDate(p.last) : "-"}</td>

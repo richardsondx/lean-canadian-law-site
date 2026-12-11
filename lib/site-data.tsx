@@ -294,20 +294,50 @@ export function rankedPersons(d: SiteData): RankedPerson[] {
     if (e.verifiedBlocks > 0 || e.judgeRuns > 0 || e.rulesEncoded > 0) p.landed = true;
     bump(p, boardLastActive(e));
   }
+  // The live contributors list is the full landed record: every merged
+  // rules and verification pull request, plus registry credit for done
+  // blocks. It must drive the ranking. The baked board and the recent
+  // merged list alone miss most contributors: they held only the two
+  // pilot-era names and the last ten merged pull requests, which ranked
+  // a docs pull request at 0 points and dropped everyone else.
+  const liveLogins = new Set<string>();
+  if (d.contributors) {
+    for (const c of d.contributors) {
+      if (c.login.endsWith("[bot]")) continue;
+      liveLogins.add(c.login);
+      const p = get(c.login, c.avatar);
+      for (const bid of c.landed.blocksWritten) writtenBlocks.get(p.github)!.add(bid);
+      p.checked = Math.max(p.checked, c.landed.checksRun.length);
+      p.rules = Math.max(p.rules, c.landed.rulesWritten);
+      for (const pr of c.landed.mergedPrs) bump(p, pr.mergedAt);
+      for (const cl of c.waiting.claims) bump(p, cl.createdAt);
+    }
+  }
   for (const pr of d.submissions.mergedRecent) {
     if (pr.author.endsWith("[bot]")) continue;
     const p = get(pr.author, pr.avatar);
-    p.landed = true;
-    if (/^rules block/i.test(pr.title)) { if (pr.block) { writtenBlocks.get(p.github)!.add(pr.block); p.rules += d.rulesByBlock[pr.block] ?? 0; } }
-    if (/^verification/i.test(pr.title)) p.judge += 1;
+    // A merged pull request on its own is not landed scoring work: the
+    // number of pull requests never counts. Only count it here when the
+    // live contributors list is absent (the baked fallback path); when
+    // it is present, it already counted this work once.
+    if (!liveLogins.has(pr.author)) {
+      if (/^rules block/i.test(pr.title)) { if (pr.block) { writtenBlocks.get(p.github)!.add(pr.block); p.rules += d.rulesByBlock[pr.block] ?? 0; } }
+      if (/^verification/i.test(pr.title)) p.judge += 1;
+    }
     bump(p, pr.mergedAt);
   }
   for (const pr of d.submissions.open) { if (!pr.author.endsWith("[bot]")) bump(get(pr.author, pr.avatar), pr.updatedAt?.slice(0, 10)); }
   for (const cl of d.submissions.claims) { if (!cl.author.endsWith("[bot]")) bump(get(cl.author, cl.avatar), cl.createdAt); }
+  for (const ev of d.finishedEvents) { if (!ev.github.endsWith("[bot]")) bump(get(ev.github), ev.date); }
   const statusById = new Map(d.blocks.map(b => [b.id, b.status]));
   for (const p of byName.values()) {
     p.written = [...(writtenBlocks.get(p.github) ?? [])].filter(id => statusById.get(id) === "done").length;
     p.points = p.written * 100 + (p.checked + p.judge) * 25 + p.rules;
+    // Ranked only on landed scoring work. A person the live record
+    // credits with a written block counts even when the baked board
+    // never named them; a baked credit with no checks and no rules
+    // (a name recorded before the work landed) does not rank alone.
+    p.landed = p.checked + p.judge > 0 || p.rules > 0 || (liveLogins.has(p.github) && p.written > 0);
   }
   return [...byName.values()].sort((a, b) => b.points - a.points || (b.checked + b.judge) - (a.checked + a.judge) || b.rules - a.rules || a.github.localeCompare(b.github));
 }
