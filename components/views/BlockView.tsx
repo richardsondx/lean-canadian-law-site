@@ -31,6 +31,10 @@ export default function BlockView({ id }: { id: string }) {
   const deps = (b.dependsOn ?? []).flatMap(id => { const x = blocks.find(y => y.id === id); return x ? [x] : []; });
   const neededBy = blocks.filter(x => x.id !== b.id && (x.dependsOn ?? []).includes(b.id));
   const contributors = mergeBlockContributors(b, live.contributorsByBlock[b.id] ?? []);
+  // This block's open pull requests that are ready for review. Drafts
+  // stay off the list: they cannot be merged yet, and the submissions
+  // page keeps the full record.
+  const relatedPrs = live.submissions.open.filter(p => p.block === b.id && !p.draft);
   const verifs = isDone ? verificationLines(b) : [];
   const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   return (<div className="wrap">
@@ -94,6 +98,12 @@ export default function BlockView({ id }: { id: string }) {
         ))}
       </ul>
     </section>)}
+    <section className="block"><p className="kicker">{t.relatedKicker}</p><h2>{t.relatedH2}</h2>
+      <p className="sub">{t.relatedSub}</p>
+      {relatedPrs.length > 0 ? (<ul className="now-list" style={{marginTop:16}}>
+        {relatedPrs.map(p => (<li key={p.number}><a href={p.url}>#{p.number}</a>{" "}{p.title}{" "}<span className="muted"><Link href={`/a/${p.author}`}>@{p.author}</Link></span></li>))}
+      </ul>) : (<p className="sub" style={{marginTop:16}}>{t.relatedEmpty}</p>)}
+    </section>
     <section className="block"><p className="kicker">{t.checksKicker}</p><h2>{t.checksH2}</h2>
       <ol className="steps">
         {t.checks.map((s, i) => <li key={i}>{s}</li>)}

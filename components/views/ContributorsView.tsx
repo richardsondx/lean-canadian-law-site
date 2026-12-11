@@ -43,6 +43,12 @@ export default function ContributorsView() {
     }
   }
 
+  // Waiting lists show only work that can be reviewed now. A draft
+  // pull request is still being prepared by its author and cannot be
+  // merged, so drafts are left out of the waiting lists here; the
+  // submissions page keeps the full record, drafts included.
+  people = people.map(c => ({ ...c, waiting: { ...c.waiting, openPrs: c.waiting.openPrs.filter(p => !p.draft) } }));
+
   const landedScore = (c: Contributor) => {
     const b = boardByGithub.get(c.login);
     return { checks: c.landed.checksRun.length + (b?.verifiedBlocks ?? 0) + (b?.judgeRuns ?? 0), written: c.landed.blocksWritten.length, rules: Math.max(c.landed.rulesWritten, b?.rulesEncoded ?? 0) };
