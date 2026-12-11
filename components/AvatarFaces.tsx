@@ -17,8 +17,11 @@ export default function AvatarFaces({ people, max = 4, links = true }: { people:
           // eslint-disable-next-line @next/next/no-img-element
           <img className="avatar-face-img" src={p.avatar} alt={`@${p.github}`} width={24} height={24} loading="lazy" />
         );
-        return links
-          ? <Link key={p.github} className="avatar-face" style={{ zIndex: shown.length - i }} href={`/a/${p.github}`} title={`@${p.github}`}>{img}</Link>
+        // A face links to its profile only when that profile page
+        // exists (the profileExists guard); otherwise it is a plain
+        // face, never a dead link.
+        return links && profileExists(p.github)
+          ? <Link key={p.github} className="avatar-face" style={{ zIndex: shown.length - i }} href={`/a/${p.github}`} title={`@${p.github}`} onClick={e => e.stopPropagation()}>{img}</Link>
           : <span key={p.github} className="avatar-face" style={{ zIndex: shown.length - i }} title={`@${p.github}`}>{img}</span>;
       })}
       {rest > 0 && <span className="avatar-face avatar-face-more" style={{ zIndex: 0 }}>+{rest}</span>}

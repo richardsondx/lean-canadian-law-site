@@ -6,6 +6,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { blocks as bakedBlocks, jurisdictions as bakedJurisdictions, counts as bakedCounts, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, supporters, flagSrc, boardEntries, profileExists, activity as bakedActivity, statusClass, blockRulesCount, blockReadiness, mergeBlockContributors, federalPicture, blockStage } from "@/lib/data";
 import { MILESTONE_FAMILY_IDS } from "@/lib/priority";
 import AvatarFaces from "@/components/AvatarFaces";
+import JurPeople from "@/components/JurPeople";
 import { useSiteData, updatedLabel, displayStatus } from "@/lib/site-data";
 import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, liveNoteFr, flagAlt } from "@/lib/i18n";
 import BoardTable from "@/components/BoardTable";
@@ -352,6 +353,7 @@ export default function HomeView() {
               <Link key={j.slug} href={`/jurisdictions/${j.slug}`} className={`tile ${j.status === "Done" ? "tile-done" : j.status === "In progress" ? "tile-progress" : "tile-open"}`}>
                 <span className="tile-name">{jurName(j.slug, j.name, lang)}</span>
                 <span className="tile-status">{c.jurStatus[j.status] ?? j.status}</span>
+                {j.people && j.people.length > 0 && <AvatarFaces people={j.people.map(p => ({ github: p.login, avatar: p.avatar }))} />}
               </Link>
             ))}
           </div>
@@ -498,6 +500,7 @@ export default function HomeView() {
             </div>
             <p style={{marginBottom:10}}>{j.repoName}</p>
             <span className={`status ${statusClass(j.status)}`}>{c.jurStatus[j.status] ?? j.status}</span>
+            <JurPeople people={j.people} />
             {j.status === "Skipped" && (lang === "fr" ? j.reasonFr : j.reasonEn) ? <p style={{marginTop:10}}>{lang === "fr" ? j.reasonFr : j.reasonEn}</p> : null}
             {j.status === "Claimed" ? <p style={{marginTop:10}}>{dict[lang].jurisdictions.claimedNote}</p> : null}
           </Link>
