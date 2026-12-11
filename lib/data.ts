@@ -169,6 +169,7 @@ export function holderUsername(holder: string | null): string | null {
 export function statusClass(status: string): string {
   if (status === "done" || status === "Done") return "done";
   if (status === "In progress" || status === "Claimed" || status === "claimed" || status === "in-review" || status === "claim-waiting") return "progress";
+  if (status === "Permission needed") return "gated";
   return "";
 }
 // The rule count written down in a block's registry note ("32 rules, part

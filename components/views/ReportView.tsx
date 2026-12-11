@@ -3,7 +3,8 @@ import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useEffect, useState } from "react";
-import { siteConfig, statusClass } from "@/lib/data";
+import { siteConfig } from "@/lib/data";
+import JurStatusPill from "@/components/JurStatusPill";
 import { useSiteData } from "@/lib/site-data";
 import { dict, fill, jurName } from "@/lib/i18n";
 
@@ -73,7 +74,7 @@ export default function ReportView() {
           <div className="card" key={j.slug} id={`jur-${j.slug}`} style={picked === j.slug ? { outline: "2px solid currentColor" } : undefined}>
             <h3>{jurName(j.slug, j.name, lang)}</h3>
             <p>{j.repoName}</p>
-            <p><span className={`status ${statusClass(j.status)}`}>{c.jurStatus[j.status] ?? j.status}</span></p>
+            <p><JurStatusPill status={j.status} /></p>
             {picked === j.slug ? <p className="muted">{t.pickedNote}</p> : null}
             {j.repoUrl ? <p style={{ marginBottom: 0 }}><a href={reportHref(j.slug, j.repoUrl)}>{reportLabel(j.slug, j.repoName)}</a></p> : <p className="muted" style={{ marginBottom: 0 }}>{t.noRepoYet}</p>}
           </div>

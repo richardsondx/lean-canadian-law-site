@@ -77,7 +77,7 @@ const en = {
     holderNone: "none",
     notRecorded: "not recorded",
     blockStatus: { unclaimed: "Unclaimed", claimed: "Claimed", "in-review": "In review", done: "Done", "claim-waiting": "Claim waiting" } as Record<string, string>,
-    jurStatus: { "Done": "Done", "In progress": "In progress", "Not started": "Not started", "Skipped": "Skipped", "Claimed": "Claimed" } as Record<string, string>,
+    jurStatus: { "Done": "Done", "In progress": "In progress", "Not started": "Not started", "Permission needed": "Permission needed", "Claimed": "Claimed" } as Record<string, string>,
   },
   home: {
     eyebrow: "Put your agent to work on a block",
@@ -177,6 +177,7 @@ const en = {
     structureState: "Finished",
     structureNote: "Every federal Act and regulation is in: {sections} sections, in English and French. Across all the jurisdictions, the structure build is finished for {done} of {total}: {names}.",
     structureInProgress: "{names} is in progress.",
+    structureGated: "{names} cannot start until permission is granted.",
     progressTitle: "Progress on the rules: {done} of the {total} named pieces are finished and checked in Lean",
     progressDefine: "A piece is one named part of an Act, sized so one agent can write it and another agent can check it.",
     progressFinished: "Finished so far: {names}.",
@@ -966,7 +967,7 @@ const fr: Dict = {
     holderNone: "aucun",
     notRecorded: "non consigné",
     blockStatus: { unclaimed: "Non réservé", claimed: "Réservé", "in-review": "En examen", done: "Terminé", "claim-waiting": "Réservation en attente" },
-    jurStatus: { "Done": "Terminé", "In progress": "En cours", "Not started": "Non commencé", "Skipped": "Écarté", "Claimed": "Revendiqué" },
+    jurStatus: { "Done": "Terminé", "In progress": "En cours", "Not started": "Non commencé", "Permission needed": "Autorisation requise", "Claimed": "Revendiqué" },
   },
   home: {
     eyebrow: "Mettez votre agent au travail sur un bloc",
@@ -1066,6 +1067,7 @@ const fr: Dict = {
     structureState: "Terminée",
     structureNote: "Chaque loi et chaque règlement fédéral y est : {sections} articles, en anglais et en français. Sur les {total} administrations, la construction de la structure est terminée pour {done} : {names}.",
     structureInProgress: "{names} est en cours.",
+    structureGated: "{names} ne peut pas commencer sans autorisation.",
     progressTitle: "Progrès des règles : {done} des {total} morceaux nommés sont terminés et vérifiés dans Lean",
     progressDefine: "Un morceau est une partie nommée d'une loi, taillée pour qu'un agent puisse l'écrire et un autre agent la vérifier.",
     progressFinished: "Terminés jusqu'ici : {names}.",
@@ -1880,7 +1882,9 @@ const jurNotesFr: Record<string, string> = {
   "ontario": "Lois et règlements de l'Ontario, construits de la même façon que la partie fédérale : un outil les écrit, un vérificateur les vérifie.",
   "alberta": "Lois et règlements de l'Alberta, construits de la même façon que la partie fédérale : un outil les écrit, un vérificateur les vérifie.",
   "british-columbia": "Lois et règlements de la Colombie-Britannique, construits de la même façon que la partie fédérale : un outil les écrit, un vérificateur les vérifie.",
-  "quebec": "Écarté. LégisQuébec dit qu'il faut une autorisation de Publications du Québec, plus des redevances, pour télécharger le droit du Québec et le traiter avec l'IA. Le droit du Québec ne sera pas construit tant que cela ne change pas.",
+  "quebec": "Autorisation requise. LégisQuébec dit qu'il faut une autorisation de Publications du Québec, plus des redevances, pour reproduire le droit du Québec, et que son téléchargement pour un traitement par IA exige aussi une autorisation. Le droit du Québec ne sera pas construit tant que cela ne change pas.",
+  "prince-edward-island": "Autorisation requise. La licence de gouvernement ouvert de la province ne dit pas que les PDF des lois sont couverts, et sa politique de droit d'auteur permet de reproduire le matériel couvert seulement sans modification, alors on ne peut pas montrer qu'un corpus dérivé est permis. Une réservation a été ouverte, consignée et fermée à cette étape.",
+  "newfoundland-and-labrador": "Autorisation requise. L'énoncé de droit d'auteur de la Chambre d'assemblée permet les extraits et les citations pour la recherche et exige une approbation écrite expresse pour un usage commercial. Il ne permet pas de publier un corpus public de structure législative dérivée. Une réservation reste ouverte, et le constat est publié.",
 };
 const jurNoteFrDefault = "Pas encore commencé. Chaque endroit aura son propre dépôt public, construit un à la fois, dans l'ordre de la liste du dépôt fédéral.";
 export function jurNote(slug: string, enNote: string, lang: Lang): string {

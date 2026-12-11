@@ -49,6 +49,7 @@ a.card-link:hover{border-color:var(--ink)}
 .status{display:inline-flex;align-items:center;justify-content:center;min-height:26px;padding:6px 13px;line-height:1;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);white-space:nowrap}
 .status.done{background:var(--red-faint);color:var(--red-dark);border-color:transparent}
 .status.progress{background:var(--amber-bg);color:var(--amber-text);border-color:transparent}
+.status.gated{background:transparent;color:var(--ink-soft);border:1px dashed var(--ink-soft)}
 .holder-cell{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .holder-meta{font-size:13px;color:var(--ink-soft);line-height:1.35}
 .holder-chips{display:flex;flex-wrap:wrap;gap:6px}

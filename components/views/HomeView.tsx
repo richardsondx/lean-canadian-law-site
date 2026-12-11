@@ -7,6 +7,7 @@ import { blocks as bakedBlocks, jurisdictions as bakedJurisdictions, counts as b
 import { MILESTONE_FAMILY_IDS } from "@/lib/priority";
 import AvatarFaces from "@/components/AvatarFaces";
 import JurPeople from "@/components/JurPeople";
+import JurStatusPill from "@/components/JurStatusPill";
 import { useSiteData, updatedLabel, displayStatus } from "@/lib/site-data";
 import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, liveNoteFr, flagAlt } from "@/lib/i18n";
 import BoardTable from "@/components/BoardTable";
@@ -35,6 +36,7 @@ export default function HomeView() {
   const jurNotStarted = jurisdictions.filter(j => j.status === "Not started");
   const jurDone = jurisdictions.filter(j => j.status === "Done");
   const jurInProgress = jurisdictions.filter(j => j.status === "In progress");
+  const jurGated = jurisdictions.filter(j => j.status === "Permission needed");
   const actOrder = ["Income Tax Act (I-3.3)", "Criminal Code (C-46)"];
   const actGroups = [...actOrder, ...blocks.map(b => b.act).filter(a => !actOrder.includes(a))]
     .filter((a, i, arr) => arr.indexOf(a) === i)
@@ -110,7 +112,7 @@ export default function HomeView() {
       <div className="segbar" role="img" aria-label={t.structureTitle}>
         <span className="seg seg-done" style={{ width: "100%" }} />
       </div>
-      <p className="milestone">{fill(t.structureNote, { sections: fmt(counts.sections), done: jurDone.length, total: jurisdictions.length, names: joinNames(jurDone.map(j => jurName(j.slug, j.name, lang))) })}{jurInProgress.length ? <> {fill(t.structureInProgress, { names: joinNames(jurInProgress.map(j => jurName(j.slug, j.name, lang))) })}</> : null}</p>
+      <p className="milestone">{fill(t.structureNote, { sections: fmt(counts.sections), done: jurDone.length, total: jurisdictions.length, names: joinNames(jurDone.map(j => jurName(j.slug, j.name, lang))) })}{jurInProgress.length ? <> {fill(t.structureInProgress, { names: joinNames(jurInProgress.map(j => jurName(j.slug, j.name, lang))) })}</> : null}{jurGated.length ? <> {fill(t.structureGated, { names: joinNames(jurGated.map(j => jurName(j.slug, j.name, lang))) })}</> : null}</p>
       <div className="progress-rules">
         <div className="progress-head">
           <p className="progress-title">{fill(t.progressTitle, { done: done.length, total: blocks.length })}</p>
@@ -515,9 +517,9 @@ export default function HomeView() {
               <h3>{jurName(j.slug, j.name, lang)}</h3>
             </div>
             <p style={{marginBottom:10}}>{j.repoName}</p>
-            <span className={`status ${statusClass(j.status)}`}>{c.jurStatus[j.status] ?? j.status}</span>
+            <JurStatusPill status={j.status} />
             <JurPeople people={j.people} />
-            {j.status === "Skipped" && (lang === "fr" ? j.reasonFr : j.reasonEn) ? <p style={{marginTop:10}}>{lang === "fr" ? j.reasonFr : j.reasonEn}</p> : null}
+            {j.status === "Permission needed" && (lang === "fr" ? j.reasonFr : j.reasonEn) ? <p style={{marginTop:10}}>{lang === "fr" ? j.reasonFr : j.reasonEn}</p> : null}
             {j.status === "Claimed" ? <p style={{marginTop:10}}>{dict[lang].jurisdictions.claimedNote}</p> : null}
           </Link>
         ))}
