@@ -38,14 +38,6 @@ export default function SponsorsView() {
       })}
     </>)}
 
-    <section className="block">
-      <h2>{t.logoH2}</h2>
-      <p className="sub" style={{ maxWidth: 760, marginBottom: 12 }}>
-        {t.tiers.map((tr, i) => (<Fragment key={tr.name}>{i > 0 && " · "}<strong>{tr.name}</strong> {tr.price} {tr.per}</Fragment>))}.
-      </p>
-      <p style={{ margin: 0 }}><a href="#tiers">{t.logoLink}<span aria-hidden="true">&nbsp;→</span></a></p>
-    </section>
-
     <section className="block" id="tiers">
       <h2>{t.tiersH2}</h2>
       <div className="grid c2" style={{ marginTop: 20 }}>

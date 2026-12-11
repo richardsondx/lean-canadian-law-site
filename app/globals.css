@@ -178,8 +178,8 @@ a.avatar-stack-item:hover .avatar-stack-img{border-color:var(--red)}
 .supporter-card-sponsor img{max-width:200px;width:100%}
 .logo-slot-sponsor{grid-column:span 2}
 .logo-slot.logo-filled.logo-slot-sponsor img{max-height:64px}
-.footer-slot-filled{border-style:solid;padding:0;overflow:hidden;line-height:0}
-.footer-slot-filled img{max-height:42px;width:auto;display:block}
+.footer-slot-filled{border:none;padding:0;overflow:visible;line-height:0;background:transparent}
+.footer-slot-filled img{height:64px;width:auto;display:block;border-radius:8px}
 .band-group{margin-top:26px}
 .band-group + .band-group{border-top:1px solid #d9dee7;padding-top:22px}
 .band-group:first-child{margin-top:0}
