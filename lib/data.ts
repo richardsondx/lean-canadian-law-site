@@ -12,6 +12,7 @@ import judgeQueueData from "@/data/judgement-queue.json";
 import showcaseData from "@/data/showcase.json";
 import submissionsData from "@/data/submissions.json";
 import jurisdictionsData from "@/data/jurisdictions.json";
+import municipalData from "@/data/municipal.json";
 export interface Submission { number: number; title: string; author: string; avatar: string; url: string; createdAt: string; updatedAt: string; mergedAt: string | null; draft: boolean; kind: string; block: string | null; claimIssue: number | null; awaitingDetermination: boolean; stewardReviewed: boolean; stewardReviewedAt: string | null; stewardUrl: string | null; state: string; }
 export interface ClaimIssue { number: number; block: string; author: string; createdAt: string; url: string; }
 export const submissions = submissionsData as unknown as { note: string; generatedAt: string; repo: string; counts: { open: number; unreviewed: number; reviewed: number; mergedRecent: number; openClaims: number }; open: Submission[]; mergedRecent: Submission[]; claims: ClaimIssue[] };
@@ -240,3 +241,35 @@ export const layers = [
   ["Step 6","Settling disagreements","Disagreements are settled on the quoted evidence. A question that cannot be settled is published on the rule as an open question, not decided in silence."],
   ["Step 7","Corrections from the public","Outside readers check the published lists of mistakes against the law. Every confirmed finding goes into CORRECTIONS.md and the list of known mistakes."],
 ];
+
+// The municipal challenge board: data/municipal.json is the record.
+// Cells with no recorded count carry total null; nothing is invented.
+export type MuniCellState = "done" | "claimed" | "untouched" | "inherited" | "not-started";
+export interface MuniCell { done: number | null; total: number | null; state: MuniCellState; note: string | null; }
+export interface MuniCodeArea { id: string; label: string; }
+export interface MuniCity { slug: string; name: string; province: string; anchor: boolean; baseCode: string; repo: string; cells: Record<string, MuniCell>; }
+export type MuniTaskState = "done" | "claimed" | "untouched" | "inherited";
+export interface MuniTask { id: string; city: string; group: string; title: string; state: MuniTaskState; relation: string; articles: number | null; tables: number | null; rules: number | null; conflicts: number | null; diagnostics: string | null; holder: string | null; reference: string | null; brief: string; sourceDoc: string; repo: string; }
+export const municipal = municipalData as unknown as { sponsor: string; codeAreas: MuniCodeArea[]; cities: MuniCity[]; tasks: MuniTask[] };
+export const muniCities = municipal.cities;
+export const muniTasks = municipal.tasks;
+// Counted progress across every cell that carries a total: done pieces,
+// pieces taken or being checked (the unfilled part of a claimed cell),
+// inherited cells (counted as cells, they carry no total), and untouched.
+export const municipalTotals = (() => {
+  let done = 0, claimed = 0, untouched = 0, inheritedCells = 0, counted = 0;
+  for (const city of municipal.cities) {
+    for (const area of municipal.codeAreas) {
+      const cell = city.cells[area.id];
+      if (!cell) continue;
+      if (cell.state === "inherited") { inheritedCells++; continue; }
+      if (cell.total === null || cell.done === null) continue;
+      counted += cell.total;
+      done += cell.done;
+      const rest = cell.total - cell.done;
+      if (cell.state === "claimed") claimed += rest;
+      else if (cell.state === "untouched") untouched += rest;
+    }
+  }
+  return { done, claimed, untouched, inheritedCells, counted };
+})();

@@ -306,3 +306,43 @@ img{max-width:100%}
   .flag-lg{height:48px;max-width:96px}
   .hero{padding-top:44px}
 }
+
+/* Municipal challenge: jurisdiction matrix, task cards, detail panel.
+   Same palette and card language as the rest of the site. The inherited
+   segment is a muted crimson, between done and claimed. */
+.seg-inherited{background:color-mix(in srgb,var(--red) 55%,var(--surface-strong))}
+.sw-inherited{background:color-mix(in srgb,var(--red) 55%,var(--surface-strong))}
+.paths-section{margin-top:26px}
+.paths-h2{font-size:clamp(24px,3vw,34px);margin-bottom:16px}
+.muni-matrix{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.muni-city-card{display:block;text-decoration:none}
+.muni-city-card:hover{border-color:var(--ink-soft)}
+.muni-city-meta{font-size:14px;margin:0 0 4px}
+.muni-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
+.muni-cell{border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--paper-pure);min-width:0}
+.muni-cell-label{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--ink-soft);display:block;line-height:1.25}
+.muni-cell-value{font-weight:700;font-size:14px;display:block;margin-top:4px;line-height:1.25}
+.muni-cell-note{font-size:12px;color:var(--ink-soft);display:block;margin-top:2px}
+.muni-cell-inherited{background:color-mix(in srgb,var(--red-faint) 55%,var(--paper-pure));border-color:transparent}
+.muni-cell-inherited .muni-cell-value{color:var(--red-dark);font-weight:600}
+.muni-cell-not-started{border-style:dashed;color:var(--ink-soft)}
+.mini-segbar{display:flex;height:7px;border-radius:999px;overflow:hidden;background:var(--surface);margin-top:7px}
+.mini-segbar .seg{display:block;height:100%}
+.muni-city-tasks{margin-top:34px;scroll-margin-top:20px}
+.muni-city-tasks:first-of-type{margin-top:6px}
+.muni-city-h2{font-size:clamp(26px,3.4vw,40px);margin-bottom:4px}
+.muni-task-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px}
+.mtile{display:block;width:100%;text-align:left;font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--paper-pure);cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+.mtile:hover{border-color:var(--ink-soft);box-shadow:0 2px 0 rgba(8,13,25,.05),0 14px 34px rgba(8,13,25,.10);transform:translateY(-2px)}
+.mtile:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.mtile-done{background:#FDF2F2;border-color:transparent}
+.mtile-claimed{background:var(--paper-pure)}
+.mtile-untouched{background:#F9FAFB;border:1.5px dashed var(--line)}
+.mtile-inherited{background:color-mix(in srgb,var(--red-faint) 45%,var(--paper-pure));border-color:transparent}
+.mtile-selected{border:2px solid var(--ink)}
+@media (prefers-color-scheme:dark){.mtile-done{background:var(--red-faint)}.mtile-untouched{background:var(--surface)}}
+.muni-detail{margin-top:16px}
+.muni-detail p{margin:0 0 8px;color:var(--ink-soft)}
+@media(max-width:1100px){.muni-task-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.muni-matrix{grid-template-columns:1fr}}
+@media(max-width:560px){.muni-task-grid{grid-template-columns:1fr}.muni-cells{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}}

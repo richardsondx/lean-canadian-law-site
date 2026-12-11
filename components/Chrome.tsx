@@ -43,6 +43,7 @@ export function Header() {
         <nav className="nav-links">
           <Link href="/join">{t.navJoin}</Link>
           <Link href="/contribute">{t.navContribute}</Link>
+          <Link href="/municipal">{t.navMunicipal}</Link>
           <Link href="/jurisdictions">{t.navJurisdictionsShort}</Link>
           <Link href="/leaderboard">{t.navLeaderboard}</Link>
           <Link href="/showcase">{t.navShowcase}</Link>
@@ -77,6 +78,7 @@ export function Header() {
         <nav className="mobile-menu-links">
           <Link href="/join" onClick={close}>{t.navJoin}</Link>
           <Link href="/contribute" onClick={close}>{t.navContribute}</Link>
+          <Link href="/municipal" onClick={close}>{t.navMunicipal}</Link>
           <Link href="/jurisdictions" onClick={close}>{t.navJurisdictions}</Link>
           <Link href="/leaderboard" onClick={close}>{t.navLeaderboard}</Link>
           <Link href="/report" onClick={close}>{t.navReport}</Link>
@@ -96,7 +98,7 @@ export function Footer() {
       <div className="footer-inner">
         <p className="footer-brand">{t.siteName}</p>
         <p>{t.footerText}</p>
-        <p><Link href="/contribute">{t.footerDesk}</Link> · <Link href="/jurisdictions">{t.navJurisdictions}</Link> · <Link href="/sponsors">{t.footerTiers}</Link> · <Link href="/leaderboard">{t.footerLeaderboard}</Link> · <Link href="/backers">{t.footerBackers}</Link> · <Link href="/report">{t.footerReport}</Link> · <Link href="/findings">{t.footerFindings}</Link> · <Link href="/submissions">{t.footerSubmissions}</Link> · <Link href="/showcase">{t.footerShowcase}</Link> · <a href="https://github.com/richardsondx/lean-canadian-law">{t.footerRepo}</a></p>
+        <p><Link href="/contribute">{t.footerDesk}</Link> · <Link href="/municipal">{t.navMunicipal}</Link> · <Link href="/jurisdictions">{t.navJurisdictions}</Link> · <Link href="/sponsors">{t.footerTiers}</Link> · <Link href="/leaderboard">{t.footerLeaderboard}</Link> · <Link href="/backers">{t.footerBackers}</Link> · <Link href="/report">{t.footerReport}</Link> · <Link href="/findings">{t.footerFindings}</Link> · <Link href="/submissions">{t.footerSubmissions}</Link> · <Link href="/showcase">{t.footerShowcase}</Link> · <a href="https://github.com/richardsondx/lean-canadian-law">{t.footerRepo}</a></p>
         <div className="footer-sponsor" data-sponsor-slot="footer">
           <Link href="/sponsors" className="footer-slot">{t.footerSponsorSlot}</Link>
           <p className="muted" style={{margin:0}}>{t.footerSponsor}</p>

@@ -1,0 +1,790 @@
+{
+ "cities": [
+  {
+   "anchor": false,
+   "baseCode": "National Building Code of Canada",
+   "cells": {
+    "bldg": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "fees": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "green": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "heritage": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "nbc3": {
+     "done": 12,
+     "note": "Rose",
+     "state": "claimed",
+     "total": 16
+    },
+    "nbc9": {
+     "done": 18,
+     "note": "Crimson",
+     "state": "done",
+     "total": 18
+    },
+    "trees": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "zoning": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    }
+   },
+   "name": "National Building Code (base)",
+   "province": "Canada",
+   "repo": "lean-canada-building-core",
+   "slug": "nbc"
+  },
+  {
+   "anchor": true,
+   "baseCode": "Ontario Building Code",
+   "cells": {
+    "bldg": {
+     "done": 3,
+     "note": "Ch. 363",
+     "state": "claimed",
+     "total": 5
+    },
+    "fees": {
+     "done": 4,
+     "note": "Crimson",
+     "state": "done",
+     "total": 4
+    },
+    "green": {
+     "done": 1,
+     "note": "Rose",
+     "state": "claimed",
+     "total": 5
+    },
+    "heritage": {
+     "done": 0,
+     "note": "Grey",
+     "state": "untouched",
+     "total": 6
+    },
+    "nbc3": {
+     "done": null,
+     "note": "OBC",
+     "state": "inherited",
+     "total": null
+    },
+    "nbc9": {
+     "done": null,
+     "note": "OBC",
+     "state": "inherited",
+     "total": null
+    },
+    "trees": {
+     "done": 2,
+     "note": "Rose",
+     "state": "claimed",
+     "total": 4
+    },
+    "zoning": {
+     "done": 8,
+     "note": "Rose",
+     "state": "claimed",
+     "total": 34
+    }
+   },
+   "name": "Toronto",
+   "province": "Ontario",
+   "repo": "lean-toronto-law",
+   "slug": "toronto"
+  },
+  {
+   "anchor": true,
+   "baseCode": "Vancouver Building By-law",
+   "cells": {
+    "bldg": {
+     "done": 14,
+     "note": "Rose",
+     "state": "claimed",
+     "total": 29
+    },
+    "fees": {
+     "done": 0,
+     "note": "Grey",
+     "state": "untouched",
+     "total": 5
+    },
+    "green": {
+     "done": 2,
+     "note": "Rose",
+     "state": "claimed",
+     "total": 8
+    },
+    "heritage": {
+     "done": 0,
+     "note": "Grey",
+     "state": "untouched",
+     "total": 4
+    },
+    "nbc3": {
+     "done": null,
+     "note": null,
+     "state": "inherited",
+     "total": null
+    },
+    "nbc9": {
+     "done": null,
+     "note": null,
+     "state": "inherited",
+     "total": null
+    },
+    "trees": {
+     "done": 6,
+     "note": "Crimson",
+     "state": "done",
+     "total": 6
+    },
+    "zoning": {
+     "done": 4,
+     "note": "Rose",
+     "state": "claimed",
+     "total": 28
+    }
+   },
+   "name": "Vancouver",
+   "province": "British Columbia",
+   "repo": "lean-vancouver-law",
+   "slug": "vancouver"
+  },
+  {
+   "anchor": false,
+   "baseCode": "Quebec Construction Code",
+   "cells": {
+    "bldg": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "fees": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "green": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "heritage": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "nbc3": {
+     "done": null,
+     "note": "QC",
+     "state": "inherited",
+     "total": null
+    },
+    "nbc9": {
+     "done": null,
+     "note": "QC",
+     "state": "inherited",
+     "total": null
+    },
+    "trees": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "zoning": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    }
+   },
+   "name": "Montreal",
+   "province": "Quebec",
+   "repo": "lean-montreal-law",
+   "slug": "montreal"
+  },
+  {
+   "anchor": false,
+   "baseCode": "National Building Code, Alberta Edition",
+   "cells": {
+    "bldg": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "fees": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "green": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "heritage": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "nbc3": {
+     "done": null,
+     "note": "Alberta Edition",
+     "state": "inherited",
+     "total": null
+    },
+    "nbc9": {
+     "done": null,
+     "note": "Alberta Edition",
+     "state": "inherited",
+     "total": null
+    },
+    "trees": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "zoning": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    }
+   },
+   "name": "Calgary",
+   "province": "Alberta",
+   "repo": "lean-calgary-law",
+   "slug": "calgary"
+  },
+  {
+   "anchor": false,
+   "baseCode": "Ontario Building Code",
+   "cells": {
+    "bldg": {
+     "done": 0,
+     "note": "Grey",
+     "state": "untouched",
+     "total": 3
+    },
+    "fees": {
+     "done": 0,
+     "note": "Grey",
+     "state": "untouched",
+     "total": 3
+    },
+    "green": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "heritage": {
+     "done": 0,
+     "note": "Grey",
+     "state": "untouched",
+     "total": 4
+    },
+    "nbc3": {
+     "done": null,
+     "note": "OBC",
+     "state": "inherited",
+     "total": null
+    },
+    "nbc9": {
+     "done": null,
+     "note": "OBC",
+     "state": "inherited",
+     "total": null
+    },
+    "trees": {
+     "done": 0,
+     "note": "Grey",
+     "state": "untouched",
+     "total": 3
+    },
+    "zoning": {
+     "done": 0,
+     "note": "Grey",
+     "state": "untouched",
+     "total": 22
+    }
+   },
+   "name": "Ottawa",
+   "province": "Ontario",
+   "repo": "lean-ontario-municipal-law",
+   "slug": "ottawa"
+  },
+  {
+   "anchor": false,
+   "baseCode": "National Building Code, Alberta Edition",
+   "cells": {
+    "bldg": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "fees": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "green": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "heritage": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "nbc3": {
+     "done": null,
+     "note": "Alberta Edition",
+     "state": "inherited",
+     "total": null
+    },
+    "nbc9": {
+     "done": null,
+     "note": "Alberta Edition",
+     "state": "inherited",
+     "total": null
+    },
+    "trees": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    },
+    "zoning": {
+     "done": null,
+     "note": null,
+     "state": "not-started",
+     "total": null
+    }
+   },
+   "name": "Edmonton",
+   "province": "Alberta",
+   "repo": "lean-alberta-municipal-law",
+   "slug": "edmonton"
+  }
+ ],
+ "codeAreas": [
+  {
+   "id": "nbc9",
+   "label": "NBC Core (Part 9)"
+  },
+  {
+   "id": "nbc3",
+   "label": "NBC Core (Part 3)"
+  },
+  {
+   "id": "bldg",
+   "label": "Local building delta"
+  },
+  {
+   "id": "zoning",
+   "label": "Zoning by-law"
+  },
+  {
+   "id": "trees",
+   "label": "Trees and ravines"
+  },
+  {
+   "id": "heritage",
+   "label": "Heritage"
+  },
+  {
+   "id": "green",
+   "label": "Green and energy"
+  },
+  {
+   "id": "fees",
+   "label": "Fees and development charges"
+  }
+ ],
+ "note": "The municipal challenge board. Numbers come from the owner's design brief for the rows that exist. Cells with no recorded count carry total null and are never given an invented number. Repos named here are targets: a repo is created when its first task is claimed, not before.",
+ "sponsor": "Build Canada",
+ "tasks": [
+  {
+   "articles": 18,
+   "brief": "Turn the Part 9 spatial separation tables into Lean rules with typed distances and areas.",
+   "city": "nbc",
+   "conflicts": 3,
+   "diagnostics": "2 contradictions, 1 not functional",
+   "group": "NBC Division B, Part 9",
+   "holder": null,
+   "id": "nbc-part9-spatial-separation",
+   "reference": null,
+   "relation": "NBC base",
+   "repo": "lean-canada-building-core",
+   "rules": 38,
+   "sourceDoc": "National Building Code of Canada, Division B, Part 9",
+   "state": "done",
+   "tables": 7,
+   "title": "Spatial separation tables for houses and small buildings"
+  },
+  {
+   "articles": 26,
+   "brief": "Write the Part 3 fire protection rules in Lean, starting with the fire separation tables.",
+   "city": "nbc",
+   "conflicts": null,
+   "diagnostics": null,
+   "group": "NBC Division B, Part 3",
+   "holder": null,
+   "id": "nbc-part3-fire-protection",
+   "reference": null,
+   "relation": "NBC base",
+   "repo": "lean-canada-building-core",
+   "rules": null,
+   "sourceDoc": "National Building Code of Canada, Division B, Part 3",
+   "state": "claimed",
+   "tables": 8,
+   "title": "Fire protection and occupant safety rules"
+  },
+  {
+   "articles": 14,
+   "brief": "Compare the Ontario Part 9 spatial separation tables with the NBC base and write the Ontario differences in Lean.",
+   "city": "toronto",
+   "conflicts": null,
+   "diagnostics": null,
+   "group": "Ontario Building Code, Part 9",
+   "holder": "richardsondx",
+   "id": "tor-obc-part9-spatial-separation",
+   "reference": null,
+   "relation": "OBC delta",
+   "repo": "lean-obc",
+   "rules": null,
+   "sourceDoc": "Ontario Building Code, Division B, Part 9",
+   "state": "claimed",
+   "tables": 6,
+   "title": "Spatial separation tables in the Ontario Building Code"
+  },
+  {
+   "articles": null,
+   "brief": "Spot-check that the Ontario Part 3 fire protection rules match the NBC base where Ontario makes no change.",
+   "city": "toronto",
+   "conflicts": null,
+   "diagnostics": null,
+   "group": "Ontario Building Code, Part 3",
+   "holder": null,
+   "id": "tor-obc-part3-inherited",
+   "reference": "NBC 3.2",
+   "relation": "Inherited",
+   "repo": "lean-obc",
+   "rules": null,
+   "sourceDoc": "Ontario Building Code, Division B, Part 3",
+   "state": "inherited",
+   "tables": null,
+   "title": "Fire protection rules inherited from the NBC base"
+  },
+  {
+   "articles": 22,
+   "brief": "Write the Chapter 363 permit classes, inspection steps, and occupancy permit rules in Lean.",
+   "city": "toronto",
+   "conflicts": null,
+   "diagnostics": null,
+   "group": "Toronto Municipal Code, Chapter 363",
+   "holder": null,
+   "id": "tor-ch363-building-permits",
+   "reference": null,
+   "relation": "Local only",
+   "repo": "lean-toronto-law",
+   "rules": null,
+   "sourceDoc": "Toronto Municipal Code, Chapter 363, Building Construction and Demolition",
+   "state": "untouched",
+   "tables": 2,
+   "title": "Building permit rules in Chapter 363"
+  },
+  {
+   "articles": 34,
+   "brief": "Write the base height, setback, and angular plane rules of By-law 569-2013 in Lean, using the building code terms already defined.",
+   "city": "toronto",
+   "conflicts": null,
+   "diagnostics": null,
+   "group": "Zoning By-law 569-2013",
+   "holder": null,
+   "id": "tor-zoning-height-setbacks",
+   "reference": null,
+   "relation": "Local only",
+   "repo": "lean-toronto-law",
+   "rules": null,
+   "sourceDoc": "City of Toronto Zoning By-law 569-2013",
+   "state": "claimed",
+   "tables": 5,
+   "title": "Height and setback rules in Zoning By-law 569-2013"
+  },
+  {
+   "articles": 12,
+   "brief": "Write the Chapter 813 tree protection zones and permit rules in Lean as areas a building cannot enter.",
+   "city": "toronto",
+   "conflicts": null,
+   "diagnostics": null,
+   "group": "Toronto Municipal Code, Chapter 813",
+   "holder": null,
+   "id": "tor-trees-ch813",
+   "reference": null,
+   "relation": "Local only",
+   "repo": "lean-toronto-law",
+   "rules": null,
+   "sourceDoc": "Toronto Municipal Code, Chapter 813, Trees",
+   "state": "claimed",
+   "tables": 3,
+   "title": "Tree protection rules in Chapter 813"
+  },
+  {
+   "articles": 9,
+   "brief": "Write the Chapter 492 green roof coverage rules and the Toronto Green Standard roof checks in Lean.",
+   "city": "toronto",
+   "conflicts": null,
+   "diagnostics": null,
+   "group": "Toronto Municipal Code, Chapter 492",
+   "holder": null,
+   "id": "tor-green-roof-ch492",
+   "reference": null,
+   "relation": "Local only",
+   "repo": "lean-toronto-law",
+   "rules": null,
+   "sourceDoc": "Toronto Municipal Code, Chapter 492, Green Roofs",
+   "state": "untouched",
+   "tables": 1,
+   "title": "Green roof rules in Chapter 492"
+  },
+  {
+   "articles": 16,
+   "brief": "Write the Chapter 415 development charge rates, exemptions, and start dates in Lean.",
+   "city": "toronto",
+   "conflicts": 0,
+   "diagnostics": "0 conflicts",
+   "group": "Toronto Municipal Code, Chapter 415",
+   "holder": null,
+   "id": "tor-dc-ch415",
+   "reference": null,
+   "relation": "Local only",
+   "repo": "lean-toronto-law",
+   "rules": 41,
+   "sourceDoc": "Toronto Municipal Code, Chapter 415, Development of Land",
+   "state": "done",
+   "tables": 4,
+   "title": "Development charge rates in Chapter 415"
+  },
+  {
+   "articles": 21,
+   "brief": "Write the places where the Vancouver Building By-law changes the NBC egress and fire separation rules.",
+   "city": "vancouver",
+   "conflicts": null,
+   "diagnostics": null,
+   "group": "Vancouver Building By-law",
+   "holder": null,
+   "id": "van-vbbl-egress",
+   "reference": null,
+   "relation": "VBBL delta",
+   "repo": "lean-vancouver-law",
+   "rules": null,
+   "sourceDoc": "Vancouver Building By-law",
+   "state": "claimed",
+   "tables": 4,
+   "title": "Egress and fire separation changes in the Vancouver Building By-law"
+  },
+  {
+   "articles": 28,
+   "brief": "Write the density, floor space ratio, and height rules of By-law No. 3575 in Lean.",
+   "city": "vancouver",
+   "conflicts": null,
+   "diagnostics": null,
+   "group": "Zoning and Development By-law No. 3575",
+   "holder": null,
+   "id": "van-zoning-density",
+   "reference": null,
+   "relation": "Local only",
+   "repo": "lean-vancouver-law",
+   "rules": null,
+   "sourceDoc": "Vancouver Zoning and Development By-law No. 3575",
+   "state": "untouched",
+   "tables": 6,
+   "title": "Density and floor area rules in By-law No. 3575"
+  },
+  {
+   "articles": 11,
+   "brief": "Write the By-law No. 9958 tree size, replacement, and permit rules in Lean.",
+   "city": "vancouver",
+   "conflicts": 0,
+   "diagnostics": "0 conflicts",
+   "group": "Protection of Trees By-law No. 9958",
+   "holder": null,
+   "id": "van-trees-9958",
+   "reference": null,
+   "relation": "Local only",
+   "repo": "lean-vancouver-law",
+   "rules": 26,
+   "sourceDoc": "Vancouver Protection of Trees By-law No. 9958",
+   "state": "done",
+   "tables": 2,
+   "title": "Tree protection rules in By-law No. 9958"
+  },
+  {
+   "articles": 13,
+   "brief": "Write the Vancouver zero emissions and energy step requirements in Lean, with the dates each step starts.",
+   "city": "vancouver",
+   "conflicts": null,
+   "diagnostics": null,
+   "group": "Vancouver Building By-law",
+   "holder": null,
+   "id": "van-energy-step",
+   "reference": null,
+   "relation": "VBBL delta",
+   "repo": "lean-vancouver-law",
+   "rules": null,
+   "sourceDoc": "Vancouver Building By-law, energy provisions",
+   "state": "untouched",
+   "tables": 3,
+   "title": "Zero emissions and energy step requirements"
+  },
+  {
+   "articles": 8,
+   "brief": "Write the Vancouver heritage designation and alteration permit rules in Lean.",
+   "city": "vancouver",
+   "conflicts": null,
+   "diagnostics": null,
+   "group": "Heritage By-law",
+   "holder": null,
+   "id": "van-heritage",
+   "reference": null,
+   "relation": "Local only",
+   "repo": "lean-vancouver-law",
+   "rules": null,
+   "sourceDoc": "Vancouver Heritage By-law",
+   "state": "untouched",
+   "tables": 0,
+   "title": "Heritage protection rules"
+  },
+  {
+   "articles": 22,
+   "brief": "Write the base height and setback rules of Ottawa Zoning By-law 2008-250 in Lean.",
+   "city": "ottawa",
+   "conflicts": null,
+   "diagnostics": null,
+   "group": "Ottawa Zoning By-law 2008-250",
+   "holder": null,
+   "id": "ott-zoning-2008-250",
+   "reference": null,
+   "relation": "Local only",
+   "repo": "lean-ontario-municipal-law",
+   "rules": null,
+   "sourceDoc": "City of Ottawa Zoning By-law 2008-250",
+   "state": "untouched",
+   "tables": 6,
+   "title": "Height and setback rules in Zoning By-law 2008-250"
+  },
+  {
+   "articles": 7,
+   "brief": "Write the Ottawa building permit classes and inspection steps in Lean, on top of the Ontario Building Code.",
+   "city": "ottawa",
+   "conflicts": null,
+   "diagnostics": null,
+   "group": "Ottawa building permit rules",
+   "holder": null,
+   "id": "ott-building-permits",
+   "reference": null,
+   "relation": "Local only",
+   "repo": "lean-ontario-municipal-law",
+   "rules": null,
+   "sourceDoc": "City of Ottawa Building By-law",
+   "state": "untouched",
+   "tables": 1,
+   "title": "Building permit classes and inspection steps"
+  },
+  {
+   "articles": 24,
+   "brief": "Write the land use district, height, and setback rules of Calgary Land Use Bylaw 1P2007 in Lean.",
+   "city": "calgary",
+   "conflicts": null,
+   "diagnostics": null,
+   "group": "Calgary Land Use Bylaw 1P2007",
+   "holder": null,
+   "id": "cal-land-use-1p2007",
+   "reference": null,
+   "relation": "Local only",
+   "repo": "lean-calgary-law",
+   "rules": null,
+   "sourceDoc": "Calgary Land Use Bylaw 1P2007",
+   "state": "untouched",
+   "tables": 5,
+   "title": "Land use district rules in Bylaw 1P2007"
+  },
+  {
+   "articles": null,
+   "brief": "Write the Montreal borough urban planning rules on height and land use in Lean, in French and in English.",
+   "city": "montreal",
+   "conflicts": null,
+   "diagnostics": null,
+   "group": "Montreal urban planning by-laws",
+   "holder": null,
+   "id": "mtl-urban-planning",
+   "reference": null,
+   "relation": "Local only",
+   "repo": "lean-montreal-law",
+   "rules": null,
+   "sourceDoc": "Ville de Montreal, borough urban planning by-laws",
+   "state": "untouched",
+   "tables": null,
+   "title": "Urban planning rules for Montreal boroughs"
+  },
+  {
+   "articles": 20,
+   "brief": "Write the zone, height, and setback rules of Edmonton Zoning Bylaw 20001 in Lean.",
+   "city": "edmonton",
+   "conflicts": null,
+   "diagnostics": null,
+   "group": "Edmonton Zoning Bylaw 20001",
+   "holder": null,
+   "id": "edm-zoning-20001",
+   "reference": null,
+   "relation": "Local only",
+   "repo": "lean-alberta-municipal-law",
+   "rules": null,
+   "sourceDoc": "City of Edmonton Zoning Bylaw 20001",
+   "state": "untouched",
+   "tables": 4,
+   "title": "Zone rules in Zoning Bylaw 20001"
+  }
+ ]
+}

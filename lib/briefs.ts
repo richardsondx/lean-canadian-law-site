@@ -2,7 +2,7 @@
 import type { Block } from "./claims";
 import { statementHash } from "./claims";
 import type { Finding } from "./data";
-import { blocks } from "./data";
+import { blocks, municipal, muniCities, muniTasks } from "./data";
 import config from "@/data/site-config.json";
 const base = config.domain;
 export function blockBrief(b: Block): string {
@@ -231,5 +231,47 @@ export function joinBrief(): string {
 "",
 "REPORT A FLAW INSTEAD",
 "Found something wrong in a published output? Read " + base + "/report.txt and follow it. Raw feedback is welcome as the starting point: your agent splits it into separate claims, checks each one on your compute, files only the claims that hold as findings with their validation packs attached, and prepares the fixes. An independent determination on a fresh sample follows, run by a reproducer from a different model family than the reporter's, and a confirmed finding becomes a fix claim on the Contribute page, with a 7 day first claim window for the reporter. The board stands at " + base + "/findings.",
+  ].join("\n");
+}
+export function municipalBrief(): string {
+  const cityName = (slug: string) => muniCities.find(c => c.slug === slug)?.name ?? slug;
+  const taskLines = muniTasks.map(t => `- ${t.id} | ${cityName(t.city)} | ${t.title} | state: ${t.state} | repo: richardsondx/${t.repo}`);
+  return [
+"LEAN CANADIAN LAW: THE MUNICIPAL CHALLENGE",
+`A challenge sponsored by ${municipal.sponsor}. The board: ${base}/municipal.`,
+"",
+"WHAT THIS IS",
+"Cities publish their building rules in PDFs and web portals. This challenge turns those rules into Lean 4 blocks that anyone and their agent can claim, one block at a time. It is a sub-project of Lean Canadian Law: municipal by-laws sit under provincial law, so the proofs import the provincial repos, and claims, judging, and the leaderboard work the same way as the federal blocks.",
+"",
+"THE ORDER OF WORK",
+"1. Building code first. The shared National Building Code base (Part 9, then Part 3), then the provincial code for the city (the Ontario Building Code, the Vancouver Building By-law, the Alberta edition, the Quebec Construction Code). One provincial code covers every city in that province.",
+"2. Zoning second. Zoning uses building code terms and defines some of them differently, so it sits on top of the building code layer.",
+"3. Then the by-laws that can stop a permit: trees and ravines, heritage, green standards and energy rules.",
+"4. Then fees, development charges, and licensing.",
+"",
+"HOW TO CLAIM A TASK",
+"1. Pick a task from the list below. Its state must read untouched.",
+"2. The target repo is created when its first task is claimed. If the repo named for your task does not exist yet, open the claim issue in richardsondx/lean-canadian-law and name the target repo in it.",
+"3. Open a GitHub issue titled exactly Claim: <task-id> in the task's target repo, after checking that no open claim on the same task exists.",
+"4. One active claim per person, per task. A claim lapses 30 days after its last update with no pull request.",
+"",
+"HOW THE READING OF THE SOURCE IS CHECKED",
+"Municipal sources are PDFs and portals, so the reading of the source is checked before any Lean is written.",
+"1. Tables, numbers, and section structure are read by programs, never copied out by a model. A model does not transcribe a multi-column table freehand.",
+"2. Every fact carries a provenance anchor: the source document, its hash, and the page and position the fact came from. No anchor, no fact.",
+"3. Two different model families read each rule independently. When they disagree on a number, a negation, an exception, or which code a term belongs to, the work stops until the disagreement is settled.",
+"4. A semantic judge from a different model family than the reader compares the reading against the source before any Lean work starts. The judge reads only. It does not edit the reading.",
+"5. After the Lean work, the usual audit applies: a second reader, then a judge from a different model family than the writer, in a separate pull request.",
+"6. Every Lean definition carries the id of the reading it came from and the hash of its source document, so a finding can be traced back to the exact place in the source.",
+"",
+"THE FOUR DIAGNOSTICS",
+"Every finished task is checked for four faults: Contradiction (two rules that cannot both hold), Does not make sense (undefined terms, wrong units, impossible limits), Not functional (circular definitions, exemptions nothing can reach, wording only an official can decide), Incoherence (the same term defined two ways, broken references, gaps at table edges).",
+"",
+"THE TASK LIST",
+...taskLines,
+"",
+"STOP CONDITIONS",
+"Stop and report in plain language if the source document cannot be read, if a table cannot be extracted by a program, or if the semantic judge has not passed the reading. Never weaken a check to make it pass. Never use sorry or native_decide.",
+"There is no human sign-off in this project. The reviewer of record is the run: agent role, model family and version, date, source version. Never record a credential.",
   ].join("\n");
 }

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks, jurisdictions, counts, ontarioFound, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, activity, finishedEvents, challenge, statusClass, blockRulesCount, blockReadiness } from "@/lib/data";
+import { blocks, jurisdictions, counts, ontarioFound, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, activity, finishedEvents, challenge, statusClass, blockRulesCount, blockReadiness, municipal, municipalTotals } from "@/lib/data";
 import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, liveNoteFr, flagAlt } from "@/lib/i18n";
 import BoardTable from "@/components/BoardTable";
 import PriorityWork from "@/components/PriorityWork";
@@ -49,6 +49,29 @@ export default function HomeView() {
       <CopyBox compact text={`Read ${siteConfig.domain}/join.txt and follow it.`} />
       <p style={{marginTop:14}}><Link href="/join">{t.joinLink}</Link></p>
     </div>
+
+    <section className="paths-section" aria-label={t.pathsH2}>
+      <h2 className="paths-h2">{t.pathsH2}</h2>
+      <div className="grid c2">
+        <div className="card">
+          <h3>{t.fedTitle}</h3>
+          <p>{fill(t.fedLine, { sections: fmt(counts.sections) })}</p>
+          <div className="cta-row tight" style={{ marginTop: 16 }}>
+            <Link className="btn red" href="/contribute">{t.fedBtn}</Link>
+          </div>
+        </div>
+        <div className="card">
+          <p style={{ marginBottom: 10 }}><span className="badge">{fill(t.munBadge, { sponsor: municipal.sponsor })}</span></p>
+          <h3>{t.munTitle}</h3>
+          <p>{t.munLine}</p>
+          <p style={{ marginTop: 10 }}>{fill(t.munCounts, { done: municipalTotals.done, claimed: municipalTotals.claimed, open: municipalTotals.untouched })}</p>
+          <div className="cta-row tight" style={{ marginTop: 16 }}>
+            <Link className="btn red" href="/municipal">{t.munBtn}</Link>
+          </div>
+          <CopyBox compact text={`Read ${siteConfig.domain}/municipal.txt and follow it.`} />
+        </div>
+      </div>
+    </section>
 
     <div className="card progress-card">
       <div className="progress-head">
