@@ -14,10 +14,13 @@ import { dict, blockTitle } from "@/lib/i18n";
 // Every number reads the live site-data JSON, always: the recorded
 // board is the starting point, and merged pull requests from the JSON
 // are counted in as they land (a rules block adds its block and its
-// rule count, a verification run adds a check). A person with a claim
+// rule count, a verification run adds a check). Ranking is by points,
+// highest first (rankedPersons sorts by points). A person with a claim
 // and no landed work yet is not ranked: they stand in an unranked line
 // under the table, named with the block they hold, until a credit lands.
-export default function BoardTable({ limit }: { limit?: number } = {}) {
+// Callers that pass showHolding={false} (the home page) get the ranked
+// table only, with no claim line under it.
+export default function BoardTable({ limit, showHolding = true }: { limit?: number; showHolding?: boolean } = {}) {
   const { lang } = useLanguage();
   const t = dict[lang].leaderboard;
   const live = useSiteData();
@@ -66,7 +69,7 @@ export default function BoardTable({ limit }: { limit?: number } = {}) {
         ))}
       </tbody>
     </table>
-    {holding.length > 0 && (
+    {showHolding && holding.length > 0 && (
     <table style={{ marginTop: 28 }}>
       <thead><tr><th>{t.thContributor}</th><th>{t.thBlockHeld}</th><th>{t.thClaim}</th></tr></thead>
       <tbody>

@@ -87,7 +87,7 @@ export default function ContributorsView() {
       <section className="block">
         <h2>{t.boardH2}</h2>
         <p className="sub">{t.boardLead}</p>
-        <BoardTable />
+        <BoardTable limit={10} />
       </section>
       <section className="block">
         <h2>{t.everyoneH2}</h2>
