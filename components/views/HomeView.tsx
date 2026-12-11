@@ -239,7 +239,6 @@ export default function HomeView() {
         </div>) : (<p className="band-note">{fill(t.backerFrom, { price: lang === "fr" ? "250 $" : "$250" })}</p>)}
       </div>
       <div className="band-foot">
-        <p className="band-note" style={{ margin: 0 }}>{backerTier.length > 0 ? fill(t.backerFirst, { name: backerTier[0].name }) : ""}</p>
         <div className="cta-row tight">
           <Link className="btn red" href="/sponsors">{t.supportBtn}</Link>
           <a className="btn secondary" href={siteConfig.sponsors.kofiUrl}>{t.kofiBtn}</a>
