@@ -398,7 +398,7 @@ export default function HomeView() {
                 {g.items.map(b => {
                   const r = blockReadiness(b);
                   const rules = live.rulesByBlock[b.id] ?? r.rules;
-                  const ready = r.judged ? t.readyJudged : r.secondReader ? t.readySecondReader : rules !== null ? t.readyWrittenOnly : null;
+                  const ready = r.judged ? t.readyJudged : r.secondReader ? t.readySecondReader : rules !== null && rules > 0 ? t.readyWrittenOnly : null;
                   const people = mergeBlockContributors(b, live.contributorsByBlock[b.id] ?? []);
                   return (
                     <Link key={b.id} href={`/b/${b.id}`} className={`btile btile-${displayStatus(b, live.claimsByBlock)}`}>
