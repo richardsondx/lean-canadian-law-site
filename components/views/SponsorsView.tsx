@@ -45,7 +45,7 @@ export default function SponsorsView() {
           <h3>{tr.name}</h3>
           <p className="tier-meta">{fill(t.tierMeta, { name: tr.name, price: tr.price, per: tr.per })}</p>
           <p style={{marginTop:10,fontWeight:600}}>{tr.rel}</p>
-          <ul>{tr.items.map(i => <li key={i}>{i}</li>)}</ul>
+          <ul>{tr.items.map((i, idx) => <li key={i}>{i}{(tr.name === "Sponsor" || tr.name === "Commanditaire") && idx === 2 ? <> <Link href="/challenges">{dict[lang].challenges.sponsorsLinkLabel}</Link></> : null}</li>)}</ul>
           <div className="cta-row"><a className="btn red" href={kofi}>{fill(t.tierCta, { name: tr.name })}</a></div>
         </div>))}
       </div>

@@ -16,6 +16,7 @@ import {
   federalPicture as bakedPicture, type FederalPicture, type BlockStage, type FoundBy,
 } from "@/lib/data";
 import type { Block } from "@/lib/claims";
+import bakedChallengesJson from "@/lib/challenges-baked.json";
 
 export const SITE_DATA_URL = process.env.NEXT_PUBLIC_SITE_DATA_URL
   || "https://raw.githubusercontent.com/richardsondx/lean-canadian-law/site-data/site-data.json";
@@ -31,6 +32,11 @@ export interface BlockPerson { github: string; avatar: string; role: "writer" | 
 export type ContributorsByBlock = Record<string, BlockPerson[]>;
 export interface ContributorPr { number: number; title: string; block: string | null; kind: string; mergedAt?: string; draft?: boolean; stewardReviewed?: boolean; checks?: string; url: string }
 export interface Contributor { login: string; avatar: string; landed: { mergedPrs: ContributorPr[]; blocksWritten: string[]; checksRun: string[]; rulesWritten: number }; waiting: { claims: ClaimIssue[]; openPrs: ContributorPr[] } }
+export interface ChallengeSponsor { blockId: string; kind: string; sponsor: string; sponsorUrl?: string; tier?: string; namedOn: string; status: string; title: string; act: string; percentComplete: number; blockUrl: string; agentUrl: string }
+export interface ChallengeWrite { blockId: string; title: string; act: string; status: string; holder: string | null; rules: number; percentComplete: number; agentUrl: string; blockUrl: string }
+export interface ChallengeLift { blockId: string; title: string; act: string; status: string; rules: number; liftingStage: string; rulesWritten: boolean; percentComplete: number; order: number; agentUrl: string; blockUrl: string }
+export interface ChallengeCompleted { blockId: string; title: string; act: string; kind: string; finishedOn: string | null; sponsor: string | null; percentComplete: number; blockUrl: string }
+export interface ChallengesData { schemaVersion: number; sponsorNamed: ChallengeSponsor[]; current: ChallengeSponsor | null; write: ChallengeWrite[]; lift: ChallengeLift[]; completed: ChallengeCompleted[]; counts: { writeAvailable: number; writeUnclaimed: number; liftReady: number; sponsorNamed: number; completed: number } }
 export interface SiteData {
   generatedAt: string | null;
   counts: typeof bakedCounts;
@@ -53,6 +59,9 @@ export interface SiteData {
   findings: Finding[];
   challenge: { note: string; current: NamedChallenge | null; exampleBlockId: string };
   federalPicture: FederalPicture;
+  challenges: ChallengesData;
+  challengesLive: boolean;
+  challengesSnapshotAt: string | null;
 }
 
 interface SubsLike { open: { author: string; avatar?: string; block: string | null; title?: string }[]; mergedRecent: { author: string; avatar?: string; block: string | null; title?: string }[]; claims: { author: string; avatar?: string; block: string | null }[] }
@@ -101,6 +110,9 @@ export const bakedSiteData: SiteData = {
   findings: bakedFindings,
   challenge: bakedChallenge,
   federalPicture: bakedPicture,
+  challenges: (bakedChallengesJson as { challenges: ChallengesData }).challenges,
+  challengesLive: false,
+  challengesSnapshotAt: (bakedChallengesJson as { generatedAt: string }).generatedAt,
 };
 
 interface LiveBlock { id: string; status: string; holder: string | null; claimedOn: string | null; landedOn?: string | null; updated: string | null; verifications?: unknown[]; title?: string; act?: string; claimIssue?: number | null; dependsOn?: string[] }
@@ -213,6 +225,8 @@ function merge(raw: Record<string, unknown>): SiteData {
   if (Array.isArray(lw)) {
     d.waiting = lw.map(w => ({ author: w.author, avatar: w.avatar, claimsCount: (w.claims || []).length, prsCount: (w.prs || []).length, registryClaimsCount: (w.registryClaims || []).length, blocks: w.blocks || [], reviewed: w.reviewed || 0 }));
   }
+  const lchAll = raw.challenges as ChallengesData | undefined;
+  if (lchAll && Array.isArray(lchAll.write) && Array.isArray(lchAll.lift) && Array.isArray(lchAll.completed)) { d.challenges = lchAll; d.challengesLive = true; }
   d.contributorsByBlock = buildContributors(d.blocks, d.submissions, d.finishedEvents);
   d.claimsByBlock = Object.fromEntries(d.submissions.claims.filter(c => c.block).map(c => [c.block as string, c]));
   return d;
