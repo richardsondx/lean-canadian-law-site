@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -14,6 +15,7 @@ import { dict, fill, blockTitle, actLabel } from "@/lib/i18n";
 // pointing at its own brief. A claimed lift names the claimant and
 // offers no new claim copy.
 export default function TaskView({ id, task }: { id: string; task: "lift" | "judge" | "write" }) {
+  const [showPrompt, setShowPrompt] = useState(false);
   const { lang } = useLanguage();
   const t = dict[lang].block;
   const live = useSiteData();
@@ -59,6 +61,11 @@ export default function TaskView({ id, task }: { id: string; task: "lift" | "jud
                 <span className="status progress">{t.claimedPill}</span>
               </p>
               <p className="action-meta">{t.liftTakenLine}{" "}<Link href="/challenges">{t.liftOpenList}</Link></p>
+              <button type="button" className="reveal-toggle" onClick={() => setShowPrompt(v => !v)}>{showPrompt ? "▾" : "▸"}{" "}{t.revealShowPrompt}</button>
+              {showPrompt && (<>
+                <CopyBox label={t.actionPrompt} text={`Read ${briefUrl} and follow it.`} />
+                <p className="action-meta">{t.claimCheckLine}</p>
+              </>)}
             </>)
             : (<>
               <p className="action-meta"><strong>{claimLine}</strong>{" "}{produces}</p>
