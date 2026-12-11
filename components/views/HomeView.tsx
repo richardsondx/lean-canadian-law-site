@@ -457,7 +457,7 @@ export default function HomeView() {
           );
         })}
       </div>
-      <p className="layer-label layer-label-row"><span>{d.layer3}</span><LayerTip layer={3} /></p>
+      <p id="layer3" className="layer-label layer-label-row"><span>{d.layer3}</span><LayerTip layer={3} /></p>
       <div className="card map-panel">
         <p style={{ margin: 0 }}>{fill(d.liftingLine, { done: picture.layers.coverage.blocksDone, lifted: picture.layers.lifting.blocksLifted, bilingual: picture.layers.lifting.bilingualVerified })}</p>
         {(() => {

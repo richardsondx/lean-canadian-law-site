@@ -60,7 +60,7 @@ export default function TaskView({ id, task }: { id: string; task: "lift" | "jud
                 {liftClaim.issue !== null && <a href={`https://github.com/richardsondx/lean-canadian-law/issues/${liftClaim.issue}`}>#{liftClaim.issue}</a>}
                 <span className="status progress">{t.claimedPill}</span>
               </p>
-              <p className="action-meta">{t.liftTakenLine}{" "}<Link href="/challenges">{t.liftOpenList}</Link></p>
+              <p className="action-meta">{t.liftTakenLine}{" "}<Link href="/#layer3">{t.liftOpenList}</Link></p>
               <button type="button" className="reveal-toggle" onClick={() => setShowPrompt(v => !v)}>{showPrompt ? "▾" : "▸"}{" "}{t.revealShowPrompt}</button>
               {showPrompt && (<>
                 <CopyBox label={t.actionPrompt} text={`Read ${briefUrl} and follow it.`} />
