@@ -1,11 +1,9 @@
 "use client";
 import Link from "next/link";
-import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks as bakedBlocks, siteConfig, statusClass, rulesCount, verificationLines, profileExists, mergeBlockContributors } from "@/lib/data";
-import { useSiteData, displayStatus } from "@/lib/site-data";
+import { blocks as bakedBlocks, statusClass, rulesCount, verificationLines, profileExists, mergeBlockContributors } from "@/lib/data";
+import { useSiteData, displayStatus, pictureStage, liftClaimFor } from "@/lib/site-data";
 import { statementHash, leaseState } from "@/lib/claims";
-import { blockBrief } from "@/lib/briefs";
 import { dict, fill, blockTitle, actLabel } from "@/lib/i18n";
 import HolderLink from "@/components/HolderLink";
 export default function BlockView({ id }: { id: string }) {
@@ -31,6 +29,8 @@ export default function BlockView({ id }: { id: string }) {
   const deps = (b.dependsOn ?? []).flatMap(id => { const x = blocks.find(y => y.id === id); return x ? [x] : []; });
   const neededBy = blocks.filter(x => x.id !== b.id && (x.dependsOn ?? []).includes(b.id));
   const contributors = mergeBlockContributors(b, live.contributorsByBlock[b.id] ?? []);
+  const liftStage = isDone ? pictureStage(live.federalPicture, b.id) : "prose-encoded";
+  const liftClaim = isDone && liftStage === "prose-encoded" ? liftClaimFor(live.federalPicture, b.id) : null;
   // This block's open pull requests that are ready for review. Drafts
   // stay off the list: they cannot be merged yet, and the submissions
   // page keeps the full record.
@@ -38,28 +38,35 @@ export default function BlockView({ id }: { id: string }) {
   const verifs = isDone ? verificationLines(b) : [];
   const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   return (<div className="wrap">
-    <div className="hero"><p className="eyebrow">{fill(t.eyebrow, { id: b.id })}</p><h1>{title}</h1>
+    <div className="hero hero-block"><p className="eyebrow eyebrow-row"><span>{fill(t.eyebrow, { id: b.id })}</span><span className={`status ${statusClass(displayStatus(b, live.claimsByBlock))}`}>{c.blockStatus[displayStatus(b, live.claimsByBlock)] ?? displayStatus(b, live.claimsByBlock)}</span></p><h1>{title}</h1>
     <p className="lead">{actLabel(b.act, lang)}. {b.scope}</p>
     {b.status === "unclaimed" && !claimWaiting && <p className="civic-line">{t.civicOpen}</p>}
-    {!isDone && <CopyBox label={t.copyLabel} text={`Read ${siteConfig.domain}/b/${b.id}/agent.txt and follow it.`} />}</div>
-    {isDone && (<>
-    <section className="block"><p className="kicker">{t.nowKicker}</p><h2>{t.nowH2}</h2>
-      <ul className="now-list">
+</div>
+    <section className="block"><p className="kicker">{t.tasksKicker}</p><h2>{t.tasksH2}</h2>
+      {isDone ? (<>
+        <Link href={`/b/${b.id}/judge`} className="task-row">
+          <span className="task-row-main"><span className="action-layer">{t.judgeLayer}</span><span className="task-row-what">{t.judgeWhat}</span></span>
+          <span className="task-row-side">{t.rowJudgeNote} →</span>
+        </Link>
+        <Link href={`/b/${b.id}/lift`} className="task-row">
+          <span className="task-row-main"><span className="action-layer">{t.liftLayer}</span><span className="task-row-what">{t.liftWhat}</span></span>
+          <span className="task-row-side">{liftStage !== "prose-encoded" ? t.rowLiftDone : liftClaim ? fill(t.rowLiftClaimed, { name: "@" + liftClaim.claimant }) : t.rowLiftOpen} →</span>
+        </Link>
+      </>) : (
+        <Link href={`/b/${b.id}/write`} className="task-row">
+          <span className="task-row-main"><span className="action-layer">{t.writeLayer}</span><span className="task-row-what">{t.writeWhat}</span></span>
+          <span className="task-row-side">{b.status === "unclaimed" && !claimWaiting ? t.rowWriteOpen : claimText} →</span>
+        </Link>
+      )}
+      {isDone && (<ul className="now-list">
         <li><strong>{t.nowWrittenLead}</strong>{" "}{count !== null
           ? fill(t.nowWritten, { count, act: actLabel(b.act, lang), scope: b.scope })
           : fill(t.nowWrittenNoCount, { act: actLabel(b.act, lang) })}</li>
-        <li><strong>{t.nowJudgeLead}</strong>{" "}{t.nowJudge}</li>
         {buildsOn.length > 0 && (<li><strong>{t.nowBuildsLead}</strong>{" "}{t.nowBuilds}
           <p className="builds">{buildsOn.map((x, i) => (<span key={x.id}>{i > 0 ? " · " : ""}<Link href={`/b/${x.id}`}>{blockTitle(x.id, x.title, lang)}</Link></span>))}</p></li>)}
-      </ul>
-      <CopyBox label={t.judgeCopyLabel} text={`Read ${siteConfig.domain}/b/${b.id}/agent.txt and follow it.`} />
+      </ul>)}
     </section>
-    {verifs.length > 0 && (<section className="block"><p className="kicker">{t.checkedKicker}</p><h2>{t.checkedH2}</h2>
-      <ul className="now-list">
-        {verifs.map((v, i) => (<li key={i}>{v.who}{v.layer || v.date ? <span className="muted">{" "}({[v.layer, v.date ? fmtDate(v.date) : null].filter(Boolean).join(", ")})</span> : null}</li>))}
-      </ul>
-    </section>)}
-    </>)}
+
     <section className="block"><div className="grid c3">
       <div className="card"><div className="stat-label">{t.status}</div><p style={{marginTop:8}}><span className={`status ${statusClass(displayStatus(b, live.claimsByBlock))}`}>{c.blockStatus[displayStatus(b, live.claimsByBlock)] ?? displayStatus(b, live.claimsByBlock)}</span></p></div>
       <div className="card"><div className="stat-label">{t.holder}</div><h3 style={{marginTop:8}}><HolderLink holder={b.holder} avatar /></h3><p>{t.claimedOn}{b.claimedOn ? fmtDate(b.claimedOn) : c.notRecorded}. {b.landedOn ? <>{t.landedOn}{fmtDate(b.landedOn)}.</> : <>{t.leaseState}{t.lease[leaseState(b, "2026-12-09")]}.</>}</p></div>
@@ -110,11 +117,6 @@ export default function BlockView({ id }: { id: string }) {
       </ol>
       <p className="sub">{t.evidence}</p>
     </section>
-    <section className="block"><p className="kicker">{t.briefKicker}</p><h2>{t.briefH2}</h2>
-      <p className="sub">{t.briefSubPre}<a href={`/b/${b.id}/agent.txt`}>{t.briefLinkText}</a>{t.briefSubPost}</p>
-      {t.briefEnglishNote ? <p className="sub">{t.briefEnglishNote}</p> : null}
-      <pre className="brief">{blockBrief(b)}</pre>
-      <p className="sub" style={{marginTop:24}}><Link href="/contribute">{t.backDesk}</Link> · <Link href="/report">{t.reportFlaw}</Link></p>
-    </section>
+    <p className="sub" style={{marginTop:24}}><Link href="/contribute">{t.backDesk}</Link> · <Link href="/report">{t.reportFlaw}</Link></p>
   </div>);
 }

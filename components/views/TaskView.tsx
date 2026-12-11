@@ -1,0 +1,67 @@
+"use client";
+import Link from "next/link";
+import CopyBox from "@/components/CopyBox";
+import { useLanguage } from "@/components/LanguageProvider";
+import { blocks as bakedBlocks, siteConfig } from "@/lib/data";
+import { useSiteData, pictureStage, liftClaimFor } from "@/lib/site-data";
+import { leaseState } from "@/lib/claims";
+import { blockBrief, liftBrief } from "@/lib/briefs";
+import { dict, fill, blockTitle, actLabel } from "@/lib/i18n";
+
+// One task per page: a block's Judge page, Lift page, or Write page
+// shows only that task. Layer and task name, what the work is, claim
+// needed or not, points, the task's own status, and its own copy box
+// pointing at its own brief. A claimed lift names the claimant and
+// offers no new claim copy.
+export default function TaskView({ id, task }: { id: string; task: "lift" | "judge" | "write" }) {
+  const { lang } = useLanguage();
+  const t = dict[lang].block;
+  const live = useSiteData();
+  const blocks = live.blocks;
+  const b = blocks.find(x => x.id === id) ?? bakedBlocks.find(x => x.id === id)!;
+  const title = blockTitle(b.id, b.title, lang);
+  const liftStage = pictureStage(live.federalPicture, b.id);
+  const liftClaim = liftStage === "prose-encoded" ? liftClaimFor(live.federalPicture, b.id) : null;
+  const claimWaiting = live.submissions.claims.find(cl => cl.block === b.id) ?? null;
+  let claimText: string;
+  if (b.status === "claimed" || b.status === "in-review" || claimWaiting) claimText = t.claimHeldPrefix + t.reasonOpenIssue;
+  else if (leaseState(b, "2026-12-09") === "active") claimText = t.claimHeldPrefix + t.reasonActiveLease;
+  else claimText = t.claimFree;
+
+  const layer = task === "lift" ? t.liftLayer : task === "judge" ? t.judgeLayer : t.writeLayer;
+  const what = task === "lift" ? t.liftWhat : task === "judge" ? t.judgeWhat : t.writeWhat;
+  const claimLine = task === "lift" ? fill(t.liftClaim, { id: b.id }) : task === "judge" ? t.judgeClaim : t.writeClaim;
+  const produces = task === "lift" ? t.liftProduces : task === "judge" ? t.judgeProduces : t.writeProduces;
+  const points = task === "lift" ? t.pointsLift : task === "judge" ? t.pointsJudge : t.pointsWrite;
+  const briefUrl = task === "lift" ? `${siteConfig.domain}/b/${b.id}/lift.txt` : `${siteConfig.domain}/b/${b.id}/agent.txt`;
+  const briefText = task === "lift" ? liftBrief(b) : blockBrief(b);
+  const offerCopy = task !== "lift" || (liftStage === "prose-encoded" && !liftClaim);
+
+  return (<div className="wrap">
+    <div className="hero hero-block">
+      <p className="eyebrow">{fill(t.eyebrow, { id: b.id })} · {layer}</p>
+      <h1>{title}</h1>
+      <p className="lead">{actLabel(b.act, lang)}. {b.scope}</p>
+    </div>
+    <section className="block block-actions">
+      <div className="action-card">
+        <p className="action-layer">{layer}</p>
+        <p className="action-what">{what}</p>
+        {task === "lift" && liftStage !== "prose-encoded"
+          ? <p className="action-meta">{t.nowLifted}</p>
+          : task === "lift" && liftClaim
+            ? <p className="action-meta">{fill(t.nowLiftClaimed, { name: "@" + liftClaim.claimant, issue: String(liftClaim.issue ?? "") })}</p>
+            : (<>
+              <p className="action-meta"><strong>{claimLine}</strong>{" "}{produces}</p>
+              <p className="action-meta">{points}</p>
+              {task === "write" && <p className="action-meta">{claimText}</p>}
+            </>)}
+        {offerCopy && <CopyBox label={t.actionPrompt} text={`Read ${briefUrl} and follow it.`} />}
+      </div>
+    </section>
+    <section className="block"><p className="kicker">{t.briefKicker}</p><h2>{t.briefFullH2}</h2>
+      <pre className="brief">{briefText}</pre>
+      <p className="sub" style={{ marginTop: 24 }}><Link href={`/b/${b.id}`}>{t.backToBlock}</Link> · <Link href="/contribute">{t.backDesk}</Link> · <Link href="/report">{t.reportFlaw}</Link></p>
+    </section>
+  </div>);
+}
