@@ -35,7 +35,7 @@ export default function ContributeView() {
     <JudgeQueue />
     <ReviewQueue />
     <section className="block" id="tracks"><p className="kicker">{dict[lang].design.tracksKicker}</p><h2>{dict[lang].design.tracksH2}</h2>
-      <p className="sub">{dict[lang].design.tracksNote}</p>
+      <p className="sub">{LIFT_TRACK_OPEN ? dict[lang].design.tracksNoteOpen : dict[lang].design.tracksNote}</p>
       <div className="grid c3">
         <div className="card"><h3>{dict[lang].design.trackClaim}</h3><p>{dict[lang].design.trackClaimNote}</p><p style={{marginTop:10}}><span className="badge">{dict[lang].design.trackOpen}</span> <strong>{fill(dict[lang].design.pts, { n: 100 })}</strong></p></div>
         <div className="card"><h3>{dict[lang].design.trackLift}</h3><p>{dict[lang].design.trackLiftNote}</p><p style={{marginTop:10}}><span className="badge">{LIFT_TRACK_OPEN ? dict[lang].design.trackOpen : dict[lang].design.openingSoon}</span> <strong>{fill(dict[lang].design.pts, { n: 75 })}</strong></p></div>
