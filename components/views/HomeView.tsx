@@ -8,7 +8,7 @@ import { MILESTONE_FAMILY_IDS } from "@/lib/priority";
 import AvatarFaces from "@/components/AvatarFaces";
 import JurPeople from "@/components/JurPeople";
 import JurStatusPill from "@/components/JurStatusPill";
-import { useSiteData, updatedLabel, displayStatus, pictureStage } from "@/lib/site-data";
+import { useSiteData, updatedLabel, displayStatus, pictureStage, liftClaimFor } from "@/lib/site-data";
 import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, liveNoteFr, flagAlt } from "@/lib/i18n";
 import BoardTable from "@/components/BoardTable";
 import PriorityWork from "@/components/PriorityWork";
@@ -34,6 +34,14 @@ export default function HomeView() {
   const family = blocks.filter(b => familyIds.includes(b.id));
   const familyClaimed = family.filter(taken);
   const familyOpen = family.filter(b => displayStatus(b, live.claimsByBlock) === "unclaimed");
+  // The milestone names the first Act group that still has unfinished
+  // work. The benefits and credits family is finished, so a fixed
+  // family left the line reading 0 taken, 0 untouched.
+  const msActGroups: { act: string; items: (typeof blocks)[number][] }[] = [];
+  for (const b of blocks) { const g = msActGroups.find(x => x.act === b.act); if (g) g.items.push(b); else msActGroups.push({ act: b.act, items: [b] }); }
+  const milestoneGroup = msActGroups.find(g => g.items.some(b => b.status !== "done"));
+  const msClaimed = milestoneGroup ? milestoneGroup.items.filter(taken) : [];
+  const msOpen = milestoneGroup ? milestoneGroup.items.filter(b => displayStatus(b, live.claimsByBlock) === "unclaimed") : [];
   const jurNotStarted = jurisdictions.filter(j => j.status === "Not started");
   const jurDone = jurisdictions.filter(j => j.status === "Done");
   const jurInProgress = jurisdictions.filter(j => j.status === "In progress");
@@ -153,7 +161,7 @@ export default function HomeView() {
             )}
           </div>
         )}
-        <p className="milestone next-milestone"><strong>{t.milestoneLabel}:</strong> {fill(t.milestoneText, { fam: family.length, claimed: familyClaimed.length, open: familyOpen.length })}</p>
+        <p className="milestone next-milestone"><strong>{t.milestoneLabel}:</strong> {milestoneGroup ? fill(t.milestoneText2, { group: actLabel(milestoneGroup.act, lang).replace(/\s*\([^)]*\)\s*$/, ""), fam: milestoneGroup.items.length, claimed: msClaimed.length, open: msOpen.length }) : fill(t.milestoneAllDone, { total: blocks.length })}</p>
         {updatedLabel(live.generatedAt, lang) ? <p className="muted" style={{marginTop:8}}>{updatedLabel(live.generatedAt, lang)}</p> : null}
       </div>
 
@@ -418,10 +426,34 @@ export default function HomeView() {
       <p className="layer-label">{d.layer3}</p>
       <div className="card map-panel">
         <p style={{ margin: 0 }}>{fill(d.liftingLine, { done: picture.layers.coverage.blocksDone, lifted: picture.layers.lifting.blocksLifted, bilingual: picture.layers.lifting.bilingualVerified })}</p>
+        {(() => {
+          const doneCount = blocks.filter(b => b.status === "done").length;
+          const liftedN = picture.layers.lifting.blocksLifted;
+          const claimedN = picture.layers.lifting.blocksLiftClaimed ?? Object.values(picture.blockLiftClaims ?? {}).filter(c => c.state === "claimed").length;
+          const openN = Math.max(0, doneCount - liftedN - claimedN);
+          const w = (n: number) => doneCount > 0 ? `${(n / doneCount) * 100}%` : "0%";
+          return (<>
+            <div className="segbar" role="img" aria-label={d.layer3} style={{ marginTop: 14 }}>
+              <span className="seg seg-done" style={{ width: w(liftedN) }} />
+              <span className="seg seg-claimed" style={{ width: w(claimedN) }} />
+              <span className="seg seg-open" style={{ width: w(openN) }} />
+            </div>
+            <div className="legend">
+              <span><i className="sw sw-done" />{fill(d.liftLegendLifted, { n: liftedN })}</span>
+              <span><i className="sw sw-claimed" />{fill(d.liftLegendClaimed, { n: claimedN })}</span>
+              <span><i className="sw sw-open" />{fill(d.liftLegendOpen, { n: openN })}</span>
+            </div>
+          </>);
+        })()}
         <div className="tiles" style={{ marginTop: 14 }}>
-          {blocks.filter(b => b.status === "done").map(b => (
-            <Link key={b.id} href={`/b/${b.id}`} className="tile tile-done"><span className="tile-name">{blockTitle(b.id, b.title, lang)}</span><span className="tile-status">{pictureStage(picture, b.id) === "logic-lifted" ? d.stageLifted : pictureStage(picture, b.id) === "bilingual-m3-verified" ? d.stageBilingual : d.stageProse}</span>{pictureStage(picture, b.id) === "prose-encoded" && <span className="tile-status">{LIFT_TRACK_OPEN ? d.nextLift : `${d.nextLift} · ${d.openingSoon}`}</span>}</Link>
-          ))}
+          {blocks.filter(b => b.status === "done").map(b => {
+            const stage = pictureStage(picture, b.id);
+            const stageLabel = stage === "logic-lifted" ? d.stageLifted : stage === "bilingual-m3-verified" ? d.stageBilingual : d.stageProse;
+            if (stage !== "prose-encoded") return (<Link key={b.id} href={`/b/${b.id}`} className="tile tile-done"><span className="tile-name">{blockTitle(b.id, b.title, lang)}</span><span className="tile-status">{stageLabel}</span></Link>);
+            const lc = liftClaimFor(picture, b.id);
+            if (lc) return (<Link key={b.id} href={`/b/${b.id}`} className="tile tile-done"><span className="tile-name">{blockTitle(b.id, b.title, lang)}</span><span className="tile-status">{stageLabel}</span><span className="tile-status tile-claimed">{/* eslint-disable-next-line @next/next/no-img-element */}<img className="avatar" src={`https://github.com/${lc.claimant}.png?size=64`} alt={`@${lc.claimant}`} width={20} height={20} loading="lazy" />{fill(d.liftClaimedBy, { name: "@" + lc.claimant })}</span></Link>);
+            return (<div key={b.id} className="tile tile-done"><Link href={`/b/${b.id}`} className="tile-name">{blockTitle(b.id, b.title, lang)}</Link><span className="tile-status">{stageLabel}</span><span className="tile-status">{d.liftUnclaimed} · {LIFT_TRACK_OPEN ? d.nextLift : `${d.nextLift} · ${d.openingSoon}`}</span><a className="tile-claim" href={`https://github.com/richardsondx/lean-canadian-law/issues/new?template=lift-claim.md&title=${encodeURIComponent("Lift: " + b.id)}`} target="_blank" rel="noreferrer">{d.liftClaimCta}</a></div>);
+          })}
         </div>
         <p style={{ marginTop: 14, marginBottom: 0 }}>{LIFT_TRACK_OPEN ? d.liftGateOpen : d.liftGate} <Link href="/contribute#tracks">{d.tracksLink}</Link> · <Link href="/faq">{d.faqStagesLink}</Link></p>
       </div>

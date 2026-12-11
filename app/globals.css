@@ -441,3 +441,8 @@ img{max-width:100%}
 .ch-pill.none{background:var(--surface);color:var(--ink-soft)}
 .ch-first{color:var(--red);font-weight:600;font-size:12px}
 .ch-act{font-size:15px;margin:20px 0 4px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em;font-family:var(--sans)}
+
+/* Layer 3 tiles: lift claim state. */
+.tile-claimed{display:inline-flex;align-items:center;gap:6px}
+.tile-claimed .avatar{border-radius:50%}
+.tile-claim{display:inline-block;margin-top:6px;color:var(--red);font-weight:600;font-size:13px}

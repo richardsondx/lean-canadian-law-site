@@ -28,7 +28,8 @@ export type ChangelogEntry = { date: string; tag: string; title: { en: string; f
 export const changelogEntries = (changelogData as { note: string; entries: ChangelogEntry[] }).entries;
 export type BlockStage = "prose-encoded" | "logic-lifted" | "bilingual-m3-verified";
 export type FoundBy = "lean-decide" | "m2" | "m3" | "audit";
-export interface FederalPicture { schemaVersion: number; layers: { structural: { sections: number; tablesResolved: number; tablesTotal: number; definitionsClosed: number; definitionsTotal: number; duplicatesFederal: number; danglingRefs: number; refsToTombstones: number }; coverage: { blocksDone: number; blocksTotal: number }; lifting: { blocksLifted: number; bilingualVerified: number }; coherence: { crossRegimeProofs: number; bilingualProofs: number; findings: { title: { en: string; fr: string }; foundBy: FoundBy }[] } }; blockStages: Record<string, BlockStage> }
+export interface BlockLiftClaim { state: string; claimant: string | null; issue: number | null }
+export interface FederalPicture { schemaVersion: number; layers: { structural: { sections: number; tablesResolved: number; tablesTotal: number; definitionsClosed: number; definitionsTotal: number; duplicatesFederal: number; danglingRefs: number; refsToTombstones: number }; coverage: { blocksDone: number; blocksTotal: number }; lifting: { blocksLifted: number; blocksLiftClaimed?: number; bilingualVerified: number }; coherence: { crossRegimeProofs: number; bilingualProofs: number; findings: { title: { en: string; fr: string }; foundBy: FoundBy }[] } }; blockStages: Record<string, BlockStage>; blockLiftClaims?: Record<string, BlockLiftClaim> }
 export const federalPicture = federalPictureData as unknown as FederalPicture;
 // A block with no overlay entry is prose-encoded (Design Plan v2, Stage 1).
 export const blockStage = (id: string): BlockStage => federalPicture.blockStages[id] ?? "prose-encoded";

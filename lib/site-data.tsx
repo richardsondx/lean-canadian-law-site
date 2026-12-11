@@ -13,7 +13,7 @@ import {
   waitingContributors as bakedWaiting, holderUsername, cleanDay, boardEntries as bakedBoard, lastActive as boardLastActive, findings as bakedFindings, type Finding,
   type Jurisdiction, type Submission, type ClaimIssue, agentsLive as bakedAgentsLive, finishedEvents as bakedEvents, learnedJurisdictions as bakedLearned, judgeQueue as bakedQueue, albertaExternalUnresolved as bakedAlbertaExternal,
   challenge as bakedChallenge, type NamedChallenge,
-  federalPicture as bakedPicture, type FederalPicture, type BlockStage, type FoundBy,
+  federalPicture as bakedPicture, type FederalPicture, type BlockStage, type FoundBy, type BlockLiftClaim,
 } from "@/lib/data";
 import type { Block } from "@/lib/claims";
 import bakedChallengesJson from "@/lib/challenges-baked.json";
@@ -174,6 +174,15 @@ function merge(raw: Record<string, unknown>): SiteData {
       return { title, foundBy: f.foundBy as FoundBy };
     }) : bakedPicture.layers.coherence.findings;
     d.federalPicture = { schemaVersion: 1, layers: { structural: lp.layers.structural, coverage: lp.layers.coverage, lifting: lp.layers.lifting, coherence: { crossRegimeProofs: coh?.crossRegimeProofs ?? 0, bilingualProofs: coh?.bilingualProofs ?? 0, findings } }, blockStages: stages };
+    const lcRaw = (lp as { blockLiftClaims?: unknown }).blockLiftClaims;
+    if (lcRaw && typeof lcRaw === "object") {
+      const clean: Record<string, BlockLiftClaim> = {};
+      for (const [k, v] of Object.entries(lcRaw as Record<string, unknown>)) {
+        const c = v as { state?: unknown; claimant?: unknown; issue?: unknown };
+        if (c && typeof c.state === "string") clean[k] = { state: c.state, claimant: typeof c.claimant === "string" ? c.claimant : null, issue: typeof c.issue === "number" ? c.issue : null };
+      }
+      d.federalPicture = { ...d.federalPicture, blockLiftClaims: clean };
+    }
   }
   const ll = raw.learned as (typeof bakedLearned[number] & { externalUnresolved?: number | null })[] | undefined;
   if (Array.isArray(ll) && ll.length) {
@@ -239,6 +248,10 @@ function merge(raw: Record<string, unknown>): SiteData {
 // A block's stage in the federal picture that is actually in use
 // (the live section when the JSON carries it, the baked copy until
 // then). A block with no overlay entry is prose-encoded.
+export function liftClaimFor(picture: FederalPicture, id: string): { claimant: string; issue: number | null } | null {
+  const c = picture.blockLiftClaims?.[id];
+  return c && c.state === "claimed" && typeof c.claimant === "string" ? { claimant: c.claimant, issue: c.issue } : null;
+}
 export function pictureStage(picture: FederalPicture, id: string): BlockStage {
   return picture.blockStages[id] ?? "prose-encoded";
 }
