@@ -496,7 +496,7 @@ export default function HomeView() {
                     const rules = blockRules(b);
                     const lc = stage === "prose-encoded" ? liftClaimFor(picture, b.id) : null;
                     return (
-                      <Link key={b.id} href={`/b/${b.id}/lift`} className={stage !== "prose-encoded" ? "btile btile-done" : lc ? "btile btile-claimed" : "btile btile-unclaimed"}>
+                      <Link key={b.id} href={`/b/${b.id}/lift`} className={stage !== "prose-encoded" ? "btile btile-done" : lc ? "btile btile-claim-waiting" : "btile btile-unclaimed"}>
                         <span className="btile-name">{blockTitle(b.id, b.title, lang)}</span>
                         <span className="btile-meta">{stage !== "prose-encoded" ? <span className="status done">{stage === "logic-lifted" ? d.stageLifted : d.stageBilingual}</span> : lc ? <span className="status progress">{d.liftPillClaimed}</span> : <span className={`status ${statusClass("unclaimed")}`}>{d.liftUnclaimed}</span>}{rules !== null && <span className="btile-count">{fill(t.tileRules, { n: rules })}</span>}</span>
                         {stage === "prose-encoded" && <span className="btile-ready">{d.stageProse}</span>}
