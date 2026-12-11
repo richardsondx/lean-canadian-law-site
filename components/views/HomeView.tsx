@@ -64,6 +64,17 @@ export default function HomeView() {
       .sort((a, b) => b.items.length - a.items.length || a.first - b.first)
       .map(({ act, items }) => ({ act, items }));
   })();
+  const liftGroups = (() => {
+    const byAct = new Map<string, (typeof blocks)[number][]>();
+    for (const b of done) {
+      if (!byAct.has(b.act)) byAct.set(b.act, []);
+      byAct.get(b.act)!.push(b);
+    }
+    return [...byAct.entries()]
+      .map(([act, items], i) => ({ act, items, first: i }))
+      .sort((a, b) => b.items.length - a.items.length || a.first - b.first)
+      .map(({ act, items }) => ({ act, items }));
+  })();
   const verifs = blocks.reduce((n, b) => n + (b.verifications?.length || 0), 0);
   const rulesTotal = live.rulesWritten ?? boardEntries.reduce((n, e) => n + e.rulesEncoded, 0);
   const blockRules = (b: (typeof blocks)[number]) => live.rulesByBlock[b.id] ?? blockRulesCount(b);
@@ -114,15 +125,10 @@ export default function HomeView() {
     </div>
 
     <div className="card progress-card">
-      <div className="progress-head">
-        <p className="progress-title">{t.structureTitle}</p>
-        <p className="progress-pct">{t.structureState}</p>
-      </div>
-      <div className="segbar" role="img" aria-label={t.structureTitle}>
-        <span className="seg seg-done" style={{ width: "100%" }} />
-      </div>
-      <p className="milestone">{fill(t.structureNote, { sections: fmt(counts.sections), done: jurDone.length, total: jurisdictions.length, names: joinNames(jurDone.map(j => jurName(j.slug, j.name, lang))) })}{jurInProgress.length ? <> {fill(t.structureInProgress, { names: joinNames(jurInProgress.map(j => jurName(j.slug, j.name, lang))) })}</> : null}{jurGated.length ? <> {fill(t.structureGated, { names: joinNames(jurGated.map(j => jurName(j.slug, j.name, lang))) })}</> : null}</p>
-      <div className="progress-rules">
+      <p className="layer-label" style={{ margin: "0 0 10px" }}>{t.cardLayer1}</p>
+      <p className="done-line"><span className="check" aria-hidden="true">✓</span><span><strong>{t.structureState}.</strong> {fill(t.structureNote, { sections: fmt(counts.sections), done: jurDone.length, total: jurisdictions.length, names: joinNames(jurDone.map(j => jurName(j.slug, j.name, lang))) })}{jurInProgress.length ? <> {fill(t.structureInProgress, { names: joinNames(jurInProgress.map(j => jurName(j.slug, j.name, lang))) })}</> : null}{jurGated.length ? <> {fill(t.structureGated, { names: joinNames(jurGated.map(j => jurName(j.slug, j.name, lang))) })}</> : null}</span></p>
+      <p className="layer-label" style={{ margin: "22px 0 0" }}>{t.cardLayer2}</p>
+      <div className="progress-rules" style={{ marginTop: 10, paddingTop: 0, borderTop: "none" }}>
         <div className="progress-head">
           <p className="progress-title">{fill(t.progressTitle, { done: done.length, total: blocks.length })}</p>
           <p className="progress-pct">{fill(t.progressPct, { pct: pctStr })}</p>
@@ -163,6 +169,23 @@ export default function HomeView() {
         )}
         <p className="milestone next-milestone"><strong>{t.milestoneLabel}:</strong> {milestoneGroup ? fill(t.milestoneText2, { group: actLabel(milestoneGroup.act, lang).replace(/\s*\([^)]*\)\s*$/, ""), fam: milestoneGroup.items.length, claimed: msClaimed.length, open: msOpen.length }) : fill(t.milestoneAllDone, { total: blocks.length })}</p>
         {updatedLabel(live.generatedAt, lang) ? <p className="muted" style={{marginTop:8}}>{updatedLabel(live.generatedAt, lang)}</p> : null}
+      </div>
+      <div className="progress-rules">
+        <p className="layer-label" style={{ margin: "0 0 10px" }}>{t.cardLayer3}</p>
+        {(() => {
+          const liftedN = picture.layers.lifting.blocksLifted;
+          const claimedN = picture.layers.lifting.blocksLiftClaimed ?? Object.values(picture.blockLiftClaims ?? {}).filter(x => x.state === "claimed").length;
+          const openN = Math.max(0, done.length - liftedN - claimedN);
+          const w = (n: number) => done.length > 0 ? `${(n / done.length) * 100}%` : "0%";
+          return (<>
+            <p className="milestone" style={{ marginTop: 0 }}>{fill(t.liftCardLine, { lifted: liftedN, claimed: claimedN, unclaimed: openN, done: done.length })}</p>
+            <div className="segbar slim" role="img" aria-label={t.cardLayer3}>
+              <span className="seg seg-done" style={{ width: w(liftedN) }} />
+              <span className="seg seg-claimed" style={{ width: w(claimedN) }} />
+              <span className="seg seg-open" style={{ width: w(openN) }} />
+            </div>
+          </>);
+        })()}
       </div>
 
     </div>
@@ -445,14 +468,34 @@ export default function HomeView() {
             </div>
           </>);
         })()}
-        <div className="tiles" style={{ marginTop: 14 }}>
-          {blocks.filter(b => b.status === "done").map(b => {
-            const stage = pictureStage(picture, b.id);
-            const stageLabel = stage === "logic-lifted" ? d.stageLifted : stage === "bilingual-m3-verified" ? d.stageBilingual : d.stageProse;
-            if (stage !== "prose-encoded") return (<Link key={b.id} href={`/b/${b.id}`} className="tile tile-done"><span className="tile-name">{blockTitle(b.id, b.title, lang)}</span><span className="tile-status">{stageLabel}</span></Link>);
-            const lc = liftClaimFor(picture, b.id);
-            if (lc) return (<Link key={b.id} href={`/b/${b.id}`} className="tile tile-done"><span className="tile-name">{blockTitle(b.id, b.title, lang)}</span><span className="tile-status">{stageLabel}</span><span className="tile-status tile-claimed">{/* eslint-disable-next-line @next/next/no-img-element */}<img className="avatar" src={`https://github.com/${lc.claimant}.png?size=64`} alt={`@${lc.claimant}`} width={20} height={20} loading="lazy" />{fill(d.liftClaimedBy, { name: "@" + lc.claimant })}</span></Link>);
-            return (<div key={b.id} className="tile tile-done"><Link href={`/b/${b.id}`} className="tile-name">{blockTitle(b.id, b.title, lang)}</Link><span className="tile-status">{stageLabel}</span><span className="tile-status">{d.liftUnclaimed} · {LIFT_TRACK_OPEN ? d.nextLift : `${d.nextLift} · ${d.openingSoon}`}</span><a className="tile-claim" href={`https://github.com/richardsondx/lean-canadian-law/issues/new?template=lift-claim.md&title=${encodeURIComponent("Lift: " + b.id)}`} target="_blank" rel="noreferrer">{d.liftClaimCta}</a></div>);
+        <div style={{ marginTop: 6 }}>
+          {liftGroups.map(g => {
+            const gLifted = g.items.filter(b => pictureStage(picture, b.id) !== "prose-encoded").length;
+            const gClaimed = g.items.filter(b => liftClaimFor(picture, b.id)).length;
+            const gOpen = g.items.length - gLifted - gClaimed;
+            return (
+              <div className="act-group" key={g.act}>
+                <div className="act-head">
+                  <h4>{actLabel(g.act, lang)}</h4>
+                  <p className="act-progress">{fill(t.actPieces, { n: g.items.length })} · {fill(d.liftLegendLifted, { n: gLifted })} · {fill(d.liftLegendClaimed, { n: gClaimed })} · {fill(d.liftLegendOpen, { n: gOpen })}</p>
+                </div>
+                <div className="bt-grid">
+                  {g.items.map(b => {
+                    const stage = pictureStage(picture, b.id);
+                    const rules = blockRules(b);
+                    const lc = stage === "prose-encoded" ? liftClaimFor(picture, b.id) : null;
+                    return (
+                      <Link key={b.id} href={`/b/${b.id}`} className="btile btile-done">
+                        <span className="btile-name">{blockTitle(b.id, b.title, lang)}</span>
+                        <span className="btile-meta">{stage !== "prose-encoded" ? <span className="status done">{stage === "logic-lifted" ? d.stageLifted : d.stageBilingual}</span> : lc ? <span className="status progress">{d.liftPillClaimed}</span> : <span className={`status ${statusClass("unclaimed")}`}>{d.liftUnclaimed}</span>}{rules !== null && <span className="btile-count">{fill(t.tileRules, { n: rules })}</span>}</span>
+                        {stage === "prose-encoded" && <span className="btile-ready">{d.stageProse}</span>}
+                        {lc ? <AvatarFaces people={[{ github: lc.claimant, avatar: `https://github.com/${lc.claimant}.png?size=64` }]} links={false} /> : null}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            );
           })}
         </div>
         <p style={{ marginTop: 14, marginBottom: 0 }}>{LIFT_TRACK_OPEN ? d.liftGateOpen : d.liftGate} <Link href="/contribute#tracks">{d.tracksLink}</Link> · <Link href="/faq">{d.faqStagesLink}</Link></p>
