@@ -32,6 +32,13 @@ export interface FederalPicture { schemaVersion: number; layers: { structural: {
 export const federalPicture = federalPictureData as unknown as FederalPicture;
 // A block with no overlay entry is prose-encoded (Design Plan v2, Stage 1).
 export const blockStage = (id: string): BlockStage => federalPicture.blockStages[id] ?? "prose-encoded";
+// The Lift track opens when Stage 4a of the Design Plan, the typed
+// condition core (the Cond type), has merged on federal main, and not
+// before: contributors need the Cond type to lift with. Steward
+// confirms that merge. Until then the Contribute page lists the Lift
+// track as opening soon and the Layer 3 tiles keep their "Opening
+// soon" next step. Flipping this one constant opens both.
+export const LIFT_TRACK_OPEN = false;
 
 export interface FaqEntry { q: { en: string; fr: string }; a: { en: string; fr: string } }
 export const faqEntries = (faqData as { note: string; entries: FaqEntry[] }).entries;

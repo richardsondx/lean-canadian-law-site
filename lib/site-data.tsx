@@ -13,6 +13,7 @@ import {
   waitingContributors as bakedWaiting, holderUsername, cleanDay, boardEntries as bakedBoard, lastActive as boardLastActive, findings as bakedFindings, type Finding,
   type Jurisdiction, type Submission, type ClaimIssue, agentsLive as bakedAgentsLive, finishedEvents as bakedEvents, learnedJurisdictions as bakedLearned, judgeQueue as bakedQueue, albertaExternalUnresolved as bakedAlbertaExternal,
   challenge as bakedChallenge, type NamedChallenge,
+  federalPicture as bakedPicture, type FederalPicture, type BlockStage, type FoundBy,
 } from "@/lib/data";
 import type { Block } from "@/lib/claims";
 
@@ -51,6 +52,7 @@ export interface SiteData {
   claimsByBlock: Record<string, ClaimIssue>;
   findings: Finding[];
   challenge: { note: string; current: NamedChallenge | null; exampleBlockId: string };
+  federalPicture: FederalPicture;
 }
 
 interface SubsLike { open: { author: string; avatar?: string; block: string | null; title?: string }[]; mergedRecent: { author: string; avatar?: string; block: string | null; title?: string }[]; claims: { author: string; avatar?: string; block: string | null }[] }
@@ -98,6 +100,7 @@ export const bakedSiteData: SiteData = {
   claimsByBlock: Object.fromEntries(bakedSubmissions.claims.filter(c => c.block).map(c => [c.block as string, c])),
   findings: bakedFindings,
   challenge: bakedChallenge,
+  federalPicture: bakedPicture,
 };
 
 interface LiveBlock { id: string; status: string; holder: string | null; claimedOn: string | null; landedOn?: string | null; updated: string | null; verifications?: unknown[]; title?: string; act?: string; claimIssue?: number | null; dependsOn?: string[] }
@@ -138,6 +141,27 @@ function merge(raw: Record<string, unknown>): SiteData {
       current = { title: cur.title, sponsor: cur.sponsor, blockId: cur.blockId as string | null };
     }
     d.challenge = { note: bakedChallenge.note, current, exampleBlockId: lch.exampleBlockId };
+  }
+  // The federal picture (the four layers on the home page) rides the
+  // same JSON, generated from results/counts.json, the registry, and
+  // the stage overlay in the federal repo, so its counts and per-block
+  // stages are never typed by hand. Read defensively: a malformed
+  // section leaves the baked picture in place. The generator writes a
+  // finding title as one string; the baked file carries both
+  // languages, so a string title is wrapped for both.
+  const lp = raw.federalPicture as FederalPicture | undefined;
+  if (lp && typeof lp === "object" && lp.layers && typeof lp.layers.coverage?.blocksDone === "number" && typeof lp.layers.lifting?.blocksLifted === "number" && lp.blockStages && typeof lp.blockStages === "object") {
+    const stages: Record<string, BlockStage> = {};
+    for (const [k, v] of Object.entries(lp.blockStages)) {
+      if (v === "prose-encoded" || v === "logic-lifted" || v === "bilingual-m3-verified") stages[k] = v;
+    }
+    const coh = lp.layers.coherence;
+    const findings = Array.isArray(coh?.findings) ? coh.findings.map(f => {
+      const t = (f as { title: unknown }).title;
+      const title = typeof t === "string" ? { en: t, fr: t } : (t as { en: string; fr: string });
+      return { title, foundBy: f.foundBy as FoundBy };
+    }) : bakedPicture.layers.coherence.findings;
+    d.federalPicture = { schemaVersion: 1, layers: { structural: lp.layers.structural, coverage: lp.layers.coverage, lifting: lp.layers.lifting, coherence: { crossRegimeProofs: coh?.crossRegimeProofs ?? 0, bilingualProofs: coh?.bilingualProofs ?? 0, findings } }, blockStages: stages };
   }
   const ll = raw.learned as (typeof bakedLearned[number] & { externalUnresolved?: number | null })[] | undefined;
   if (Array.isArray(ll) && ll.length) {
@@ -198,6 +222,13 @@ function merge(raw: Record<string, unknown>): SiteData {
 // unclaimed is not shown as unclaimed when a claim issue is open on
 // it: it is taken, and reads "claim-waiting" until the registry
 // catches up. Every status pill on the site goes through this.
+// A block's stage in the federal picture that is actually in use
+// (the live section when the JSON carries it, the baked copy until
+// then). A block with no overlay entry is prose-encoded.
+export function pictureStage(picture: FederalPicture, id: string): BlockStage {
+  return picture.blockStages[id] ?? "prose-encoded";
+}
+
 export function displayStatus(b: Block, claimsByBlock: Record<string, ClaimIssue>): string {
   if (b.status === "unclaimed" && claimsByBlock[b.id]) return "claim-waiting";
   return b.status;

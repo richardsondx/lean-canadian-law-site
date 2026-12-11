@@ -2,7 +2,7 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { contributionTypes, siteConfig, statusClass } from "@/lib/data";
+import { contributionTypes, siteConfig, statusClass, LIFT_TRACK_OPEN } from "@/lib/data";
 import { useSiteData } from "@/lib/site-data";
 import { statementHash } from "@/lib/claims";
 import { dict, fill, blockTitle, actLabel, contributionTypesFr } from "@/lib/i18n";
@@ -35,7 +35,7 @@ export default function ContributeView() {
       <p className="sub">{dict[lang].design.tracksNote}</p>
       <div className="grid c3">
         <div className="card"><h3>{dict[lang].design.trackClaim}</h3><p>{dict[lang].design.trackClaimNote}</p><p style={{marginTop:10}}><span className="badge">{dict[lang].design.trackOpen}</span> <strong>{fill(dict[lang].design.pts, { n: 100 })}</strong></p></div>
-        <div className="card"><h3>{dict[lang].design.trackLift}</h3><p>{dict[lang].design.trackLiftNote}</p><p style={{marginTop:10}}><span className="badge">{dict[lang].design.openingSoon}</span> <strong>{fill(dict[lang].design.pts, { n: 75 })}</strong></p></div>
+        <div className="card"><h3>{dict[lang].design.trackLift}</h3><p>{dict[lang].design.trackLiftNote}</p><p style={{marginTop:10}}><span className="badge">{LIFT_TRACK_OPEN ? dict[lang].design.trackOpen : dict[lang].design.openingSoon}</span> <strong>{fill(dict[lang].design.pts, { n: 75 })}</strong></p></div>
         <div className="card"><h3>{dict[lang].design.trackBilingual}</h3><p>{dict[lang].design.trackBilingualNote}</p><p style={{marginTop:10}}><span className="badge">{dict[lang].design.openingSoon}</span> <strong>{fill(dict[lang].design.pts, { n: 50 })}</strong></p></div>
         <div className="card"><h3>{dict[lang].design.trackFinding}</h3><p>{dict[lang].design.trackFindingNote}</p><p style={{marginTop:10}}><span className="badge">{dict[lang].design.trackOpen}</span> <strong>{fill(dict[lang].design.pts, { n: 40 })}</strong></p></div>
         <div className="card"><h3>{dict[lang].design.trackMachinery}</h3><p>{dict[lang].design.trackMachineryNote}</p><p style={{marginTop:10}}><span className="badge">{dict[lang].design.openingSoon}</span> <strong>{fill(dict[lang].design.pts, { n: 150 })}</strong></p></div>
