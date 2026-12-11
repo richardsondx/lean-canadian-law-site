@@ -38,7 +38,7 @@ export const blockStage = (id: string): BlockStage => federalPicture.blockStages
 // confirms that merge. Until then the Contribute page lists the Lift
 // track as opening soon and the Layer 3 tiles keep their "Opening
 // soon" next step. Flipping this one constant opens both.
-export const LIFT_TRACK_OPEN = false;
+export const LIFT_TRACK_OPEN = true;
 
 export interface FaqEntry { q: { en: string; fr: string }; a: { en: string; fr: string } }
 export const faqEntries = (faqData as { note: string; entries: FaqEntry[] }).entries;
