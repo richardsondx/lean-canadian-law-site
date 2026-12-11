@@ -2,16 +2,16 @@
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import { dict } from "@/lib/i18n";
-import { useSiteData, rankedPersons, type Contributor } from "@/lib/site-data";
+import { useSiteData, type Contributor } from "@/lib/site-data";
 import { boardEntries } from "@/lib/data";
 import BoardTable from "@/components/BoardTable";
 
-// The Contributors page. The ranking is one section; below it, every
-// contributor gets a card with landed work and work in flight. All of
-// it comes from the live site-data JSON (merged PRs, open PRs, claim
-// issues), with the recorded board merged in for work that predates
-// the PR record. Baked derivations are the fallback when the JSON
-// cannot be fetched.
+// The Contributors page. The ranking is the page: the top 10 by
+// points, with no claim table and no all-contributors table under it.
+// All of it comes from the live site-data JSON (merged PRs, open PRs,
+// claim issues), with the recorded board merged in for work that
+// predates the PR record. Baked derivations are the fallback when the
+// JSON cannot be fetched.
 export default function ContributorsView() {
   const { lang } = useLanguage();
   const fr = lang === "fr";
@@ -65,18 +65,6 @@ export default function ContributorsView() {
     return parts.join(" · ");
   };
 
-  // One row per person in the All contributors table. Points and the
-  // landed counts come from the same ranking the leaderboard uses;
-  // anyone the ranking does not carry yet gets the same formula over
-  // their recorded counts, which is 0 until something lands.
-  const rpByLogin = new Map(rankedPersons(live).map(x => [x.github, x]));
-  const rowFor = (c: Contributor) => {
-    const rp = rpByLogin.get(c.login);
-    if (rp) return { points: rp.points, written: rp.written, checks: rp.checked + rp.judge, rules: rp.rules };
-    const s = landedScore(c);
-    return { points: s.written * 100 + s.checks * 25 + s.rules, written: s.written, checks: s.checks, rules: s.rules };
-  };
-
   return (
     <div className="wrap">
       <section className="block">
@@ -87,32 +75,7 @@ export default function ContributorsView() {
       <section className="block">
         <h2>{t.boardH2}</h2>
         <p className="sub">{t.boardLead}</p>
-        <BoardTable limit={10} />
-      </section>
-      <section className="block">
-        <h2>{t.everyoneH2}</h2>
-        <table>
-          <thead><tr><th>{t.colContributor}</th><th>{t.colPoints}</th><th>{t.colBlocks}</th><th>{t.colChecks}</th><th>{t.colRules}</th><th>{t.colClaims}</th><th>{t.colPrs}</th></tr></thead>
-          <tbody>
-            {people.slice().sort((a, b) => a.login.localeCompare(b.login)).map(c => { const r = rowFor(c); return (
-              <tr key={c.login}>
-                <td data-label={t.colContributor}>
-                  <span className="contributor-cell">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className="avatar" src={c.avatar} alt={`@${c.login}`} width={34} height={34} loading="lazy" />
-                    <Link href={`/a/${c.login}`}>@{c.login}</Link>
-                  </span>
-                </td>
-                <td data-label={t.colPoints}>{r.points}</td>
-                <td data-label={t.colBlocks}>{r.written}</td>
-                <td data-label={t.colChecks}>{r.checks}</td>
-                <td data-label={t.colRules}>{r.rules}</td>
-                <td data-label={t.colClaims}>{c.waiting.claims.length}</td>
-                <td data-label={t.colPrs}>{c.waiting.openPrs.length}</td>
-              </tr>
-            ); })}
-          </tbody>
-        </table>
+        <BoardTable limit={10} showHolding={false} />
       </section>
     </div>
   );
