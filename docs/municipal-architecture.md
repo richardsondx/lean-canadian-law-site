@@ -35,6 +35,22 @@ Why, in short bullets:
 - The costly conflicts sit where zoning limits meet life safety minimums: an egress window the building code requires, in a wall where the zoning by-law limits openings. Both layers must exist before that conflict can be proved.
 - Fees and development charges are plain arithmetic with dates and exemptions. They are fast wins and can run beside the building code work.
 
+## Layers
+
+The work runs in five layers, in dependency order:
+
+- Layer 1: the National Building Code base, Part 9 and Part 3.
+- Layer 2: the provincial building codes and the building by-laws a city writes itself.
+- Layer 3: zoning.
+- Layer 4: the by-laws that can stop a permit: trees and ravines, heritage, and green and energy rules.
+- Layer 5: fees, charges, and licensing.
+
+The base comes first because every province builds its building code on it. Finishing the base unlocks the most work: one provincial code then covers every city in the province, and each city's own rules sit on top of that.
+
+The unlock rule: a layer opens when the layer before it is done. Zoning is judged per city: a city's zoning layer opens when that city's Layer 2 building code work is done.
+
+The lock applies to new claims. Work already recorded as done or claimed in a later layer stays on the board as it is. New claims on untouched tasks in a locked layer wait until the layer opens.
+
 ## How the semantic layer is trusted
 
 Lean checks the Lean code. Lean cannot check that the Lean code matches the PDF. The reading step between the source document and the Lean code is where a silent error would do the damage, so it has its own gates:

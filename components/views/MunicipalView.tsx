@@ -3,8 +3,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { municipal, muniCities, muniTasks, municipalTotals, siteConfig } from "@/lib/data";
-import type { MuniCity, MuniTask } from "@/lib/data";
+import { municipal, muniCities, muniTasks, muniLayers, muniLayer, muniTaskLocked, municipalTotals, siteConfig } from "@/lib/data";
+import type { MuniCity, MuniLayer, MuniTask } from "@/lib/data";
 import { dict, fill } from "@/lib/i18n";
 
 function scopeLine(t: MuniTask, s: (typeof dict)["en"]["municipal"]): string | null {
@@ -17,6 +17,12 @@ function scopeLine(t: MuniTask, s: (typeof dict)["en"]["municipal"]): string | n
 function stateClass(state: string): string {
   if (state === "done") return "done";
   if (state === "claimed") return "progress";
+  return "";
+}
+
+function layerPillClass(status: string): string {
+  if (status === "open") return "done";
+  if (status === "next") return "progress";
   return "";
 }
 
@@ -56,24 +62,64 @@ export default function MunicipalView() {
   const segW = (n: number) => `${tot.counted ? (n / tot.counted) * 100 : 0}%`;
   const selectedTask = selected ? muniTasks.find(x => x.id === selected) ?? null : null;
 
+  function layerName(layer: MuniLayer): string { return lang === "fr" ? layer.nameFr : layer.name; }
+  function layerCovers(layer: MuniLayer): string { return lang === "fr" ? layer.coversFr : layer.covers; }
+  function layerUnlock(layer: MuniLayer): string { return lang === "fr" ? layer.unlockFr : layer.unlock; }
+  function layerOpensWhen(layer: MuniLayer): string {
+    return (lang === "fr" ? layer.opensWhenFr : layer.opensWhen) ?? layerUnlock(layer);
+  }
+
+  function renderTile(task: MuniTask) {
+    const scope = scopeLine(task, t);
+    const locked = muniTaskLocked(task);
+    return (
+      <button type="button" key={task.id} onClick={() => pick(task.id)}
+        className={`mtile mtile-${task.state}${selected === task.id ? " mtile-selected" : ""}`}
+        aria-pressed={selected === task.id}>
+        <span className="btile-name">{task.title}</span>
+        <span className="btile-meta">
+          {locked
+            ? <span className="status">{t.layerStatus.soon}</span>
+            : <span className={`status ${stateClass(task.state)}`}>{t.taskState[task.state] ?? task.state}</span>}
+          {task.state === "done" && task.rules !== null && <span className="btile-count">{fill(t.rulesLine, { n: task.rules })}</span>}
+        </span>
+        <span className="btile-ready"><span className="badge">{fill(t.layerTag, { n: task.layer })}</span></span>
+        {task.state === "done" && <span className="btile-ready">{t.readyDone} {task.diagnostics ?? ""}</span>}
+        {task.state === "inherited" && task.reference && <span className="btile-ready">{fill(t.inheritedLine, { ref: task.reference })}</span>}
+        {(task.state === "claimed" || task.state === "untouched") && scope && <span className="btile-ready">{scope}</span>}
+        {task.state === "untouched" && <span className="btile-ready"><span className="badge">{task.relation}</span></span>}
+        {task.state === "claimed" && task.holder && <span className="btile-ready">{t.heldBy} @{task.holder}</span>}
+      </button>
+    );
+  }
+
   function detailPanel(citySlug: string) {
     if (!selectedTask || selectedTask.city !== citySlug) return null;
     const task = selectedTask;
     const scope = scopeLine(task, t);
+    const locked = muniTaskLocked(task);
+    const layer = muniLayer(task.layer);
     return (
       <div className="card muni-detail" id={task.id}>
         <div className="finding-head">
           <h3>{task.title}</h3>
-          <span className={`status ${stateClass(task.state)}`}>{t.taskState[task.state] ?? task.state}</span>
+          {locked
+            ? <span className="status">{t.layerStatus.soon}</span>
+            : <span className={`status ${stateClass(task.state)}`}>{t.taskState[task.state] ?? task.state}</span>}
         </div>
-        <p style={{ marginTop: 10 }}><span className="badge">{task.relation}</span></p>
+        <p style={{ marginTop: 10 }}><span className="badge">{task.relation}</span>{" "}<span className="badge">{fill(t.layerTag, { n: task.layer })}</span></p>
         <p style={{ marginTop: 12 }}><span className="finding-label">{t.detailBrief}: </span>{task.brief}</p>
         <p><span className="finding-label">{t.detailSource}: </span>{task.sourceDoc}</p>
         <p><span className="finding-label">{t.detailRepo}: </span>richardsondx/{task.repo}</p>
         <p><span className="finding-label">{t.detailScope}: </span>{scope ?? t.scopeUnknown}</p>
         {task.holder && <p><span className="finding-label">{t.heldBy}: </span>@{task.holder}</p>}
-        <CopyBox label={t.copyPromptLabel} text={`Read ${siteConfig.domain}/municipal.txt and claim task ${task.id}. Follow it.`} />
-        <CopyBox label={t.claimLabel} text={fill(t.claimText, { id: task.id, repo: task.repo })} />
+        {locked && layer ? (<>
+          <p className="muni-locked-note">{fill(t.lockedNote, { n: task.layer, cond: layerOpensWhen(layer) })}</p>
+          <p><a href="#start-here">{t.seeLayer1}</a></p>
+        </>) : (<>
+          <CopyBox label={t.copyPromptLabel} text={`Read ${siteConfig.domain}/municipal.txt and claim task ${task.id}. Follow it.`} />
+          <CopyBox label={t.claimLabel} text={fill(t.claimText, { id: task.id, repo: task.repo })} />
+        </>)}
       </div>
     );
   }
@@ -108,6 +154,32 @@ export default function MunicipalView() {
     </div>
 
     <section className="block">
+      <p className="kicker">{t.layersKicker}</p>
+      <h2>{t.layersH2}</h2>
+      <p className="sub">{t.layersSub}</p>
+      <div className="muni-layer-grid">
+        {muniLayers.map(layer => (
+          <div key={layer.n} className={`card muni-layer-card${layer.status === "open" ? " muni-layer-open" : ""}`}>
+            <div className="finding-head">
+              <h3>{fill(t.layerTag, { n: layer.n })}: {layerName(layer)}</h3>
+              <span className={`status ${layerPillClass(layer.status)}`}>{t.layerStatus[layer.status] ?? layer.status}</span>
+            </div>
+            <p style={{ marginTop: 10 }}>{layerCovers(layer)}</p>
+            <p className="muni-layer-unlock">{layerUnlock(layer)}</p>
+          </div>
+        ))}
+      </div>
+      <div className="muni-start" id="start-here">
+        <p className="kicker">{t.startHereKicker}</p>
+        <h3 className="muni-start-h3">{t.startHereH2}</h3>
+        <p className="sub" style={{ marginBottom: 0 }}>{fill(t.startHereLine, { p9done: p9?.done ?? 0, p9total: p9?.total ?? 0, p3done: p3?.done ?? 0, p3total: p3?.total ?? 0 })}</p>
+        <div className="muni-task-grid">
+          {muniTasks.filter(x => x.layer === 1).map(task => renderTile(task))}
+        </div>
+      </div>
+    </section>
+
+    <section className="block">
       <p className="kicker">{t.matrixKicker}</p>
       <h2>{t.matrixH2}</h2>
       <p className="sub">{t.matrixSub}</p>
@@ -130,6 +202,16 @@ export default function MunicipalView() {
                     </span>
                     {cell.total !== null ? cellBar(city, area.id) : null}
                     {cell.state !== "inherited" && cell.note && cell.total === null ? <span className="muni-cell-note">{cell.note}</span> : null}
+                    {(() => {
+                      if (area.layer <= 1) return null;
+                      const layer = muniLayer(area.layer);
+                      if (!layer) return null;
+                      if (cell.state === "untouched" || cell.state === "not-started")
+                        return <span className="muni-cell-note">{fill(t.layerTag, { n: area.layer })} · {t.layerStatus[layer.status] ?? layer.status}</span>;
+                      if (cell.state === "claimed")
+                        return <span className="muni-cell-note">{fill(t.layerTag, { n: area.layer })}</span>;
+                      return null;
+                    })()}
                   </div>
                 );
               })}
@@ -170,25 +252,7 @@ export default function MunicipalView() {
                     <p className="act-progress">{fill(t.pieces, { n: g.items.length })} · {fill(t.piecesDone, { n: gDone })} · {fill(t.piecesTaken, { n: gTaken })} · {fill(t.piecesOpen, { n: gOpen })}</p>
                   </div>
                   <div className="muni-task-grid">
-                    {g.items.map(task => {
-                      const scope = scopeLine(task, t);
-                      return (
-                        <button type="button" key={task.id} onClick={() => pick(task.id)}
-                          className={`mtile mtile-${task.state}${selected === task.id ? " mtile-selected" : ""}`}
-                          aria-pressed={selected === task.id}>
-                          <span className="btile-name">{task.title}</span>
-                          <span className="btile-meta">
-                            <span className={`status ${stateClass(task.state)}`}>{t.taskState[task.state] ?? task.state}</span>
-                            {task.state === "done" && task.rules !== null && <span className="btile-count">{fill(t.rulesLine, { n: task.rules })}</span>}
-                          </span>
-                          {task.state === "done" && <span className="btile-ready">{t.readyDone} {task.diagnostics ?? ""}</span>}
-                          {task.state === "inherited" && task.reference && <span className="btile-ready">{fill(t.inheritedLine, { ref: task.reference })}</span>}
-                          {(task.state === "claimed" || task.state === "untouched") && scope && <span className="btile-ready">{scope}</span>}
-                          {task.state === "untouched" && <span className="btile-ready"><span className="badge">{task.relation}</span></span>}
-                          {task.state === "claimed" && task.holder && <span className="btile-ready">{t.heldBy} @{task.holder}</span>}
-                        </button>
-                      );
-                    })}
+                    {g.items.map(task => renderTile(task))}
                   </div>
                 </div>
               );

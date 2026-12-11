@@ -65,6 +65,7 @@ export default function HomeView() {
           <h3>{t.munTitle}</h3>
           <p>{t.munLine}</p>
           <p style={{ marginTop: 10 }}>{fill(t.munCounts, { done: municipalTotals.done, claimed: municipalTotals.claimed, open: municipalTotals.untouched })}</p>
+          <p style={{ marginTop: 10 }}>{t.munLayers}</p>
           <div className="cta-row tight" style={{ marginTop: 16 }}>
             <Link className="btn red" href="/municipal">{t.munBtn}</Link>
           </div>

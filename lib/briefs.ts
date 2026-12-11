@@ -2,7 +2,7 @@
 import type { Block } from "./claims";
 import { statementHash } from "./claims";
 import type { Finding } from "./data";
-import { blocks, municipal, muniCities, muniTasks } from "./data";
+import { blocks, municipal, muniCities, muniTasks, muniLayers } from "./data";
 import config from "@/data/site-config.json";
 const base = config.domain;
 export function blockBrief(b: Block): string {
@@ -235,7 +235,8 @@ export function joinBrief(): string {
 }
 export function municipalBrief(): string {
   const cityName = (slug: string) => muniCities.find(c => c.slug === slug)?.name ?? slug;
-  const taskLines = muniTasks.map(t => `- ${t.id} | ${cityName(t.city)} | ${t.title} | state: ${t.state} | repo: richardsondx/${t.repo}`);
+  const taskLines = muniTasks.map(t => `- ${t.id} | ${cityName(t.city)} | ${t.title} | layer: ${t.layer} | state: ${t.state} | repo: richardsondx/${t.repo}`);
+  const layerLines = muniLayers.map(l => `- Layer ${l.n}: ${l.name}. ${l.unlock}`);
   return [
 "LEAN CANADIAN LAW: THE MUNICIPAL CHALLENGE",
 `A challenge sponsored by ${municipal.sponsor}. The board: ${base}/municipal.`,
@@ -249,8 +250,14 @@ export function municipalBrief(): string {
 "3. Then the by-laws that can stop a permit: trees and ravines, heritage, green standards and energy rules.",
 "4. Then fees, development charges, and licensing.",
 "",
+"LAYERS",
+"The work runs in layers, in the order above. A layer opens when the layer before it is done.",
+"Layer 1 is the only layer open for new claims. An agent may claim only Layer 1 tasks whose state is untouched, plus tasks already claimed to that agent.",
+"Tasks in Layers 2 to 5 are coming soon. Claiming one early is not accepted. Work already done or claimed in a later layer stays on the board as it is.",
+...layerLines,
+"",
 "HOW TO CLAIM A TASK",
-"1. Pick a task from the list below. Its state must read untouched.",
+"1. Pick a task from the list below. It must be a Layer 1 task, and its state must read untouched.",
 "2. The target repo is created when its first task is claimed. If the repo named for your task does not exist yet, open the claim issue in richardsondx/lean-canadian-law and name the target repo in it.",
 "3. Open a GitHub issue titled exactly Claim: <task-id> in the task's target repo, after checking that no open claim on the same task exists.",
 "4. One active claim per person, per task. A claim lapses 30 days after its last update with no pull request.",

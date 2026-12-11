@@ -246,13 +246,26 @@ export const layers = [
 // Cells with no recorded count carry total null; nothing is invented.
 export type MuniCellState = "done" | "claimed" | "untouched" | "inherited" | "not-started";
 export interface MuniCell { done: number | null; total: number | null; state: MuniCellState; note: string | null; }
-export interface MuniCodeArea { id: string; label: string; }
+export interface MuniCodeArea { id: string; label: string; layer: number; }
 export interface MuniCity { slug: string; name: string; province: string; anchor: boolean; baseCode: string; repo: string; cells: Record<string, MuniCell>; }
 export type MuniTaskState = "done" | "claimed" | "untouched" | "inherited";
-export interface MuniTask { id: string; city: string; group: string; title: string; state: MuniTaskState; relation: string; articles: number | null; tables: number | null; rules: number | null; conflicts: number | null; diagnostics: string | null; holder: string | null; reference: string | null; brief: string; sourceDoc: string; repo: string; }
-export const municipal = municipalData as unknown as { sponsor: string; codeAreas: MuniCodeArea[]; cities: MuniCity[]; tasks: MuniTask[] };
+export interface MuniTask { id: string; city: string; group: string; title: string; state: MuniTaskState; relation: string; articles: number | null; tables: number | null; rules: number | null; conflicts: number | null; diagnostics: string | null; holder: string | null; reference: string | null; brief: string; sourceDoc: string; repo: string; layer: number; }
+// The work runs in layers, in dependency order. A layer opens when the
+// layer before it is done. Layers 2 to 5 are locked for new claims:
+// work already done or claimed in them stays on the board as it is.
+export type MuniLayerStatus = "open" | "next" | "soon";
+export interface MuniLayer { n: number; name: string; nameFr: string; status: MuniLayerStatus; areas: string[]; covers: string; coversFr: string; unlock: string; unlockFr: string; opensWhen: string | null; opensWhenFr: string | null; }
+export const municipal = municipalData as unknown as { sponsor: string; codeAreas: MuniCodeArea[]; cities: MuniCity[]; tasks: MuniTask[]; layers: MuniLayer[] };
 export const muniCities = municipal.cities;
 export const muniTasks = municipal.tasks;
+export const muniLayers = municipal.layers;
+export function muniLayer(n: number): MuniLayer | undefined { return muniLayers.find(l => l.n === n); }
+// A task in a locked layer that nobody has taken is not open for claims.
+export function muniTaskLocked(task: MuniTask): boolean {
+  if (task.state !== "untouched") return false;
+  const layer = muniLayer(task.layer);
+  return !!layer && layer.status !== "open";
+}
 // Counted progress across every cell that carries a total: done pieces,
 // pieces taken or being checked (the unfilled part of a claimed cell),
 // inherited cells (counted as cells, they carry no total), and untouched.

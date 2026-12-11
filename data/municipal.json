@@ -410,35 +410,123 @@
  "codeAreas": [
   {
    "id": "nbc9",
-   "label": "NBC Core (Part 9)"
+   "label": "NBC Core (Part 9)",
+   "layer": 1
   },
   {
    "id": "nbc3",
-   "label": "NBC Core (Part 3)"
+   "label": "NBC Core (Part 3)",
+   "layer": 1
   },
   {
    "id": "bldg",
-   "label": "Local building delta"
+   "label": "Local building delta",
+   "layer": 2
   },
   {
    "id": "zoning",
-   "label": "Zoning by-law"
+   "label": "Zoning by-law",
+   "layer": 3
   },
   {
    "id": "trees",
-   "label": "Trees and ravines"
+   "label": "Trees and ravines",
+   "layer": 4
   },
   {
    "id": "heritage",
-   "label": "Heritage"
+   "label": "Heritage",
+   "layer": 4
   },
   {
    "id": "green",
-   "label": "Green and energy"
+   "label": "Green and energy",
+   "layer": 4
   },
   {
    "id": "fees",
-   "label": "Fees and development charges"
+   "label": "Fees and development charges",
+   "layer": 5
+  }
+ ],
+ "layers": [
+  {
+   "areas": [
+    "nbc9",
+    "nbc3"
+   ],
+   "covers": "The National Building Code base: Part 9 (houses and small buildings) and Part 3 (fire protection, occupant safety, and accessibility), written once for the whole country.",
+   "coversFr": "Le code de base, le Code national du b\u00e2timent : la partie 9 (maisons et petits b\u00e2timents) et la partie 3 (protection contre l'incendie, s\u00e9curit\u00e9 des occupants et accessibilit\u00e9), \u00e9crites une fois pour tout le pays.",
+   "n": 1,
+   "name": "National Building Code base",
+   "nameFr": "Le code de base, le Code national du b\u00e2timent",
+   "opensWhen": null,
+   "opensWhenFr": null,
+   "status": "open",
+   "unlock": "Open now. This is where the effort goes first.",
+   "unlockFr": "Ouverte maintenant. C'est l\u00e0 que l'effort va en premier."
+  },
+  {
+   "areas": [
+    "bldg"
+   ],
+   "covers": "The provincial building codes (the Ontario Building Code, the British Columbia Building Code, the Alberta edition, and the Quebec Construction Code) and the building by-laws a city writes itself, such as the Vancouver Building By-law.",
+   "coversFr": "Les codes provinciaux du b\u00e2timent (le Code du b\u00e2timent de l'Ontario, le Code du b\u00e2timent de la Colombie-Britannique, l'\u00e9dition de l'Alberta et le Code de construction du Qu\u00e9bec) et les r\u00e8glements du b\u00e2timent qu'une ville \u00e9crit elle-m\u00eame, comme le R\u00e8glement du b\u00e2timent de Vancouver.",
+   "n": 2,
+   "name": "Provincial building codes and city building by-laws",
+   "nameFr": "Les codes provinciaux du b\u00e2timent et les r\u00e8glements municipaux du b\u00e2timent",
+   "opensWhen": "the National Building Code base is done (Part 9 and Part 3)",
+   "opensWhenFr": "le code de base, le Code national du b\u00e2timent, est termin\u00e9 (parties 9 et 3)",
+   "status": "next",
+   "unlock": "Opens when the National Building Code base is done (Part 9 and Part 3).",
+   "unlockFr": "S'ouvre quand le code de base, le Code national du b\u00e2timent, est termin\u00e9 (parties 9 et 3)."
+  },
+  {
+   "areas": [
+    "zoning"
+   ],
+   "covers": "The zoning by-law of each city: what can be built, where it can sit on the lot, and how tall it can be.",
+   "coversFr": "Le r\u00e8glement de zonage de chaque ville : ce qui peut \u00eatre b\u00e2ti, o\u00f9 il peut se placer sur le terrain, et quelle hauteur il peut avoir.",
+   "n": 3,
+   "name": "Zoning",
+   "nameFr": "Le zonage",
+   "opensWhen": "this city's Layer 2 building code work is done",
+   "opensWhenFr": "le travail de la couche 2 sur le code du b\u00e2timent de cette ville est termin\u00e9",
+   "status": "soon",
+   "unlock": "Opens for a city when its Layer 2 building code work is done.",
+   "unlockFr": "S'ouvre pour une ville quand son travail de la couche 2 sur le code du b\u00e2timent est termin\u00e9."
+  },
+  {
+   "areas": [
+    "trees",
+    "heritage",
+    "green"
+   ],
+   "covers": "Trees and ravines, heritage, and green and energy rules. These by-laws can stop a building permit even when the building code and the zoning pass.",
+   "coversFr": "Les arbres et les ravins, le patrimoine, et les r\u00e8gles vertes et d'\u00e9nergie. Ces r\u00e8glements peuvent arr\u00eater un permis de construire m\u00eame quand le code du b\u00e2timent et le zonage passent.",
+   "n": 4,
+   "name": "By-laws that can stop a permit",
+   "nameFr": "Les r\u00e8glements qui peuvent arr\u00eater un permis",
+   "opensWhen": "this city's zoning layer is done",
+   "opensWhenFr": "la couche de zonage de cette ville est termin\u00e9e",
+   "status": "soon",
+   "unlock": "Opens for a city when its zoning layer is done.",
+   "unlockFr": "S'ouvre pour une ville quand sa couche de zonage est termin\u00e9e."
+  },
+  {
+   "areas": [
+    "fees"
+   ],
+   "covers": "Development charges, permit fees, and licensing rules. Plain arithmetic with dates and exemptions.",
+   "coversFr": "Les redevances d'am\u00e9nagement, les frais de permis et les r\u00e8gles de permis. De l'arithm\u00e9tique simple avec des dates et des exemptions.",
+   "n": 5,
+   "name": "Fees, charges, and licensing",
+   "nameFr": "Les frais, les redevances et les permis",
+   "opensWhen": "Layer 4 is done",
+   "opensWhenFr": "la couche 4 est termin\u00e9e",
+   "status": "soon",
+   "unlock": "Opens when Layer 4 is done.",
+   "unlockFr": "S'ouvre quand la couche 4 est termin\u00e9e."
   }
  ],
  "note": "The municipal challenge board. Numbers come from the owner's design brief for the rows that exist. Cells with no recorded count carry total null and are never given an invented number. Repos named here are targets: a repo is created when its first task is claimed, not before.",
@@ -453,6 +541,7 @@
    "group": "NBC Division B, Part 9",
    "holder": null,
    "id": "nbc-part9-spatial-separation",
+   "layer": 1,
    "reference": null,
    "relation": "NBC base",
    "repo": "lean-canada-building-core",
@@ -471,6 +560,7 @@
    "group": "NBC Division B, Part 3",
    "holder": null,
    "id": "nbc-part3-fire-protection",
+   "layer": 1,
    "reference": null,
    "relation": "NBC base",
    "repo": "lean-canada-building-core",
@@ -489,6 +579,7 @@
    "group": "Ontario Building Code, Part 9",
    "holder": "richardsondx",
    "id": "tor-obc-part9-spatial-separation",
+   "layer": 2,
    "reference": null,
    "relation": "OBC delta",
    "repo": "lean-obc",
@@ -507,6 +598,7 @@
    "group": "Ontario Building Code, Part 3",
    "holder": null,
    "id": "tor-obc-part3-inherited",
+   "layer": 2,
    "reference": "NBC 3.2",
    "relation": "Inherited",
    "repo": "lean-obc",
@@ -525,6 +617,7 @@
    "group": "Toronto Municipal Code, Chapter 363",
    "holder": null,
    "id": "tor-ch363-building-permits",
+   "layer": 2,
    "reference": null,
    "relation": "Local only",
    "repo": "lean-toronto-law",
@@ -543,6 +636,7 @@
    "group": "Zoning By-law 569-2013",
    "holder": null,
    "id": "tor-zoning-height-setbacks",
+   "layer": 3,
    "reference": null,
    "relation": "Local only",
    "repo": "lean-toronto-law",
@@ -561,6 +655,7 @@
    "group": "Toronto Municipal Code, Chapter 813",
    "holder": null,
    "id": "tor-trees-ch813",
+   "layer": 4,
    "reference": null,
    "relation": "Local only",
    "repo": "lean-toronto-law",
@@ -579,6 +674,7 @@
    "group": "Toronto Municipal Code, Chapter 492",
    "holder": null,
    "id": "tor-green-roof-ch492",
+   "layer": 4,
    "reference": null,
    "relation": "Local only",
    "repo": "lean-toronto-law",
@@ -597,6 +693,7 @@
    "group": "Toronto Municipal Code, Chapter 415",
    "holder": null,
    "id": "tor-dc-ch415",
+   "layer": 5,
    "reference": null,
    "relation": "Local only",
    "repo": "lean-toronto-law",
@@ -615,6 +712,7 @@
    "group": "Vancouver Building By-law",
    "holder": null,
    "id": "van-vbbl-egress",
+   "layer": 2,
    "reference": null,
    "relation": "VBBL delta",
    "repo": "lean-vancouver-law",
@@ -633,6 +731,7 @@
    "group": "Zoning and Development By-law No. 3575",
    "holder": null,
    "id": "van-zoning-density",
+   "layer": 3,
    "reference": null,
    "relation": "Local only",
    "repo": "lean-vancouver-law",
@@ -651,6 +750,7 @@
    "group": "Protection of Trees By-law No. 9958",
    "holder": null,
    "id": "van-trees-9958",
+   "layer": 4,
    "reference": null,
    "relation": "Local only",
    "repo": "lean-vancouver-law",
@@ -669,6 +769,7 @@
    "group": "Vancouver Building By-law",
    "holder": null,
    "id": "van-energy-step",
+   "layer": 4,
    "reference": null,
    "relation": "VBBL delta",
    "repo": "lean-vancouver-law",
@@ -687,6 +788,7 @@
    "group": "Heritage By-law",
    "holder": null,
    "id": "van-heritage",
+   "layer": 4,
    "reference": null,
    "relation": "Local only",
    "repo": "lean-vancouver-law",
@@ -705,6 +807,7 @@
    "group": "Ottawa Zoning By-law 2008-250",
    "holder": null,
    "id": "ott-zoning-2008-250",
+   "layer": 3,
    "reference": null,
    "relation": "Local only",
    "repo": "lean-ontario-municipal-law",
@@ -723,6 +826,7 @@
    "group": "Ottawa building permit rules",
    "holder": null,
    "id": "ott-building-permits",
+   "layer": 2,
    "reference": null,
    "relation": "Local only",
    "repo": "lean-ontario-municipal-law",
@@ -741,6 +845,7 @@
    "group": "Calgary Land Use Bylaw 1P2007",
    "holder": null,
    "id": "cal-land-use-1p2007",
+   "layer": 3,
    "reference": null,
    "relation": "Local only",
    "repo": "lean-calgary-law",
@@ -759,6 +864,7 @@
    "group": "Montreal urban planning by-laws",
    "holder": null,
    "id": "mtl-urban-planning",
+   "layer": 3,
    "reference": null,
    "relation": "Local only",
    "repo": "lean-montreal-law",
@@ -777,6 +883,7 @@
    "group": "Edmonton Zoning Bylaw 20001",
    "holder": null,
    "id": "edm-zoning-20001",
+   "layer": 3,
    "reference": null,
    "relation": "Local only",
    "repo": "lean-alberta-municipal-law",

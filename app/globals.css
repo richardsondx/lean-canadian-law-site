@@ -346,3 +346,13 @@ img{max-width:100%}
 @media(max-width:1100px){.muni-task-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.muni-matrix{grid-template-columns:1fr}}
 @media(max-width:560px){.muni-task-grid{grid-template-columns:1fr}.muni-cells{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}}
+
+/* Municipal layers: layer cards, the Layer 1 start block, locked notes. */
+.muni-layer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.muni-layer-card p{color:var(--ink-soft);margin:0}
+.muni-layer-open{border:2px solid var(--ink)}
+.muni-layer-unlock{margin-top:8px;font-weight:600;color:var(--ink)}
+.muni-start{margin-top:30px;scroll-margin-top:20px}
+.muni-start-h3{font-size:clamp(22px,2.6vw,30px)}
+.muni-locked-note{margin-top:14px;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+@media(max-width:900px){.muni-layer-grid{grid-template-columns:1fr}}
