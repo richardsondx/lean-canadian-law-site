@@ -42,6 +42,7 @@ export default function TaskView({ id, task }: { id: string; task: "lift" | "jud
       <p className="eyebrow">{fill(t.eyebrow, { id: b.id })} · {layer}</p>
       <h1>{title}</h1>
       <p className="lead">{actLabel(b.act, lang)}. {b.scope}</p>
+      {task === "lift" && liftClaim && <p className="task-claimed-pill"><span className="status progress">{t.claimedPill}</span></p>}
     </div>
     <section className="block block-actions">
       <div className="action-card">
@@ -50,7 +51,15 @@ export default function TaskView({ id, task }: { id: string; task: "lift" | "jud
         {task === "lift" && liftStage !== "prose-encoded"
           ? <p className="action-meta">{t.nowLifted}</p>
           : task === "lift" && liftClaim
-            ? <p className="action-meta">{fill(t.nowLiftClaimed, { name: "@" + liftClaim.claimant, issue: String(liftClaim.issue ?? "") })}</p>
+            ? (<>
+              <p className="claimed-row">
+                <img src={`https://github.com/${liftClaim.claimant}.png?size=64`} width={34} height={34} alt="" />
+                <strong>{fill(t.claimedBy, { name: "@" + liftClaim.claimant })}</strong>
+                {liftClaim.issue !== null && <a href={`https://github.com/richardsondx/lean-canadian-law/issues/${liftClaim.issue}`}>#{liftClaim.issue}</a>}
+                <span className="status progress">{t.claimedPill}</span>
+              </p>
+              <p className="action-meta">{t.liftTakenLine}{" "}<Link href="/challenges">{t.liftOpenList}</Link></p>
+            </>)
             : (<>
               <p className="action-meta"><strong>{claimLine}</strong>{" "}{produces}</p>
               <p className="action-meta">{points}</p>

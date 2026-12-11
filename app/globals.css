@@ -267,6 +267,9 @@ ol.steps.compact li{margin-bottom:6px}
 .action-what{font-size:17px;line-height:1.45;margin:8px 0 0}
 .action-meta{color:var(--ink-soft);font-size:14.5px;line-height:1.5;margin:6px 0 0}
 .action-card .copybox{margin-top:12px}
+.task-claimed-pill{margin:10px 0 0}
+.claimed-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 0;font-size:15px}
+.claimed-row img{border-radius:50%;display:block}
 .task-row{display:flex;justify-content:space-between;align-items:center;gap:16px;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:12px;background:var(--paper);max-width:820px;text-decoration:none;color:inherit}
 .task-row:hover{border-color:var(--ink-soft)}
 .task-row-main{display:flex;flex-direction:column;gap:4px;min-width:0}
