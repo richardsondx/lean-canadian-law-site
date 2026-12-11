@@ -93,8 +93,8 @@ export default function MunicipalView() {
     );
   }
 
-  function detailPanel(citySlug: string) {
-    if (!selectedTask || selectedTask.city !== citySlug) return null;
+  function detailPanel() {
+    if (!selectedTask) return null;
     const task = selectedTask;
     const scope = scopeLine(task, t);
     const locked = muniTaskLocked(task);
@@ -115,13 +115,33 @@ export default function MunicipalView() {
         {task.holder && <p><span className="finding-label">{t.heldBy}: </span>@{task.holder}</p>}
         {locked && layer ? (<>
           <p className="muni-locked-note">{fill(t.lockedNote, { n: task.layer, cond: layerOpensWhen(layer) })}</p>
-          <p><a href="#start-here">{t.seeLayer1}</a></p>
-        </>) : (<>
+          <p><a href="#layer-1">{t.seeLayer1}</a></p>
+        </>) : (
           <CopyBox label={t.copyPromptLabel} text={`Read ${siteConfig.domain}/municipal.txt and claim task ${task.id}. Follow it.`} />
-          <CopyBox label={t.claimLabel} text={fill(t.claimText, { id: task.id, repo: task.repo })} />
-        </>)}
+        )}
       </div>
     );
+  }
+
+  function renderGroups(tasks: MuniTask[]) {
+    const groups = tasks.map(x => x.group).filter((g, i, arr) => arr.indexOf(g) === i)
+      .map(g => ({ group: g, items: tasks.filter(x => x.group === g) }));
+    return groups.map(g => {
+      const gDone = g.items.filter(x => x.state === "done").length;
+      const gTaken = g.items.filter(x => x.state === "claimed").length;
+      const gOpen = g.items.filter(x => x.state === "untouched").length;
+      return (
+        <div className="act-group" key={g.group}>
+          <div className="act-head">
+            <h4>{g.group}</h4>
+            <p className="act-progress">{fill(t.pieces, { n: g.items.length })} · {fill(t.piecesDone, { n: gDone })} · {fill(t.piecesTaken, { n: gTaken })} · {fill(t.piecesOpen, { n: gOpen })}</p>
+          </div>
+          <div className="muni-task-grid">
+            {g.items.map(task => renderTile(task))}
+          </div>
+        </div>
+      );
+    });
   }
 
   return (<div className="wrap">
@@ -130,7 +150,7 @@ export default function MunicipalView() {
       <h1>{t.h1}</h1>
       <p className="lead">{t.lead}</p>
       <div className="cta-row">
-        <a className="btn red" href="#tasks">{t.ctaTasks}</a>
+        <a className="btn red" href="#layer-1">{t.ctaTasks}</a>
         <a className="btn secondary" href="#how-claiming">{t.ctaHow}</a>
       </div>
     </div>
@@ -159,23 +179,15 @@ export default function MunicipalView() {
       <p className="sub">{t.layersSub}</p>
       <div className="muni-layer-grid">
         {muniLayers.map(layer => (
-          <div key={layer.n} className={`card muni-layer-card${layer.status === "open" ? " muni-layer-open" : ""}`}>
+          <a key={layer.n} className={`card muni-layer-card${layer.status === "open" ? " muni-layer-open" : ""}`} href={`#layer-${layer.n}`}>
             <div className="finding-head">
               <h3>{fill(t.layerTag, { n: layer.n })}: {layerName(layer)}</h3>
               <span className={`status ${layerPillClass(layer.status)}`}>{t.layerStatus[layer.status] ?? layer.status}</span>
             </div>
             <p style={{ marginTop: 10 }}>{layerCovers(layer)}</p>
             <p className="muni-layer-unlock">{layerUnlock(layer)}</p>
-          </div>
+          </a>
         ))}
-      </div>
-      <div className="muni-start" id="start-here">
-        <p className="kicker">{t.startHereKicker}</p>
-        <h3 className="muni-start-h3">{t.startHereH2}</h3>
-        <p className="sub" style={{ marginBottom: 0 }}>{fill(t.startHereLine, { p9done: p9?.done ?? 0, p9total: p9?.total ?? 0, p3done: p3?.done ?? 0, p3total: p3?.total ?? 0 })}</p>
-        <div className="muni-task-grid">
-          {muniTasks.filter(x => x.layer === 1).map(task => renderTile(task))}
-        </div>
       </div>
     </section>
 
@@ -185,7 +197,7 @@ export default function MunicipalView() {
       <p className="sub">{t.matrixSub}</p>
       <div className="muni-matrix">
         {muniCities.map(city => (
-          <a key={city.slug} className="card muni-city-card" href={`#city-${city.slug}`}>
+          <div key={city.slug} className="card muni-city-card">
             <h3>{city.name}</h3>
             <p className="muni-city-meta">{city.province} · {t.baseCodeLabel}: {city.baseCode}</p>
             <p className="muni-city-meta">{t.repoLabel}: richardsondx/{city.repo}</p>
@@ -193,8 +205,8 @@ export default function MunicipalView() {
               {municipal.codeAreas.map(area => {
                 const cell = city.cells[area.id];
                 if (!cell) return null;
-                return (
-                  <div className={`muni-cell muni-cell-${cell.state}`} key={area.id}>
+                const linked = muniTasks.some(x => x.city === city.slug && x.layer === area.layer);
+                const inner = (<>
                     <span className="muni-cell-label">{area.label}</span>
                     <span className="muni-cell-value">
                       {cell.total !== null && cell.done !== null ? `${cell.done}/${cell.total}` : t.stateWord[cell.state] ?? cell.state}
@@ -212,11 +224,16 @@ export default function MunicipalView() {
                         return <span className="muni-cell-note">{fill(t.layerTag, { n: area.layer })}</span>;
                       return null;
                     })()}
-                  </div>
+                </>);
+                return linked ? (
+                  <a className={`muni-cell muni-cell-${cell.state} muni-cell-link`} key={area.id}
+                    href={`#layer-${area.layer}-${city.slug}`} aria-label={`${city.name}: ${area.label}`}>{inner}</a>
+                ) : (
+                  <div className={`muni-cell muni-cell-${cell.state}`} key={area.id}>{inner}</div>
                 );
               })}
             </div>
-          </a>
+          </div>
         ))}
       </div>
       <p className="sub" style={{ marginTop: 18 }}>{t.repoNote}</p>
@@ -233,31 +250,29 @@ export default function MunicipalView() {
     <section className="block" id="tasks">
       <p className="kicker">{t.tasksKicker}</p>
       <p className="sub">{t.selectHint}</p>
-      {muniCities.map(city => {
-        const cityTasks = muniTasks.filter(x => x.city === city.slug);
-        if (!cityTasks.length) return null;
-        const groups = cityTasks.map(x => x.group).filter((g, i, arr) => arr.indexOf(g) === i)
-          .map(g => ({ group: g, items: cityTasks.filter(x => x.group === g) }));
+      {muniLayers.map(layer => {
+        const layerTasks = muniTasks.filter(x => x.layer === layer.n);
+        if (!layerTasks.length) return null;
+        const cities = muniCities.filter(c => layerTasks.some(x => x.city === c.slug));
         return (
-          <div className="muni-city-tasks" id={`city-${city.slug}`} key={city.slug}>
-            <h2 className="muni-city-h2">{city.name}</h2>
-            {groups.map(g => {
-              const gDone = g.items.filter(x => x.state === "done").length;
-              const gTaken = g.items.filter(x => x.state === "claimed").length;
-              const gOpen = g.items.filter(x => x.state === "untouched").length;
-              return (
-                <div className="act-group" key={g.group}>
-                  <div className="act-head">
-                    <h4>{g.group}</h4>
-                    <p className="act-progress">{fill(t.pieces, { n: g.items.length })} · {fill(t.piecesDone, { n: gDone })} · {fill(t.piecesTaken, { n: gTaken })} · {fill(t.piecesOpen, { n: gOpen })}</p>
-                  </div>
-                  <div className="muni-task-grid">
-                    {g.items.map(task => renderTile(task))}
-                  </div>
-                </div>
-              );
-            })}
-            {detailPanel(city.slug)}
+          <div className="muni-layer-tasks" id={`layer-${layer.n}`} key={layer.n}>
+            <div className="muni-layer-head">
+              <div className="finding-head">
+                <h2 className="muni-layer-h2">{fill(t.layerTag, { n: layer.n })}: {layerName(layer)}</h2>
+                <span className={`status ${layerPillClass(layer.status)}`}>{t.layerStatus[layer.status] ?? layer.status}</span>
+              </div>
+              <p className="muni-layer-unlock">{layerUnlock(layer)}</p>
+              {layer.n === 1 && (
+                <p className="sub" style={{ marginBottom: 0 }}>{fill(t.startHereLine, { p9done: p9?.done ?? 0, p9total: p9?.total ?? 0, p3done: p3?.done ?? 0, p3total: p3?.total ?? 0 })}</p>
+              )}
+            </div>
+            {cities.map(city => (
+              <div className="muni-layer-city" id={`layer-${layer.n}-${city.slug}`} key={city.slug}>
+                <h3 className="muni-city-sub">{city.name} <span className="muni-city-prov">{city.province}</span></h3>
+                {renderGroups(layerTasks.filter(x => x.city === city.slug))}
+              </div>
+            ))}
+            {selectedTask && selectedTask.layer === layer.n ? detailPanel() : null}
           </div>
         );
       })}

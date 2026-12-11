@@ -38,31 +38,25 @@ export default function HomeView() {
   const segW = (n: number) => `${(n / blocks.length) * 100}%`;
   const fmt = (n: number) => n.toLocaleString(loc);
   return (<div className="wrap">
-    <div className="hero hero-compact">
+    <div className="hero hero-compact hero-route">
       <p className="eyebrow">{t.eyebrow}</p>
       <h1>{t.h1}</h1>
       <p className="lead">{fill(t.lead, { sections: fmt(counts.sections), subdivisions: fmt(counts.subdivisions), refs: fmt(counts.refsChecked) })}</p>
-      <div className="cta-row">
-        <Link className="btn red" href="/contribute">{t.ctaBlock}</Link>
-        <Link className="btn secondary" href="/sponsors">{t.ctaSponsor}</Link>
-      </div>
-      <CopyBox compact text={`Read ${siteConfig.domain}/join.txt and follow it.`} />
-      <p style={{marginTop:14}}><Link href="/join">{t.joinLink}</Link></p>
-    </div>
-
-    <section className="paths-section" aria-label={t.pathsH2}>
-      <h2 className="paths-h2">{t.pathsH2}</h2>
-      <div className="grid c2">
-        <div className="card">
-          <h3>{t.fedTitle}</h3>
+      <div className="route-grid">
+        <div className="card route-card">
+          <p className="kicker route-kicker">{t.routeOne}</p>
+          <h3 className="route-h">{t.fedTitle}</h3>
           <p>{fill(t.fedLine, { sections: fmt(counts.sections) })}</p>
+          <p style={{ marginTop: 10 }}>{fill(t.fedCounts, { done: done.length, claimed: claimed.length, open: unclaimed.length, total: blocks.length })}</p>
           <div className="cta-row tight" style={{ marginTop: 16 }}>
             <Link className="btn red" href="/contribute">{t.fedBtn}</Link>
           </div>
+          <CopyBox compact text={`Read ${siteConfig.domain}/join.txt and follow it.`} />
         </div>
-        <div className="card">
+        <div className="card route-card">
+          <p className="kicker route-kicker">{t.routeTwo}</p>
           <p style={{ marginBottom: 10 }}><span className="badge">{fill(t.munBadge, { sponsor: municipal.sponsor })}</span></p>
-          <h3>{t.munTitle}</h3>
+          <h3 className="route-h">{t.munTitle}</h3>
           <p>{t.munLine}</p>
           <p style={{ marginTop: 10 }}>{fill(t.munCounts, { done: municipalTotals.done, claimed: municipalTotals.claimed, open: municipalTotals.untouched })}</p>
           <p style={{ marginTop: 10 }}>{t.munLayers}</p>
@@ -72,7 +66,7 @@ export default function HomeView() {
           <CopyBox compact text={`Read ${siteConfig.domain}/municipal.txt and follow it.`} />
         </div>
       </div>
-    </section>
+    </div>
 
     <div className="card progress-card">
       <div className="progress-head">
