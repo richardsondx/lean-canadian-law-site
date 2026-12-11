@@ -174,6 +174,17 @@ a.avatar-stack-item:hover .avatar-stack-img{border-color:var(--red)}
 .supporter-cards{display:flex;gap:12px;flex-wrap:wrap}
 .supporter-card{background:#ffffff;border:1px solid #dfe1e5;border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;max-width:280px;box-shadow:var(--shadow)}
 .supporter-card img{max-width:170px;width:100%;height:auto;display:block}
+.supporter-card-sponsor{max-width:440px;padding:26px 30px}
+.supporter-card-sponsor img{max-width:300px}
+.logo-slot-sponsor{grid-column:span 2}
+.logo-slot.logo-filled.logo-slot-sponsor img{max-height:64px}
+.footer-slot-filled{border-style:solid;padding:10px 20px}
+.footer-slot-filled img{max-height:42px;width:auto;display:block}
+.band-group{margin-top:26px}
+.band-group:first-child{margin-top:0}
+.band-group .band-title{margin-bottom:12px}
+.sponsor-hero{display:inline-flex;align-items:center;border:1px solid #dfe1e5;border-radius:16px;padding:22px 30px;background:#ffffff;text-decoration:none;max-width:100%}
+.sponsor-hero img{max-height:88px;width:auto;max-width:100%;display:block}
 .band-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
 .cta-row.tight{margin-top:0}
 .challenge-card{margin-top:16px;padding:24px}

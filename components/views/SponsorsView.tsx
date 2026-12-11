@@ -10,9 +10,15 @@ export default function SponsorsView() {
   return (<div className="wrap">
     <div className="hero hero-compact"><p className="eyebrow">{t.eyebrow}</p><h1>{t.h1}</h1>
     <p className="lead">{t.lead}</p></div>
-    {supporters.length > 0 && (<section className="block"><div className="supporter-cards">
-      {supporters.map(s => (<div className="supporter-card" key={s.name}><a href={s.link ?? s.website} target="_blank" rel="noreferrer" aria-label={s.name}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={s.logo} alt={s.name} /></a></div>))}
-    </div></section>)}
+    {supporters.length > 0 && (<>
+      {[{ label: t.groupSponsors, tiers: ["Lead Sponsor", "Sponsor"] }, { label: t.groupSupporters, tiers: ["Supporter"] }, { label: t.groupBackers, tiers: ["Backer"] }].map(g => {
+        const members = supporters.filter(x => g.tiers.includes(x.tier));
+        if (members.length === 0) return null;
+        return (<section className="block" key={g.label}><p className="band-title" style={{marginBottom:14}}>{g.label}</p><div className="supporter-cards">
+          {members.map(s => (<div className={s.tier === "Sponsor" || s.tier === "Lead Sponsor" ? "supporter-card supporter-card-sponsor" : "supporter-card"} key={s.name} style={s.background ? { background: s.background, borderColor: s.background } : undefined}><a href={s.link ?? s.website} target="_blank" rel="noreferrer" aria-label={s.name}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={s.logo} alt={s.name} /></a></div>))}
+        </div></section>);
+      })}
+    </>)}
     <section className="block"><div className="grid c2">
       {t.tiers.map(tr => (<div className="card tier" key={tr.name}><h3>{tr.name}</h3><div className="tier-price">{tr.price}</div><p className="muted">{tr.per}</p><p style={{marginTop:10,fontWeight:600}}>{tr.rel}</p><ul>{tr.items.map(i => <li key={i}>{i}</li>)}</ul><div className="cta-row"><a className="btn red" href={kofi}>{fill(t.tierCta, { name: tr.name })}</a></div></div>))}
     </div></section>

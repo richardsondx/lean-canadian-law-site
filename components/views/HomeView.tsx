@@ -202,28 +202,51 @@ export default function HomeView() {
     })()}
 
     <div className="sponsor-band">
-      <div className="band-head">
-        <p className="band-title">{fill(sponsorCount === 1 ? t.madeByCountOne : t.madeByCount, { n: sponsorCount })}</p>
-        <p className="band-note">{t.slotsNote}</p>
+      {(() => {
+        const sponsorTier = supporters.filter(x => x.tier === "Sponsor" || x.tier === "Lead Sponsor");
+        const supporterTier = supporters.filter(x => x.tier === "Supporter");
+        const backerTier = supporters.filter(x => x.tier === "Backer");
+        return (<>
+      <div className="band-group">
+        <p className="band-title">{sponsorTier.length === 1 ? t.sponsorThanks : t.sponsorThanksPlural}</p>
+        {sponsorTier.length > 0 ? sponsorTier.map(x => (
+          <a className="sponsor-hero" key={x.name} href={x.link ?? x.website} target="_blank" rel="noreferrer" aria-label={x.name} style={x.background ? { background: x.background, borderColor: x.background } : undefined}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={x.logo} alt={x.name} />
+          </a>
+        )) : (<div className="logo-slot">{t.firstLogoHere}</div>)}
       </div>
-      <div className="logo-slots">
-        {[0, 1, 2, 3].map(i => {
-          const s = supporters[i];
-          return s ? (
-            <a className="logo-slot logo-filled" key={i} href={s.link ?? s.website} target="_blank" rel="noreferrer" aria-label={s.name}>
+      <div className="band-group">
+        <p className="band-title">{t.supportersHead}</p>
+        {supporterTier.length > 0 ? (<div className="logo-slots">
+          {supporterTier.map(x => (
+            <a className="logo-slot logo-filled" key={x.name} href={x.link ?? x.website} target="_blank" rel="noreferrer" aria-label={x.name} style={x.background ? { background: x.background, borderColor: x.background } : undefined}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={s.logo} alt={s.name} />
+              <img src={x.logo} alt={x.name} />
             </a>
-          ) : (<div className="logo-slot" key={i}>{i === 0 && sponsorCount === 0 ? t.firstLogoHere : ""}</div>);
-        })}
+          ))}
+        </div>) : (<p className="band-note">{t.supporterFrom}</p>)}
+      </div>
+      <div className="band-group">
+        <p className="band-title">{backerTier.length > 0 ? fill(backerTier.length === 1 ? t.backersCountOne : t.backersCount, { n: backerTier.length }) : t.backersHead}</p>
+        {backerTier.length > 0 ? (<div className="logo-slots">
+          {backerTier.map(x => (
+            <a className="logo-slot logo-filled" key={x.name} href={x.link ?? x.website} target="_blank" rel="noreferrer" aria-label={x.name} style={x.background ? { background: x.background, borderColor: x.background } : undefined}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={x.logo} alt={x.name} />
+            </a>
+          ))}
+        </div>) : (<p className="band-note">{fill(t.backerFrom, { price: lang === "fr" ? "250 $" : "$250" })}</p>)}
       </div>
       <div className="band-foot">
-        <p className="band-note" style={{ margin: 0 }}>{sponsorCount > 0 ? fill(t.backerFirst, { name: supporters[0].name }) : fill(t.backerFrom, { price: lang === "fr" ? "250 $" : "$250" })}</p>
+        <p className="band-note" style={{ margin: 0 }}>{backerTier.length > 0 ? fill(t.backerFirst, { name: backerTier[0].name }) : ""}</p>
         <div className="cta-row tight">
           <Link className="btn red" href="/sponsors">{t.supportBtn}</Link>
           <a className="btn secondary" href={siteConfig.sponsors.kofiUrl}>{t.kofiBtn}</a>
         </div>
       </div>
+        </>);
+      })()}
     </div>
 
     <section className="block">

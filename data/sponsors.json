@@ -1,6 +1,17 @@
 {
   "supporters": [
     {
+      "name": "Build Canada",
+      "tier": "Sponsor",
+      "amount": 7500,
+      "date": "2026-12-10",
+      "logo": "/logos/build-canada.svg",
+      "background": "#883633",
+      "website": "https://www.buildcanada.com",
+      "link": "https://www.buildcanada.com/?ref=lean-canadian-law",
+      "message": ""
+    },
+    {
       "amount": 250,
       "date": "2026-12-10",
       "logo": "/logos/directfile.svg",

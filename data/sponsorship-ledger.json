@@ -1,0 +1,22 @@
+{
+  "note": "Ledger of paid sponsorships for Lean Canadian Law (law.nshipyard.com). One entry per sponsor. startDate is the day the sponsor's logo went up on the site. endDate is startDate plus the paid term; the logo placements end on endDate unless the sponsorship is renewed.",
+  "sponsors": [
+    {
+      "name": "Build Canada",
+      "tier": "Sponsor",
+      "amountPerYear": 7500,
+      "website": "https://www.buildcanada.com",
+      "logo": "/logos/build-canada.svg",
+      "logoSource": "https://www.buildcanada.com/assets/logos/logo-standard.svg",
+      "startDate": "2026-12-10",
+      "endDate": "2027-12-10",
+      "term": "1 year",
+      "status": "active",
+      "placements": [
+        "Sponsors page: larger logo, shown ahead of Backers and Supporters",
+        "Footer of every page of the site",
+        "Home page supporter band: first slot, larger (double width)"
+      ]
+    }
+  ]
+}
