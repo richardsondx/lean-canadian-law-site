@@ -174,17 +174,21 @@ a.avatar-stack-item:hover .avatar-stack-img{border-color:var(--red)}
 .supporter-cards{display:flex;gap:12px;flex-wrap:wrap}
 .supporter-card{background:#ffffff;border:1px solid #dfe1e5;border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;max-width:280px;box-shadow:var(--shadow)}
 .supporter-card img{max-width:170px;width:100%;height:auto;display:block}
-.supporter-card-sponsor{max-width:440px;padding:26px 30px}
-.supporter-card-sponsor img{max-width:300px}
+.supporter-card-sponsor{max-width:200px;padding:0;overflow:hidden;line-height:0}
+.supporter-card-sponsor img{max-width:200px;width:100%}
 .logo-slot-sponsor{grid-column:span 2}
 .logo-slot.logo-filled.logo-slot-sponsor img{max-height:64px}
-.footer-slot-filled{border-style:solid;padding:10px 20px}
+.footer-slot-filled{border-style:solid;padding:0;overflow:hidden;line-height:0}
 .footer-slot-filled img{max-height:42px;width:auto;display:block}
 .band-group{margin-top:26px}
+.band-group + .band-group{border-top:1px solid #d9dee7;padding-top:22px}
 .band-group:first-child{margin-top:0}
 .band-group .band-title{margin-bottom:12px}
-.sponsor-hero{display:inline-flex;align-items:center;border:1px solid #dfe1e5;border-radius:16px;padding:22px 30px;background:#ffffff;text-decoration:none;max-width:100%}
-.sponsor-hero img{max-height:88px;width:auto;max-width:100%;display:block}
+.sponsor-hero{display:inline-flex;align-items:center;border:1px solid #dfe1e5;border-radius:16px;padding:0;overflow:hidden;background:#ffffff;text-decoration:none;max-width:100%;line-height:0}
+.sponsor-hero img{height:168px;width:auto;max-width:100%;display:block}
+.card p.tier-meta{font-size:14px;line-height:1.4;color:var(--ink-soft);margin:4px 0 0}
+.logo-pill{border:1.5px dashed #b6bfcc;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;line-height:1;color:var(--ink-soft);text-decoration:none;background:transparent;display:inline-flex;align-items:center;justify-content:center;min-height:26px}
+.logo-pill:hover{border-color:var(--red);color:var(--red)}
 .band-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
 .cta-row.tight{margin-top:0}
 .challenge-card{margin-top:16px;padding:24px}

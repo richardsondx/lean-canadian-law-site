@@ -225,10 +225,10 @@ export default function HomeView() {
               <img src={x.logo} alt={x.name} />
             </a>
           ))}
-        </div>) : (<p className="band-note">{t.supporterFrom}</p>)}
+        </div>) : (<div className="logo-slots"><div className="logo-slot" style={{ minWidth: 220 }}>{t.logoHere}</div></div>)}
       </div>
       <div className="band-group">
-        <p className="band-title">{backerTier.length > 0 ? fill(backerTier.length === 1 ? t.backersCountOne : t.backersCount, { n: backerTier.length }) : t.backersHead}</p>
+        <div className="band-head"><p className="band-title">{backerTier.length > 0 ? fill(backerTier.length === 1 ? t.backersCountOne : t.backersCount, { n: backerTier.length }) : t.backersHead}</p><Link href="/sponsors" className="logo-pill">{t.logoPill}</Link></div>
         {backerTier.length > 0 ? (<div className="logo-slots">
           {backerTier.map(x => (
             <a className="logo-slot logo-filled" key={x.name} href={x.link ?? x.website} target="_blank" rel="noreferrer" aria-label={x.name} style={x.background ? { background: x.background, borderColor: x.background } : undefined}>
@@ -237,12 +237,6 @@ export default function HomeView() {
             </a>
           ))}
         </div>) : (<p className="band-note">{fill(t.backerFrom, { price: lang === "fr" ? "250 $" : "$250" })}</p>)}
-      </div>
-      <div className="band-foot">
-        <div className="cta-row tight">
-          <Link className="btn red" href="/sponsors">{t.supportBtn}</Link>
-          <a className="btn secondary" href={siteConfig.sponsors.kofiUrl}>{t.kofiBtn}</a>
-        </div>
       </div>
         </>);
       })()}
