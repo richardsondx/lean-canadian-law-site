@@ -6,6 +6,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { blocks as bakedBlocks, jurisdictions as bakedJurisdictions, counts as bakedCounts, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, supporters, flagSrc, boardEntries, profileExists, activity as bakedActivity, statusClass, blockRulesCount, blockReadiness, mergeBlockContributors, LIFT_TRACK_OPEN } from "@/lib/data";
 import { MILESTONE_FAMILY_IDS } from "@/lib/priority";
 import AvatarFaces from "@/components/AvatarFaces";
+import LayerTip from "@/components/LayerTip";
 import JurPeople from "@/components/JurPeople";
 import JurStatusPill from "@/components/JurStatusPill";
 import { useSiteData, updatedLabel, displayStatus, pictureStage, liftClaimFor } from "@/lib/site-data";
@@ -344,7 +345,7 @@ export default function HomeView() {
       <p className="kicker">{t.mapKicker}</p>
       <h2>{t.mapH2}</h2>
       <p className="sub">{t.mapSub}</p>
-      <p className="layer-label">{d.layer1}</p>
+      <p className="layer-label layer-label-row"><span>{d.layer1}</span><LayerTip layer={1} /></p>
       <div className="map-grid">
         <div className="card map-panel">
           <div className="map-panel-head"><h3>{t.structTitle}</h3><span className="status done">{t.structTag}</span></div>
@@ -410,7 +411,7 @@ export default function HomeView() {
           <p style={{ marginTop: 12 }}>{t.jurTilesNote}</p>
         </div>
       </div>
-      <p className="layer-label">{d.layer2}</p>
+      <p className="layer-label layer-label-row"><span>{d.layer2}</span><LayerTip layer={2} /></p>
       <div className="card map-panel rules-panel">
         <h3>{t.rulesTitle}</h3>
         <p className="rules-intro">{t.rulesNote}</p>
@@ -456,7 +457,7 @@ export default function HomeView() {
           );
         })}
       </div>
-      <p className="layer-label">{d.layer3}</p>
+      <p className="layer-label layer-label-row"><span>{d.layer3}</span><LayerTip layer={3} /></p>
       <div className="card map-panel">
         <p style={{ margin: 0 }}>{fill(d.liftingLine, { done: picture.layers.coverage.blocksDone, lifted: picture.layers.lifting.blocksLifted, bilingual: picture.layers.lifting.bilingualVerified })}</p>
         {(() => {
@@ -510,7 +511,7 @@ export default function HomeView() {
         </div>
         <p style={{ marginTop: 14, marginBottom: 0 }}>{LIFT_TRACK_OPEN ? d.liftGateOpen : d.liftGate} <Link href="/contribute#tracks">{d.tracksLink}</Link> · <Link href="/faq">{d.faqStagesLink}</Link></p>
       </div>
-      <p className="layer-label">{d.layer4}</p>
+      <p className="layer-label layer-label-row"><span>{d.layer4}</span><LayerTip layer={4} /></p>
       <div className="card map-panel">
         <p style={{ margin: 0 }}>{fill(d.coherenceLine, { m3: picture.layers.coherence.crossRegimeProofs, b: picture.layers.coherence.bilingualProofs })}</p>
         <ul className="activity-list" style={{ marginTop: 12 }}>

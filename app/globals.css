@@ -418,6 +418,14 @@ img{max-width:100%}
 @media (max-width:640px){.changelog-entry{grid-template-columns:1fr;gap:10px}}
 .layer-label{color:var(--red);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:34px 0 14px}
 .layer-label:first-of-type{margin-top:6px}
+.layer-label-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.layer-tip{position:relative;display:inline-flex;text-transform:none;letter-spacing:normal}
+.layer-tip-btn{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--ink-soft);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none}
+.layer-tip-btn:hover{color:var(--ink);border-color:var(--ink-soft)}
+.layer-tip-bubble{position:absolute;right:0;top:calc(100% + 8px);width:min(320px,82vw);background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(20,16,12,.14);padding:12px 14px;font-size:13.5px;line-height:1.55;font-weight:400;color:var(--ink);text-align:left;opacity:0;visibility:hidden;transform:translateY(-2px);transition:opacity .15s ease,transform .15s ease,visibility .15s;z-index:40}
+.layer-tip:hover .layer-tip-bubble,.layer-tip:focus-within .layer-tip-bubble,.layer-tip.open .layer-tip-bubble{opacity:1;visibility:visible;transform:none}
+.layer-tip-line{display:block}
+.layer-tip-line + .layer-tip-line{margin-top:6px}
 .faq-entry{padding:24px 0;border-top:1px solid var(--line);max-width:820px}
 .faq-entry:first-child{border-top:0;padding-top:0}
 .faq-entry h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 8px}
