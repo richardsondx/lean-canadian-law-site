@@ -447,6 +447,24 @@ export default function HomeView() {
                     ? (people.find(p => p.role === "writer") ?? people[0] ?? null)
                     : (claim ? { github: claim.author, role: "claimant" as string | null } : (people.find(p => p.role === "holder" || p.role === "claimant") ?? null));
                   const rest = primary ? people.filter(p => p.github !== primary.github) : people;
+                  // The claim clock, discreet: the lease runs 48 hours from
+                  // the last recorded progress (the later of the claim date
+                  // and the registry's last update; for a claim still
+                  // waiting on the registry, from the claim's filing date).
+                  const dispSt = displayStatus(b, live.claimsByBlock);
+                  let clock: string | null = null;
+                  if (dispSt === "claimed" || dispSt === "claim-waiting") {
+                    const base = dispSt === "claimed"
+                      ? (b.claimedOn ? (b.updated && b.updated > b.claimedOn ? b.updated : b.claimedOn) : (claim?.createdAt ?? null))
+                      : (claim?.createdAt ?? b.claimedOn ?? null);
+                    if (base) {
+                      const exp = new Date(base + "T12:00:00"); exp.setDate(exp.getDate() + 2);
+                      const expStr = exp.toISOString().slice(0, 10);
+                      const todayStr = new Date().toISOString().slice(0, 10);
+                      const dateTxt = exp.toLocaleDateString(loc, { month: "short", day: "numeric" });
+                      clock = expStr >= todayStr ? fill(t.claimClock, { date: dateTxt }) : fill(t.claimClockLapsed, { date: dateTxt });
+                    }
+                  }
                   return (
                     <Link key={b.id} href={b.status === "done" ? `/b/${b.id}/judge` : `/b/${b.id}/write`} className={`btile btile-${displayStatus(b, live.claimsByBlock)}`}>
                       <span className="btile-name">{blockTitle(b.id, b.title, lang)}</span>
@@ -459,6 +477,7 @@ export default function HomeView() {
                           {claim?.pr ? <PrBadge n={claim.pr} /> : null}
                         </span>
                       ) : null}
+                      {clock && <span className="btile-clock">{clock}</span>}
                       {rest.length > 0 && <AvatarFaces people={rest} links={false} />}
                     </Link>
                   );
