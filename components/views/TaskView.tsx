@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
+import ReleaseClaim from "@/components/ReleaseClaim";
 import { useLanguage } from "@/components/LanguageProvider";
 import { blocks as bakedBlocks, siteConfig, statusClass } from "@/lib/data";
 import { useSiteData, pictureStage, liftClaimFor, displayStatus } from "@/lib/site-data";
@@ -85,6 +86,9 @@ export default function TaskView({ id, task }: { id: string; task: "lift" | "jud
                 <CopyBox label={t.actionPrompt} text={`Read ${briefUrl} and follow it.`} />
                 <p className="action-meta">{t.claimCheckLine}</p>
               </>)}
+              <ReleaseClaim text={liftClaim.issue !== null
+                ? fill(t.releasePrompt, { name: `${title} (${b.id})`, url: `https://github.com/richardsondx/lean-canadian-law/issues/${liftClaim.issue}` })
+                : fill(t.releasePromptNoUrl, { name: `${title} (${b.id})`, page: `https://law.nshipyard.com/b/${b.id}/lift` })} />
             </>)
             : (<>
               <p className="action-meta"><strong>{claimLine}</strong>{" "}{produces}</p>

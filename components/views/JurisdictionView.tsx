@@ -5,6 +5,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { jurisdictions as bakedJurisdictions, siteConfig, contributionTypes, flagSrc, profileExists } from "@/lib/data";
 import JurPeople from "@/components/JurPeople";
 import JurStatusPill from "@/components/JurStatusPill";
+import ReleaseClaim from "@/components/ReleaseClaim";
 import { useSiteData } from "@/lib/site-data";
 import { dict, fill, jurName, jurNote, contributionTypesFr, flagAlt } from "@/lib/i18n";
 export default function JurisdictionView({ slug }: { slug: string }) {
@@ -33,6 +34,9 @@ export default function JurisdictionView({ slug }: { slug: string }) {
       <JurStatusPill status={j.status} />
       <JurPeople people={j.people} />
       {j.claimedBy ? <p className="muted" style={{marginTop:10}}>{dict[lang].home.liveHeldBy}<Link href={`/a/${j.claimedBy.login}`}>@{j.claimedBy.login}</Link></p> : null}
+      {j.claimedBy && j.status === "In progress" ? <ReleaseClaim text={j.statusFile?.claimIssue
+        ? fill(dict[lang].jurisdictions.releasePrompt, { name, url: j.statusFile.claimIssue })
+        : fill(dict[lang].jurisdictions.releasePromptNoUrl, { name, page: `https://law.nshipyard.com/jurisdictions/${j.slug}` })} /> : null}
       {j.repoUrl ? <a className="btn secondary" href={j.repoUrl}>{fill(t.onGithub, { repo: j.repoName })}</a> : null}
       {j.repoUrl ? <Link className="btn secondary" href={`/report/?jur=${j.slug}`}>{t.reportProblem}</Link> : null}
     </div>

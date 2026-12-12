@@ -116,7 +116,7 @@ export const bakedSiteData: SiteData = {
 };
 
 interface LiveBlock { id: string; status: string; holder: string | null; claimedOn: string | null; landedOn?: string | null; updated: string | null; verifications?: unknown[]; title?: string; act?: string; claimIssue?: number | null; dependsOn?: string[] }
-interface LiveJur { slug: string; status: string; repoUrl: string | null; counts: { sections: number | null; subdivisions: number | null; refsChecked?: number; faultsInternal?: number | null; duplicates?: number | null; divergences?: number | null } | null; createdAt: string | null; pushedAt: string | null; reasonEn?: string; reasonFr?: string; claimedBy?: { login: string; avatar: string } | null; people?: { login: string; avatar: string }[] }
+interface LiveJur { slug: string; status: string; repoUrl: string | null; counts: { sections: number | null; subdivisions: number | null; refsChecked?: number; faultsInternal?: number | null; duplicates?: number | null; divergences?: number | null } | null; createdAt: string | null; pushedAt: string | null; reasonEn?: string; reasonFr?: string; claimedBy?: { login: string; avatar: string } | null; people?: { login: string; avatar: string }[]; statusFile?: { claimIssue?: string | null } | null }
 
 function merge(raw: Record<string, unknown>): SiteData {
   const d: SiteData = { ...bakedSiteData };
@@ -209,7 +209,7 @@ function merge(raw: Record<string, unknown>): SiteData {
     d.jurisdictions = bakedJurisdictions.map(j => {
       const l = bySlug.get(j.slug);
       if (!l) return j;
-      return { ...j, status: l.status, repoUrl: l.repoUrl, counts: l.counts ? { sections: l.counts.sections, subdivisions: l.counts.subdivisions, instruments: j.counts?.instruments ?? null } : j.counts, createdAt: l.createdAt, pushedAt: l.pushedAt, reasonEn: l.reasonEn ?? j.reasonEn, reasonFr: l.reasonFr ?? j.reasonFr, note: l.reasonEn ?? j.note, claimedBy: l.claimedBy ?? null, people: l.people ?? [] };
+      return { ...j, status: l.status, repoUrl: l.repoUrl, counts: l.counts ? { sections: l.counts.sections, subdivisions: l.counts.subdivisions, instruments: j.counts?.instruments ?? null } : j.counts, createdAt: l.createdAt, pushedAt: l.pushedAt, reasonEn: l.reasonEn ?? j.reasonEn, reasonFr: l.reasonFr ?? j.reasonFr, note: l.reasonEn ?? j.note, claimedBy: l.claimedBy ?? null, people: l.people ?? [], statusFile: l.statusFile ?? j.statusFile ?? null };
     });
     const ont = bySlug.get("ontario");
     if (ont?.counts && typeof ont.counts.sections === "number") {

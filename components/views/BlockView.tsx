@@ -6,6 +6,7 @@ import { useSiteData, displayStatus, pictureStage, liftClaimFor } from "@/lib/si
 import { statementHash, leaseState } from "@/lib/claims";
 import { dict, fill, blockTitle, actLabel } from "@/lib/i18n";
 import HolderLink from "@/components/HolderLink";
+import ReleaseClaim from "@/components/ReleaseClaim";
 export default function BlockView({ id }: { id: string }) {
   const { lang } = useLanguage();
   const t = dict[lang].block;
@@ -23,6 +24,12 @@ export default function BlockView({ id }: { id: string }) {
   else if (leaseState(b, "2026-12-09") === "active") claimText = t.claimHeldPrefix + t.reasonActiveLease;
   else claimText = t.claimFree;
   const title = blockTitle(b.id, b.title, lang);
+  const heldClaim = claimWaiting ?? null;
+  const releaseText = (heldClaim || b.status === "claimed" || b.status === "in-review")
+    ? (heldClaim?.url
+      ? fill(t.releasePrompt, { name: `${title} (${b.id})`, url: heldClaim.url })
+      : fill(t.releasePromptNoUrl, { name: `${title} (${b.id})`, page: `https://law.nshipyard.com/b/${b.id}` }))
+    : null;
   const isDone = b.status === "done";
   const count = live.rulesByBlock[b.id] ?? rulesCount(b);
   const buildsOn = isDone ? blocks.filter(x => x.id !== b.id && (x.notes + " " + x.scope).includes(b.id)) : [];
@@ -41,6 +48,7 @@ export default function BlockView({ id }: { id: string }) {
     <div className="hero hero-block"><p className="eyebrow eyebrow-row"><span>{fill(t.eyebrow, { id: b.id })}</span><span className={`status ${statusClass(displayStatus(b, live.claimsByBlock))}`}>{c.blockStatus[displayStatus(b, live.claimsByBlock)] ?? displayStatus(b, live.claimsByBlock)}</span></p><h1>{title}</h1>
     <p className="lead">{actLabel(b.act, lang)}. {b.scope}</p>
     {b.status === "unclaimed" && !claimWaiting && <p className="civic-line">{t.civicOpen}</p>}
+    {releaseText && <ReleaseClaim text={releaseText} />}
 </div>
     <section className="block"><p className="kicker">{t.tasksKicker}</p><h2>{t.tasksH2}</h2>
       {isDone ? (<>

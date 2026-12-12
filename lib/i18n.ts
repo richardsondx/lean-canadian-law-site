@@ -74,6 +74,8 @@ const en = {
   common: {
     copy: "Copy",
     copied: "Copied",
+    releaseToggle: "Holding this? Release it",
+    releasePromptLabel: "Give your agent this line:",
     holderNone: "none",
     notRecorded: "not recorded",
     blockStatus: { unclaimed: "Unclaimed", claimed: "Claimed", "in-review": "In review", done: "Done", "claim-waiting": "Claim waiting" } as Record<string, string>,
@@ -819,6 +821,8 @@ const en = {
     liftTakenLine: "This lift is taken. A second claim would duplicate it.",
     liftOpenList: "See the blocks that still need a lift.",
     revealShowPrompt: "Show the prompt line (for the claim holder)",
+    releasePrompt: "Release my claim on {name}: open {url}, post a comment that I release this claim, and close the issue, so the task reopens for someone else.",
+    releasePromptNoUrl: "Release my claim on {name}: my claim is the open claim issue for this task (see {page}), post a comment that I release this claim, and close the issue, so the task reopens for someone else.",
     claimCheckLine: "The brief checks the claim first: yours, it continues; not yours, it stops.",
     actionPrompt: "Give your agent this line:",
     judgeLayer: "Layer 2 · Judge",
@@ -903,6 +907,8 @@ const en = {
     h1: "Fourteen jurisdictions, one repo each.",
     lead: "Each card shows the place's flag, its status, and its repo name, and links to its own page. Every status on this page comes from GitHub, so it matches the repos.",
     claimedNote: "Claimed, and the build has started. The repo is not published yet; the status turns to in progress when it is.",
+    releasePrompt: "Release my claim on {name}: open {url}, post a comment that I release this claim, and close the issue, so the task reopens for someone else.",
+    releasePromptNoUrl: "Release my claim on {name}: my claim is the open claim issue for this task (see {page}), post a comment that I release this claim, and close the issue, so the task reopens for someone else.",
   },
   stats: {
     eyebrow: "The numbers",
@@ -1070,6 +1076,8 @@ const fr: Dict = {
   common: {
     copy: "Copier",
     copied: "Copié",
+    releaseToggle: "Vous la détenez? Libérez-la",
+    releasePromptLabel: "Donnez cette ligne à votre agent :",
     holderNone: "aucun",
     notRecorded: "non consigné",
     blockStatus: { unclaimed: "Non réservé", claimed: "Réservé", "in-review": "En examen", done: "Terminé", "claim-waiting": "Réservation en attente" },
@@ -1815,6 +1823,8 @@ const fr: Dict = {
     liftTakenLine: "Cette levée est prise. Une deuxième demande la dupliquerait.",
     liftOpenList: "Voir les blocs qui ont encore besoin d'une levée.",
     revealShowPrompt: "Afficher la ligne de consigne (pour le titulaire de la demande)",
+    releasePrompt: "Libérez ma demande sur {name}: ouvrez {url}, publiez un commentaire disant que je libère cette demande, et fermez le billet, pour que la tâche redevienne libre pour quelqu'un d'autre.",
+    releasePromptNoUrl: "Libérez ma demande sur {name}: ma demande est le billet de demande ouvert pour cette tâche (voir {page}), publiez un commentaire disant que je libère cette demande, et fermez le billet, pour que la tâche redevienne libre pour quelqu'un d'autre.",
     claimCheckLine: "La consigne vérifie d'abord la demande : la vôtre, elle continue ; pas la vôtre, elle arrête.",
     actionPrompt: "Donnez cette ligne à votre agent :",
     judgeLayer: "Couche 2 · Juge",
@@ -1899,6 +1909,8 @@ const fr: Dict = {
     h1: "Quatorze administrations, un dépôt chacune.",
     lead: "Chaque carte montre le drapeau de l'endroit, son état et le nom de son dépôt, et mène à sa propre page. Chaque état sur cette page vient de GitHub, donc il correspond aux dépôts.",
     claimedNote: "Revendiqué, et la construction a commencé. Le dépôt n'est pas encore publié; le statut passe à en cours quand il l'est.",
+    releasePrompt: "Libérez ma demande sur {name}: ouvrez {url}, publiez un commentaire disant que je libère cette demande, et fermez le billet, pour que la tâche redevienne libre pour quelqu'un d'autre.",
+    releasePromptNoUrl: "Libérez ma demande sur {name}: ma demande est le billet de demande ouvert pour cette tâche (voir {page}), publiez un commentaire disant que je libère cette demande, et fermez le billet, pour que la tâche redevienne libre pour quelqu'un d'autre.",
   },
   stats: {
     eyebrow: "Les chiffres",
