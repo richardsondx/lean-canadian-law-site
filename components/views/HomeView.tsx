@@ -44,9 +44,6 @@ export default function HomeView() {
   const msClaimed = milestoneGroup ? milestoneGroup.items.filter(taken) : [];
   const msOpen = milestoneGroup ? milestoneGroup.items.filter(b => displayStatus(b, live.claimsByBlock) === "unclaimed") : [];
   const jurNotStarted = jurisdictions.filter(j => j.status === "Not started");
-  const jurDone = jurisdictions.filter(j => j.status === "Done");
-  const jurInProgress = jurisdictions.filter(j => j.status === "In progress");
-  const jurGated = jurisdictions.filter(j => j.status === "Permission needed");
   const actOrder = ["Income Tax Act (I-3.3)", "Criminal Code (C-46)"];
   const actGroups = [...actOrder, ...blocks.map(b => b.act).filter(a => !actOrder.includes(a))]
     .filter((a, i, arr) => arr.indexOf(a) === i)
@@ -127,7 +124,7 @@ export default function HomeView() {
 
     <div className="card progress-card">
       <p className="layer-label" style={{ margin: "0 0 10px" }}>{t.cardLayer1}</p>
-      <p className="done-line"><span className="check" aria-hidden="true">✓</span><span><strong>{t.structureState}.</strong> {fill(t.structureNote, { sections: fmt(counts.sections), done: jurDone.length, total: jurisdictions.length, names: joinNames(jurDone.map(j => jurName(j.slug, j.name, lang))) })}{jurInProgress.length ? <> {fill(t.structureInProgress, { names: joinNames(jurInProgress.map(j => jurName(j.slug, j.name, lang))) })}</> : null}{jurGated.length ? <> {fill(t.structureGated, { names: joinNames(jurGated.map(j => jurName(j.slug, j.name, lang))) })}</> : null}</span></p>
+      <p className="done-line"><span className="check" aria-hidden="true">✓</span><span><strong>{t.structureState}</strong> {fill(t.structureNote, { sections: fmt(counts.sections) })}</span></p>
       <p className="layer-label" style={{ margin: "22px 0 0" }}>{t.cardLayer2}</p>
       <div className="progress-rules" style={{ marginTop: 10, paddingTop: 0, borderTop: "none" }}>
         <div className="progress-head">
