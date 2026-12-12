@@ -5,3 +5,10 @@
 # a working page with no deploy. Static files win over this rule, so
 # the recorded board pages are served as themselves.
 /a/*  /a/live/  200
+
+# Merged pages (Dec 11, 2026 preview): Join folds into Contribute, Showcase is removed
+/join  /contribute/  301
+/join/  /contribute/  301
+/showcase  /  301
+/showcase/  /  301
+/showcase.txt  /  301

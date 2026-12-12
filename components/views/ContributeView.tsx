@@ -13,6 +13,7 @@ import ReviewQueue from "@/components/ReviewQueue";
 export default function ContributeView() {
   const { lang } = useLanguage();
   const t = dict[lang].contribute;
+  const j = dict[lang].join;
   const c = dict[lang].common;
   const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "short", day: "numeric" });
   const types = lang === "fr" ? contributionTypesFr : contributionTypes;
@@ -27,13 +28,23 @@ export default function ContributeView() {
     <div className="hero hero-compact"><p className="eyebrow">{t.eyebrow}</p><h1>{t.h1}</h1>
     <p className="lead">{t.lead}</p>
     <CopyBox text={`Read ${siteConfig.domain}/join.txt and follow it.`} />
-    <p className="sub" style={{marginTop:16}}><Link href="/join">{t.joinLink}</Link></p></div>
+</div>
+    <section className="block" id="steps"><p className="kicker">{j.stepsKicker}</p><h2>{j.stepsH2}</h2>
+      <ol className="steps">{j.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
+    </section>
+    <section className="block discreet"><p className="kicker">{t.leaseKicker}</p><h3>{t.leaseH2}</h3>
+      <ol className="steps compact">{t.leaseSteps.map((s, i) => <li key={i}>{s}</li>)}</ol>
+      <p className="sub" style={{marginBottom:0}}>{t.leaseSub}</p>
+    </section>
     <section className="block"><p className="kicker">{t.allKicker}</p><h2>{fill(t.allH2, { n: blocks.length })}</h2>
       <table><thead><tr><th>{t.thBlock}</th><th>{t.thAct}</th><th>{t.thStatus}</th><th>{t.thHolder}</th><th>{t.thBrief}</th></tr></thead>
       <tbody>{blocks.map(b => { const cw = b.status === "unclaimed" ? blockClaimWaiting(b.id) : null; const prs = blockPrsWaiting(b.id); return (<tr key={b.id}><td data-label={t.thBlock}><Link href={`/b/${b.id}`}>{blockTitle(b.id, b.title, lang)}</Link><br/><span className="muted">{b.id} · {statementHash(b.id, b.scope)}</span></td><td data-label={t.thAct}>{actLabel(b.act, lang)}</td><td data-label={t.thStatus}>{(b.status === "unclaimed" && cw) ? <span className="status progress">{t.claimWaiting}</span> : <span className={`status ${statusClass(b.status)}`}>{c.blockStatus[b.status] ?? b.status}</span>}</td><td data-label={t.thHolder}><div className="holder-cell">{b.holder ? <HolderLink holder={b.holder} avatar /> : cw ? (<span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img className="avatar" src={`https://github.com/${cw.author}.png?size=64`} alt={`@${cw.author}`} width={34} height={34} loading="lazy" />@{cw.author}</span>) : <HolderLink holder={null} />}{(b.status === "claimed" || b.status === "in-review") ? (<span className="holder-meta">{b.claimedOn ? `${t.claimedLabel} ${fmtDate(b.claimedOn)} · ` : ""}{t.lastActivityLabel} {fmtDate(b.updated)}</span>) : null}{(cw || prs.length > 0) ? (<span className="holder-chips">{cw ? (<a className="pr-chip claim" href={cw.url} title={fill(t.claimWaitingLine, { n: cw.number, date: fmtDate(cw.createdAt) })}>{fill(t.claimChip, { n: cw.number })} · {fmtDate(cw.createdAt)}</a>) : null}{prs.map(pr => (<a key={pr.number} className={`pr-chip${pr.stewardReviewed ? " reviewed" : ""}`} href={pr.url} title={fill(t.prWaitingLine, { n: pr.number })}>{/* The chip names its own author: these pull requests sit in the block holder's cell, but they are the author's work, not the holder's. */}{/* eslint-disable-next-line @next/next/no-img-element */}<img src={pr.avatar} alt={`@${pr.author}`} width={16} height={16} style={{ borderRadius: "50%" }} /><span className="chip-dot" />{fill(t.prChip, { n: pr.number })} · {t.waitingShort} · @{pr.author}{pr.stewardReviewed ? (<span title={t.reviewedShort}> · ✓ Steward</span>) : null}</a>))}</span>) : null}</div></td><td data-label={t.thBrief}><AgentCopy blockId={b.id} /><a className="agent-txt-link" href={`/b/${b.id}/agent.txt`}>agent.txt</a></td></tr>); })}</tbody></table>
     </section>
     <JudgeQueue />
     <ReviewQueue />
+    <section className="block"><p className="kicker">{j.nextKicker}</p><h2>{j.nextH2}</h2>
+      <ol className="steps">{j.nextItems.map((s, i) => <li key={i}>{s}</li>)}</ol>
+    </section>
     <section className="block" id="tracks"><p className="kicker">{dict[lang].design.tracksKicker}</p><h2>{dict[lang].design.tracksH2}</h2>
       <p className="sub">{LIFT_TRACK_OPEN ? dict[lang].design.tracksNoteOpen : dict[lang].design.tracksNote}</p>
       <div className="grid c3">
@@ -48,15 +59,16 @@ export default function ContributeView() {
       <p className="sub">{t.findingsText}</p>
       <p className="sub" style={{marginBottom:0}}><Link href="/report">{t.findingsLink}</Link> · <Link href="/findings">{t.findingsBoardLink}</Link></p>
     </section>
-    <section className="block discreet"><p className="kicker">{t.leaseKicker}</p><h3>{t.leaseH2}</h3>
-      <ol className="steps compact">
-        {t.leaseSteps.map((s, i) => <li key={i}>{s}</li>)}
-      </ol>
-      <p className="sub" style={{marginBottom:0}}>{t.leaseSub}</p>
-    </section>
     <section className="block discreet"><p className="kicker">{t.typesKicker}</p><h3>{t.typesH2}</h3>
       <p className="sub">{t.typesSub}</p>
       <div className="grid c2">{types.map(x => (<div className="card" key={x.name}><h3>{x.name}</h3><p>{x.detail}</p></div>))}</div>
+    </section>
+    <section className="block" id="api"><p className="kicker">{j.apiKicker}</p><h2>{j.apiH2}</h2>
+      <p className="sub">{j.apiSub}</p>
+      <table><thead><tr><th>{j.apiThAddr}</th><th>{j.apiThWhat}</th></tr></thead>
+      <tbody>{j.apiRows.map((r, i) => (<tr key={i}><td data-label={j.apiThAddr} className="mono-cell">{(r.addr.startsWith("http://") || r.addr.startsWith("https://")) ? <a href={r.addr}>{r.addr}</a> : r.addr}</td><td data-label={j.apiThWhat}>{r.what}</td></tr>))}</tbody></table>
+      <p className="sub" style={{marginTop:24}}>{j.apiNote}</p>
+      <p className="sub" style={{marginTop:12}}>{j.apiStewardA}<a href="https://github.com/richardsondx/steward">{j.apiStewardLink}</a>{j.apiStewardB}</p>
     </section>
   </div>);
 }

@@ -111,7 +111,7 @@ export default function HomeView() {
         <Link className="btn secondary" href="/sponsors">{t.ctaSponsor}</Link>
       </div>
       <CopyBox compact text={`Read ${siteConfig.domain}/join.txt and follow it.`} />
-      <p style={{marginTop:14}}><Link href="/join">{t.joinLink}</Link></p>
+      <p style={{marginTop:14}}><Link href="/contribute">{t.joinLink}</Link></p>
     </div>
     <aside className="card incentive-panel">
       <h2 className="incentive-title">{t.incentiveTitle}</h2>
@@ -642,7 +642,6 @@ export default function HomeView() {
         {types.map(x => (<div className="card" key={x.name}><h3>{x.name}</h3><p>{x.detail}</p></div>))}
       </div>
       <p className="sub" style={{marginTop:24}}>{t.flawPre}<Link href="/report">{t.flawLink}</Link>{t.flawPost}</p>
-      <p className="sub" style={{marginTop:24}}>{t.showcasePre}<Link href="/showcase">{t.showcaseLink}</Link>{t.showcasePost}</p>
     </section>
 
     <section className="block">
