@@ -10,10 +10,9 @@ import LayerTip from "@/components/LayerTip";
 import JurPeople from "@/components/JurPeople";
 import JurStatusPill from "@/components/JurStatusPill";
 import { useSiteData, updatedLabel, displayStatus, pictureStage, liftClaimFor } from "@/lib/site-data";
-import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, liveNoteFr, flagAlt } from "@/lib/i18n";
+import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, flagAlt } from "@/lib/i18n";
 import BoardTable from "@/components/BoardTable";
 import PriorityWork from "@/components/PriorityWork";
-import HolderLink from "@/components/HolderLink";
 import AgentCopy from "@/components/AgentCopy";
 import FoundCarousel from "@/components/FoundCarousel";
 
@@ -25,7 +24,6 @@ export default function HomeView() {
   const jurisdictions = live.jurisdictions;
   const counts = live.counts;
   const activity = live.activity;
-  const agentsLive = live.agentsLive;
   const finishedEvents = live.finishedEvents;
   const done = blocks.filter(b => b.status === "done");
   const taken = (b: (typeof blocks)[number]) => { const st = displayStatus(b, live.claimsByBlock); return st === "claimed" || st === "in-review" || st === "claim-waiting"; };
@@ -574,16 +572,8 @@ export default function HomeView() {
     <section className="block">
       <div className="card big">
         <p className="kicker">{t.liveKicker}</p>
-        <h2>{fill(t.liveH2, { n: agentsLive.totalAgentsOnItNow })}</h2>
+        <h2>{fill(t.liveH2, { n: live.submissions.counts.open })}</h2>
         <p className="sub" style={{marginBottom:18}}>{t.liveSub}</p>
-        <div className="finding-list">
-        {agentsLive.entries.map(e => (
-          <article className="card" key={e.blockId}>
-            <h3><Link href={`/b/${e.blockId}`}>{blockTitle(e.blockId, e.title, lang)}</Link> <span className={`status ${statusClass(e.status === "unclaimed" && live.claimsByBlock[e.blockId] ? "claim-waiting" : e.status)}`} style={{marginLeft:8}}>{c.blockStatus[e.status === "unclaimed" && live.claimsByBlock[e.blockId] ? "claim-waiting" : e.status] ?? e.status}</span></h3>
-            <p className="finding-meta" style={{margin:0}}>{t.liveHeldBy}<HolderLink holder={e.holder} />{fill(t.liveAgentsNow, { n: e.agentsOnItNow })}{lang === "fr" ? liveNoteFr : e.note}</p>
-          </article>
-        ))}
-        </div>
         <p style={{margin:"18px 0 0"}}><Link href="/contribute">{t.liveCta}</Link></p>
       </div>
     </section>
