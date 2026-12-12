@@ -8,22 +8,72 @@ import activityData from "@/data/activity.json";
 import challengeData from "@/data/challenge.json";
 import backersData from "@/data/tokenfuel-backers.json";
 import findingsData from "@/data/findings.json";
+import changelogData from "@/data/changelog.json";
+import faqData from "@/data/faq.json";
 import judgeQueueData from "@/data/judgement-queue.json";
+import reviewQueueData from "@/data/review-queue.json";
 import showcaseData from "@/data/showcase.json";
 import submissionsData from "@/data/submissions.json";
 import jurisdictionsData from "@/data/jurisdictions.json";
 import municipalData from "@/data/municipal.json";
-export interface Submission { number: number; title: string; author: string; avatar: string; url: string; createdAt: string; updatedAt: string; mergedAt: string | null; draft: boolean; kind: string; block: string | null; claimIssue: number | null; awaitingDetermination: boolean; stewardReviewed: boolean; stewardReviewedAt: string | null; stewardUrl: string | null; state: string; }
-export interface ClaimIssue { number: number; block: string; author: string; createdAt: string; url: string; }
+import federalPictureData from "@/data/federal-picture.json";
+export interface Submission { number: number; title: string; author: string; avatar: string; url: string; createdAt: string; updatedAt: string; mergedAt: string | null; draft: boolean; kind: string; block: string | null; claimIssue: number | null; awaitingDetermination: boolean; stewardReviewed: boolean; stewardReviewedAt: string | null; stewardUrl: string | null; state: string; checks?: string; }
+export interface ClaimIssue { number: number; block: string; author: string; avatar?: string; createdAt: string; url: string; }
 export const submissions = submissionsData as unknown as { note: string; generatedAt: string; repo: string; counts: { open: number; unreviewed: number; reviewed: number; mergedRecent: number; openClaims: number }; open: Submission[]; mergedRecent: Submission[]; claims: ClaimIssue[] };
+import learnedData from "@/data/learned.json";
 export type FindingStatus = "filed" | "awaiting-validation" | "in-review" | "confirmed" | "not-reproduced" | "already-known" | "fixed";
 export interface Finding { id: string; claim: { en: string; fr: string }; repo: string; repoUrl: string; jurisdiction: string; reporterGithub: string | null; sampleSize: number | null; sample: { en: string; fr: string }; status: FindingStatus; filedOn: string; issueUrl: string | null; source: { en: string; fr: string }; fixedBy?: string | null; fixDate?: string | null; fixUrl?: string | null; determinationBy?: string | null; }
 export const findings = (findingsData as { note: string; findings: Finding[] }).findings;
+
+export type ChangelogEntry = { date: string; tag: string; title: { en: string; fr: string }; body: { en: string; fr: string } };
+export const changelogEntries = (changelogData as { note: string; entries: ChangelogEntry[] }).entries;
+export type BlockStage = "prose-encoded" | "logic-lifted" | "bilingual-m3-verified";
+export type FoundBy = "lean-decide" | "m2" | "m3" | "audit";
+export interface BlockLiftClaim { state: string; claimant: string | null; issue: number | null }
+export interface FederalPicture { schemaVersion: number; layers: { structural: { sections: number; tablesResolved: number; tablesTotal: number; definitionsClosed: number; definitionsTotal: number; duplicatesFederal: number; danglingRefs: number; refsToTombstones: number }; coverage: { blocksDone: number; blocksTotal: number }; lifting: { blocksLifted: number; blocksLiftClaimed?: number; bilingualVerified: number }; coherence: { crossRegimeProofs: number; bilingualProofs: number; findings: { title: { en: string; fr: string }; foundBy: FoundBy }[] } }; blockStages: Record<string, BlockStage>; blockLiftClaims?: Record<string, BlockLiftClaim> }
+export const federalPicture = federalPictureData as unknown as FederalPicture;
+// A block with no overlay entry is prose-encoded (Design Plan v2, Stage 1).
+export const blockStage = (id: string): BlockStage => federalPicture.blockStages[id] ?? "prose-encoded";
+// The Lift track opens when Stage 4a of the Design Plan, the typed
+// condition core (the Cond type), has merged on federal main, and not
+// before: contributors need the Cond type to lift with. Steward
+// confirms that merge. Until then the Contribute page lists the Lift
+// track as opening soon and the Layer 3 tiles keep their "Opening
+// soon" next step. Flipping this one constant opens both.
+export const LIFT_TRACK_OPEN = true;
+
+export interface FaqEntry { q: { en: string; fr: string }; a: { en: string; fr: string } }
+export const faqEntries = (faqData as { note: string; entries: FaqEntry[] }).entries;
 // The showcase: civic projects built on this project's data or its
-// generator tool, listed only after a checker verifies the use claim.
-// An entry's French line is optional; the page falls back to English.
-export interface ShowcaseEntry { name: string; oneLine: { en: string; fr?: string }; url: string; repoUrl: string | null; usesWhat: { en: string; fr?: string }; builder: string | null; featured: boolean; dateAdded: string | null; }
+// generator tool, listed only after Steward reviews the submission and
+// approves it (docs/showcase.md in the federal repo). An entry's image
+// is a path under public/showcase/ on this site: at listing time the
+// reviewer records the project's own share image or a screenshot of
+// its home page into the repo, so the board never hotlinks a file that
+// can move. Null means no image recorded; the card then shows no image
+// area at all. An entry's French line is optional; the page falls
+// back to English.
+export interface ShowcaseEntry { name: string; oneLine: { en: string; fr?: string }; url: string; repoUrl: string | null; usesWhat: { en: string; fr?: string }; builder: string | null; featured: boolean; dateAdded: string | null; image: string | null; }
 export const showcaseEntries = (showcaseData as { note: string; entries: ShowcaseEntry[] }).entries;
+// What the checking learns about the law itself, per finished jurisdiction,
+// copied from each repo's own results/counts.json into data/learned.json.
+// Every fault entry names its source field in that file, for audit.
+export interface LearnedFault { key: string; count: number; source: string; }
+export interface LearnedJurisdiction { slug: string; repo: string; repoUrl: string; instruments: number; sections: number; subdivisions: number; refsChecked: number; faults: LearnedFault[]; }
+export const learnedJurisdictions = (learnedData as unknown as { jurisdictions: LearnedJurisdiction[] }).jurisdictions;
+// Alberta's external fault count is not carried in data/learned.json. It
+// comes straight from the Alberta repo's results/counts.json
+// (~/workspace/lean-alberta-law/results/counts.json): faults.external 2373,
+// every row in the externalBreakdown.notInIndex class. Verified against
+// that file by the Dec 9, 2026 fault review.
+export const albertaExternalUnresolved = 2373;
+// Judgements that record a model family, from run records in the repos.
+// Today this holds one entry: the cross-family judge of the Canada Workers
+// Benefit block, recorded in the federal registry's verifications for that
+// block. Writer families for the pilot blocks are not recorded anywhere, so
+// no writer rows exist; rows appear here as runs write their family down.
+export interface JudgeRecord { blockId: string; family: string; model: string; via: string; date: string; rulesJudged: string; fieldsJudged: number; fieldsTotal: number; realDefects: number; ratePercent: number; stoppedEarly: boolean; unjudgedRules: number; source: string; }
+export const judgeRecords = (learnedData as unknown as { judgements: JudgeRecord[] }).judgements;
 // A contributor profile page exists only for people on the leaderboard.
 // A showcase builder links to their profile only when this returns true.
 export function profileExists(github: string): boolean {
@@ -35,6 +85,12 @@ export function profileExists(github: string): boolean {
 // means not recorded, never a guess.
 export interface JudgeQueueItem { id: string; kind: "block" | "finding"; title: string | null; claim: { en: string; fr: string } | null; writer: string | null; writerGithub: string | null; writerFamily: string | null; sinceDate: string | null; briefUrl: string; }
 export const judgeQueue = (judgeQueueData as { note: string; items: JudgeQueueItem[] }).items;
+// The review queue: blocks whose one live pull request waits for
+// Steward's review, generated by scripts/make-review-queue.mjs from the
+// registry mirror. First in, first out. Empty today: no block stands in
+// review in the registry.
+export interface ReviewQueueItem { id: string; title: string; holder: string | null; holderGithub: string | null; sinceDate: string | null; }
+export const reviewQueue = (reviewQueueData as { note: string; items: ReviewQueueItem[] }).items;
 // The findings board pill colours follow the site rule: confirmed and fixed
 // read as done (pale red), work under way reads amber, the rest stay grey.
 export function findingStatusClass(status: string): string {
@@ -54,7 +110,9 @@ export const backerTotals = {
 };
 export interface NamedChallenge { title: string; sponsor: string; blockId: string | null; }
 export const challenge = challengeData as { note: string; current: NamedChallenge | null; exampleBlockId: string };
-export const sponsorCount: number = (sponsorsData.supporters as unknown[]).length;
+export interface Supporter { name: string; website: string; link?: string; logo: string; background?: string; tier: string; amount: number; date: string; message: string; }
+export const supporters = sponsorsData.supporters as unknown as Supporter[];
+export const sponsorCount: number = supporters.length;
 export interface DayActivity { date: string; commits: number; }
 export const activity = activityData as { note: string; generatedOn: string; repo: string; total: number; from: string; to: string; days: DayActivity[] };
 import type { Block } from "./claims";
@@ -72,6 +130,16 @@ export const counts = {
   // placeholders, so 230,345 are in force.
   acts: 973, regs: 4901, liveSections: 230345, repealedSections: 38739,
 };
+// Who is building (or built) a jurisdiction's structural layer, from the
+// record only. Author names and dates come from each repo's own git log,
+// checked December 9, 2026: the federal repo's commits are authored by
+// Richardson Dackam starting 2026-12-08; Ontario's and Alberta's are
+// authored by Richardson Dackam, all on 2026-12-09. British Columbia has
+// no git repo yet; its builder and start date come from the Steward
+// coordinator run building it, started December 9, 2026. A null finished
+// date means the record does not show one plainly, so none is printed.
+export interface JurisdictionBuilder { name: string; github: string | null; role: "maintainer" | "steward" | null; started: string | null; finished: string | null; }
+export interface Jurisdiction { slug: string; name: string; repoName: string; status: string; repoUrl: string | null; note: string; claimedBy?: { login: string; avatar: string } | null; people?: { login: string; avatar: string }[]; builder?: JurisdictionBuilder | null; counts?: { sections: number | null; subdivisions: number | null; instruments: number | null } | null; createdAt?: string | null; pushedAt?: string | null; reasonEn?: string; reasonFr?: string; }
 // What the checking found in Ontario, from the Ontario repo's
 // results/counts.json (~/workspace/lean-ontario-law/results/counts.json):
 // sections 136170, subdivisions 778742, faults.internal 12178,
@@ -81,14 +149,13 @@ export const counts = {
 export const ontarioFound = (() => {
   const g = (jurisdictionsData as unknown as { jurisdictions: Record<string, any>[] }).jurisdictions.find(x => x.slug === "ontario");
   const c = g?.counts ?? {};
-  return { sections: c.sections ?? 0, subdivisions: c.subdivisions ?? 0, refsChecked: c.refsChecked ?? 0, internal: c.faultsInternal ?? 0, duplicates: c.duplicates ?? 0, divergences: c.divergences ?? 0 };
+  return { sections: c.sections ?? 136170, subdivisions: c.subdivisions ?? 778742, refsChecked: c.refsChecked ?? 193502, internal: c.faultsInternal ?? 12178, duplicates: c.duplicates ?? 381, divergences: c.divergences ?? 4293 };
 })();
-export interface Jurisdiction { slug: string; name: string; repoName: string; status: string; repoUrl: string | null; note: string; counts?: { sections: number | null; subdivisions: number | null; instruments: number | null } | null; createdAt?: string | null; pushedAt?: string | null; reasonEn?: string; reasonFr?: string; }
 export function flagSrc(j: Jurisdiction): string { return `/flags/${j.slug === "federal" ? "canada" : j.slug}.svg`; }
 export interface ProfileLine { blockId: string; en: string; fr: string; }
 export interface ActivityLine extends ProfileLine { date: string | null; }
 export interface BoardEntry { rank: number; name: string; github: string; verifiedBlocks: number; judgeRuns: number; rulesEncoded: number; detail: string; credits: ProfileLine[]; activity: ActivityLine[]; }
-export const boardEntries = leaderboard.entries as unknown as BoardEntry[];
+export const boardEntries = (leaderboard.entries as unknown as BoardEntry[]).map(e => ({ ...e, activity: e.activity.map(a => ({ ...a, date: cleanDay(a.date) })) }));
 // The newest recorded activity date for a contributor, or null when no
 // activity carries a date. Nothing is guessed: no date recorded, no date shown.
 export function lastActive(e: BoardEntry): string | null {
@@ -110,7 +177,8 @@ export function holderUsername(holder: string | null): string | null {
 // done reads pale red, work under way reads amber, untouched stays grey.
 export function statusClass(status: string): string {
   if (status === "done" || status === "Done") return "done";
-  if (status === "In progress" || status === "claimed" || status === "in-review") return "progress";
+  if (status === "In progress" || status === "Claimed" || status === "claimed" || status === "in-review" || status === "claim-waiting") return "progress";
+  if (status === "Permission needed") return "gated";
   return "";
 }
 // The rule count written down in a block's registry note ("32 rules, part
@@ -155,7 +223,7 @@ export function blockReadiness(b: Block): BlockReadiness {
 export function blocksBuildingOn(b: Block): Block[] {
   return blocks.filter(x => x.id !== b.id && (x.notes + " " + x.scope).includes(b.id));
 }
-export type ContributorRole = "writer" | "holder" | "checker" | "judge";
+export type ContributorRole = "writer" | "holder" | "checker" | "judge" | "claimant";
 export interface BlockContributor { github: string; role: ContributorRole | null; credit: ProfileLine | null; }
 // Everyone written down for a block: its holder (the writer when the block
 // is done, the claim holder while it is held) plus anyone with a recorded
@@ -176,6 +244,25 @@ export function blockContributors(b: Block): BlockContributor[] {
   }
   return out;
 }
+// A block's people from every source, in one list: the record in this
+// file (holder and leaderboard credits) plus any extra people the live
+// JSON names (pull request and claim authors, recorded events). The
+// first source to name a person sets their role; a later source can
+// fill a role the first one left blank, never replace one.
+export function mergeBlockContributors(b: Block, extra: { github: string; avatar?: string; role: string | null }[]): (BlockContributor & { avatar: string })[] {
+  const out: (BlockContributor & { avatar: string })[] = blockContributors(b).map(p => ({ ...p, avatar: `https://github.com/${p.github}.png?size=64` }));
+  // Every role the live list can carry is kept, claimant included: a
+  // person whose only record is an open claim issue (the registry does
+  // not name them holder until their pull request lands) must still
+  // show with that role, not as a bare name with no role at all.
+  const keep = (r: string | null): ContributorRole | null => (r === "writer" || r === "holder" || r === "checker" || r === "judge" || r === "claimant") ? r : null;
+  for (const p of extra) {
+    const ex = out.find(x => x.github === p.github);
+    if (ex) { if (!ex.role) ex.role = keep(p.role); if (p.avatar) ex.avatar = p.avatar; }
+    else out.push({ github: p.github, role: keep(p.role), credit: null, avatar: p.avatar || `https://github.com/${p.github}.png?size=64` });
+  }
+  return out;
+}
 export interface VerificationLine { who: string; layer: string | null; date: string | null; }
 // A block's recorded verification events, read defensively from the
 // registry: only entries that name who ran the check produce a line.
@@ -190,24 +277,37 @@ export function verificationLines(b: Block): VerificationLine[] {
   }
   return out;
 }
+// A recorded date is a day, YYYY-MM-DD. Hand-written records sometimes
+// carry a note after the day ("2026-12-09 (completion rerun ...)"); the
+// site keeps the day and drops the note. Anything that does not start
+// with a day counts as no date recorded. Every hand-written date goes
+// through this before it is shown or compared: an unparseable date
+// throws in Safari's date formatter (Chrome parses it loosely instead),
+// and one bad record took the whole home page down on iPhones.
+export function cleanDay(d: string | null | undefined): string | null {
+  if (!d) return null;
+  const m = /^(\d{4}-\d{2}-\d{2})/.exec(d);
+  return m ? m[1] : null;
+}
 export interface FinishedEvent extends ActivityLine { github: string; }
 // Every recorded activity event across contributors, newest first. Dated
 // events come first, newest date first; events with no recorded date follow,
 // in the order they are written down.
 export const finishedEvents: FinishedEvent[] = boardEntries
-  .flatMap(e => e.activity.map(a => ({ ...a, github: e.github })))
+  .flatMap(e => e.activity.map(a => ({ ...a, date: cleanDay(a.date), github: e.github })))
   .sort((a, b) => (a.date === b.date ? 0 : a.date ? (b.date ? (a.date < b.date ? 1 : -1) : -1) : 1));
 export const jurisdictions: Jurisdiction[] = [
-  { slug: "federal", name: "Federal", repoName: "lean-canadian-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-canadian-law", note: "Every federal Act and regulation in force, in English and French, plus the Constitution Acts and the Charter." },
-  { slug: "ontario", name: "Ontario", repoName: "lean-ontario-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-ontario-law", note: "Ontario statutes and regulations, built the same way as the federal part: a tool writes them, a checker checks them." },
-  { slug: "alberta", name: "Alberta", repoName: "lean-alberta-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-alberta-law", note: "Alberta statutes and regulations, built the same way as the federal part: a tool writes them, a checker checks them." },
-  { slug: "british-columbia", name: "British Columbia", repoName: "lean-british-columbia-law", status: "In progress", repoUrl: null, note: "British Columbia laws and regulations, built the same way as the federal part: a tool writes them, a checker checks them." },
+  { slug: "federal", name: "Federal", repoName: "lean-canadian-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-canadian-law", note: "Every federal Act and regulation in force, in English and French, plus the Constitution Acts and the Charter.", builder: { name: "Richardson Dackam", github: "richardsondx", role: "maintainer", started: "2026-12-08", finished: null } },
+  { slug: "ontario", name: "Ontario", repoName: "lean-ontario-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-ontario-law", note: "Ontario statutes and regulations, built the same way as the federal part: a tool writes them, a checker checks them.", builder: { name: "Richardson Dackam", github: "richardsondx", role: "maintainer", started: "2026-12-09", finished: "2026-12-09" } },
+  { slug: "alberta", name: "Alberta", repoName: "lean-alberta-law", status: "Done", repoUrl: "https://github.com/richardsondx/lean-alberta-law", note: "Alberta statutes and regulations, built the same way as the federal part: a tool writes them, a checker checks them.", builder: { name: "Richardson Dackam", github: "richardsondx", role: "maintainer", started: "2026-12-09", finished: "2026-12-09" } },
+  { slug: "british-columbia", name: "British Columbia", repoName: "lean-british-columbia-law", status: "In progress", repoUrl: null, note: "British Columbia laws and regulations, built the same way as the federal part: a tool writes them, a checker checks them.", builder: { name: "Steward", github: null, role: "steward", started: "2026-12-09", finished: null } },
   ...[["quebec","Quebec","lean-quebec-law"],["manitoba","Manitoba","lean-manitoba-law"],["saskatchewan","Saskatchewan","lean-saskatchewan-law"],["nova-scotia","Nova Scotia","lean-nova-scotia-law"],["new-brunswick","New Brunswick","lean-new-brunswick-law"],["newfoundland-and-labrador","Newfoundland and Labrador","lean-newfoundland-law"],["prince-edward-island","Prince Edward Island","lean-pei-law"],["yukon","Yukon","lean-yukon-law"],["northwest-territories","Northwest Territories","lean-northwest-territories-law"],["nunavut","Nunavut","lean-nunavut-law"]].map(([slug,name,repoName])=>({slug,name,repoName,status:"Not started",repoUrl:null,note:"Not started yet. Each place gets its own public code home, built one at a time, in the order listed in the federal repo."})),
 ];
+
 // Status, repo link, counts and dates come from data/jurisdictions.json,
 // generated from GitHub by scripts/make-jurisdictions.mjs. The list above
-// only supplies names and notes. A generated status always wins, so a
-// hand written status cannot drift again.
+// only supplies names, notes and builder lines. A generated status always
+// wins, so a hand written status cannot drift again.
 for (const j of jurisdictions) {
   const g = (jurisdictionsData as unknown as { jurisdictions: Record<string, unknown>[] }).jurisdictions.find(x => x.slug === j.slug);
   if (!g) continue;
@@ -217,6 +317,47 @@ for (const j of jurisdictions) {
   j.createdAt = (g.createdAt as string | null) ?? null;
   j.pushedAt = (g.pushedAt as string | null) ?? null;
   if (g.reasonEn) { j.reasonEn = g.reasonEn as string; j.reasonFr = g.reasonFr as string; j.note = g.reasonEn as string; }
+}
+
+// Waiting work, derived from the generated submissions data: open pull
+// requests and open claim issues on GitHub. Waiting work is shown as
+// waiting. It never counts as checked or written work, which only a
+// merged, recorded landing earns.
+export interface WaitingContributor { author: string; avatar: string; claims: ClaimIssue[]; registryClaims: string[]; prs: Submission[]; blocks: string[]; reviewed: number; }
+export const waitingContributors: WaitingContributor[] = (() => {
+  const byAuthor = new Map<string, WaitingContributor>();
+  const get = (author: string, avatar: string) => {
+    if (!byAuthor.has(author)) byAuthor.set(author, { author, avatar, claims: [], registryClaims: [], prs: [], blocks: [], reviewed: 0 });
+    return byAuthor.get(author)!;
+  };
+  for (const pr of submissions.open) {
+    if (pr.author.endsWith("[bot]")) continue;
+    const w = get(pr.author, pr.avatar);
+    w.prs.push(pr);
+    if (pr.stewardReviewed) w.reviewed++;
+    if (pr.block && !w.blocks.includes(pr.block)) w.blocks.push(pr.block);
+  }
+  for (const cl of submissions.claims) {
+    if (cl.author.endsWith("[bot]")) continue;
+    const w = get(cl.author, `https://github.com/${cl.author}.png?size=64`);
+    w.claims.push(cl);
+    if (cl.block && !w.blocks.includes(cl.block)) w.blocks.push(cl.block);
+  }
+  for (const b of blocks) {
+    if (b.status !== "claimed" && b.status !== "in-review") continue;
+    const u = holderUsername(b.holder);
+    if (!u || u === "richardsondx") continue;
+    const w = get(u, `https://github.com/${u}.png?size=64`);
+    if (!w.registryClaims.includes(b.id)) w.registryClaims.push(b.id);
+    if (!w.blocks.includes(b.id)) w.blocks.push(b.id);
+  }
+  return [...byAuthor.values()].sort((a, b) => (b.prs.length + b.claims.length + b.registryClaims.length) - (a.prs.length + a.claims.length + a.registryClaims.length));
+})();
+export function blockClaimWaiting(blockId: string): ClaimIssue | null {
+  return submissions.claims.find(cl => cl.block === blockId) ?? null;
+}
+export function blockPrsWaiting(blockId: string): Submission[] {
+  return submissions.open.filter(pr => pr.block === blockId);
 }
 
 export const contributionTypes = [
@@ -241,7 +382,6 @@ export const layers = [
   ["Step 6","Settling disagreements","Disagreements are settled on the quoted evidence. A question that cannot be settled is published on the rule as an open question, not decided in silence."],
   ["Step 7","Corrections from the public","Outside readers check the published lists of mistakes against the law. Every confirmed finding goes into CORRECTIONS.md and the list of known mistakes."],
 ];
-
 // The municipal challenge board: data/municipal.json is the record.
 // Cells with no recorded count carry total null; nothing is invented.
 export type MuniCellState = "done" | "claimed" | "untouched" | "inherited" | "not-started";

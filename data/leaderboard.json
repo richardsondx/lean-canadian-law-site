@@ -1,1 +1,81 @@
-{"entries":[{"activity":[{"blockId":"ita-cwb","date":"2026-12-09","en":"Took on the Canada Workers Benefit block.","fr":"A pris le bloc Allocation canadienne pour les travailleurs."},{"blockId":"ita-cwb","date":null,"en":"The Canada Workers Benefit block finished its first stage: 41 rules written, and a second reader checked them.","fr":"Le bloc Allocation canadienne pour les travailleurs a terminé sa première étape : 41 règles écrites, et un deuxième lecteur les a vérifiées."},{"blockId":"pilot-cc","date":null,"en":"The Criminal Code test block landed and is marked done.","fr":"Le bloc d'essai du Code criminel est arrivé et est marqué terminé."},{"blockId":"pilot-ita","date":null,"en":"The Income Tax Act test block landed and is marked done.","fr":"Le bloc d'essai de la Loi de l'impôt sur le revenu est arrivé et est marqué terminé."}],"credits":[{"blockId":"pilot-cc","en":"Wrote 32 test rules from the Criminal Code.","fr":"A écrit 32 règles d'essai tirées du Code criminel."},{"blockId":"pilot-ita","en":"Wrote 31 test rules from the Income Tax Act.","fr":"A écrit 31 règles d'essai tirées de la Loi de l'impôt sur le revenu."},{"blockId":"ita-cwb","en":"Wrote the 41 Canada Workers Benefit rules. A second reader checked them, and that check is written down.","fr":"A écrit les 41 règles de l'Allocation canadienne pour les travailleurs. Un deuxième lecteur les a vérifiées, et cette vérification est consignée."}],"detail":"Encoded 104 rules from the Criminal Code, the Income Tax Act, and the Canada Workers Benefit, checked and recorded.","github":"richardsondx","judgeRuns":0,"name":"project maintainers","rank":1,"rulesEncoded":104,"verifiedBlocks":2},{"activity":[{"blockId":"ita-ccb","date":null,"en":"Took on the Canada Child Benefit block. No date is written down for this claim.","fr":"A pris le bloc Allocation canadienne pour enfants. Aucune date n'est consignée pour cette prise de bloc."}],"credits":[{"blockId":"ita-ccb","en":"Took on the Canada Child Benefit block. Nothing checked yet.","fr":"A pris le bloc Allocation canadienne pour enfants. Rien de vérifié pour le moment."}],"detail":"Claimed the Canada Child Benefit block. Nothing checked yet.","github":"lizkenyon","judgeRuns":0,"name":"lizkenyon","rank":2,"rulesEncoded":0,"verifiedBlocks":0}],"rankingRule":"People are ranked by blocks checked first, then by checks they ran on other people's blocks, then by rules written. The number of pull requests never counts."}
+{
+  "entries": [
+    {
+      "activity": [
+        {
+          "blockId": "ita-cwb",
+          "date": "2026-12-09",
+          "en": "Took on the Canada Workers Benefit block.",
+          "fr": "A pris le bloc Allocation canadienne pour les travailleurs."
+        },
+        {
+          "blockId": "ita-cwb",
+          "date": null,
+          "en": "The Canada Workers Benefit block finished its first stage: 41 rules written, and a second reader checked them.",
+          "fr": "Le bloc Allocation canadienne pour les travailleurs a terminé sa première étape : 41 règles écrites, et un deuxième lecteur les a vérifiées."
+        },
+        {
+          "blockId": "pilot-cc",
+          "date": null,
+          "en": "The Criminal Code test block landed and is marked done.",
+          "fr": "Le bloc d'essai du Code criminel est arrivé et est marqué terminé."
+        },
+        {
+          "blockId": "pilot-ita",
+          "date": null,
+          "en": "The Income Tax Act test block landed and is marked done.",
+          "fr": "Le bloc d'essai de la Loi de l'impôt sur le revenu est arrivé et est marqué terminé."
+        }
+      ],
+      "credits": [
+        {
+          "blockId": "pilot-cc",
+          "en": "Wrote 32 test rules from the Criminal Code.",
+          "fr": "A écrit 32 règles d'essai tirées du Code criminel."
+        },
+        {
+          "blockId": "pilot-ita",
+          "en": "Wrote 31 test rules from the Income Tax Act.",
+          "fr": "A écrit 31 règles d'essai tirées de la Loi de l'impôt sur le revenu."
+        },
+        {
+          "blockId": "ita-cwb",
+          "en": "Wrote the 41 Canada Workers Benefit rules. A second reader checked them, and that check is written down.",
+          "fr": "A écrit les 41 règles de l'Allocation canadienne pour les travailleurs. Un deuxième lecteur les a vérifiées, et cette vérification est consignée."
+        }
+      ],
+      "detail": "Encoded 104 rules from the Criminal Code, the Income Tax Act, and the Canada Workers Benefit, checked and recorded.",
+      "github": "richardsondx",
+      "judgeRuns": 0,
+      "name": "project maintainers",
+      "rank": 1,
+      "rulesEncoded": 104,
+      "verifiedBlocks": 2
+    },
+    {
+      "activity": [
+        {
+          "blockId": "ita-ccb",
+          "date": null,
+          "en": "Took on the Canada Child Benefit block. No date is written down for this claim.",
+          "fr": "A pris le bloc Allocation canadienne pour enfants. Aucune date n'est consignée pour cette prise de bloc."
+        }
+      ],
+      "credits": [
+        {
+          "blockId": "ita-ccb",
+          "en": "Took on the Canada Child Benefit block. Nothing checked yet.",
+          "fr": "A pris le bloc Allocation canadienne pour enfants. Rien de vérifié pour le moment."
+        }
+      ],
+      "detail": "Claimed the Canada Child Benefit block. Nothing checked yet.",
+      "github": "lizkenyon",
+      "judgeRuns": 0,
+      "name": "lizkenyon",
+      "rank": 2,
+      "rulesEncoded": 0,
+      "verifiedBlocks": 0
+    }
+  ],
+  "rankingRule": "Ranked by points: 100 for a block written, 25 for a check run on a landed block, 1 for a rule written. A block is the whole unit of work, a check is one verification run, and a rule is one encoded provision, so the points track the effort and the complexity. The number of pull requests never counts."
+}

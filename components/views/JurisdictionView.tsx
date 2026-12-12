@@ -2,16 +2,25 @@
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { jurisdictions, siteConfig, contributionTypes, flagSrc, statusClass } from "@/lib/data";
+import { jurisdictions as bakedJurisdictions, siteConfig, contributionTypes, flagSrc, profileExists } from "@/lib/data";
+import JurPeople from "@/components/JurPeople";
+import JurStatusPill from "@/components/JurStatusPill";
+import { useSiteData } from "@/lib/site-data";
 import { dict, fill, jurName, jurNote, contributionTypesFr, flagAlt } from "@/lib/i18n";
 export default function JurisdictionView({ slug }: { slug: string }) {
   const { lang } = useLanguage();
   const t = dict[lang].jurisdiction;
   const c = dict[lang].common;
-  const j = jurisdictions.find(x => x.slug === slug)!;
+  const jurisdictions = useSiteData().jurisdictions;
+  const j = jurisdictions.find(x => x.slug === slug) ?? bakedJurisdictions.find(x => x.slug === slug)!;
   const name = jurName(j.slug, j.name, lang);
   const types = lang === "fr" ? contributionTypesFr : contributionTypes;
-  const statusText = j.status === "Skipped" ? (lang === "fr" ? j.reasonFr ?? j.note : j.reasonEn ?? j.note) : j.status === "Not started" ? t.notStarted : j.status === "In progress" ? t.inProgress : t.done;
+  const statusText = j.status === "Permission needed" ? (lang === "fr" ? j.reasonFr ?? j.note : j.reasonEn ?? j.note) : j.status === "Not started" ? t.notStarted : j.status === "In progress" ? t.inProgress : t.done;
+  const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
+  const b = j.builder ?? null;
+  const bDates = b ? (b.started && b.finished && b.started === b.finished
+    ? fill(t.builderStartedFinished, { date: fmtDate(b.started) })
+    : <>{b.started ? fill(t.builderStarted, { date: fmtDate(b.started) }) : null}{b.started && b.finished ? " " : null}{b.finished ? fill(t.builderFinished, { date: fmtDate(b.finished) }) : null}</>) : null;
   return (<div className="wrap">
     <div className="hero"><p className="eyebrow">{t.eyebrow}</p>
     <div className="jur-hero">
@@ -19,11 +28,21 @@ export default function JurisdictionView({ slug }: { slug: string }) {
       <img className="flag flag-lg" src={flagSrc(j)} alt={flagAlt(j.slug, j.name, lang)} />
       <h1>{name}</h1>
     </div>
-    <p className="lead">{jurNote(j.slug, j.note, lang)}</p>
+    <p className="lead">{j.status === "Permission needed" ? (lang === "fr" ? j.reasonFr ?? j.note : j.reasonEn ?? j.note) : j.status === "Claimed" ? dict[lang].jurisdictions.claimedNote : jurNote(j.slug, j.note, lang)}</p>
     <div className="cta-row">
-      <span className={`status ${statusClass(j.status)}`}>{c.jurStatus[j.status] ?? j.status}</span>
-      {j.repoUrl ? <a className="btn secondary" href={j.repoUrl}>{fill(t.onGithub, { repo: j.repoName })}</a> : <span className="btn secondary" aria-disabled="true">{fill(t.notCreated, { repo: j.repoName })}</span>}
+      <JurStatusPill status={j.status} />
+      <JurPeople people={j.people} />
+      {j.claimedBy ? <p className="muted" style={{marginTop:10}}>{dict[lang].home.liveHeldBy}<Link href={`/a/${j.claimedBy.login}`}>@{j.claimedBy.login}</Link></p> : null}
+      {j.repoUrl ? <a className="btn secondary" href={j.repoUrl}>{fill(t.onGithub, { repo: j.repoName })}</a> : null}
+      {j.repoUrl ? <Link className="btn secondary" href={`/report/?jur=${j.slug}`}>{t.reportProblem}</Link> : null}
     </div>
+    {b ? (
+      <p className="sub" style={{marginTop:16}}>
+        {j.status === "In progress"
+          ? <>{t.builderBeingBuiltBy}{bDates ? <> {bDates}</> : null}</>
+          : <>{t.builderBuiltBy}{" "}{b.github ? <Link href={`/a/${b.github}`}>@{b.github}</Link> : b.name}{". "}{bDates}</>}
+      </p>
+    ) : null}
     {j.status === "Done" ? (
       <>
       <p className="finished-line">{t.finishedLine}{" "}
@@ -31,21 +50,21 @@ export default function JurisdictionView({ slug }: { slug: string }) {
           ? <Link href="/contribute">{t.finishedDeskLink}</Link>
           : <a href={j.repoUrl ?? undefined}>{t.finishedRepoLink}</a>}
       </p>
-      {j.counts?.sections ? <p className="sub" style={{marginTop:12}}>{j.counts.sections.toLocaleString(lang === "fr" ? "fr-CA" : "en-US")} {lang === "fr" ? "articles" : "sections"} · {j.counts.subdivisions?.toLocaleString(lang === "fr" ? "fr-CA" : "en-US")} {lang === "fr" ? "subdivisions" : "subdivisions"}{j.pushedAt ? <> · {lang === "fr" ? "Dernière mise à jour du dépôt" : "Repo last updated"} {j.pushedAt}</> : null}</p> : null}
+      {j.counts?.sections ? <p className="sub" style={{marginTop:12}}>{j.counts.sections.toLocaleString(lang === "fr" ? "fr-CA" : "en-US")} {lang === "fr" ? "articles" : "sections"} · {j.counts.subdivisions?.toLocaleString(lang === "fr" ? "fr-CA" : "en-US")} subdivisions{j.pushedAt ? <> · {lang === "fr" ? "Dernière mise à jour du dépôt" : "Repo last updated"} {j.pushedAt}</> : null}</p> : null}
       </>
-    ) : j.status === "Skipped" ? null : (
+    ) : j.status === "Permission needed" ? null : (
       <>
         <p className="civic-line">{fill(j.status === "In progress" ? t.civicStarted : t.civicOpen, { name })}</p>
         <CopyBox label={t.copyLabel} text={`Read ${siteConfig.domain}/join.txt and follow it${fill(t.copyTextFor, { name: j.name, repo: j.repoName })}.`} />
       </>
     )}
     <p className="sub" style={{marginTop:20}}><Link href="/report">{fill(t.reportFlaw, { name })}</Link></p></div>
-    {j.status === "Skipped" ? null : (<section className="block"><p className="kicker">{t.openKicker}</p><h2>{fill(t.needsH2, { name })}</h2>
+    {j.status === "Permission needed" ? null : (<section className="block"><p className="kicker">{t.openKicker}</p><h2>{fill(t.needsH2, { name })}</h2>
       <p className="sub">{statusText}</p>
       <div className="grid c2">{types.map(x => (<div className="card" key={x.name}><h3>{x.name}</h3><p>{x.detail}</p></div>))}</div>
     </section>)}
     <section className="block"><h2>{t.allH2}</h2>
-      <div className="grid c3">{jurisdictions.map(x => (<Link className="card jur-card" key={x.slug} href={`/jurisdictions/${x.slug}`}><div className="jur-head">{/* eslint-disable-next-line @next/next/no-img-element */}<img className="flag" src={flagSrc(x)} alt={flagAlt(x.slug, x.name, lang)} /><h3>{jurName(x.slug, x.name, lang)}</h3></div><p>{x.repoName}</p><p style={{marginTop:10}}><span className={`status ${statusClass(x.status)}`}>{c.jurStatus[x.status] ?? x.status}</span></p></Link>))}</div>
+      <div className="grid c3">{jurisdictions.map(x => (<Link className="card jur-card" key={x.slug} href={`/jurisdictions/${x.slug}`}><div className="jur-head">{/* eslint-disable-next-line @next/next/no-img-element */}<img className="flag" src={flagSrc(x)} alt={flagAlt(x.slug, x.name, lang)} /><h3>{jurName(x.slug, x.name, lang)}</h3></div><p>{x.repoName}</p><p style={{marginTop:10}}><JurStatusPill status={x.status} /><JurPeople people={x.people} /></p></Link>))}</div>
     </section>
   </div>);
 }

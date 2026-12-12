@@ -1,1 +1,25 @@
-{"supporters":[]}
+{
+  "supporters": [
+    {
+      "name": "Build Canada",
+      "tier": "Sponsor",
+      "amount": 7500,
+      "date": "2026-12-10",
+      "logo": "/logos/build-canada.png",
+      "background": "#883633",
+      "website": "https://www.buildcanada.com",
+      "link": "https://www.buildcanada.com/?ref=lean-canadian-law",
+      "message": ""
+    },
+    {
+      "amount": 250,
+      "date": "2026-12-10",
+      "logo": "/logos/directfile.svg",
+      "message": "Court document process serving across Ontario & BC. Love seeing Canadian statutes checked openly in Lean, proud to be Backer #1!",
+      "name": "DirectFile",
+      "tier": "Backer",
+      "website": "https://directfile.ca",
+      "link": "https://directfile.ca/?ref=lean-canadian-law"
+    }
+  ]
+}

@@ -1,34 +1,99 @@
 "use client";
+import { useState } from "react";
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks, jurisdictions, counts, ontarioFound, agentsLive, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, flagSrc, boardEntries, activity, finishedEvents, challenge, statusClass, blockRulesCount, blockReadiness, municipal, municipalTotals } from "@/lib/data";
+import { blocks as bakedBlocks, jurisdictions as bakedJurisdictions, counts as bakedCounts, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, supporters, flagSrc, boardEntries, profileExists, activity as bakedActivity, statusClass, blockRulesCount, blockReadiness, mergeBlockContributors, LIFT_TRACK_OPEN, municipal, municipalTotals } from "@/lib/data";
+import { MILESTONE_FAMILY_IDS } from "@/lib/priority";
+import AvatarFaces from "@/components/AvatarFaces";
+import LayerTip from "@/components/LayerTip";
+import JurPeople from "@/components/JurPeople";
+import JurStatusPill from "@/components/JurStatusPill";
+import { useSiteData, updatedLabel, displayStatus, pictureStage, liftClaimFor } from "@/lib/site-data";
 import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, liveNoteFr, flagAlt } from "@/lib/i18n";
 import BoardTable from "@/components/BoardTable";
 import PriorityWork from "@/components/PriorityWork";
 import HolderLink from "@/components/HolderLink";
 import AgentCopy from "@/components/AgentCopy";
-const done = blocks.filter(b => b.status === "done");
-const claimed = blocks.filter(b => b.status === "claimed" || b.status === "in-review");
-const unclaimed = blocks.filter(b => b.status === "unclaimed");
-const familyIds = ["ita-cwb", "ita-ccb", "ita-gst-credit", "ita-non-refundable-credits", "ita-seniors-families"];
-const family = blocks.filter(b => familyIds.includes(b.id));
-const familyClaimed = family.filter(b => b.status === "claimed" || b.status === "in-review");
-const familyOpen = family.filter(b => b.status === "unclaimed");
-const jurNotStarted = jurisdictions.filter(j => j.status === "Not started");
-// The rules layer grouped by Act, roadmap order first (Income Tax Act,
-// then Criminal Code), any later Act appended in registry order.
-const actOrder = ["Income Tax Act (I-3.3)", "Criminal Code (C-46)"];
-const actGroups = [...actOrder, ...blocks.map(b => b.act).filter(a => !actOrder.includes(a))]
-  .filter((a, i, arr) => arr.indexOf(a) === i)
-  .map(act => ({ act, items: blocks.filter(b => b.act === act) }))
-  .filter(g => g.items.length > 0);
-const verifs = blocks.reduce((n, b) => n + (b.verifications?.length || 0), 0);
-const rulesTotal = boardEntries.reduce((n, e) => n + e.rulesEncoded, 0);
-const chartMax = Math.max(...activity.days.map(d => d.commits), 1);
+import FoundCarousel from "@/components/FoundCarousel";
+
 export default function HomeView() {
+  const [doneOpen, setDoneOpen] = useState(false);
+  const live = useSiteData();
+  const picture = live.federalPicture;
+  const blocks = live.blocks;
+  const jurisdictions = live.jurisdictions;
+  const counts = live.counts;
+  const activity = live.activity;
+  const agentsLive = live.agentsLive;
+  const finishedEvents = live.finishedEvents;
+  const done = blocks.filter(b => b.status === "done");
+  const taken = (b: (typeof blocks)[number]) => { const st = displayStatus(b, live.claimsByBlock); return st === "claimed" || st === "in-review" || st === "claim-waiting"; };
+  const claimed = blocks.filter(taken);
+  const unclaimed = blocks.filter(b => displayStatus(b, live.claimsByBlock) === "unclaimed");
+  const familyIds = ["ita-cwb", "ita-ccb", "ita-gst-credit", "ita-non-refundable-credits", "ita-seniors-families"];
+  const family = blocks.filter(b => familyIds.includes(b.id));
+  const familyClaimed = family.filter(taken);
+  const familyOpen = family.filter(b => displayStatus(b, live.claimsByBlock) === "unclaimed");
+  // The milestone names the first Act group that still has unfinished
+  // work. The benefits and credits family is finished, so a fixed
+  // family left the line reading 0 taken, 0 untouched.
+  const msActGroups: { act: string; items: (typeof blocks)[number][] }[] = [];
+  for (const b of blocks) { const g = msActGroups.find(x => x.act === b.act); if (g) g.items.push(b); else msActGroups.push({ act: b.act, items: [b] }); }
+  const milestoneGroup = msActGroups.find(g => g.items.some(b => b.status !== "done"));
+  const msClaimed = milestoneGroup ? milestoneGroup.items.filter(taken) : [];
+  const msOpen = milestoneGroup ? milestoneGroup.items.filter(b => displayStatus(b, live.claimsByBlock) === "unclaimed") : [];
+  const jurNotStarted = jurisdictions.filter(j => j.status === "Not started");
+  const jurDone = jurisdictions.filter(j => j.status === "Done");
+  const jurInProgress = jurisdictions.filter(j => j.status === "In progress");
+  const jurGated = jurisdictions.filter(j => j.status === "Permission needed");
+  const actOrder = ["Income Tax Act (I-3.3)", "Criminal Code (C-46)"];
+  const actGroups = [...actOrder, ...blocks.map(b => b.act).filter(a => !actOrder.includes(a))]
+    .filter((a, i, arr) => arr.indexOf(a) === i)
+    .map(act => ({ act, items: blocks.filter(b => b.act === act) }))
+    .filter(g => g.items.length > 0);
+  // Finished blocks grouped by Act: largest group first, ties keep the
+  // order the Acts first appear in the registry data.
+  const doneGroups = (() => {
+    const byAct = new Map<string, typeof done>();
+    for (const b of done) {
+      if (!byAct.has(b.act)) byAct.set(b.act, []);
+      byAct.get(b.act)!.push(b);
+    }
+    return [...byAct.entries()]
+      .map(([act, items], i) => ({ act, items, first: i }))
+      .sort((a, b) => b.items.length - a.items.length || a.first - b.first)
+      .map(({ act, items }) => ({ act, items }));
+  })();
+  const liftGroups = (() => {
+    const byAct = new Map<string, (typeof blocks)[number][]>();
+    for (const b of done) {
+      if (!byAct.has(b.act)) byAct.set(b.act, []);
+      byAct.get(b.act)!.push(b);
+    }
+    return [...byAct.entries()]
+      .map(([act, items], i) => ({ act, items, first: i }))
+      .sort((a, b) => b.items.length - a.items.length || a.first - b.first)
+      .map(({ act, items }) => ({ act, items }));
+  })();
+  const verifs = blocks.reduce((n, b) => n + (b.verifications?.length || 0), 0);
+  const rulesTotal = live.rulesWritten ?? boardEntries.reduce((n, e) => n + e.rulesEncoded, 0);
+  const blockRules = (b: (typeof blocks)[number]) => live.rulesByBlock[b.id] ?? blockRulesCount(b);
+  const doneRules = done.reduce((n, b) => n + (blockRules(b) ?? 0), 0);
+  const smallestUnclaimed = unclaimed.map(b => ({ b, r: blockRules(b) })).filter(x => x.r !== null).sort((a, z) => (a.r as number) - (z.r as number))[0]?.b ?? null;
+  const chartMax = Math.max(...activity.days.map(d => d.commits), 1);
+
   const { lang } = useLanguage();
+  // Featuring as a contributor takes at least one recorded credit: a
+  // block checked, a check of another person's block, or rules written.
+  // This is the same rule the leaderboard ranks by (see BoardTable).
+  // A holder with no verified work yet is named where claims are shown,
+  // never in the contributor stack above the contribution summary.
+  const hasCredit = (e: (typeof boardEntries)[number]) => e.verifiedBlocks > 0 || e.judgeRuns > 0 || e.rulesEncoded > 0;
+  const creditedContributors = boardEntries.filter(hasCredit);
+  const stackFaces = creditedContributors.slice(0, 8);
   const t = dict[lang].home;
+  const d = dict[lang].design;
   const c = dict[lang].common;
   const loc = lang === "fr" ? "fr-CA" : "en-US";
   const types = lang === "fr" ? contributionTypesFr : contributionTypes;
@@ -37,78 +102,226 @@ export default function HomeView() {
   const pctStr = (lang === "fr" ? pctRaw.toFixed(1).replace(".", ",") + " %" : pctRaw.toFixed(1) + "%");
   const segW = (n: number) => `${(n / blocks.length) * 100}%`;
   const fmt = (n: number) => n.toLocaleString(loc);
+  const joinNames = (names: string[]) => names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + (lang === "fr" ? " et " : " and ") + names[names.length - 1];
   return (<div className="wrap">
-    <div className="hero hero-compact hero-route">
+    <div className="hero-split">
+    <div className="hero hero-compact">
       <p className="eyebrow">{t.eyebrow}</p>
       <h1>{t.h1}</h1>
       <p className="lead">{fill(t.lead, { sections: fmt(counts.sections), subdivisions: fmt(counts.subdivisions), refs: fmt(counts.refsChecked) })}</p>
-      <div className="route-grid">
-        <div className="card route-card">
-          <p className="kicker route-kicker">{t.routeOne}</p>
-          <h3 className="route-h">{t.fedTitle}</h3>
-          <p>{fill(t.fedLine, { sections: fmt(counts.sections) })}</p>
-          <p style={{ marginTop: 10 }}>{fill(t.fedCounts, { done: done.length, claimed: claimed.length, open: unclaimed.length, total: blocks.length })}</p>
-          <div className="cta-row tight" style={{ marginTop: 16 }}>
-            <Link className="btn red" href="/contribute">{t.fedBtn}</Link>
-          </div>
-          <CopyBox compact text={`Read ${siteConfig.domain}/join.txt and follow it.`} />
+    </div>
+    <aside className="card incentive-panel">
+      <h2 className="incentive-title">{t.incentiveTitle}</h2>
+      <ul className="incentive-list">
+        {t.incentiveLines.map((line, i) => <li key={i}>{line}</li>)}
+      </ul>
+      <Link className="incentive-cta" href="/contribute">{t.incentiveCta}</Link>
+    </aside>
+    </div>
+
+    <div className="route-grid">
+      <div className="card route-card">
+        <p className="kicker route-kicker">{t.routeOne}</p>
+        <h3 className="route-h">{t.fedTitle}</h3>
+        <p>{fill(t.fedLine, { sections: fmt(counts.sections) })}</p>
+        <p style={{ marginTop: 10 }}>{fill(t.fedCounts, { done: done.length, claimed: claimed.length, open: unclaimed.length, total: blocks.length })}</p>
+        <div className="cta-row tight" style={{ marginTop: 16 }}>
+          <Link className="btn red" href="/contribute">{t.fedBtn}</Link>
         </div>
-        <div className="card route-card">
-          <p className="kicker route-kicker">{t.routeTwo}</p>
-          <p style={{ marginBottom: 10 }}><span className="badge">{fill(t.munBadge, { sponsor: municipal.sponsor })}</span></p>
-          <h3 className="route-h">{t.munTitle}</h3>
-          <p>{t.munLine}</p>
-          <p style={{ marginTop: 10 }}>{fill(t.munCounts, { done: municipalTotals.done, claimed: municipalTotals.claimed, open: municipalTotals.untouched })}</p>
-          <p style={{ marginTop: 10 }}>{t.munLayers}</p>
-          <div className="cta-row tight" style={{ marginTop: 16 }}>
-            <Link className="btn red" href="/municipal">{t.munBtn}</Link>
-          </div>
-          <CopyBox compact text={`Read ${siteConfig.domain}/municipal.txt and follow it.`} />
+        <CopyBox compact text={`Read ${siteConfig.domain}/join.txt and follow it.`} />
+      </div>
+      <div className="card route-card">
+        <p className="kicker route-kicker">{t.routeTwo}</p>
+        <p style={{ marginBottom: 10 }}><span className="badge">{fill(t.munBadge, { sponsor: municipal.sponsor })}</span></p>
+        <h3 className="route-h">{t.munTitle}</h3>
+        <p>{t.munLine}</p>
+        <p style={{ marginTop: 10 }}>{fill(t.munCounts, { done: municipalTotals.done, claimed: municipalTotals.claimed, open: municipalTotals.untouched })}</p>
+        <p style={{ marginTop: 10 }}>{t.munLayers}</p>
+        <div className="cta-row tight" style={{ marginTop: 16 }}>
+          <Link className="btn red" href="/municipal">{t.munBtn}</Link>
         </div>
+        <CopyBox compact text={`Read ${siteConfig.domain}/municipal.txt and follow it.`} />
       </div>
     </div>
 
     <div className="card progress-card">
-      <div className="progress-head">
-        <p className="progress-title">{fill(t.progressTitle, { done: done.length, total: blocks.length })}</p>
-        <p className="progress-pct">{fill(t.progressPct, { pct: pctStr })}</p>
-      </div>
-      <div className="segbar" role="img" aria-label={fill(t.progressTitle, { done: done.length, total: blocks.length })}>
-        <span className="seg seg-done" style={{ width: segW(done.length) }} />
-        <span className="seg seg-claimed" style={{ width: segW(claimed.length) }} />
-        <span className="seg seg-open" style={{ width: segW(unclaimed.length) }} />
-      </div>
-      <div className="legend">
-        <span><i className="sw sw-done" />{fill(t.legendDone, { n: done.length })}</span>
-        <span><i className="sw sw-claimed" />{fill(t.legendClaimed, { n: claimed.length })}</span>
-        <span><i className="sw sw-open" />{fill(t.legendOpen, { n: unclaimed.length })}</span>
-      </div>
-      <p className="milestone"><strong>{t.milestoneLabel}:</strong> {fill(t.milestoneText, { fam: family.length, claimed: familyClaimed.length, open: familyOpen.length })}</p>
-      <p style={{marginTop:12}}>{t.progressDefine}</p>
-      {done.length > 0 && <p style={{marginTop:6}}>{fill(t.progressDoneNames, { names: done.map(b => blockTitle(b.id, b.title, lang)).join(lang === "fr" ? " et " : " and ") })}</p>}
-    </div>
-
-    <div className="sponsor-band">
-      <div className="band-head">
-        <p className="band-title">{fill(t.madeByCount, { n: sponsorCount })}</p>
-        <p className="band-note">{t.slotsNote}</p>
-      </div>
-      <div className="logo-slots" aria-hidden={sponsorCount > 0}>
-        {[0, 1, 2, 3].map(i => (<div className="logo-slot" key={i}>{i === 0 && sponsorCount === 0 ? t.firstLogoHere : ""}</div>))}
-      </div>
-      <div className="band-foot">
-        <p className="band-note" style={{ margin: 0 }}>{fill(t.backerFrom, { price: lang === "fr" ? "250 $" : "$250" })}</p>
-        <div className="cta-row tight">
-          <Link className="btn red" href="/sponsors">{t.supportBtn}</Link>
-          <a className="btn secondary" href={siteConfig.sponsors.kofiUrl}>{t.kofiBtn}</a>
+      <p className="layer-label" style={{ margin: "0 0 10px" }}>{t.cardLayer1}</p>
+      <p className="done-line"><span className="check" aria-hidden="true">✓</span><span><strong>{t.structureState}.</strong> {fill(t.structureNote, { sections: fmt(counts.sections), done: jurDone.length, total: jurisdictions.length, names: joinNames(jurDone.map(j => jurName(j.slug, j.name, lang))) })}{jurInProgress.length ? <> {fill(t.structureInProgress, { names: joinNames(jurInProgress.map(j => jurName(j.slug, j.name, lang))) })}</> : null}{jurGated.length ? <> {fill(t.structureGated, { names: joinNames(jurGated.map(j => jurName(j.slug, j.name, lang))) })}</> : null}</span></p>
+      <p className="layer-label" style={{ margin: "22px 0 0" }}>{t.cardLayer2}</p>
+      <div className="progress-rules" style={{ marginTop: 10, paddingTop: 0, borderTop: "none" }}>
+        <div className="progress-head">
+          <p className="progress-title">{fill(t.progressTitle, { done: done.length, total: blocks.length })}</p>
+          <p className="progress-pct">{fill(t.progressPct, { pct: pctStr })}</p>
         </div>
+        <p className="milestone" style={{ marginTop: 6 }}>{t.progressDefine}</p>
+        <div className="segbar" role="img" aria-label={fill(t.progressTitle, { done: done.length, total: blocks.length })}>
+          <span className="seg seg-done" style={{ width: segW(done.length) }} />
+          <span className="seg seg-claimed" style={{ width: segW(claimed.length) }} />
+          <span className="seg seg-open" style={{ width: segW(unclaimed.length) }} />
+        </div>
+        <div className="legend">
+          <span><i className="sw sw-done" />{fill(t.legendDone, { n: done.length })}</span>
+          <span><i className="sw sw-claimed" />{fill(t.legendClaimed, { n: claimed.length })}</span>
+          <span><i className="sw sw-open" />{fill(t.legendOpen, { n: unclaimed.length })}</span>
+        </div>
+        {done.length > 0 && (
+          <div className="done-block">
+            <button type="button" className="done-toggle" aria-expanded={doneOpen} aria-controls="done-breakdown" onClick={() => setDoneOpen(o => !o)}>
+              <span className="done-label"><strong>{t.progressFinishedLabel}</strong><span className="done-note"> · {t.progressGroupedByAct}</span></span>
+              <span className="done-summary-count">{fill(t.progressFinishedSummary, { done: done.length, acts: doneGroups.length })}</span>
+              <span className="done-toggle-action">{doneOpen ? t.progressHideBreakdown : t.progressShowBreakdown}<span className="done-chevron" aria-hidden="true">{doneOpen ? "▴" : "▾"}</span></span>
+            </button>
+            {doneOpen && (
+              <div id="done-breakdown">
+                {doneGroups.map(g => (
+                  <div className="done-group" key={g.act}>
+                    <p className="done-group-head">{actLabel(g.act, lang).replace(/\s*\([^)]*\)\s*$/, "")} · {g.items.length}</p>
+                    <div className="done-chips">
+                      {g.items.map(b => (
+                        <span className="done-chip" key={b.id}><span className="done-check" aria-hidden="true">✓</span><span className="done-name">{blockTitle(b.id, b.title, lang)}</span></span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+        <p className="milestone next-milestone"><strong>{t.milestoneLabel}:</strong> {milestoneGroup ? fill(t.milestoneText2, { group: actLabel(milestoneGroup.act, lang).replace(/\s*\([^)]*\)\s*$/, ""), fam: milestoneGroup.items.length, claimed: msClaimed.length, open: msOpen.length }) : fill(t.milestoneAllDone, { total: blocks.length })}</p>
+        {updatedLabel(live.generatedAt, lang) ? <p className="muted" style={{marginTop:8}}>{updatedLabel(live.generatedAt, lang)}</p> : null}
       </div>
+      <div className="progress-rules">
+        <p className="layer-label" style={{ margin: "0 0 10px" }}>{t.cardLayer3}</p>
+        {(() => {
+          const liftedN = picture.layers.lifting.blocksLifted;
+          const claimedN = picture.layers.lifting.blocksLiftClaimed ?? Object.values(picture.blockLiftClaims ?? {}).filter(x => x.state === "claimed").length;
+          const openN = Math.max(0, done.length - liftedN - claimedN);
+          const w = (n: number) => done.length > 0 ? `${(n / done.length) * 100}%` : "0%";
+          return (<>
+            <p className="milestone" style={{ marginTop: 0 }}>{fill(t.liftCardLine, { lifted: liftedN, claimed: claimedN, unclaimed: openN, done: done.length })}</p>
+            <div className="segbar slim" role="img" aria-label={t.cardLayer3}>
+              <span className="seg seg-done" style={{ width: w(liftedN) }} />
+              <span className="seg seg-claimed" style={{ width: w(claimedN) }} />
+              <span className="seg seg-open" style={{ width: w(openN) }} />
+            </div>
+          </>);
+        })()}
+      </div>
+
     </div>
 
     {(() => {
-      const current = challenge.current;
-      const shownId = current?.blockId ?? challenge.exampleBlockId;
-      const shownBlock = blocks.find(b => b.id === shownId);
+      // Never throws: a value that does not parse as a date yields "",
+      // which matches no day. Safari throws on an unparseable date here
+      // where Chrome formats it loosely, so an unguarded call can take
+      // the whole page down on iPhones only.
+      const dayOf = (iso: string) => {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+        const t = new Date(iso).getTime();
+        return Number.isFinite(t) ? new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto" }).format(t) : "";
+      };
+      const dayOrEmpty = (iso: string | null | undefined) => iso ? dayOf(iso) : "";
+      const todayKey = dayOf(new Date().toISOString());
+      const yKey = dayOf(new Date(Date.now() - 86400000).toISOString());
+      // Monday of this week, Toronto. Day keys are en-CA (YYYY-MM-DD),
+      // so string comparison orders them.
+      const [ty, tm, td] = todayKey.split("-").map(Number);
+      const monday = new Date(Date.UTC(ty, tm - 1, td));
+      monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
+      const weekKey = monday.toISOString().slice(0, 10);
+      const inWeek = (key: string) => key >= weekKey && key <= todayKey;
+      const evOn = (key: string, match: (en: string) => boolean) => live.finishedEvents.filter(e => e.date === key && match(e.en)).length;
+      const evWeek = (match: (en: string) => boolean) => live.finishedEvents.filter(e => inWeek(dayOrEmpty(e.date)) && match(e.en)).length;
+      const mergedOn = (key: string) => live.submissions.mergedRecent.filter(p => p.mergedAt && dayOf(p.mergedAt) === key).length;
+      const mergedWeek = live.submissions.mergedRecent.filter(p => p.mergedAt && inWeek(dayOf(p.mergedAt))).length;
+      const claimsOn = (key: string) => live.submissions.claims.filter(cl => dayOrEmpty(cl.createdAt) === key).length;
+      const claimsWeek = live.submissions.claims.filter(cl => inWeek(dayOrEmpty(cl.createdAt))).length;
+      const stats = [
+        { w: evWeek(en => en.includes("marked done")), y: evOn(yKey, en => en.includes("marked done")), n: evOn(todayKey, en => en.includes("marked done")), label: t.todayBlocks },
+        { w: evWeek(en => en.includes("check of")), y: evOn(yKey, en => en.includes("check of")), n: evOn(todayKey, en => en.includes("check of")), label: t.todayChecks },
+        { w: mergedWeek, y: mergedOn(yKey), n: mergedOn(todayKey), label: t.todayMerged },
+        { w: claimsWeek, y: claimsOn(yKey), n: claimsOn(todayKey), label: t.todayClaims },
+      ];
+      return (
+    <section className="block">
+      <p className="kicker">{t.todayKicker}</p>
+      <h2>{t.todayH2}</h2>
+      <div className="grid c4">
+        {stats.map((st, i) => (
+          <div className="card" key={i}><div className="stat-num">{st.w}</div><div className="stat-label">{st.label}</div><p className="finding-meta" style={{ margin: "6px 0 0" }}>{fill(t.weekLine, { y: st.y, n: st.n })}</p></div>
+        ))}
+      </div>
+    </section>
+      );
+    })()}
+
+    <div className="sponsor-band">
+      {(() => {
+        const sponsorTier = supporters.filter(x => x.tier === "Sponsor" || x.tier === "Lead Sponsor");
+        const supporterTier = supporters.filter(x => x.tier === "Supporter");
+        const backerTier = supporters.filter(x => x.tier === "Backer");
+        return (<>
+      <div className="band-group">
+        <p className="band-title">{sponsorTier.length === 1 ? t.sponsorThanks : t.sponsorThanksPlural}</p>
+        {sponsorTier.length > 0 ? sponsorTier.map(x => (
+          <a className="sponsor-hero" key={x.name} href={x.link ?? x.website} target="_blank" rel="noreferrer" aria-label={x.name} style={x.background ? { background: x.background, borderColor: x.background } : undefined}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={x.logo} alt={x.name} />
+          </a>
+        )) : (<div className="logo-slot">{t.firstLogoHere}</div>)}
+      </div>
+      <div className="band-group">
+        <p className="band-title">{t.supportersHead}</p>
+        {supporterTier.length > 0 ? (<div className="logo-slots">
+          {supporterTier.map(x => (
+            <a className="logo-slot logo-filled" key={x.name} href={x.link ?? x.website} target="_blank" rel="noreferrer" aria-label={x.name} style={x.background ? { background: x.background, borderColor: x.background } : undefined}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={x.logo} alt={x.name} />
+            </a>
+          ))}
+        </div>) : (<div className="logo-slots"><div className="logo-slot" style={{ minWidth: 220 }}>{t.logoHere}</div></div>)}
+      </div>
+      <div className="band-group">
+        <div className="band-head"><p className="band-title">{backerTier.length > 0 ? fill(backerTier.length === 1 ? t.backersCountOne : t.backersCount, { n: backerTier.length }) : t.backersHead}</p><Link href="/sponsors" className="logo-pill">{t.logoPill}</Link></div>
+        {backerTier.length > 0 ? (<div className="logo-slots">
+          {backerTier.map(x => (
+            <a className="logo-slot logo-filled" key={x.name} href={x.link ?? x.website} target="_blank" rel="noreferrer" aria-label={x.name} style={x.background ? { background: x.background, borderColor: x.background } : undefined}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={x.logo} alt={x.name} />
+            </a>
+          ))}
+        </div>) : (<p className="band-note">{fill(t.backerFrom, { price: lang === "fr" ? "250 $" : "$250" })}</p>)}
+      </div>
+        </>);
+      })()}
+    </div>
+
+    <section className="block">
+      <p className="kicker">{t.boardKicker}</p>
+      <h2>{t.boardH2}</h2>
+      <p className="sub">{lang === "fr" ? rankingRuleFr : leaderboard.rankingRule}</p>
+      <BoardTable limit={10} showHolding={false} />
+      <p className="sub" style={{marginTop:24}}><Link href="/contributors">{t.boardFull}</Link></p>
+    </section>
+
+    {(() => {
+      // The challenge record rides the live JSON (docs/challenge.json
+      // in the federal repo, republished on every repo event), so a
+      // sponsor naming a challenge, and a challenge completing, update
+      // this card with no site deploy. A named challenge whose block
+      // has landed is complete and retires on its own. The example
+      // advances the same way: past any block already done or under a
+      // claim, in milestone family order first, so the card never
+      // points an agent at finished work.
+      const named = live.challenge.current;
+      const namedBlock = named?.blockId ? blocks.find(b => b.id === named.blockId) : undefined;
+      const current = named && namedBlock?.status !== "done" ? named : null;
+      const openBlock = (id: string) => { const b = blocks.find(x => x.id === id); return b && displayStatus(b, live.claimsByBlock) === "unclaimed" ? b : undefined; };
+      const exampleBlock = openBlock(live.challenge.exampleBlockId)
+        ?? MILESTONE_FAMILY_IDS.map(openBlock).find(Boolean)
+        ?? blocks.find(b => displayStatus(b, live.claimsByBlock) === "unclaimed");
+      const shownBlock = current ? (namedBlock ?? exampleBlock) : exampleBlock;
+      const shownId = shownBlock?.id ?? live.challenge.exampleBlockId;
       return (
         <div className="card challenge-card">
           <p className="kicker">{t.challengeKicker}</p>
@@ -135,14 +348,14 @@ export default function HomeView() {
       <h2>{t.summaryH2}</h2>
       <p className="sub">{t.summarySub}</p>
       <div className="grid c4">
-        <div className="card"><div className="stat-num">{blocks.length}</div><div className="stat-label">{t.statBlocks}</div></div>
-        <div className="card"><div className="stat-num">{done.length}</div><div className="stat-label">{t.statDone}</div></div>
-        <div className="card"><div className="stat-num">{claimed.length}</div><div className="stat-label">{t.statClaimed}</div></div>
-        <div className="card"><div className="stat-num">{unclaimed.length}</div><div className="stat-label">{t.statUnclaimed}</div></div>
-        <div className="card"><div className="stat-num">{verifs}</div><div className="stat-label">{t.statVerifs}</div></div>
-        <div className="card"><div className="stat-num">{counts.dangling}</div><div className="stat-label">{t.statDangling}</div></div>
-        <div className="card"><div className="stat-num">{counts.defFaultsLocal.toLocaleString(loc)}</div><div className="stat-label">{fill(t.statDefFaults, { n: counts.defFaultsFamily.toLocaleString(loc) })}</div></div>
-        <div className="card"><div className="stat-num">{counts.shards}</div><div className="stat-label">{t.statShards}</div></div>
+        <a className="card card-link" href="/contribute/"><div className="stat-num">{blocks.length}</div><div className="stat-label">{t.statBlocks}</div></a>
+        <a className="card card-link" href="/contribute/"><div className="stat-num">{done.length}</div><div className="stat-label">{fill(t.statDone, { rules: doneRules })}</div></a>
+        <a className="card card-link" href="/contribute/"><div className="stat-num">{claimed.length}</div><div className="stat-label">{t.statClaimed}</div></a>
+        <a className="card card-link" href="/contribute/"><div className="stat-num">{unclaimed.length}</div><div className="stat-label">{t.statUnclaimed}</div></a>
+        <a className="card card-link" href="/submissions/"><div className="stat-num">{verifs}</div><div className="stat-label">{t.statVerifs}</div></a>
+        <a className="card card-link" href="/jurisdictions/federal/"><div className="stat-num">{counts.dangling}</div><div className="stat-label">{t.statDangling}</div></a>
+        <a className="card card-link" href="/jurisdictions/federal/"><div className="stat-num">{counts.defFaultsLocal.toLocaleString(loc)}</div><div className="stat-label">{fill(t.statDefFaults, { n: counts.defFaultsFamily.toLocaleString(loc) })}</div></a>
+        <a className="card card-link" href="/jurisdictions/federal/"><div className="stat-num">{counts.shards}</div><div className="stat-label">{t.statShards}</div></a>
       </div>
       <p className="sub" style={{marginTop:24}}>{t.faultPre}<a href="https://github.com/richardsondx/lean-canadian-law/tree/main/results">{t.faultLink}</a>{t.faultPost}</p>
     </section>
@@ -151,6 +364,7 @@ export default function HomeView() {
       <p className="kicker">{t.mapKicker}</p>
       <h2>{t.mapH2}</h2>
       <p className="sub">{t.mapSub}</p>
+      <p className="layer-label layer-label-row"><span>{d.layer1}</span><LayerTip layer={1} /></p>
       <div className="map-grid">
         <div className="card map-panel">
           <div className="map-panel-head"><h3>{t.structTitle}</h3><span className="status done">{t.structTag}</span></div>
@@ -159,11 +373,11 @@ export default function HomeView() {
               <p className="shape-label">{t.shapeInstLabel}</p>
               <div className="shape-bar" role="img" aria-label={`${t.shapeInstLabel}: ${fill(t.shapeActsLabel, { n: fmt(counts.acts) })}, ${fill(t.shapeRegsLabel, { n: fmt(counts.regs) })}`}>
                 <span className="shape-seg seg-ink" style={{ width: `${(counts.acts / (counts.acts + counts.regs)) * 100}%` }} />
-                <span className="shape-seg seg-grey" style={{ width: `${(counts.regs / (counts.acts + counts.regs)) * 100}%` }} />
+                <span className="shape-seg seg-gold" style={{ width: `${(counts.regs / (counts.acts + counts.regs)) * 100}%` }} />
               </div>
               <div className="legend shape-legend">
                 <span><i className="sw sw-ink" />{fill(t.shapeActsLabel, { n: fmt(counts.acts) })}</span>
-                <span><i className="sw sw-open" />{fill(t.shapeRegsLabel, { n: fmt(counts.regs) })}</span>
+                <span><i className="sw sw-gold" />{fill(t.shapeRegsLabel, { n: fmt(counts.regs) })}</span>
               </div>
               <p className="shape-note">{fill(t.shapeInstNote, { total: fmt(counts.instruments) })}</p>
             </div>
@@ -171,14 +385,29 @@ export default function HomeView() {
               <p className="shape-label">{t.shapeSecLabel}</p>
               <div className="shape-bar" role="img" aria-label={`${t.shapeSecLabel}: ${fill(t.shapeLiveLabel, { n: fmt(counts.liveSections) })}, ${fill(t.shapeRepealedLabel, { n: fmt(counts.repealedSections) })}`}>
                 <span className="shape-seg seg-red" style={{ width: `${(counts.liveSections / counts.sections) * 100}%` }} />
-                <span className="shape-seg seg-grey" style={{ width: `${(counts.repealedSections / counts.sections) * 100}%` }} />
+                <span className="shape-seg seg-slate" style={{ width: `${(counts.repealedSections / counts.sections) * 100}%` }} />
               </div>
               <div className="legend shape-legend">
                 <span><i className="sw sw-done" />{fill(t.shapeLiveLabel, { n: fmt(counts.liveSections) })}</span>
-                <span><i className="sw sw-open" />{fill(t.shapeRepealedLabel, { n: fmt(counts.repealedSections) })}</span>
+                <span><i className="sw sw-slate" />{fill(t.shapeRepealedLabel, { n: fmt(counts.repealedSections) })}</span>
               </div>
             </div>
             <p className="shape-caption">{t.structNote}</p>
+            <div className="shape-group">
+              <p className="shape-label">{d.tablesLabel}</p>
+              <div className="shape-bar" role="img" aria-label={`${d.tablesLabel}: ${fmt(picture.layers.structural.tablesResolved)} / ${fmt(picture.layers.structural.tablesTotal)}`}>
+                <span className="shape-seg seg-red" style={{ width: `${(picture.layers.structural.tablesResolved / picture.layers.structural.tablesTotal) * 100}%` }} />
+              </div>
+              <p className="shape-note">{fmt(picture.layers.structural.tablesResolved)} / {fmt(picture.layers.structural.tablesTotal)}</p>
+            </div>
+            <div className="shape-group">
+              <p className="shape-label">{d.defsLabel}</p>
+              <div className="shape-bar" role="img" aria-label={`${d.defsLabel}: ${fmt(picture.layers.structural.definitionsClosed)} / ${fmt(picture.layers.structural.definitionsTotal)}`}>
+                <span className="shape-seg seg-red" style={{ width: `${(picture.layers.structural.definitionsClosed / picture.layers.structural.definitionsTotal) * 100}%` }} />
+              </div>
+              <p className="shape-note">{fmt(picture.layers.structural.definitionsClosed)} / {fmt(picture.layers.structural.definitionsTotal)}</p>
+            </div>
+            <p className="shape-caption">{fill(d.dupLine, { n: fmt(picture.layers.structural.duplicatesFederal) })}<br />{fill(d.danglingLine, { n: fmt(picture.layers.structural.danglingRefs), m: fmt(picture.layers.structural.refsToTombstones) })}</p>
           </div>
           <ul className="map-stats">
             <li><strong>{fmt(counts.sections)}</strong>{t.structSections}</li>
@@ -194,20 +423,32 @@ export default function HomeView() {
               <Link key={j.slug} href={`/jurisdictions/${j.slug}`} className={`tile ${j.status === "Done" ? "tile-done" : j.status === "In progress" ? "tile-progress" : "tile-open"}`}>
                 <span className="tile-name">{jurName(j.slug, j.name, lang)}</span>
                 <span className="tile-status">{c.jurStatus[j.status] ?? j.status}</span>
+                {j.people && j.people.length > 0 && <AvatarFaces people={j.people.map(p => ({ github: p.login, avatar: p.avatar }))} />}
               </Link>
             ))}
           </div>
           <p style={{ marginTop: 12 }}>{t.jurTilesNote}</p>
         </div>
       </div>
+      <p className="layer-label layer-label-row"><span>{d.layer2}</span><LayerTip layer={2} /></p>
       <div className="card map-panel rules-panel">
         <h3>{t.rulesTitle}</h3>
         <p className="rules-intro">{t.rulesNote}</p>
+        <div className="segbar" role="img" aria-label={fill(t.progressTitle, { done: done.length, total: blocks.length })} style={{ marginTop: 14 }}>
+          <span className="seg seg-done" style={{ width: segW(done.length) }} />
+          <span className="seg seg-claimed" style={{ width: segW(claimed.length) }} />
+          <span className="seg seg-open" style={{ width: segW(unclaimed.length) }} />
+        </div>
+        <div className="legend">
+          <span><i className="sw sw-done" />{fill(t.legendDone, { n: done.length })}</span>
+          <span><i className="sw sw-claimed" />{fill(t.legendClaimed, { n: claimed.length })}</span>
+          <span><i className="sw sw-open" />{fill(t.legendOpen, { n: unclaimed.length })}</span>
+        </div>
         {actGroups.map(g => {
           const gDone = g.items.filter(b => b.status === "done").length;
-          const gTaken = g.items.filter(b => b.status === "claimed" || b.status === "in-review").length;
-          const gOpen = g.items.filter(b => b.status === "unclaimed").length;
-          const gRules = g.items.reduce((n, b) => n + (blockRulesCount(b) ?? 0), 0);
+          const gTaken = g.items.filter(b => { const st = displayStatus(b, live.claimsByBlock); return st === "claimed" || st === "in-review" || st === "claim-waiting"; }).length;
+          const gOpen = g.items.filter(b => displayStatus(b, live.claimsByBlock) === "unclaimed").length;
+          const gRules = g.items.reduce((n, b) => n + (live.rulesByBlock[b.id] ?? blockRulesCount(b) ?? 0), 0);
           return (
             <div className="act-group" key={g.act}>
               <div className="act-head">
@@ -217,12 +458,16 @@ export default function HomeView() {
               <div className="bt-grid">
                 {g.items.map(b => {
                   const r = blockReadiness(b);
-                  const ready = r.judged ? t.readyJudged : r.secondReader ? t.readySecondReader : r.rules !== null ? t.readyWrittenOnly : null;
+                  const rules = live.rulesByBlock[b.id] ?? r.rules;
+                  const ready = r.judged ? t.readyJudged : r.secondReader ? t.readySecondReader : rules !== null && rules > 0 ? t.readyWrittenOnly : null;
+                  const people = mergeBlockContributors(b, live.contributorsByBlock[b.id] ?? []);
                   return (
-                    <Link key={b.id} href={`/b/${b.id}`} className={`btile btile-${b.status}`}>
+                    <Link key={b.id} href={b.status === "done" ? `/b/${b.id}/judge` : `/b/${b.id}/write`} className={`btile btile-${displayStatus(b, live.claimsByBlock)}`}>
                       <span className="btile-name">{blockTitle(b.id, b.title, lang)}</span>
-                      <span className="btile-meta"><span className={`status ${statusClass(b.status)}`}>{c.blockStatus[b.status] ?? b.status}</span>{r.rules !== null && <span className="btile-count">{fill(t.tileRules, { n: r.rules })}</span>}</span>
+                      <span className="btile-meta"><span className={`status ${statusClass(displayStatus(b, live.claimsByBlock))}`}>{c.blockStatus[displayStatus(b, live.claimsByBlock)] ?? displayStatus(b, live.claimsByBlock)}</span>{rules !== null && <span className="btile-count">{fill(t.tileRules, { n: rules })}</span>}</span>
                       {ready && <span className="btile-ready">{ready}</span>}
+                      {b.status === "done" && <span className="btile-ready">{pictureStage(picture, b.id) === "logic-lifted" ? d.stageLifted : pictureStage(picture, b.id) === "bilingual-m3-verified" ? d.stageBilingual : d.stageProse}</span>}
+                      {people.length > 0 && <AvatarFaces people={people} links={false} />}
                     </Link>
                   );
                 })}
@@ -231,29 +476,74 @@ export default function HomeView() {
           );
         })}
       </div>
+      <p id="layer3" className="layer-label layer-label-row"><span>{d.layer3}</span><LayerTip layer={3} /></p>
+      <div className="card map-panel">
+        <p style={{ margin: 0 }}>{fill(d.liftingLine, { done: picture.layers.coverage.blocksDone, lifted: picture.layers.lifting.blocksLifted, bilingual: picture.layers.lifting.bilingualVerified })}</p>
+        {(() => {
+          const doneCount = blocks.filter(b => b.status === "done").length;
+          const liftedN = picture.layers.lifting.blocksLifted;
+          const claimedN = picture.layers.lifting.blocksLiftClaimed ?? Object.values(picture.blockLiftClaims ?? {}).filter(c => c.state === "claimed").length;
+          const openN = Math.max(0, doneCount - liftedN - claimedN);
+          const w = (n: number) => doneCount > 0 ? `${(n / doneCount) * 100}%` : "0%";
+          return (<>
+            <div className="segbar" role="img" aria-label={d.layer3} style={{ marginTop: 14 }}>
+              <span className="seg seg-done" style={{ width: w(liftedN) }} />
+              <span className="seg seg-claimed" style={{ width: w(claimedN) }} />
+              <span className="seg seg-open" style={{ width: w(openN) }} />
+            </div>
+            <div className="legend">
+              <span><i className="sw sw-done" />{fill(d.liftLegendLifted, { n: liftedN })}</span>
+              <span><i className="sw sw-claimed" />{fill(d.liftLegendClaimed, { n: claimedN })}</span>
+              <span><i className="sw sw-open" />{fill(d.liftLegendOpen, { n: openN })}</span>
+            </div>
+          </>);
+        })()}
+        <div style={{ marginTop: 6 }}>
+          {liftGroups.map(g => {
+            const gLifted = g.items.filter(b => pictureStage(picture, b.id) !== "prose-encoded").length;
+            const gClaimed = g.items.filter(b => liftClaimFor(picture, b.id)).length;
+            const gOpen = g.items.length - gLifted - gClaimed;
+            return (
+              <div className="act-group" key={g.act}>
+                <div className="act-head">
+                  <h4>{actLabel(g.act, lang)}</h4>
+                  <p className="act-progress">{fill(t.actPieces, { n: g.items.length })} · {fill(d.liftLegendLifted, { n: gLifted })} · {fill(d.liftLegendClaimed, { n: gClaimed })} · {fill(d.liftLegendOpen, { n: gOpen })}</p>
+                </div>
+                <div className="bt-grid">
+                  {g.items.map(b => {
+                    const stage = pictureStage(picture, b.id);
+                    const rules = blockRules(b);
+                    const lc = stage === "prose-encoded" ? liftClaimFor(picture, b.id) : null;
+                    return (
+                      <Link key={b.id} href={`/b/${b.id}/lift`} className={stage !== "prose-encoded" ? "btile btile-done" : lc ? "btile btile-claim-waiting" : "btile btile-unclaimed"}>
+                        <span className="btile-name">{blockTitle(b.id, b.title, lang)}</span>
+                        <span className="btile-meta">{stage !== "prose-encoded" ? <span className="status done">{stage === "logic-lifted" ? d.stageLifted : d.stageBilingual}</span> : lc ? <span className="status progress">{d.liftPillClaimed}</span> : <span className={`status ${statusClass("unclaimed")}`}>{d.liftUnclaimed}</span>}{rules !== null && <span className="btile-count">{fill(t.tileRules, { n: rules })}</span>}</span>
+                        {stage === "prose-encoded" && <span className="btile-ready">{d.stageProse}</span>}
+                        {lc ? <AvatarFaces people={[{ github: lc.claimant, avatar: `https://github.com/${lc.claimant}.png?size=64` }]} links={false} /> : null}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <p style={{ marginTop: 14, marginBottom: 0 }}>{LIFT_TRACK_OPEN ? d.liftGateOpen : d.liftGate} <Link href="/contribute#tracks">{d.tracksLink}</Link> · <Link href="/faq">{d.faqStagesLink}</Link></p>
+      </div>
+      <p className="layer-label layer-label-row"><span>{d.layer4}</span><LayerTip layer={4} /></p>
+      <div className="card map-panel">
+        <p style={{ margin: 0 }}>{fill(d.coherenceLine, { m3: picture.layers.coherence.crossRegimeProofs, b: picture.layers.coherence.bilingualProofs })}</p>
+        <ul className="activity-list" style={{ marginTop: 12 }}>
+          {picture.layers.coherence.findings.map((f, i) => (
+            <li key={i}><span className="badge">{f.foundBy === "audit" ? d.foundAudit : f.foundBy === "m2" ? d.foundM2 : f.foundBy === "m3" ? d.foundM3 : d.foundLean}</span> {lang === "fr" ? f.title.fr : f.title.en}</li>
+          ))}
+        </ul>
+        <p style={{ marginTop: 14, marginBottom: 0 }}><Link href="/findings">{d.seeFindings}</Link> · <Link href="/report">{d.reportFlawCta}</Link></p>
+      </div>
       <p className="gap-line">{fill(t.gapLine, { open: unclaimed.length, total: blocks.length, jur: jurNotStarted.length, jurTotal: jurisdictions.length })} <Link href="/contribute">{t.gapCta}</Link></p>
     </section>
 
-    <section className="block">
-      <p className="kicker">{t.foundKicker}</p>
-      <h2>{t.foundH2}</h2>
-      <p className="sub">{fill(t.foundScope, { sections: fmt(ontarioFound.sections), subdivisions: fmt(ontarioFound.subdivisions), refs: fmt(ontarioFound.refsChecked) })}</p>
-      <div className="grid c3">
-        {[
-          { n: ontarioFound.internal, label: t.foundInternalLabel, note: t.foundInternalNote },
-          { n: ontarioFound.duplicates, label: t.foundDupLabel, note: t.foundDupNote },
-          { n: ontarioFound.divergences, label: t.foundDivLabel, note: t.foundDivNote },
-        ].map(r => (
-          <div className="card" key={r.label}>
-            <div className="stat-num">{fmt(r.n)}</div>
-            <div className="stat-label">{r.label}</div>
-            <div className="found-bar" aria-hidden="true"><span style={{ width: `${Math.max(2, (r.n / ontarioFound.internal) * 100)}%` }} /></div>
-            <p className="found-note">{r.note}</p>
-          </div>
-        ))}
-      </div>
-      <p className="sub" style={{marginTop:24}}>{t.foundRepoLine}</p>
-    </section>
+    <FoundCarousel />
 
     <section className="block" id="day-by-day">
       <p className="kicker">{t.dailyKicker}</p>
@@ -300,6 +590,7 @@ export default function HomeView() {
           </li>
         ))}
       </ul>
+      <p style={{ marginTop: 16 }}><Link href="/stats">{t.statsLink}</Link></p>
     </section>
 
     <section className="block">
@@ -307,9 +598,14 @@ export default function HomeView() {
         <p className="kicker">{t.liveKicker}</p>
         <h2>{fill(t.liveH2, { n: agentsLive.totalAgentsOnItNow })}</h2>
         <p className="sub" style={{marginBottom:18}}>{t.liveSub}</p>
+        <div className="finding-list">
         {agentsLive.entries.map(e => (
-          <p key={e.blockId} style={{margin:"0 0 10px"}}><Link href={`/b/${e.blockId}`}>{blockTitle(e.blockId, e.title, lang)}</Link> <span className={`status ${statusClass(e.status)}`} style={{marginLeft:8}}>{c.blockStatus[e.status] ?? e.status}</span><br /><span className="muted">{t.liveHeldBy}<HolderLink holder={e.holder} />{fill(t.liveAgentsNow, { n: e.agentsOnItNow })}{lang === "fr" ? liveNoteFr : e.note}</span></p>
+          <article className="card" key={e.blockId}>
+            <h3><Link href={`/b/${e.blockId}`}>{blockTitle(e.blockId, e.title, lang)}</Link> <span className={`status ${statusClass(e.status === "unclaimed" && live.claimsByBlock[e.blockId] ? "claim-waiting" : e.status)}`} style={{marginLeft:8}}>{c.blockStatus[e.status === "unclaimed" && live.claimsByBlock[e.blockId] ? "claim-waiting" : e.status] ?? e.status}</span></h3>
+            <p className="finding-meta" style={{margin:0}}>{t.liveHeldBy}<HolderLink holder={e.holder} />{fill(t.liveAgentsNow, { n: e.agentsOnItNow })}{lang === "fr" ? liveNoteFr : e.note}</p>
+          </article>
         ))}
+        </div>
         <p style={{margin:"18px 0 0"}}><Link href="/contribute">{t.liveCta}</Link></p>
       </div>
     </section>
@@ -327,7 +623,10 @@ export default function HomeView() {
               <h3>{jurName(j.slug, j.name, lang)}</h3>
             </div>
             <p style={{marginBottom:10}}>{j.repoName}</p>
-            <span className={`status ${statusClass(j.status)}`}>{c.jurStatus[j.status] ?? j.status}</span>
+            <JurStatusPill status={j.status} />
+            <JurPeople people={j.people} />
+            {j.status === "Permission needed" && (lang === "fr" ? j.reasonFr : j.reasonEn) ? <p style={{marginTop:10}}>{lang === "fr" ? j.reasonFr : j.reasonEn}</p> : null}
+            {j.status === "Claimed" ? <p style={{marginTop:10}}>{dict[lang].jurisdictions.claimedNote}</p> : null}
           </Link>
         ))}
       </div>
@@ -369,14 +668,6 @@ export default function HomeView() {
     </section>
 
     <section className="block">
-      <p className="kicker">{t.boardKicker}</p>
-      <h2>{t.boardH2}</h2>
-      <p className="sub">{lang === "fr" ? rankingRuleFr : leaderboard.rankingRule}</p>
-      <BoardTable />
-      <p className="sub" style={{marginTop:24}}><Link href="/leaderboard">{t.boardFull}</Link></p>
-    </section>
-
-    <section className="block">
       <div className="support-banner">
         <p>{t.supportText}</p>
         <Link className="btn red" href="/sponsors">{t.supportBtnShort}</Link>
@@ -385,7 +676,7 @@ export default function HomeView() {
 
     <section className="block">
       <h2>{t.startH2}</h2>
-      <p className="sub">{fill(t.startSub, { n: unclaimed.length })}</p>
+      <p className="sub">{smallestUnclaimed ? fill(t.startSub, { n: unclaimed.length, smallest: blockTitle(smallestUnclaimed.id, smallestUnclaimed.title, lang) }) : fill(t.startSubPlain, { n: unclaimed.length })}</p>
       <CopyBox text={`Read ${siteConfig.domain}/join.txt and follow it.`} />
     </section>
   </div>);

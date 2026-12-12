@@ -1,0 +1,365 @@
+"use client";
+// Live site data. The federal repo publishes one JSON file with every
+// number and status this site shows (tools/make-site-data.mjs there,
+// published to its site-data branch by a GitHub Action on every push,
+// pull request, and claim issue). Pages render at once with the values
+// baked into data/, then this provider reads the JSON and swaps in the
+// live values. If the read fails, the baked values stay. No deploy is
+// needed for a number to change.
+import { createContext, useContext, useEffect, useState } from "react";
+import {
+  blocks as bakedBlocks, jurisdictions as bakedJurisdictions, counts as bakedCounts,
+  ontarioFound as bakedOntario, submissions as bakedSubmissions, activity as bakedActivity,
+  waitingContributors as bakedWaiting, holderUsername, cleanDay, boardEntries as bakedBoard, lastActive as boardLastActive, findings as bakedFindings, type Finding,
+  type Jurisdiction, type Submission, type ClaimIssue, agentsLive as bakedAgentsLive, finishedEvents as bakedEvents, learnedJurisdictions as bakedLearned, judgeQueue as bakedQueue, albertaExternalUnresolved as bakedAlbertaExternal,
+  challenge as bakedChallenge, type NamedChallenge,
+  federalPicture as bakedPicture, type FederalPicture, type BlockStage, type FoundBy, type BlockLiftClaim,
+} from "@/lib/data";
+import type { Block } from "@/lib/claims";
+import bakedChallengesJson from "@/lib/challenges-baked.json";
+
+export const SITE_DATA_URL = process.env.NEXT_PUBLIC_SITE_DATA_URL
+  || "https://raw.githubusercontent.com/richardsondx/lean-canadian-law/site-data/site-data.json";
+
+export interface LiveCounts { sections: number; subdivisions: number; refsChecked: number }
+export interface WaitingRow { author: string; avatar: string; claimsCount: number; prsCount: number; registryClaimsCount: number; blocks: string[]; reviewed: number }
+export interface BlockPerson { github: string; avatar: string; role: "writer" | "holder" | "checker" | "claimant" | null }
+// Everyone the record names for one block, built from the same JSON
+// every status comes from: the block holder, the authors of merged and
+// open pull requests for the block, open claim authors, and recorded
+// finished events. One list for the cards, the block page, and every
+// other place, so a face can never show on one page and miss on another.
+export type ContributorsByBlock = Record<string, BlockPerson[]>;
+export interface ContributorPr { number: number; title: string; block: string | null; kind: string; mergedAt?: string; draft?: boolean; stewardReviewed?: boolean; checks?: string; url: string }
+export interface Contributor { login: string; avatar: string; landed: { mergedPrs: ContributorPr[]; blocksWritten: string[]; checksRun: string[]; rulesWritten: number }; waiting: { claims: ClaimIssue[]; openPrs: ContributorPr[] } }
+export interface ChallengeSponsor { blockId: string; kind: string; sponsor: string; sponsorUrl?: string; tier?: string; namedOn: string; status: string; title: string; act: string; percentComplete: number; blockUrl: string; agentUrl: string }
+export interface ChallengeWrite { blockId: string; title: string; act: string; status: string; holder: string | null; rules: number; percentComplete: number; agentUrl: string; blockUrl: string }
+export interface ChallengeLift { blockId: string; title: string; act: string; status: string; rules: number; liftingStage: string; rulesWritten: boolean; percentComplete: number; order: number; agentUrl: string; blockUrl: string }
+export interface ChallengeCompleted { blockId: string; title: string; act: string; kind: string; finishedOn: string | null; sponsor: string | null; percentComplete: number; blockUrl: string }
+export interface ChallengesData { schemaVersion: number; sponsorNamed: ChallengeSponsor[]; current: ChallengeSponsor | null; write: ChallengeWrite[]; lift: ChallengeLift[]; completed: ChallengeCompleted[]; counts: { writeAvailable: number; writeUnclaimed: number; liftReady: number; sponsorNamed: number; completed: number } }
+export interface SiteData {
+  generatedAt: string | null;
+  counts: typeof bakedCounts;
+  ontarioFound: typeof bakedOntario;
+  blocks: Block[];
+  jurisdictions: Jurisdiction[];
+  submissions: typeof bakedSubmissions;
+  activity: typeof bakedActivity;
+  waiting: WaitingRow[];
+  rulesWritten: number | null;
+  agentsLive: typeof bakedAgentsLive;
+  finishedEvents: typeof bakedEvents;
+  learned: typeof bakedLearned;
+  albertaExternal: number;
+  judgeQueue: typeof bakedQueue;
+  rulesByBlock: Record<string, number>;
+  contributorsByBlock: ContributorsByBlock;
+  contributors: Contributor[] | null;
+  claimsByBlock: Record<string, ClaimIssue>;
+  findings: Finding[];
+  challenge: { note: string; current: NamedChallenge | null; exampleBlockId: string };
+  federalPicture: FederalPicture;
+  challenges: ChallengesData;
+  challengesLive: boolean;
+  challengesSnapshotAt: string | null;
+}
+
+interface SubsLike { open: { author: string; avatar?: string; block: string | null; title?: string }[]; mergedRecent: { author: string; avatar?: string; block: string | null; title?: string }[]; claims: { author: string; avatar?: string; block: string | null }[] }
+export function buildContributors(blocks: Block[], subs: SubsLike, events: { blockId: string; github: string }[]): ContributorsByBlock {
+  const out: ContributorsByBlock = {};
+  const add = (blockId: string | null, github: string | null, avatar: string | undefined, role: BlockPerson["role"]) => {
+    if (!blockId || !github || github.endsWith("[bot]")) return;
+    const list = (out[blockId] ??= []);
+    const ex = list.find(p => p.github === github);
+    if (ex) { if (!ex.role && role) ex.role = role; return; }
+    list.push({ github, avatar: avatar || `https://github.com/${github}.png?size=64`, role });
+  };
+  for (const b of blocks) {
+    const hu = holderUsername(b.holder);
+    if (hu) add(b.id, hu, undefined, b.status === "done" ? "writer" : b.status === "claimed" || b.status === "in-review" ? "holder" : null);
+  }
+  for (const pr of subs.mergedRecent) add(pr.block, pr.author, pr.avatar, /^verification/i.test(pr.title ?? "") ? "checker" : null);
+  for (const pr of subs.open) add(pr.block, pr.author, pr.avatar, /^verification/i.test(pr.title ?? "") ? "checker" : null);
+  for (const cl of subs.claims) add(cl.block, cl.author, cl.avatar, "claimant");
+  for (const ev of events) add(ev.blockId, ev.github, undefined, null);
+  return out;
+}
+
+function bakedWaitingRows(): WaitingRow[] {
+  return bakedWaiting.map(w => ({ author: w.author, avatar: w.avatar, claimsCount: w.claims.length, prsCount: w.prs.length, registryClaimsCount: w.registryClaims.length, blocks: w.blocks, reviewed: w.reviewed }));
+}
+export const bakedSiteData: SiteData = {
+  generatedAt: null,
+  counts: bakedCounts,
+  ontarioFound: bakedOntario,
+  blocks: bakedBlocks,
+  jurisdictions: bakedJurisdictions,
+  submissions: bakedSubmissions,
+  activity: bakedActivity,
+  waiting: bakedWaitingRows(),
+  rulesWritten: null,
+  agentsLive: bakedAgentsLive,
+  finishedEvents: bakedEvents,
+  learned: bakedLearned,
+  albertaExternal: bakedAlbertaExternal,
+  judgeQueue: bakedQueue,
+  rulesByBlock: {},
+  contributorsByBlock: buildContributors(bakedBlocks, bakedSubmissions, bakedEvents),
+  contributors: null,
+  claimsByBlock: Object.fromEntries(bakedSubmissions.claims.filter(c => c.block).map(c => [c.block as string, c])),
+  findings: bakedFindings,
+  challenge: bakedChallenge,
+  federalPicture: bakedPicture,
+  challenges: (bakedChallengesJson as { challenges: ChallengesData }).challenges,
+  challengesLive: false,
+  challengesSnapshotAt: (bakedChallengesJson as { generatedAt: string }).generatedAt,
+};
+
+interface LiveBlock { id: string; status: string; holder: string | null; claimedOn: string | null; landedOn?: string | null; updated: string | null; verifications?: unknown[]; title?: string; act?: string; claimIssue?: number | null; dependsOn?: string[] }
+interface LiveJur { slug: string; status: string; repoUrl: string | null; counts: { sections: number | null; subdivisions: number | null; refsChecked?: number; faultsInternal?: number | null; duplicates?: number | null; divergences?: number | null } | null; createdAt: string | null; pushedAt: string | null; reasonEn?: string; reasonFr?: string; claimedBy?: { login: string; avatar: string } | null; people?: { login: string; avatar: string }[] }
+
+function merge(raw: Record<string, unknown>): SiteData {
+  const d: SiteData = { ...bakedSiteData };
+  if (typeof raw.generatedAt === "string") d.generatedAt = raw.generatedAt;
+  const lc = raw.counts as (LiveCounts & Record<string, number | null>) | undefined;
+  if (lc && typeof lc.sections === "number") {
+    d.counts = { ...bakedCounts, sections: lc.sections, subdivisions: lc.subdivisions, refsChecked: lc.refsChecked };
+    for (const k of ["instruments", "acts", "regs", "liveSections", "repealedSections", "dangling", "defFaultsLocal", "defFaultsFamily", "shards"] as const) {
+      if (typeof lc[k] === "number") (d.counts as Record<string, unknown>)[k] = lc[k];
+    }
+  }
+  const lbx = raw.blocks as (LiveBlock & { rules?: number | null })[] | undefined;
+  if (Array.isArray(lbx)) for (const b of lbx) if (typeof b.rules === "number") d.rulesByBlock[b.id] = b.rules;
+  const lf = raw.findings as Finding[] | undefined;
+  if (Array.isArray(lf)) {
+    // Live findings replace baked ones with the same id; baked records
+    // the JSON does not carry yet stay, so nothing ever disappears.
+    const liveIds = new Set(lf.map(f => f.id));
+    d.findings = [...lf, ...bakedFindings.filter(f => !liveIds.has(f.id))];
+  }
+  const lq = raw.judgementQueue as typeof bakedQueue | undefined;
+  if (Array.isArray(lq)) d.judgeQueue = lq;
+  // The challenge record (a sponsor naming a challenge, the example
+  // block) rides the same JSON as everything else, from
+  // docs/challenge.json in the federal repo, so naming or retiring a
+  // challenge never needs a site deploy. Read defensively: a malformed
+  // record leaves the baked one in place.
+  const lch = raw.challenge as { current?: unknown; exampleBlockId?: unknown } | undefined;
+  if (lch && typeof lch === "object" && typeof lch.exampleBlockId === "string" && lch.exampleBlockId) {
+    let current: NamedChallenge | null = null;
+    const cur = lch.current as { title?: unknown; sponsor?: unknown; blockId?: unknown } | null;
+    if (cur && typeof cur === "object" && typeof cur.title === "string" && typeof cur.sponsor === "string"
+      && (typeof cur.blockId === "string" || cur.blockId === null)) {
+      current = { title: cur.title, sponsor: cur.sponsor, blockId: cur.blockId as string | null };
+    }
+    d.challenge = { note: bakedChallenge.note, current, exampleBlockId: lch.exampleBlockId };
+  }
+  // The federal picture (the four layers on the home page) rides the
+  // same JSON, generated from results/counts.json, the registry, and
+  // the stage overlay in the federal repo, so its counts and per-block
+  // stages are never typed by hand. Read defensively: a malformed
+  // section leaves the baked picture in place. The generator writes a
+  // finding title as one string; the baked file carries both
+  // languages, so a string title is wrapped for both.
+  const lp = raw.federalPicture as FederalPicture | undefined;
+  if (lp && typeof lp === "object" && lp.layers && typeof lp.layers.coverage?.blocksDone === "number" && typeof lp.layers.lifting?.blocksLifted === "number" && lp.blockStages && typeof lp.blockStages === "object") {
+    const stages: Record<string, BlockStage> = {};
+    for (const [k, v] of Object.entries(lp.blockStages)) {
+      if (v === "prose-encoded" || v === "logic-lifted" || v === "bilingual-m3-verified") stages[k] = v;
+    }
+    const coh = lp.layers.coherence;
+    const findings = Array.isArray(coh?.findings) ? coh.findings.map(f => {
+      const t = (f as { title: unknown }).title;
+      const title = typeof t === "string" ? { en: t, fr: t } : (t as { en: string; fr: string });
+      return { title, foundBy: f.foundBy as FoundBy };
+    }) : bakedPicture.layers.coherence.findings;
+    d.federalPicture = { schemaVersion: 1, layers: { structural: lp.layers.structural, coverage: lp.layers.coverage, lifting: lp.layers.lifting, coherence: { crossRegimeProofs: coh?.crossRegimeProofs ?? 0, bilingualProofs: coh?.bilingualProofs ?? 0, findings } }, blockStages: stages };
+    const lcRaw = (lp as { blockLiftClaims?: unknown }).blockLiftClaims;
+    if (lcRaw && typeof lcRaw === "object") {
+      const clean: Record<string, BlockLiftClaim> = {};
+      for (const [k, v] of Object.entries(lcRaw as Record<string, unknown>)) {
+        const c = v as { state?: unknown; claimant?: unknown; issue?: unknown };
+        if (c && typeof c.state === "string") clean[k] = { state: c.state, claimant: typeof c.claimant === "string" ? c.claimant : null, issue: typeof c.issue === "number" ? c.issue : null };
+      }
+      d.federalPicture = { ...d.federalPicture, blockLiftClaims: clean };
+    }
+  }
+  const ll = raw.learned as (typeof bakedLearned[number] & { externalUnresolved?: number | null })[] | undefined;
+  if (Array.isArray(ll) && ll.length) {
+    d.learned = bakedLearned.map(b => {
+      const l = ll.find(x => x.slug === b.slug);
+      return l ? { ...b, sections: l.sections ?? b.sections, subdivisions: l.subdivisions ?? b.subdivisions, refsChecked: l.refsChecked ?? b.refsChecked, instruments: l.instruments ?? b.instruments, faults: l.faults?.length ? l.faults : b.faults } : b;
+    });
+    const alb = ll.find(x => x.slug === "alberta");
+    if (alb && typeof alb.externalUnresolved === "number") d.albertaExternal = alb.externalUnresolved;
+  }
+  const lb = raw.blocks as LiveBlock[] | undefined;
+  if (Array.isArray(lb) && lb.length) {
+    const byId = new Map(lb.map(b => [b.id, b]));
+    // The live JSON decides every status field. The baked entry only
+    // supplies the text the JSON does not carry (scope and notes).
+    d.blocks = bakedBlocks.map(b => {
+      const l = byId.get(b.id);
+      return l ? { ...b, title: l.title ?? b.title, act: l.act ?? b.act, claimIssue: l.claimIssue ?? b.claimIssue, status: l.status as Block["status"], holder: l.holder, claimedOn: l.claimedOn ?? b.claimedOn, landedOn: l.landedOn ?? b.landedOn, verifications: Array.isArray(l.verifications) ? l.verifications : b.verifications, updated: l.updated ?? b.updated, dependsOn: Array.isArray(l.dependsOn) ? l.dependsOn : b.dependsOn } : b;
+    });
+  }
+  const lj = raw.jurisdictions as LiveJur[] | undefined;
+  if (Array.isArray(lj) && lj.length) {
+    const bySlug = new Map(lj.map(j => [j.slug, j]));
+    d.jurisdictions = bakedJurisdictions.map(j => {
+      const l = bySlug.get(j.slug);
+      if (!l) return j;
+      return { ...j, status: l.status, repoUrl: l.repoUrl, counts: l.counts ? { sections: l.counts.sections, subdivisions: l.counts.subdivisions, instruments: j.counts?.instruments ?? null } : j.counts, createdAt: l.createdAt, pushedAt: l.pushedAt, reasonEn: l.reasonEn ?? j.reasonEn, reasonFr: l.reasonFr ?? j.reasonFr, note: l.reasonEn ?? j.note, claimedBy: l.claimedBy ?? null, people: l.people ?? [] };
+    });
+    const ont = bySlug.get("ontario");
+    if (ont?.counts && typeof ont.counts.sections === "number") {
+      d.ontarioFound = { sections: ont.counts.sections, subdivisions: ont.counts.subdivisions ?? bakedOntario.subdivisions, refsChecked: ont.counts.refsChecked ?? bakedOntario.refsChecked, internal: ont.counts.faultsInternal ?? bakedOntario.internal, duplicates: ont.counts.duplicates ?? bakedOntario.duplicates, divergences: ont.counts.divergences ?? bakedOntario.divergences };
+    }
+  }
+  const ls = raw.submissions as typeof bakedSubmissions | undefined;
+  if (ls && ls.counts && Array.isArray(ls.open)) d.submissions = { ...ls, generatedAt: (raw.generatedAt as string) || bakedSubmissions.generatedAt, repo: bakedSubmissions.repo };
+  const la = raw.activity as { total: number; days: { date: string; commits: number }[] } | undefined;
+  if (la && Array.isArray(la.days) && la.days.length) {
+    d.activity = { ...bakedActivity, total: la.total, days: la.days, from: la.days[0].date, to: la.days[la.days.length - 1].date, generatedOn: (d.generatedAt || "").slice(0, 10) || bakedActivity.generatedOn };
+  }
+  const bs = raw.blocksSummary as { rulesWritten?: number } | undefined;
+  if (bs && typeof bs.rulesWritten === "number") d.rulesWritten = bs.rulesWritten;
+  const lag = raw.agentsLive as typeof bakedAgentsLive | undefined;
+  if (lag && Array.isArray(lag.entries)) d.agentsLive = lag;
+  const lev = raw.finishedEvents as typeof bakedEvents | undefined;
+  if (Array.isArray(lev)) d.finishedEvents = lev.map(e => ({ ...e, date: cleanDay(e.date) }));
+  const lct = raw.contributors as Contributor[] | undefined;
+  if (Array.isArray(lct)) d.contributors = lct;
+  const lw = raw.waitingContributors as { author: string; avatar: string; claims: number[]; registryClaims: string[]; prs: number[]; blocks: string[]; reviewed: number }[] | undefined;
+  if (Array.isArray(lw)) {
+    d.waiting = lw.map(w => ({ author: w.author, avatar: w.avatar, claimsCount: (w.claims || []).length, prsCount: (w.prs || []).length, registryClaimsCount: (w.registryClaims || []).length, blocks: w.blocks || [], reviewed: w.reviewed || 0 }));
+  }
+  const lchAll = raw.challenges as ChallengesData | undefined;
+  if (lchAll && Array.isArray(lchAll.write) && Array.isArray(lchAll.lift) && Array.isArray(lchAll.completed)) { d.challenges = lchAll; d.challengesLive = true; }
+  d.contributorsByBlock = buildContributors(d.blocks, d.submissions, d.finishedEvents);
+  d.claimsByBlock = Object.fromEntries(d.submissions.claims.filter(c => c.block).map(c => [c.block as string, c]));
+  return d;
+}
+
+// The status a block shows. A block the registry still calls
+// unclaimed is not shown as unclaimed when a claim issue is open on
+// it: it is taken, and reads "claim-waiting" until the registry
+// catches up. Every status pill on the site goes through this.
+// A block's stage in the federal picture that is actually in use
+// (the live section when the JSON carries it, the baked copy until
+// then). A block with no overlay entry is prose-encoded.
+export function liftClaimFor(picture: FederalPicture, id: string): { claimant: string; issue: number | null } | null {
+  const c = picture.blockLiftClaims?.[id];
+  return c && c.state === "claimed" && typeof c.claimant === "string" ? { claimant: c.claimant, issue: c.issue } : null;
+}
+export function pictureStage(picture: FederalPicture, id: string): BlockStage {
+  return picture.blockStages[id] ?? "prose-encoded";
+}
+
+export function displayStatus(b: Block, claimsByBlock: Record<string, ClaimIssue>): string {
+  if (b.status === "unclaimed" && claimsByBlock[b.id]) return "claim-waiting";
+  return b.status;
+}
+
+export interface RankedPerson { github: string; avatar: string; checked: number; judge: number; written: number; rules: number; points: number; last: string | null; landed: boolean }
+// The ranking, computed from the live data every time it is shown:
+// the recorded board is the starting point, merged pull requests from
+// the JSON are counted in as they land (a rules block adds its block
+// and its rule count, a verification run adds a check), and open work
+// still moves the last-active date. One computation for the home
+// leaderboard section, the Contributors page, and profile pages, so
+// they can never disagree. The order is by points, Richardson's
+// weights from Dec 10, 2026: a block written is 100, a check run is
+// 25, a rule written is 1. A block counts as written only when it
+// stands done, so the two pilot blocks credit richardsondx (they
+// landed before pull requests) and the claimed Workers Benefit block
+// does not count yet.
+export function rankedPersons(d: SiteData): RankedPerson[] {
+  const byName = new Map<string, RankedPerson>();
+  const writtenBlocks = new Map<string, Set<string>>();
+  const get = (github: string, avatar?: string) => {
+    if (!writtenBlocks.has(github)) writtenBlocks.set(github, new Set());
+    if (!byName.has(github)) byName.set(github, { github, avatar: avatar || `https://github.com/${github}.png?size=64`, checked: 0, judge: 0, written: 0, rules: 0, points: 0, last: null, landed: false });
+    const p = byName.get(github)!;
+    if (avatar) p.avatar = avatar;
+    return p;
+  };
+  const bump = (p: RankedPerson, dt: string | null | undefined) => { if (dt && (!p.last || dt > p.last)) p.last = dt; };
+  for (const e of bakedBoard) {
+    const p = get(e.github);
+    p.checked = Math.max(p.checked, e.verifiedBlocks);
+    p.judge = Math.max(p.judge, e.judgeRuns);
+    p.rules = Math.max(p.rules, e.rulesEncoded);
+    for (const c of e.credits) writtenBlocks.get(p.github)!.add(c.blockId);
+    if (e.verifiedBlocks > 0 || e.judgeRuns > 0 || e.rulesEncoded > 0) p.landed = true;
+    bump(p, boardLastActive(e));
+  }
+  // The live contributors list is the full landed record: every merged
+  // rules and verification pull request, plus registry credit for done
+  // blocks. It must drive the ranking. The baked board and the recent
+  // merged list alone miss most contributors: they held only the two
+  // pilot-era names and the last ten merged pull requests, which ranked
+  // a docs pull request at 0 points and dropped everyone else.
+  const liveLogins = new Set<string>();
+  if (d.contributors) {
+    for (const c of d.contributors) {
+      if (c.login.endsWith("[bot]")) continue;
+      liveLogins.add(c.login);
+      const p = get(c.login, c.avatar);
+      for (const bid of c.landed.blocksWritten) writtenBlocks.get(p.github)!.add(bid);
+      p.checked = Math.max(p.checked, c.landed.checksRun.length);
+      p.rules = Math.max(p.rules, c.landed.rulesWritten);
+      for (const pr of c.landed.mergedPrs) bump(p, pr.mergedAt);
+      for (const cl of c.waiting.claims) bump(p, cl.createdAt);
+    }
+  }
+  for (const pr of d.submissions.mergedRecent) {
+    if (pr.author.endsWith("[bot]")) continue;
+    const p = get(pr.author, pr.avatar);
+    // A merged pull request on its own is not landed scoring work: the
+    // number of pull requests never counts. Only count it here when the
+    // live contributors list is absent (the baked fallback path); when
+    // it is present, it already counted this work once.
+    if (!liveLogins.has(pr.author)) {
+      if (/^rules block/i.test(pr.title)) { if (pr.block) { writtenBlocks.get(p.github)!.add(pr.block); p.rules += d.rulesByBlock[pr.block] ?? 0; } }
+      if (/^verification/i.test(pr.title)) p.judge += 1;
+    }
+    bump(p, pr.mergedAt);
+  }
+  for (const pr of d.submissions.open) { if (!pr.author.endsWith("[bot]")) bump(get(pr.author, pr.avatar), pr.updatedAt?.slice(0, 10)); }
+  for (const cl of d.submissions.claims) { if (!cl.author.endsWith("[bot]")) bump(get(cl.author, cl.avatar), cl.createdAt); }
+  for (const ev of d.finishedEvents) { if (!ev.github.endsWith("[bot]")) bump(get(ev.github), ev.date); }
+  const statusById = new Map(d.blocks.map(b => [b.id, b.status]));
+  for (const p of byName.values()) {
+    p.written = [...(writtenBlocks.get(p.github) ?? [])].filter(id => statusById.get(id) === "done").length;
+    p.points = p.written * 100 + (p.checked + p.judge) * 25 + p.rules;
+    // Ranked only on landed scoring work. A person the live record
+    // credits with a written block counts even when the baked board
+    // never named them; a baked credit with no checks and no rules
+    // (a name recorded before the work landed) does not rank alone.
+    p.landed = p.checked + p.judge > 0 || p.rules > 0 || (liveLogins.has(p.github) && p.written > 0);
+  }
+  return [...byName.values()].sort((a, b) => b.points - a.points || (b.checked + b.judge) - (a.checked + a.judge) || b.rules - a.rules || a.github.localeCompare(b.github));
+}
+
+const Ctx = createContext<SiteData>(bakedSiteData);
+export function SiteDataProvider({ children }: { children: React.ReactNode }) {
+  const [data, setData] = useState<SiteData>(bakedSiteData);
+  useEffect(() => {
+    let live = true;
+    fetch(SITE_DATA_URL, { cache: "no-store" })
+      .then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then(j => { if (live && j && typeof j === "object") setData(merge(j as Record<string, unknown>)); })
+      .catch(() => { /* baked values stay */ });
+    return () => { live = false; };
+  }, []);
+  return <Ctx.Provider value={data}>{children}</Ctx.Provider>;
+}
+export function useSiteData(): SiteData { return useContext(Ctx); }
+export function updatedLabel(generatedAt: string | null, lang: string): string | null {
+  if (!generatedAt) return null;
+  const t = new Date(generatedAt).getTime();
+  if (!Number.isFinite(t)) return null;
+  const when = new Date(t).toLocaleString(lang === "fr" ? "fr-CA" : "en-US", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+  return lang === "fr" ? `Mis à jour ${when}, depuis GitHub.` : `Updated ${when}, from GitHub.`;
+}

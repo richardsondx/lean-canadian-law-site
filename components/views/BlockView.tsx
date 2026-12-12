@@ -1,62 +1,93 @@
 "use client";
 import Link from "next/link";
-import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks, siteConfig, statusClass, rulesCount, blocksBuildingOn, blockContributors, verificationLines } from "@/lib/data";
+import { blocks as bakedBlocks, statusClass, rulesCount, verificationLines, profileExists, mergeBlockContributors } from "@/lib/data";
+import { useSiteData, displayStatus, pictureStage, liftClaimFor } from "@/lib/site-data";
 import { statementHash, leaseState } from "@/lib/claims";
-import { blockBrief } from "@/lib/briefs";
 import { dict, fill, blockTitle, actLabel } from "@/lib/i18n";
 import HolderLink from "@/components/HolderLink";
 export default function BlockView({ id }: { id: string }) {
   const { lang } = useLanguage();
   const t = dict[lang].block;
   const c = dict[lang].common;
-  const b = blocks.find(x => x.id === id)!;
-  const openClaims = blocks.filter(x => x.status === "claimed" || x.status === "in-review").map(x => x.id);
+  // Status, holder, checks and contributors all come from the live
+  // site-data JSON, the same source the home page cards read. The
+  // baked entry is only the starting point before the JSON arrives.
+  const live = useSiteData();
+  const blocks = live.blocks;
+  const b = blocks.find(x => x.id === id) ?? bakedBlocks.find(x => x.id === id)!;
+  const claimWaiting = live.submissions.claims.find(cl => cl.block === b.id) ?? null;
   let claimText: string;
   if (b.status === "done") claimText = t.claimDone;
-  else if (openClaims.includes(b.id)) claimText = t.claimHeldPrefix + t.reasonOpenIssue;
+  else if (b.status === "claimed" || b.status === "in-review" || claimWaiting) claimText = t.claimHeldPrefix + t.reasonOpenIssue;
   else if (leaseState(b, "2026-12-09") === "active") claimText = t.claimHeldPrefix + t.reasonActiveLease;
   else claimText = t.claimFree;
   const title = blockTitle(b.id, b.title, lang);
   const isDone = b.status === "done";
-  const count = rulesCount(b);
-  const buildsOn = isDone ? blocksBuildingOn(b) : [];
-  const contributors = blockContributors(b);
+  const count = live.rulesByBlock[b.id] ?? rulesCount(b);
+  const buildsOn = isDone ? blocks.filter(x => x.id !== b.id && (x.notes + " " + x.scope).includes(b.id)) : [];
+  const deps = (b.dependsOn ?? []).flatMap(id => { const x = blocks.find(y => y.id === id); return x ? [x] : []; });
+  const neededBy = blocks.filter(x => x.id !== b.id && (x.dependsOn ?? []).includes(b.id));
+  const contributors = mergeBlockContributors(b, live.contributorsByBlock[b.id] ?? []);
+  const liftStage = isDone ? pictureStage(live.federalPicture, b.id) : "prose-encoded";
+  const liftClaim = isDone && liftStage === "prose-encoded" ? liftClaimFor(live.federalPicture, b.id) : null;
+  // This block's open pull requests that are ready for review. Drafts
+  // stay off the list: they cannot be merged yet, and the submissions
+  // page keeps the full record.
+  const relatedPrs = live.submissions.open.filter(p => p.block === b.id && !p.draft);
   const verifs = isDone ? verificationLines(b) : [];
   const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   return (<div className="wrap">
-    <div className="hero"><p className="eyebrow">{fill(t.eyebrow, { id: b.id })}</p><h1>{title}</h1>
+    <div className="hero hero-block"><p className="eyebrow eyebrow-row"><span>{fill(t.eyebrow, { id: b.id })}</span><span className={`status ${statusClass(displayStatus(b, live.claimsByBlock))}`}>{c.blockStatus[displayStatus(b, live.claimsByBlock)] ?? displayStatus(b, live.claimsByBlock)}</span></p><h1>{title}</h1>
     <p className="lead">{actLabel(b.act, lang)}. {b.scope}</p>
-    {b.status === "unclaimed" && <p className="civic-line">{t.civicOpen}</p>}
-    {!isDone && <CopyBox label={t.copyLabel} text={`Read ${siteConfig.domain}/b/${b.id}/agent.txt and follow it.`} />}</div>
-    {isDone && (<>
-    <section className="block"><p className="kicker">{t.nowKicker}</p><h2>{t.nowH2}</h2>
-      <ul className="now-list">
+    {b.status === "unclaimed" && !claimWaiting && <p className="civic-line">{t.civicOpen}</p>}
+</div>
+    <section className="block"><p className="kicker">{t.tasksKicker}</p><h2>{t.tasksH2}</h2>
+      {isDone ? (<>
+        <Link href={`/b/${b.id}/judge`} className="task-row">
+          <span className="task-row-main"><span className="action-layer">{t.judgeLayer}</span><span className="task-row-what">{t.judgeWhat}</span></span>
+          <span className="task-row-side">{t.rowJudgeNote} →</span>
+        </Link>
+        <Link href={`/b/${b.id}/lift`} className="task-row">
+          <span className="task-row-main"><span className="action-layer">{t.liftLayer}</span><span className="task-row-what">{t.liftWhat}</span></span>
+          <span className="task-row-side">{liftStage !== "prose-encoded" ? t.rowLiftDone : liftClaim ? fill(t.rowLiftClaimed, { name: "@" + liftClaim.claimant }) : t.rowLiftOpen} →</span>
+        </Link>
+      </>) : (
+        <Link href={`/b/${b.id}/write`} className="task-row">
+          <span className="task-row-main"><span className="action-layer">{t.writeLayer}</span><span className="task-row-what">{t.writeWhat}</span></span>
+          <span className="task-row-side">{b.status === "unclaimed" && !claimWaiting ? t.rowWriteOpen : claimText} →</span>
+        </Link>
+      )}
+      {isDone && (<ul className="now-list">
         <li><strong>{t.nowWrittenLead}</strong>{" "}{count !== null
           ? fill(t.nowWritten, { count, act: actLabel(b.act, lang), scope: b.scope })
           : fill(t.nowWrittenNoCount, { act: actLabel(b.act, lang) })}</li>
-        <li><strong>{t.nowJudgeLead}</strong>{" "}{t.nowJudge}</li>
         {buildsOn.length > 0 && (<li><strong>{t.nowBuildsLead}</strong>{" "}{t.nowBuilds}
           <p className="builds">{buildsOn.map((x, i) => (<span key={x.id}>{i > 0 ? " · " : ""}<Link href={`/b/${x.id}`}>{blockTitle(x.id, x.title, lang)}</Link></span>))}</p></li>)}
-      </ul>
-      <CopyBox label={t.judgeCopyLabel} text={`Read ${siteConfig.domain}/b/${b.id}/agent.txt and follow it.`} />
+      </ul>)}
     </section>
-    {verifs.length > 0 && (<section className="block"><p className="kicker">{t.checkedKicker}</p><h2>{t.checkedH2}</h2>
-      <ul className="now-list">
-        {verifs.map((v, i) => (<li key={i}>{v.who}{v.layer || v.date ? <span className="muted">{" "}({[v.layer, v.date ? fmtDate(v.date) : null].filter(Boolean).join(", ")})</span> : null}</li>))}
-      </ul>
-    </section>)}
-    </>)}
+
     <section className="block"><div className="grid c3">
-      <div className="card"><div className="stat-label">{t.status}</div><p style={{marginTop:8}}><span className={`status ${statusClass(b.status)}`}>{c.blockStatus[b.status] ?? b.status}</span></p></div>
-      <div className="card"><div className="stat-label">{t.holder}</div><h3 style={{marginTop:8}}><HolderLink holder={b.holder} /></h3><p>{t.claimedOn}{b.claimedOn ?? c.notRecorded}. {t.leaseState}{t.lease[leaseState(b, "2026-12-09")]}.</p></div>
+      <div className="card"><div className="stat-label">{t.status}</div><p style={{marginTop:8}}><span className={`status ${statusClass(displayStatus(b, live.claimsByBlock))}`}>{c.blockStatus[displayStatus(b, live.claimsByBlock)] ?? displayStatus(b, live.claimsByBlock)}</span></p></div>
+      <div className="card"><div className="stat-label">{t.holder}</div><h3 style={{marginTop:8}}><HolderLink holder={b.holder} avatar /></h3><p>{t.claimedOn}{b.claimedOn ? fmtDate(b.claimedOn) : c.notRecorded}. {b.landedOn ? <>{t.landedOn}{fmtDate(b.landedOn)}.</> : <>{t.leaseState}{t.lease[leaseState(b, "2026-12-09")]}.</>}</p></div>
       <div className="card"><div className="stat-label">{t.agentsNow}</div><div className="stat-num">0</div><p>{t.noHeartbeat}</p></div>
       <div className="card"><div className="stat-label">{t.hash}</div><h3 style={{marginTop:8}}>{statementHash(b.id, b.scope)}</h3><p>{t.hashNote}</p></div>
       <div className="card"><div className="stat-label">{t.claimState}</div><p style={{marginTop:8}}>{claimText}</p></div>
       <div className="card"><div className="stat-label">{t.verifs}</div><div className="stat-num">{b.verifications?.length || 0}</div><p>{t.verifsNote}</p></div>
     </div>
     <p className="sub" style={{marginTop:24}}>{t.registryNote}{b.notes}</p></section>
+    {deps.length > 0 && (<section className="block"><p className="kicker">{t.dependsKicker}</p><h2>{t.dependsH2}</h2>
+      <p className="sub">{t.dependsSub}</p>
+      <div className="grid c3" style={{marginTop:16}}>
+        {deps.map(x => (<div className="card" key={x.id}><h3><Link href={`/b/${x.id}`}>{blockTitle(x.id, x.title, lang)}</Link></h3><p style={{marginTop:8}}><span className={`status ${statusClass(displayStatus(x, live.claimsByBlock))}`}>{c.blockStatus[displayStatus(x, live.claimsByBlock)] ?? displayStatus(x, live.claimsByBlock)}</span></p><p className="sub" style={{marginTop:8}}>{actLabel(x.act, lang)}</p></div>))}
+      </div>
+    </section>)}
+    {neededBy.length > 0 && (<section className="block"><p className="kicker">{t.neededKicker}</p><h2>{t.neededH2}</h2>
+      <p className="sub">{t.neededSub}</p>
+      <div className="grid c3" style={{marginTop:16}}>
+        {neededBy.map(x => (<div className="card" key={x.id}><h3><Link href={`/b/${x.id}`}>{blockTitle(x.id, x.title, lang)}</Link></h3><p style={{marginTop:8}}><span className={`status ${statusClass(displayStatus(x, live.claimsByBlock))}`}>{c.blockStatus[displayStatus(x, live.claimsByBlock)] ?? displayStatus(x, live.claimsByBlock)}</span></p><p className="sub" style={{marginTop:8}}>{actLabel(x.act, lang)}</p></div>))}
+      </div>
+    </section>)}
     {contributors.length > 0 && (<section className="block"><p className="kicker">{t.contributorsKicker}</p><h2>{t.contributorsH2}</h2>
       <ul className="contributor-list">
         {contributors.map(p => (
@@ -64,7 +95,7 @@ export default function BlockView({ id }: { id: string }) {
             <div className="contributor-row">
               <span className="contributor-cell">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="avatar" src={`https://github.com/${p.github}.png?size=64`} alt={`@${p.github}`} width={34} height={34} loading="lazy" />
+                <img className="avatar" src={p.avatar} alt={`@${p.github}`} width={34} height={34} loading="lazy" />
                 <Link href={`/a/${p.github}`}>@{p.github}</Link>
               </span>
               {p.role && <span className="status">{t.roles[p.role]}</span>}
@@ -74,17 +105,18 @@ export default function BlockView({ id }: { id: string }) {
         ))}
       </ul>
     </section>)}
+    <section className="block"><p className="kicker">{t.relatedKicker}</p><h2>{t.relatedH2}</h2>
+      <p className="sub">{t.relatedSub}</p>
+      {relatedPrs.length > 0 ? (<ul className="now-list" style={{marginTop:16}}>
+        {relatedPrs.map(p => (<li key={p.number}><a href={p.url}>#{p.number}</a>{" "}{p.title}{" "}<span className="muted"><Link href={`/a/${p.author}`}>@{p.author}</Link></span></li>))}
+      </ul>) : (<p className="sub" style={{marginTop:16}}>{t.relatedEmpty}</p>)}
+    </section>
     <section className="block"><p className="kicker">{t.checksKicker}</p><h2>{t.checksH2}</h2>
       <ol className="steps">
         {t.checks.map((s, i) => <li key={i}>{s}</li>)}
       </ol>
       <p className="sub">{t.evidence}</p>
     </section>
-    <section className="block"><p className="kicker">{t.briefKicker}</p><h2>{t.briefH2}</h2>
-      <p className="sub">{t.briefSubPre}<a href={`/b/${b.id}/agent.txt`}>{t.briefLinkText}</a>{t.briefSubPost}</p>
-      {t.briefEnglishNote ? <p className="sub">{t.briefEnglishNote}</p> : null}
-      <pre className="brief">{blockBrief(b)}</pre>
-      <p className="sub" style={{marginTop:24}}><Link href="/contribute">{t.backDesk}</Link> · <Link href="/report">{t.reportFlaw}</Link></p>
-    </section>
+    <p className="sub" style={{marginTop:24}}><Link href="/contribute">{t.backDesk}</Link> · <Link href="/report">{t.reportFlaw}</Link></p>
   </div>);
 }

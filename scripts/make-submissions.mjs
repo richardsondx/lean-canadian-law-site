@@ -48,7 +48,7 @@ const merged = all.filter(p => p.merged_at);
 const issues = await get("/issues?state=open&per_page=100");
 const claims = issues.filter(i => !i.pull_request && /^Claim:/i.test(i.title)).map(i => ({
   number: i.number, block: i.title.replace(/^Claim:\s*/i, "").trim(),
-  author: i.user.login, createdAt: i.created_at.slice(0, 10), url: i.html_url,
+  author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url,
 }));
 
 async function withSteward(pr) {

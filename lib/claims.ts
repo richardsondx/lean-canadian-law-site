@@ -1,7 +1,14 @@
 
 export type ClaimStatus = "unclaimed" | "claimed" | "in-review" | "done";
-export interface Block { id: string; title: string; act: string; scope: string; status: ClaimStatus; holder: string | null; claimIssue: number | null; claimedOn: string | null; updated: string; notes: string; verifications: unknown[]; }
-export const LEASE_DAYS = 30;
+export interface Block { id: string; title: string; act: string; scope: string; status: ClaimStatus; holder: string | null; claimIssue: number | null; claimedOn: string | null; landedOn: string | null; updated: string; notes: string; verifications: unknown[]; dependsOn?: string[]; }
+// The claim lease: 48 hours, renewed for 48 hours by each recorded
+// progress event. In this read model the registry entry's `updated`
+// date is the last recorded progress event, so the lease runs 48 hours
+// from the later of claimedOn and updated. The 14 day hard ceiling and
+// Steward's extension on recorded evidence live in the federal
+// protocol; the mirror records no extension field, so nothing here
+// models one.
+export const LEASE_DAYS = 2;
 export function leaseExpiry(claimedOn: string, lastUpdate: string): string {
   const base = new Date(lastUpdate > claimedOn ? lastUpdate : claimedOn);
   base.setUTCDate(base.getUTCDate() + LEASE_DAYS);

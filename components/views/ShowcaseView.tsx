@@ -7,9 +7,9 @@ import { dict } from "@/lib/i18n";
 
 // The showcase: civic projects built on this project's data or its
 // generator tool. Fed by data/showcase.json, which gains an entry only
-// after a checker verifies the use claim. Submissions are GitHub issues
-// in the federal repo, prepared by the builder's agent from
-// /showcase.txt. No form, no database, nobody in the middle.
+// after Steward reviews the submission and approves it. Submissions are
+// GitHub issues in the federal repo, prepared by the builder's agent
+// from /showcase.txt. No form, no database.
 export default function ShowcaseView() {
   const { lang } = useLanguage();
   const t = dict[lang].showcase;
@@ -19,8 +19,8 @@ export default function ShowcaseView() {
   const uses = (e: ShowcaseEntry) => (lang === "fr" ? e.usesWhat.fr ?? e.usesWhat.en : e.usesWhat.en);
   const card = (e: ShowcaseEntry) => (
     <div className="card showcase-card" key={e.name}>
+      {e.image ? <img className="showcase-thumb" src={e.image} alt="" loading="lazy" /> : null}
       <div className="jur-head">
-        <span className="showcase-initial" aria-hidden="true">{e.name.charAt(0).toUpperCase()}</span>
         <h3><a className="showcase-main-link" href={e.url} target="_blank" rel="noreferrer">{e.name}</a></h3>
         {e.featured ? <span className="status done">{t.featuredTag}</span> : null}
       </div>
@@ -29,7 +29,7 @@ export default function ShowcaseView() {
       {e.repoUrl ? <p className="finding-meta" style={{ marginBottom: 0 }}><span className="finding-label">{t.codeLabel}</span> {e.repoUrl.replace("https://", "")}</p> : null}
       {e.builder ? (
         <p className="finding-meta showcase-above" style={{ marginBottom: 0 }}>{t.builtByLabel}{" "}
-          {profileExists(e.builder) ? <Link href={`/a/${e.builder}`}>@{e.builder}</Link> : `@${e.builder}`}
+          <Link href={`/a/${e.builder}`}>@{e.builder}</Link>
         </p>
       ) : null}
       {e.dateAdded ? <p className="finding-meta" style={{ marginBottom: 0 }}>{t.addedLabel} {fmtDate(e.dateAdded)}</p> : null}
@@ -63,6 +63,7 @@ export default function ShowcaseView() {
       <ol className="steps">
         {t.submitSteps.map((s, i) => <li key={i}>{s}</li>)}
       </ol>
+      <p className="sub">{t.reviewText}</p>
       <CopyBox label={t.copyLabel} text={`Read ${siteConfig.domain}/showcase.txt and follow it.`} />
     </section>
 

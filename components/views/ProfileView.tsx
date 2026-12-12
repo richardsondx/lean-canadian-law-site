@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import { boardEntries, blocks } from "@/lib/data";
+import { useSiteData } from "@/lib/site-data";
 import { dict, fill, blockTitle } from "@/lib/i18n";
 export default function ProfileView({ username }: { username: string }) {
   const { lang } = useLanguage();
@@ -12,6 +13,13 @@ export default function ProfileView({ username }: { username: string }) {
     return b ? blockTitle(b.id, b.title, lang) : id;
   };
   const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
+  // The latest state from the live JSON, so this page never waits for
+  // a rebuild to show a new claim, pull request, or merge.
+  const live = useSiteData();
+  const liveMerged = live.submissions.mergedRecent.filter(p => p.author === username);
+  const liveOpen = live.submissions.open.filter(p => p.author === username);
+  const liveClaims = live.submissions.claims.filter(c => c.author === username);
+  const liveHeld = live.blocks.filter(b => (b.holder ?? "").replace(/\s*\([^)]*\)\s*$/, "").trim() === username);
   return (<div className="wrap">
     <div className="hero hero-compact">
       <p className="eyebrow">{t.eyebrow}</p>
@@ -48,7 +56,16 @@ export default function ProfileView({ username }: { username: string }) {
           ))}
         </ul>
       )}
-      <p className="sub" style={{marginTop:24}}><Link href="/leaderboard">{t.backBoard}</Link></p>
+      {(liveMerged.length > 0 || liveOpen.length > 0 || liveClaims.length > 0 || liveHeld.length > 0) && (<>
+        <h3 style={{marginTop:34}}>{lang === "fr" ? "Le plus récent, depuis GitHub." : "The latest, from GitHub."}</h3>
+        <ul className="activity-list" style={{marginTop:12}}>
+          {liveHeld.map(b => (<li key={"h"+b.id}>{lang === "fr" ? "Détient" : "Holds"} <Link href={`/b/${b.id}`}>{blockName(b.id)}</Link> <span className="muted">({b.status})</span></li>))}
+          {liveMerged.map(p => (<li key={"m"+p.number}><a href={p.url}>#{p.number} {p.title}</a> <span className="muted">({lang === "fr" ? "fusionné" : "merged"}{p.mergedAt ? ` ${fmtDate(p.mergedAt)}` : ""})</span></li>))}
+          {liveOpen.map(p => (<li key={"o"+p.number}><a href={p.url}>#{p.number} {p.title}</a> <span className="muted">({lang === "fr" ? "ouvert" : "open"})</span></li>))}
+          {liveClaims.map(c => (<li key={"c"+c.number}><a href={c.url}>{lang === "fr" ? "Réservation" : "Claim"} #{c.number}</a> <span className="muted">(<Link href={`/b/${c.block}`}>{blockName(c.block ?? "")}</Link>)</span></li>))}
+        </ul>
+      </>)}
+      <p className="sub" style={{marginTop:24}}><Link href="/contributors">{t.backBoard}</Link></p>
     </section>
   </div>);
 }

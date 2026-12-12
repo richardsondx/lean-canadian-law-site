@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
 import { dict } from "@/lib/i18n";
+import { supporters } from "@/lib/data";
 
 function GithubMark() {
   return (<svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>);
@@ -41,11 +42,12 @@ export function Header() {
       </Link>
       <div className="nav-right">
         <nav className="nav-links">
+          <Link href="/">{t.navHome}</Link>
           <Link href="/join">{t.navJoin}</Link>
           <Link href="/contribute">{t.navContribute}</Link>
           <Link href="/municipal">{t.navMunicipal}</Link>
           <Link href="/jurisdictions">{t.navJurisdictionsShort}</Link>
-          <Link href="/leaderboard">{t.navLeaderboard}</Link>
+          <Link href="/contributors">{t.navLeaderboard}</Link>
           <Link href="/showcase">{t.navShowcase}</Link>
           <Link href="/report">{t.navReportShort}</Link>
           <a className="gh-link" href="https://github.com/richardsondx/lean-canadian-law" target="_blank" rel="noreferrer" aria-label={t.navGithub}>
@@ -76,11 +78,12 @@ export function Header() {
           </button>
         </div>
         <nav className="mobile-menu-links">
+          <Link href="/" onClick={close}>{t.navHome}</Link>
           <Link href="/join" onClick={close}>{t.navJoin}</Link>
           <Link href="/contribute" onClick={close}>{t.navContribute}</Link>
           <Link href="/municipal" onClick={close}>{t.navMunicipal}</Link>
           <Link href="/jurisdictions" onClick={close}>{t.navJurisdictions}</Link>
-          <Link href="/leaderboard" onClick={close}>{t.navLeaderboard}</Link>
+          <Link href="/contributors" onClick={close}>{t.navLeaderboard}</Link>
           <Link href="/report" onClick={close}>{t.navReport}</Link>
           <Link href="/showcase" onClick={close}>{t.navShowcase}</Link>
           <a href="https://github.com/richardsondx/lean-canadian-law" target="_blank" rel="noreferrer" onClick={close}><GithubMark /><span>{t.navGithub}</span></a>
@@ -98,10 +101,19 @@ export function Footer() {
       <div className="footer-inner">
         <p className="footer-brand">{t.siteName}</p>
         <p>{t.footerText}</p>
-        <p><Link href="/contribute">{t.footerDesk}</Link> · <Link href="/municipal">{t.navMunicipal}</Link> · <Link href="/jurisdictions">{t.navJurisdictions}</Link> · <Link href="/sponsors">{t.footerTiers}</Link> · <Link href="/leaderboard">{t.footerLeaderboard}</Link> · <Link href="/backers">{t.footerBackers}</Link> · <Link href="/report">{t.footerReport}</Link> · <Link href="/findings">{t.footerFindings}</Link> · <Link href="/submissions">{t.footerSubmissions}</Link> · <Link href="/showcase">{t.footerShowcase}</Link> · <a href="https://github.com/richardsondx/lean-canadian-law">{t.footerRepo}</a></p>
+        <p><Link href="/contribute">{t.footerDesk}</Link> · <Link href="/municipal">{t.navMunicipal}</Link> · <Link href="/jurisdictions">{t.navJurisdictions}</Link> · <Link href="/sponsors">{t.footerTiers}</Link> · <Link href="/contributors">{t.footerLeaderboard}</Link> · <Link href="/backers">{t.footerBackers}</Link> · <Link href="/stats">{t.footerStats}</Link> · <Link href="/report">{t.footerReport}</Link> · <Link href="/findings">{t.footerFindings}</Link> · <Link href="/submissions">{t.footerSubmissions}</Link> · <Link href="/showcase">{t.footerShowcase}</Link> · <Link href="/changelog">{t.footerChangelog}</Link> · <Link href="/faq">{t.footerFaq}</Link> · <a href="https://github.com/richardsondx/lean-canadian-law">{t.footerRepo}</a></p>
         <div className="footer-sponsor" data-sponsor-slot="footer">
-          <Link href="/sponsors" className="footer-slot">{t.footerSponsorSlot}</Link>
-          <p className="muted" style={{margin:0}}>{t.footerSponsor}</p>
+          {supporters.filter(s => s.tier === "Sponsor" || s.tier === "Lead Sponsor").length > 0 ? (<div style={{display:"flex",flexDirection:"column",gap:10}}>
+            <p className="band-title" style={{margin:0}}>{supporters.filter(s => s.tier === "Sponsor" || s.tier === "Lead Sponsor").length === 1 ? t.footerSponsor : t.footerSponsorPlural}</p>
+            <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
+            {supporters.filter(s => s.tier === "Sponsor" || s.tier === "Lead Sponsor").map(s => (
+              <a key={s.name} href={s.link ?? s.website} target="_blank" rel="noreferrer" aria-label={s.name} className="footer-slot footer-slot-filled" style={s.background ? { background: s.background, borderColor: s.background } : undefined}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={s.logo} alt={s.name} /></a>
+            ))}
+            </div>
+          </div>) : (<>
+            <Link href="/sponsors" className="footer-slot">{t.footerSponsorSlot}</Link>
+            <p className="muted" style={{margin:0}}>{t.footerSponsor}</p>
+          </>)}
         </div>
       </div>
     </footer>
