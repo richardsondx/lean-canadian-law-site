@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { municipal, muniCities, muniTasks, muniLayers, muniLayer, muniTaskLocked, municipalTotals, siteConfig } from "@/lib/data";
+import { municipal, muniCities, muniTasks, muniLayers, muniLayer, muniTaskLocked, municipalTotals, siteConfig, holderUsername, profileExists } from "@/lib/data";
 import type { MuniCity, MuniLayer, MuniTask } from "@/lib/data";
 import { dict, fill } from "@/lib/i18n";
 
@@ -12,6 +12,29 @@ function scopeLine(t: MuniTask, s: (typeof dict)["en"]["municipal"]): string | n
   if (t.articles !== null) parts.push(fill(s.scopeArticles, { n: t.articles }));
   if (t.tables !== null) parts.push(fill(s.scopeTables, { n: t.tables }));
   return parts.length ? parts.join(" · ") : null;
+}
+
+// A recorded holder, shown the federal way: the GitHub avatar beside the
+// name. The name links to the contributor profile when one exists on this
+// site, and to the GitHub profile when it does not. Only a real GitHub
+// username renders; anything else stays plain text.
+function holderDisplay(holder: string, inTile: boolean) {
+  const u = holderUsername(holder);
+  if (!u) return <>@{holder}</>;
+  const img = (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img className="avatar" src={`https://github.com/${u}.png?size=64`} alt={`@${u}`} width={34} height={34} loading="lazy" />
+  );
+  const stop = inTile ? { onClick: (e: React.MouseEvent) => e.stopPropagation() } : {};
+  const name = profileExists(u)
+    ? <Link href={`/a/${u}`} {...stop}>@{u}</Link>
+    : <a href={`https://github.com/${u}`} target="_blank" rel="noreferrer" {...stop}>@{u}</a>;
+  return (
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+      {img}
+      {name}
+    </span>
+  );
 }
 
 function stateClass(state: string): string {
@@ -88,7 +111,8 @@ export default function MunicipalView() {
         {task.state === "inherited" && task.reference && <span className="btile-ready">{fill(t.inheritedLine, { ref: task.reference })}</span>}
         {(task.state === "claimed" || task.state === "untouched") && scope && <span className="btile-ready">{scope}</span>}
         {task.state === "untouched" && <span className="btile-ready"><span className="badge">{task.relation}</span></span>}
-        {task.state === "claimed" && task.holder && <span className="btile-ready">{t.heldBy} @{task.holder}</span>}
+        {task.state === "claimed" && task.holder && <span className="btile-ready">{t.heldBy} {holderDisplay(task.holder, true)}</span>}
+        {task.state === "done" && task.holder && <span className="btile-ready">{holderDisplay(task.holder, true)}</span>}
       </button>
     );
   }
@@ -112,7 +136,7 @@ export default function MunicipalView() {
         <p><span className="finding-label">{t.detailSource}: </span>{task.sourceDoc}</p>
         <p><span className="finding-label">{t.detailRepo}: </span>richardsondx/{task.repo}</p>
         <p><span className="finding-label">{t.detailScope}: </span>{scope ?? t.scopeUnknown}</p>
-        {task.holder && <p><span className="finding-label">{t.heldBy}: </span>@{task.holder}</p>}
+        {task.holder && <p><span className="finding-label">{t.heldBy}: </span>{holderDisplay(task.holder, false)}</p>}
         {locked && layer ? (<>
           <p className="muni-locked-note">{fill(t.lockedNote, { n: task.layer, cond: layerOpensWhen(layer) })}</p>
           <p><a href="#layer-1">{t.seeLayer1}</a></p>
