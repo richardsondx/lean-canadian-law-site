@@ -34,7 +34,7 @@ export default function JurisdictionView({ slug }: { slug: string }) {
       <JurStatusPill status={j.status} />
       <JurPeople people={j.people} />
       {j.claimedBy ? <p className="muted" style={{marginTop:10}}>{dict[lang].home.liveHeldBy}<Link href={`/a/${j.claimedBy.login}`}>@{j.claimedBy.login}</Link></p> : null}
-      {j.claimedBy && j.status === "In progress" ? <ReleaseClaim text={j.statusFile?.claimIssue
+      {j.claimedBy && (j.status === "In progress" || j.status === "Claimed") ? <ReleaseClaim text={j.statusFile?.claimIssue
         ? fill(dict[lang].jurisdictions.releasePrompt, { name, url: j.statusFile.claimIssue })
         : fill(dict[lang].jurisdictions.releasePromptNoUrl, { name, page: `https://law.nshipyard.com/jurisdictions/${j.slug}` })} /> : null}
       {j.repoUrl ? <a className="btn secondary" href={j.repoUrl}>{fill(t.onGithub, { repo: j.repoName })}</a> : null}

@@ -6,10 +6,12 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { blocks as bakedBlocks, jurisdictions as bakedJurisdictions, counts as bakedCounts, leaderboard, contributionTypes, layers, siteConfig, sponsorCount, supporters, flagSrc, boardEntries, profileExists, activity as bakedActivity, statusClass, blockRulesCount, blockReadiness, mergeBlockContributors, LIFT_TRACK_OPEN } from "@/lib/data";
 import { MILESTONE_FAMILY_IDS } from "@/lib/priority";
 import AvatarFaces from "@/components/AvatarFaces";
+import PersonLine from "@/components/PersonLine";
+import PrBadge from "@/components/PrBadge";
 import LayerTip from "@/components/LayerTip";
 import JurPeople from "@/components/JurPeople";
 import JurStatusPill from "@/components/JurStatusPill";
-import { useSiteData, updatedLabel, displayStatus, pictureStage, liftClaimFor } from "@/lib/site-data";
+import { useSiteData, updatedLabel, displayStatus, pictureStage, liftClaimFor, liftRecordFor } from "@/lib/site-data";
 import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, flagAlt } from "@/lib/i18n";
 import BoardTable from "@/components/BoardTable";
 import PriorityWork from "@/components/PriorityWork";
@@ -437,13 +439,27 @@ export default function HomeView() {
                   const rules = live.rulesByBlock[b.id] ?? r.rules;
                   const ready = r.judged ? t.readyJudged : r.secondReader ? t.readySecondReader : rules !== null && rules > 0 ? t.readyWrittenOnly : null;
                   const people = mergeBlockContributors(b, live.contributorsByBlock[b.id] ?? []);
+                  const claim = live.claimsByBlock[b.id] ?? null;
+                  // The one person the card names: the writer on a done
+                  // block, the claimant on a claimed one. The rest of
+                  // the block's people stay in the face stack below.
+                  const primary = b.status === "done"
+                    ? (people.find(p => p.role === "writer") ?? people[0] ?? null)
+                    : (claim ? { github: claim.author, role: "claimant" as string | null } : (people.find(p => p.role === "holder" || p.role === "claimant") ?? null));
+                  const rest = primary ? people.filter(p => p.github !== primary.github) : people;
                   return (
                     <Link key={b.id} href={b.status === "done" ? `/b/${b.id}/judge` : `/b/${b.id}/write`} className={`btile btile-${displayStatus(b, live.claimsByBlock)}`}>
                       <span className="btile-name">{blockTitle(b.id, b.title, lang)}</span>
                       <span className="btile-meta"><span className={`status ${statusClass(displayStatus(b, live.claimsByBlock))}`}>{c.blockStatus[displayStatus(b, live.claimsByBlock)] ?? displayStatus(b, live.claimsByBlock)}</span>{rules !== null && <span className="btile-count">{fill(t.tileRules, { n: rules })}</span>}</span>
                       {ready && <span className="btile-ready">{ready}</span>}
                       {b.status === "done" && <span className="btile-ready">{pictureStage(picture, b.id) === "logic-lifted" ? d.stageLifted : pictureStage(picture, b.id) === "bilingual-m3-verified" ? d.stageBilingual : d.stageProse}</span>}
-                      {people.length > 0 && <AvatarFaces people={people} links={false} />}
+                      {(primary || claim?.pr) ? (
+                        <span className="person-row">
+                          {primary && <PersonLine github={primary.github} role={primary.role ? (t.cardRoles[primary.role] ?? null) : null} links={false} />}
+                          {claim?.pr ? <PrBadge n={claim.pr} /> : null}
+                        </span>
+                      ) : null}
+                      {rest.length > 0 && <AvatarFaces people={rest} links={false} />}
                     </Link>
                   );
                 })}
@@ -490,12 +506,23 @@ export default function HomeView() {
                     const stage = pictureStage(picture, b.id);
                     const rules = blockRules(b);
                     const lc = stage === "prose-encoded" ? liftClaimFor(picture, b.id) : null;
+                    const rec = liftRecordFor(picture, b.id);
                     return (
                       <Link key={b.id} href={`/b/${b.id}/lift`} className={stage !== "prose-encoded" ? "btile btile-done" : lc ? "btile btile-claim-waiting" : "btile btile-unclaimed"}>
                         <span className="btile-name">{blockTitle(b.id, b.title, lang)}</span>
                         <span className="btile-meta">{stage !== "prose-encoded" ? <span className="status done">{stage === "logic-lifted" ? d.stageLifted : d.stageBilingual}</span> : lc ? <span className="status progress">{d.liftPillClaimed}</span> : <span className={`status ${statusClass("unclaimed")}`}>{d.liftUnclaimed}</span>}{rules !== null && <span className="btile-count">{fill(t.tileRules, { n: rules })}</span>}</span>
                         {stage === "prose-encoded" && <span className="btile-ready">{d.stageProse}</span>}
-                        {lc ? <AvatarFaces people={[{ github: lc.claimant, avatar: `https://github.com/${lc.claimant}.png?size=64` }]} links={false} /> : null}
+                        {stage !== "prose-encoded" && rec?.lifter ? (
+                          <span className="person-row">
+                            <PersonLine github={rec.lifter} role={t.cardRoles.lifter} links={false} />
+                            {rec.liftPr ? <PrBadge n={rec.liftPr} /> : null}
+                          </span>
+                        ) : lc ? (
+                          <span className="person-row">
+                            <PersonLine github={lc.claimant} role={t.cardRoles.liftClaimant} links={false} />
+                            {lc.pr ? <PrBadge n={lc.pr} /> : null}
+                          </span>
+                        ) : null}
                       </Link>
                     );
                   })}

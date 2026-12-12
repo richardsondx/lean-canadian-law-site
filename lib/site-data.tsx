@@ -14,6 +14,7 @@ import {
   type Jurisdiction, type Submission, type ClaimIssue, agentsLive as bakedAgentsLive, finishedEvents as bakedEvents, learnedJurisdictions as bakedLearned, judgeQueue as bakedQueue, albertaExternalUnresolved as bakedAlbertaExternal,
   challenge as bakedChallenge, type NamedChallenge,
   federalPicture as bakedPicture, type FederalPicture, type BlockStage, type FoundBy, type BlockLiftClaim,
+  claimHistory as bakedClaimHistory, judgingHistory as bakedJudgingHistory, type ClaimHistoryEntry, type JudgingHistoryEntry,
 } from "@/lib/data";
 import type { Block } from "@/lib/claims";
 import bakedChallengesJson from "@/lib/challenges-baked.json";
@@ -59,6 +60,8 @@ export interface SiteData {
   findings: Finding[];
   challenge: { note: string; current: NamedChallenge | null; exampleBlockId: string };
   federalPicture: FederalPicture;
+  claimHistory: Record<string, ClaimHistoryEntry[]>;
+  judgingHistory: Record<string, JudgingHistoryEntry[]>;
   challenges: ChallengesData;
   challengesLive: boolean;
   challengesSnapshotAt: string | null;
@@ -110,6 +113,8 @@ export const bakedSiteData: SiteData = {
   findings: bakedFindings,
   challenge: bakedChallenge,
   federalPicture: bakedPicture,
+  claimHistory: bakedClaimHistory,
+  judgingHistory: bakedJudgingHistory,
   challenges: (bakedChallengesJson as { challenges: ChallengesData }).challenges,
   challengesLive: false,
   challengesSnapshotAt: (bakedChallengesJson as { generatedAt: string }).generatedAt,
@@ -178,12 +183,42 @@ function merge(raw: Record<string, unknown>): SiteData {
     if (lcRaw && typeof lcRaw === "object") {
       const clean: Record<string, BlockLiftClaim> = {};
       for (const [k, v] of Object.entries(lcRaw as Record<string, unknown>)) {
-        const c = v as { state?: unknown; claimant?: unknown; issue?: unknown };
-        if (c && typeof c.state === "string") clean[k] = { state: c.state, claimant: typeof c.claimant === "string" ? c.claimant : null, issue: typeof c.issue === "number" ? c.issue : null };
+        const c = v as { state?: unknown; claimant?: unknown; issue?: unknown; lifter?: unknown; liftPr?: unknown; pr?: unknown };
+        if (c && typeof c.state === "string") clean[k] = { state: c.state, claimant: typeof c.claimant === "string" ? c.claimant : null, issue: typeof c.issue === "number" ? c.issue : null, lifter: typeof c.lifter === "string" ? c.lifter : null, liftPr: typeof c.liftPr === "number" ? c.liftPr : null, pr: typeof c.pr === "number" ? c.pr : null };
       }
       d.federalPicture = { ...d.federalPicture, blockLiftClaims: clean };
     }
   }
+  // The claim and judging history rides the same JSON, generated from
+  // the claim issues and the registry's verification records. Read
+  // defensively, entry by entry: an entry that does not carry the
+  // fields its shape needs is dropped, and a malformed section leaves
+  // the baked history in place.
+  const cleanHistory = (rawH: unknown, kind: "claim" | "judging") => {
+    if (!rawH || typeof rawH !== "object") return null;
+    const out: Record<string, (ClaimHistoryEntry | JudgingHistoryEntry)[]> = {};
+    for (const [k, v] of Object.entries(rawH as Record<string, unknown>)) {
+      if (!Array.isArray(v)) continue;
+      const entries: (ClaimHistoryEntry | JudgingHistoryEntry)[] = [];
+      for (const e of v) {
+        if (!e || typeof e !== "object") continue;
+        const r = e as Record<string, unknown>;
+        if (kind === "claim") {
+          if (typeof r.claimant !== "string" || typeof r.issue !== "number" || typeof r.opened !== "string" || typeof r.state !== "string") continue;
+          entries.push({ claimant: r.claimant, issue: r.issue, opened: r.opened, closed: typeof r.closed === "string" ? r.closed : null, state: r.state as ClaimHistoryEntry["state"], pr: typeof r.pr === "number" ? r.pr : null, reason: typeof r.reason === "string" ? r.reason : null });
+        } else {
+          if (typeof r.date !== "string" || typeof r.kind !== "string") continue;
+          entries.push({ judge: typeof r.judge === "string" ? r.judge : null, pr: typeof r.pr === "number" ? r.pr : null, date: r.date, kind: r.kind as JudgingHistoryEntry["kind"], cleared: r.cleared === true });
+        }
+      }
+      out[k] = entries;
+    }
+    return out;
+  };
+  const lClaimH = cleanHistory(raw.claimHistory, "claim");
+  if (lClaimH) d.claimHistory = lClaimH as Record<string, ClaimHistoryEntry[]>;
+  const lJudgeH = cleanHistory(raw.judgingHistory, "judging");
+  if (lJudgeH) d.judgingHistory = lJudgeH as Record<string, JudgingHistoryEntry[]>;
   const ll = raw.learned as (typeof bakedLearned[number] & { externalUnresolved?: number | null })[] | undefined;
   if (Array.isArray(ll) && ll.length) {
     d.learned = bakedLearned.map(b => {
@@ -248,9 +283,14 @@ function merge(raw: Record<string, unknown>): SiteData {
 // A block's stage in the federal picture that is actually in use
 // (the live section when the JSON carries it, the baked copy until
 // then). A block with no overlay entry is prose-encoded.
-export function liftClaimFor(picture: FederalPicture, id: string): { claimant: string; issue: number | null } | null {
+export function liftClaimFor(picture: FederalPicture, id: string): { claimant: string; issue: number | null; pr: number | null } | null {
   const c = picture.blockLiftClaims?.[id];
-  return c && c.state === "claimed" && typeof c.claimant === "string" ? { claimant: c.claimant, issue: c.issue } : null;
+  return c && c.state === "claimed" && typeof c.claimant === "string" ? { claimant: c.claimant, issue: c.issue, pr: typeof c.pr === "number" ? c.pr : null } : null;
+}
+// The full lift record for a block: who holds its lift claim while it
+// is claimed, and who lifted it once the lift has landed.
+export function liftRecordFor(picture: FederalPicture, id: string): BlockLiftClaim | null {
+  return picture.blockLiftClaims?.[id] ?? null;
 }
 export function pictureStage(picture: FederalPicture, id: string): BlockStage {
   return picture.blockStages[id] ?? "prose-encoded";

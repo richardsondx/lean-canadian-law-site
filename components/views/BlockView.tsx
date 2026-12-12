@@ -1,12 +1,14 @@
 "use client";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks as bakedBlocks, statusClass, rulesCount, verificationLines, profileExists, mergeBlockContributors } from "@/lib/data";
-import { useSiteData, displayStatus, pictureStage, liftClaimFor } from "@/lib/site-data";
+import { blocks as bakedBlocks, statusClass, rulesCount, verificationLines, profileExists, mergeBlockContributors, siteConfig } from "@/lib/data";
+import { useSiteData, displayStatus, pictureStage, liftClaimFor, liftRecordFor } from "@/lib/site-data";
 import { statementHash, leaseState } from "@/lib/claims";
 import { dict, fill, blockTitle, actLabel } from "@/lib/i18n";
 import HolderLink from "@/components/HolderLink";
 import ReleaseClaim from "@/components/ReleaseClaim";
+import PrBadge from "@/components/PrBadge";
+import BlockActivity from "@/components/BlockActivity";
 export default function BlockView({ id }: { id: string }) {
   const { lang } = useLanguage();
   const t = dict[lang].block;
@@ -38,6 +40,20 @@ export default function BlockView({ id }: { id: string }) {
   const contributors = mergeBlockContributors(b, live.contributorsByBlock[b.id] ?? []);
   const liftStage = isDone ? pictureStage(live.federalPicture, b.id) : "prose-encoded";
   const liftClaim = isDone && liftStage === "prose-encoded" ? liftClaimFor(live.federalPicture, b.id) : null;
+  const liftRec = isDone ? liftRecordFor(live.federalPicture, b.id) : null;
+  // The lifter belongs on this block's people list, with the lifter
+  // role, the same way the lift cards name them. A lift claimant who
+  // is not otherwise recorded joins as the claimant.
+  if (liftRec?.lifter) {
+    const ex = contributors.find(p => p.github === liftRec.lifter);
+    if (ex) { if (!ex.role) ex.role = "lifter"; }
+    else contributors.push({ github: liftRec.lifter, role: "lifter", credit: null, avatar: `https://github.com/${liftRec.lifter}.png?size=64` });
+  }
+  if (liftClaim && !contributors.some(p => p.github === liftClaim.claimant)) {
+    contributors.push({ github: liftClaim.claimant, role: "claimant", credit: null, avatar: `https://github.com/${liftClaim.claimant}.png?size=64` });
+  }
+  const pageUrl = `https://${siteConfig.domain}/b/${b.id}`;
+  const liftIssueUrl = liftClaim?.issue ? `https://github.com/richardsondx/lean-canadian-law/issues/${liftClaim.issue}` : pageUrl;
   // This block's open pull requests that are ready for review. Drafts
   // stay off the list: they cannot be merged yet, and the submissions
   // page keeps the full record.
@@ -66,6 +82,17 @@ export default function BlockView({ id }: { id: string }) {
           <span className="task-row-side">{b.status === "unclaimed" && !claimWaiting ? t.rowWriteOpen : claimText} →</span>
         </Link>
       )}
+      {isDone && liftStage !== "prose-encoded" && liftRec?.lifter && (
+        <p className="claimed-row" style={{ marginTop: 16 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`https://github.com/${liftRec.lifter}.png?size=64`} width={30} height={30} alt={`@${liftRec.lifter}`} />
+          <span>{fill(t.liftedByLine, { name: "@" + liftRec.lifter })}</span>
+          {liftRec.liftPr ? <PrBadge n={liftRec.liftPr} /> : null}
+        </p>
+      )}
+      {isDone && liftClaim && <ReleaseClaim text={liftClaim.issue
+        ? fill(t.releasePrompt, { name: `${title}${t.liftNameSuffix} (${b.id})`, url: liftIssueUrl })
+        : fill(t.releasePromptNoUrl, { name: `${title}${t.liftNameSuffix} (${b.id})`, page: `https://law.nshipyard.com/b/${b.id}/lift` })} />}
       {isDone && (<ul className="now-list">
         <li><strong>{t.nowWrittenLead}</strong>{" "}{count !== null
           ? fill(t.nowWritten, { count, act: actLabel(b.act, lang), scope: b.scope })
@@ -78,9 +105,8 @@ export default function BlockView({ id }: { id: string }) {
     <section className="block"><div className="grid c3">
       <div className="card"><div className="stat-label">{t.status}</div><p style={{marginTop:8}}><span className={`status ${statusClass(displayStatus(b, live.claimsByBlock))}`}>{c.blockStatus[displayStatus(b, live.claimsByBlock)] ?? displayStatus(b, live.claimsByBlock)}</span></p></div>
       <div className="card"><div className="stat-label">{t.holder}</div><h3 style={{marginTop:8}}><HolderLink holder={b.holder} avatar /></h3><p>{t.claimedOn}{b.claimedOn ? fmtDate(b.claimedOn) : c.notRecorded}. {b.landedOn ? <>{t.landedOn}{fmtDate(b.landedOn)}.</> : <>{t.leaseState}{t.lease[leaseState(b, "2026-12-09")]}.</>}</p></div>
-      <div className="card"><div className="stat-label">{t.agentsNow}</div><div className="stat-num">0</div><p>{t.noHeartbeat}</p></div>
       <div className="card"><div className="stat-label">{t.hash}</div><h3 style={{marginTop:8}}>{statementHash(b.id, b.scope)}</h3><p>{t.hashNote}</p></div>
-      <div className="card"><div className="stat-label">{t.claimState}</div><p style={{marginTop:8}}>{claimText}</p></div>
+      <div className="card"><div className="stat-label">{t.claimState}</div><p style={{marginTop:8}}>{claimText}{claimWaiting?.pr ? <>{" "}<PrBadge n={claimWaiting.pr} /></> : null}</p></div>
       <div className="card"><div className="stat-label">{t.verifs}</div><div className="stat-num">{b.verifications?.length || 0}</div><p>{t.verifsNote}</p></div>
     </div>
     <p className="sub" style={{marginTop:24}}>{t.registryNote}{b.notes}</p></section>
@@ -113,6 +139,7 @@ export default function BlockView({ id }: { id: string }) {
         ))}
       </ul>
     </section>)}
+    <BlockActivity id={b.id} />
     <section className="block"><p className="kicker">{t.relatedKicker}</p><h2>{t.relatedH2}</h2>
       <p className="sub">{t.relatedSub}</p>
       {relatedPrs.length > 0 ? (<ul className="now-list" style={{marginTop:16}}>

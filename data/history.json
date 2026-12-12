@@ -1,0 +1,1378 @@
+{
+ "claimHistory": {
+  "pilot-cc": [],
+  "pilot-ita": [],
+  "ita-cwb": [],
+  "ita-ccb": [
+   {
+    "claimant": "muzammilrahimi",
+    "issue": 40,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 41,
+    "reason": null
+   }
+  ],
+  "ita-gst-credit": [
+   {
+    "claimant": "jfparent",
+    "issue": 2,
+    "opened": "2026-12-09",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 3,
+    "reason": null
+   }
+  ],
+  "ita-income-basics": [
+   {
+    "claimant": "richardsondx",
+    "issue": 48,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 54,
+    "reason": null
+   }
+  ],
+  "ita-non-refundable-credits": [
+   {
+    "claimant": "IntoTheDerk",
+    "issue": 63,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 80,
+    "reason": null
+   }
+  ],
+  "ita-capital-gains-core": [],
+  "ita-capital-gains-dispositions": [
+   {
+    "claimant": "richardsondx",
+    "issue": 129,
+    "opened": "2026-12-10",
+    "closed": "2026-12-12",
+    "state": "released",
+    "pr": null,
+    "reason": "This claim is released."
+   },
+   {
+    "claimant": "richardsondx",
+    "issue": 875,
+    "opened": "2026-12-12",
+    "closed": null,
+    "state": "held",
+    "pr": null,
+    "reason": null
+   }
+  ],
+  "ita-capital-gains-acb": [
+   {
+    "claimant": "muzammilrahimi",
+    "issue": 151,
+    "opened": "2026-12-11",
+    "closed": "2026-12-12",
+    "state": "completed",
+    "pr": 162,
+    "reason": null
+   },
+   {
+    "claimant": "djennings016",
+    "issue": 152,
+    "opened": "2026-12-11",
+    "closed": "2026-12-12",
+    "state": "duplicate",
+    "pr": null,
+    "reason": "This claim is closed as the duplicate."
+   }
+  ],
+  "ita-capital-gains-definitions": [
+   {
+    "claimant": "ekuutan",
+    "issue": 146,
+    "opened": "2026-12-11",
+    "closed": null,
+    "state": "held",
+    "pr": null,
+    "reason": null
+   },
+   {
+    "claimant": "djennings016",
+    "issue": 650,
+    "opened": "2026-12-11",
+    "closed": "2026-12-11",
+    "state": "duplicate",
+    "pr": null,
+    "reason": "This claim cannot stand."
+   }
+  ],
+  "ita-registered-plans": [
+   {
+    "claimant": "KaladinX",
+    "issue": 58,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 62,
+    "reason": null
+   }
+  ],
+  "ita-seniors-families": [
+   {
+    "claimant": "muzammilrahimi",
+    "issue": 60,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 65,
+    "reason": null
+   }
+  ],
+  "ita-corp-basics": [
+   {
+    "claimant": "richardsondx",
+    "issue": 45,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 49,
+    "reason": null
+   }
+  ],
+  "ita-cca": [
+   {
+    "claimant": "djennings016",
+    "issue": 82,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 84,
+    "reason": null
+   }
+  ],
+  "ita-sred": [
+   {
+    "claimant": "richardsondx",
+    "issue": 47,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 56,
+    "reason": null
+   }
+  ],
+  "ita-losses": [
+   {
+    "claimant": "djennings016",
+    "issue": 85,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 88,
+    "reason": null
+   }
+  ],
+  "ita-dividends-integration": [
+   {
+    "claimant": "muzammilrahimi",
+    "issue": 70,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 74,
+    "reason": null
+   }
+  ],
+  "ita-partnerships-trusts": [
+   {
+    "claimant": "muzammilrahimi",
+    "issue": 93,
+    "opened": "2026-12-10",
+    "closed": "2026-12-12",
+    "state": "completed",
+    "pr": 757,
+    "reason": null
+   }
+  ],
+  "ita-anti-avoidance": [
+   {
+    "claimant": "djennings016",
+    "issue": 64,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 68,
+    "reason": null
+   }
+  ],
+  "ita-administration": [
+   {
+    "claimant": "djennings016",
+    "issue": 90,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 94,
+    "reason": null
+   }
+  ],
+  "ita-international": [
+   {
+    "claimant": "djennings016",
+    "issue": 97,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 102,
+    "reason": null
+   }
+  ],
+  "cc-foundations": [
+   {
+    "claimant": "muzammilrahimi",
+    "issue": 164,
+    "opened": "2026-12-11",
+    "closed": "2026-12-12",
+    "state": "released",
+    "pr": null,
+    "reason": "This claim is released."
+   }
+  ],
+  "cc-offences-person": [
+   {
+    "claimant": "IntoTheDerk",
+    "issue": 180,
+    "opened": "2026-12-11",
+    "closed": null,
+    "state": "held",
+    "pr": null,
+    "reason": null
+   },
+   {
+    "claimant": "richardsondx",
+    "issue": 181,
+    "opened": "2026-12-11",
+    "closed": "2026-12-12",
+    "state": "duplicate",
+    "pr": null,
+    "reason": "This claim is closed as the duplicate."
+   }
+  ],
+  "cc-offences-property": [
+   {
+    "claimant": "muzammilrahimi",
+    "issue": 270,
+    "opened": "2026-12-11",
+    "closed": "2026-12-12",
+    "state": "released",
+    "pr": null,
+    "reason": "This claim is released."
+   }
+  ],
+  "cc-procedure-sentencing": [
+   {
+    "claimant": "martinabeleda",
+    "issue": 292,
+    "opened": "2026-12-11",
+    "closed": "2026-12-12",
+    "state": "released",
+    "pr": null,
+    "reason": "This claim is released."
+   }
+  ],
+  "ei-regular-benefits": [
+   {
+    "claimant": "djennings016",
+    "issue": 103,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 110,
+    "reason": null
+   }
+  ],
+  "ei-special-benefits": [
+   {
+    "claimant": "djennings016",
+    "issue": 111,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 112,
+    "reason": null
+   }
+  ],
+  "ei-self-employed-fishing": [
+   {
+    "claimant": "richardsondx",
+    "issue": 143,
+    "opened": "2026-12-11",
+    "closed": "2026-12-12",
+    "state": "released",
+    "pr": null,
+    "reason": "This claim is released."
+   }
+  ],
+  "ei-premiums-earnings": [
+   {
+    "claimant": "tdonadei",
+    "issue": 55,
+    "opened": "2026-12-10",
+    "closed": "2026-12-11",
+    "state": "completed",
+    "pr": 67,
+    "reason": null
+   }
+  ],
+  "ei-admin-repayment": [
+   {
+    "claimant": "HMDRAMS-DEV",
+    "issue": 161,
+    "opened": "2026-12-11",
+    "closed": "2026-12-11",
+    "state": "closed",
+    "pr": null,
+    "reason": null
+   },
+   {
+    "claimant": "muzammilrahimi",
+    "issue": 163,
+    "opened": "2026-12-11",
+    "closed": "2026-12-12",
+    "state": "released",
+    "pr": null,
+    "reason": "This claim is released."
+   }
+  ],
+  "cpp-contributions": [
+   {
+    "claimant": "richardsondx",
+    "issue": 44,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 50,
+    "reason": null
+   }
+  ],
+  "cpp-retirement": [
+   {
+    "claimant": "djennings016",
+    "issue": 113,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 114,
+    "reason": null
+   }
+  ],
+  "cpp-disability": [
+   {
+    "claimant": "djennings016",
+    "issue": 115,
+    "opened": "2026-12-10",
+    "closed": "2026-12-11",
+    "state": "completed",
+    "pr": 116,
+    "reason": null
+   }
+  ],
+  "cpp-survivor-death": [
+   {
+    "claimant": "richardsondx",
+    "issue": 136,
+    "opened": "2026-12-10",
+    "closed": "2026-12-12",
+    "state": "released",
+    "pr": null,
+    "reason": "This claim is released."
+   }
+  ],
+  "cpp-adjustments-admin": [
+   {
+    "claimant": "djennings016",
+    "issue": 148,
+    "opened": "2026-12-11",
+    "closed": "2026-12-12",
+    "state": "released",
+    "pr": null,
+    "reason": "This claim is released."
+   }
+  ],
+  "oas-pension": [
+   {
+    "claimant": "vancityjones",
+    "issue": 5,
+    "opened": "2026-12-09",
+    "closed": "2026-12-11",
+    "state": "released",
+    "pr": null,
+    "reason": "This claim releases on Dec 11 at 23:39 UTC."
+   },
+   {
+    "claimant": "gdevenyi",
+    "issue": 756,
+    "opened": "2026-12-12",
+    "closed": null,
+    "state": "held",
+    "pr": null,
+    "reason": null
+   }
+  ],
+  "oas-gis": [
+   {
+    "claimant": "muzammilrahimi",
+    "issue": 32,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 33,
+    "reason": null
+   }
+  ],
+  "oas-allowance": [
+   {
+    "claimant": "jfparent",
+    "issue": 23,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 51,
+    "reason": null
+   }
+  ],
+  "oas-general-recovery": [
+   {
+    "claimant": "muzammilrahimi",
+    "issue": 34,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 35,
+    "reason": null
+   }
+  ],
+  "eta-charging-place-of-supply": [
+   {
+    "claimant": "muzammilrahimi",
+    "issue": 42,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 46,
+    "reason": null
+   }
+  ],
+  "eta-input-tax-credits": [
+   {
+    "claimant": "muzammilrahimi",
+    "issue": 77,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 86,
+    "reason": null
+   }
+  ],
+  "eta-rebates": [
+   {
+    "claimant": "tdonadei",
+    "issue": 69,
+    "opened": "2026-12-10",
+    "closed": null,
+    "state": "held",
+    "pr": null,
+    "reason": null
+   }
+  ],
+  "eta-registration-filing": [
+   {
+    "claimant": "muzammilrahimi",
+    "issue": 66,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 72,
+    "reason": null
+   }
+  ],
+  "eta-imports-admin": [
+   {
+    "claimant": "djennings016",
+    "issue": 149,
+    "opened": "2026-12-11",
+    "closed": "2026-12-12",
+    "state": "released",
+    "pr": null,
+    "reason": "This claim is released."
+   }
+  ],
+  "csfa-loans": [
+   {
+    "claimant": "hanryuken",
+    "issue": 26,
+    "opened": "2026-12-10",
+    "closed": "2026-12-12",
+    "state": "released",
+    "pr": null,
+    "reason": "This claim is released."
+   },
+   {
+    "claimant": "djennings016",
+    "issue": 605,
+    "opened": "2026-12-11",
+    "closed": "2026-12-11",
+    "state": "duplicate",
+    "pr": null,
+    "reason": "This claim cannot stand."
+   },
+   {
+    "claimant": "djennings016",
+    "issue": 649,
+    "opened": "2026-12-11",
+    "closed": "2026-12-11",
+    "state": "closed",
+    "pr": null,
+    "reason": null
+   }
+  ],
+  "csfa-repayment": [
+   {
+    "claimant": "cursor[bot]",
+    "issue": 11,
+    "opened": "2026-12-10",
+    "closed": "2026-12-11",
+    "state": "completed",
+    "pr": 24,
+    "reason": null
+   }
+  ],
+  "csfa-forgiveness-recovery": [
+   {
+    "claimant": "hanryuken",
+    "issue": 25,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 27,
+    "reason": null
+   }
+  ],
+  "bia-proposals": [
+   {
+    "claimant": "FileBay",
+    "issue": 120,
+    "opened": "2026-12-10",
+    "closed": "2026-12-12",
+    "state": "completed",
+    "pr": 768,
+    "reason": null
+   }
+  ],
+  "bia-property-exemptions": [
+   {
+    "claimant": "FileBay",
+    "issue": 57,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 61,
+    "reason": null
+   }
+  ],
+  "bia-surplus-income": [
+   {
+    "claimant": "FileBay",
+    "issue": 29,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 52,
+    "reason": null
+   }
+  ],
+  "bia-discharge": [
+   {
+    "claimant": "FileBay",
+    "issue": 30,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 53,
+    "reason": null
+   }
+  ],
+  "bia-claims-priorities": [
+   {
+    "claimant": "FileBay",
+    "issue": 81,
+    "opened": "2026-12-10",
+    "closed": "2026-12-10",
+    "state": "completed",
+    "pr": 89,
+    "reason": null
+   }
+  ]
+ },
+ "judgingHistory": {
+  "pilot-cc": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-09",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "jfparent",
+    "pr": null,
+    "date": "2026-12-09",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-09",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": null,
+    "pr": 9,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "pilot-ita": [
+   {
+    "judge": "jfparent",
+    "pr": null,
+    "date": "2026-12-09",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-09",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "djennings016",
+    "pr": 4,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "ita-cwb": [
+   {
+    "judge": null,
+    "pr": 465,
+    "date": "2026-12-09 (completion rerun 2026-12-10)",
+    "kind": "cross-family",
+    "cleared": true
+   },
+   {
+    "judge": null,
+    "pr": 465,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 465,
+    "date": "2026-12-11",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "ita-ccb": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "djennings016",
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 141,
+    "date": "2026-12-11",
+    "kind": "cross-family",
+    "cleared": true
+   }
+  ],
+  "ita-gst-credit": [
+   {
+    "judge": "muzammilrahimi",
+    "pr": 39,
+    "date": "2026-12-10",
+    "kind": "cross-family",
+    "cleared": true
+   }
+  ],
+  "ita-income-basics": [
+   {
+    "judge": "muzammilrahimi",
+    "pr": 96,
+    "date": "2026-12-10",
+    "kind": "cross-family",
+    "cleared": true
+   }
+  ],
+  "ita-non-refundable-credits": [
+   {
+    "judge": null,
+    "pr": 101,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 101,
+    "date": "2026-12-10",
+    "kind": "cross-family",
+    "cleared": true
+   },
+   {
+    "judge": null,
+    "pr": 101,
+    "date": "2026-12-10",
+    "kind": "cross-family",
+    "cleared": true
+   }
+  ],
+  "ita-capital-gains-core": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "djennings016",
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 160,
+    "date": "2026-12-11",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "ita-capital-gains-dispositions": [],
+  "ita-capital-gains-acb": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-11",
+    "kind": "cross-family",
+    "cleared": true
+   }
+  ],
+  "ita-capital-gains-definitions": [],
+  "ita-registered-plans": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "djennings016",
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 142,
+    "date": "2026-12-11",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "ita-seniors-families": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "ita-corp-basics": [
+   {
+    "judge": null,
+    "pr": 99,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 99,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": null,
+    "pr": 99,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "ita-cca": [
+   {
+    "judge": null,
+    "pr": 109,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 109,
+    "date": "2026-12-10",
+    "kind": "cross-family",
+    "cleared": true
+   }
+  ],
+  "ita-sred": [
+   {
+    "judge": null,
+    "pr": 100,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 100,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": null,
+    "pr": 100,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "ita-losses": [
+   {
+    "judge": null,
+    "pr": 108,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 108,
+    "date": "2026-12-10",
+    "kind": "cross-family",
+    "cleared": true
+   }
+  ],
+  "ita-dividends-integration": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "ita-partnerships-trusts": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-12",
+    "kind": "cross-family",
+    "cleared": true
+   }
+  ],
+  "ita-anti-avoidance": [
+   {
+    "judge": null,
+    "pr": 107,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 107,
+    "date": "2026-12-10",
+    "kind": "cross-family",
+    "cleared": true
+   }
+  ],
+  "ita-administration": [
+   {
+    "judge": null,
+    "pr": 106,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 106,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": null,
+    "pr": 106,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "ita-international": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 155,
+    "date": "2026-12-11",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "cc-foundations": [],
+  "cc-offences-person": [],
+  "cc-offences-property": [],
+  "cc-procedure-sentencing": [],
+  "ei-regular-benefits": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 169,
+    "date": "2026-12-11",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "ei-special-benefits": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 171,
+    "date": "2026-12-11",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "ei-self-employed-fishing": [],
+  "ei-premiums-earnings": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 170,
+    "date": "2026-12-11",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "ei-admin-repayment": [],
+  "cpp-contributions": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 157,
+    "date": "2026-12-11",
+    "kind": "cross-family",
+    "cleared": true
+   },
+   {
+    "judge": null,
+    "pr": 157,
+    "date": "2026-12-11",
+    "kind": "cross-family",
+    "cleared": true
+   },
+   {
+    "judge": "djennings016",
+    "pr": 157,
+    "date": "2026-12-11",
+    "kind": "cross-family",
+    "cleared": true
+   }
+  ],
+  "cpp-retirement": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 167,
+    "date": "2026-12-11",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "cpp-disability": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 166,
+    "date": "2026-12-11",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "cpp-survivor-death": [],
+  "cpp-adjustments-admin": [],
+  "oas-pension": [],
+  "oas-gis": [
+   {
+    "judge": "muzammilrahimi",
+    "pr": 37,
+    "date": "2026-12-10",
+    "kind": "cross-family",
+    "cleared": true
+   }
+  ],
+  "oas-allowance": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-09",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "djennings016",
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 201,
+    "date": "2026-12-11",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "oas-general-recovery": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "djennings016",
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 144,
+    "date": "2026-12-11",
+    "kind": "cross-family",
+    "cleared": true
+   }
+  ],
+  "eta-charging-place-of-supply": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "eta-input-tax-credits": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "eta-rebates": [],
+  "eta-registration-filing": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "eta-imports-admin": [],
+  "csfa-loans": [],
+  "csfa-repayment": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "cross-family",
+    "cleared": true
+   },
+   {
+    "judge": "djennings016",
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "cross-family",
+    "cleared": true
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 153,
+    "date": "2026-12-11",
+    "kind": "cross-family",
+    "cleared": false
+   }
+  ],
+  "csfa-forgiveness-recovery": [
+   {
+    "judge": "muzammilrahimi",
+    "pr": 36,
+    "date": "2026-12-10",
+    "kind": "cross-family",
+    "cleared": true
+   },
+   {
+    "judge": null,
+    "pr": 36,
+    "date": "2026-12-10",
+    "kind": "cross-family",
+    "cleared": true
+   }
+  ],
+  "bia-proposals": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   }
+  ],
+  "bia-property-exemptions": [
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": null,
+    "pr": null,
+    "date": "2026-12-10",
+    "kind": "cross-family",
+    "cleared": true
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 154,
+    "date": "2026-12-11",
+    "kind": "cross-family",
+    "cleared": false
+   },
+   {
+    "judge": "djennings016",
+    "pr": 154,
+    "date": "2026-12-11",
+    "kind": "cross-family",
+    "cleared": false
+   }
+  ],
+  "bia-surplus-income": [
+   {
+    "judge": null,
+    "pr": 95,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 95,
+    "date": "2026-12-10",
+    "kind": "cross-family",
+    "cleared": true
+   },
+   {
+    "judge": "djennings016",
+    "pr": 548,
+    "date": "2026-12-11",
+    "kind": "cross-family",
+    "cleared": false
+   }
+  ],
+  "bia-discharge": [
+   {
+    "judge": null,
+    "pr": 98,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 98,
+    "date": "2026-12-10",
+    "kind": "cross-family",
+    "cleared": true
+   },
+   {
+    "judge": null,
+    "pr": 98,
+    "date": "2026-12-10",
+    "kind": "cross-family",
+    "cleared": true
+   }
+  ],
+  "bia-claims-priorities": [
+   {
+    "judge": null,
+    "pr": 105,
+    "date": "2026-12-10",
+    "kind": "second-reading",
+    "cleared": false
+   },
+   {
+    "judge": "muzammilrahimi",
+    "pr": 105,
+    "date": "2026-12-10",
+    "kind": "cross-family",
+    "cleared": true
+   },
+   {
+    "judge": null,
+    "pr": 105,
+    "date": "2026-12-10",
+    "kind": "cross-family",
+    "cleared": true
+   }
+  ]
+ }
+}
