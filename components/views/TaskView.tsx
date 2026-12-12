@@ -3,8 +3,8 @@ import { useState } from "react";
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
-import { blocks as bakedBlocks, siteConfig } from "@/lib/data";
-import { useSiteData, pictureStage, liftClaimFor } from "@/lib/site-data";
+import { blocks as bakedBlocks, siteConfig, statusClass } from "@/lib/data";
+import { useSiteData, pictureStage, liftClaimFor, displayStatus } from "@/lib/site-data";
 import { leaseState } from "@/lib/claims";
 import { blockBrief, liftBrief } from "@/lib/briefs";
 import { dict, fill, blockTitle, actLabel } from "@/lib/i18n";
@@ -18,6 +18,7 @@ export default function TaskView({ id, task }: { id: string; task: "lift" | "jud
   const [showPrompt, setShowPrompt] = useState(false);
   const { lang } = useLanguage();
   const t = dict[lang].block;
+  const c = dict[lang].common;
   const live = useSiteData();
   const blocks = live.blocks;
   const b = blocks.find(x => x.id === id) ?? bakedBlocks.find(x => x.id === id)!;
@@ -38,6 +39,10 @@ export default function TaskView({ id, task }: { id: string; task: "lift" | "jud
   const briefUrl = task === "lift" ? `${siteConfig.domain}/b/${b.id}/lift.txt` : `${siteConfig.domain}/b/${b.id}/agent.txt`;
   const briefText = task === "lift" ? liftBrief(b) : blockBrief(b);
   const offerCopy = task !== "lift" || (liftStage === "prose-encoded" && !liftClaim);
+  const isDone = b.status === "done";
+  const notOpen = (task === "lift" || task === "judge") && !isDone;
+  const writeDone = task === "write" && isDone;
+  const dispStatus = displayStatus(b, live.claimsByBlock);
 
   return (<div className="wrap">
     <div className="hero hero-block">
@@ -46,6 +51,20 @@ export default function TaskView({ id, task }: { id: string; task: "lift" | "jud
       <p className="lead">{actLabel(b.act, lang)}. {b.scope}</p>
       {task === "lift" && liftClaim && <p className="task-claimed-pill"><span className="status progress">{t.claimedPill}</span></p>}
     </div>
+    {notOpen || writeDone ? (<>
+    <section className="block block-actions">
+      <div className="action-card">
+        <p className="action-layer">{layer}</p>
+        <p className="action-what">{what}</p>
+        <p className="action-meta">{notOpen ? t.notOpenLine : t.claimDone}</p>
+        <p className="action-meta"><span className={`status ${statusClass(dispStatus)}`}>{c.blockStatus[dispStatus] ?? dispStatus}</span></p>
+        <p className="action-meta"><Link href={notOpen ? `/b/${b.id}/write` : `/b/${b.id}/judge`}>{notOpen ? t.notOpenLink : t.writeDoneLink}</Link></p>
+      </div>
+    </section>
+    <section className="block">
+      <p className="sub"><Link href={`/b/${b.id}`}>{t.backToBlock}</Link> · <Link href="/contribute">{t.backDesk}</Link> · <Link href="/report">{t.reportFlaw}</Link></p>
+    </section>
+    </>) : (<>
     <section className="block block-actions">
       <div className="action-card">
         <p className="action-layer">{layer}</p>
@@ -79,5 +98,6 @@ export default function TaskView({ id, task }: { id: string; task: "lift" | "jud
       <pre className="brief">{briefText}</pre>
       <p className="sub" style={{ marginTop: 24 }}><Link href={`/b/${b.id}`}>{t.backToBlock}</Link> · <Link href="/contribute">{t.backDesk}</Link> · <Link href="/report">{t.reportFlaw}</Link></p>
     </section>
+    </>)}
   </div>);
 }
