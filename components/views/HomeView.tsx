@@ -125,10 +125,9 @@ export default function HomeView() {
         <h3 className="route-h">{t.fedTitle}</h3>
         <p>{fill(t.fedLine, { sections: fmt(counts.sections) })}</p>
         <p style={{ marginTop: 10 }}>{fill(t.fedCounts, { done: done.length, claimed: claimed.length, open: unclaimed.length, total: blocks.length })}</p>
-        <div className="cta-row tight" style={{ marginTop: 16 }}>
+        <div className="route-cta">
           <Link className="btn red" href="/contribute">{t.fedBtn}</Link>
         </div>
-        <CopyBox compact text={`Read ${siteConfig.domain}/join.txt and follow it.`} />
       </div>
       <div className="card route-card">
         <p className="kicker route-kicker">{t.routeTwo}</p>
@@ -137,10 +136,9 @@ export default function HomeView() {
         <p>{t.munLine}</p>
         <p style={{ marginTop: 10 }}>{fill(t.munCounts, { done: municipalTotals.done, claimed: municipalTotals.claimed, open: municipalTotals.untouched })}</p>
         <p style={{ marginTop: 10 }}>{t.munLayers}</p>
-        <div className="cta-row tight" style={{ marginTop: 16 }}>
+        <div className="route-cta">
           <Link className="btn red" href="/municipal">{t.munBtn}</Link>
         </div>
-        <CopyBox compact text={`Read ${siteConfig.domain}/municipal.txt and follow it.`} />
       </div>
     </div>
 
