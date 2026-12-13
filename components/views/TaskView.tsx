@@ -1,11 +1,14 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import BlockActivity from "@/components/BlockActivity";
 import CopyBox from "@/components/CopyBox";
+import PersonLine from "@/components/PersonLine";
+import PrBadge from "@/components/PrBadge";
 import ReleaseClaim from "@/components/ReleaseClaim";
 import { useLanguage } from "@/components/LanguageProvider";
 import { blocks as bakedBlocks, siteConfig, statusClass } from "@/lib/data";
-import { useSiteData, pictureStage, liftClaimFor, displayStatus } from "@/lib/site-data";
+import { useSiteData, pictureStage, liftClaimFor, liftRecordFor, displayStatus } from "@/lib/site-data";
 import { leaseState } from "@/lib/claims";
 import { blockBrief, liftBrief } from "@/lib/briefs";
 import { dict, fill, blockTitle, actLabel } from "@/lib/i18n";
@@ -20,12 +23,14 @@ export default function TaskView({ id, task }: { id: string; task: "lift" | "jud
   const { lang } = useLanguage();
   const t = dict[lang].block;
   const c = dict[lang].common;
+  const dh = dict[lang].home;
   const live = useSiteData();
   const blocks = live.blocks;
   const b = blocks.find(x => x.id === id) ?? bakedBlocks.find(x => x.id === id)!;
   const title = blockTitle(b.id, b.title, lang);
   const liftStage = pictureStage(live.federalPicture, b.id);
   const liftClaim = liftStage === "prose-encoded" ? liftClaimFor(live.federalPicture, b.id) : null;
+  const liftRec = liftStage !== "prose-encoded" ? liftRecordFor(live.federalPicture, b.id) : null;
   const claimWaiting = live.submissions.claims.find(cl => cl.block === b.id) ?? null;
   let claimText: string;
   if (b.status === "claimed" || b.status === "in-review" || claimWaiting) claimText = t.claimHeldPrefix + t.reasonOpenIssue;
@@ -62,6 +67,7 @@ export default function TaskView({ id, task }: { id: string; task: "lift" | "jud
         <p className="action-meta"><Link href={notOpen ? `/b/${b.id}/write` : `/b/${b.id}/judge`}>{notOpen ? t.notOpenLink : t.writeDoneLink}</Link></p>
       </div>
     </section>
+    <BlockActivity id={b.id} />
     <section className="block">
       <p className="sub"><Link href={`/b/${b.id}`}>{t.backToBlock}</Link> · <Link href="/contribute">{t.backDesk}</Link> · <Link href="/report">{t.reportFlaw}</Link></p>
     </section>
@@ -71,7 +77,10 @@ export default function TaskView({ id, task }: { id: string; task: "lift" | "jud
         <p className="action-layer">{layer}</p>
         <p className="action-what">{what}</p>
         {task === "lift" && liftStage !== "prose-encoded"
-          ? <p className="action-meta">{t.nowLifted}</p>
+          ? (<>
+            {liftRec?.lifter && <p className="claimed-row"><PersonLine github={liftRec.lifter} role={dh.cardRoles.lifter} />{liftRec.liftPr ? <PrBadge n={liftRec.liftPr} /> : null}</p>}
+            <p className="action-meta">{t.nowLifted}</p>
+          </>)
           : task === "lift" && liftClaim
             ? (<>
               <p className="claimed-row">
@@ -98,6 +107,7 @@ export default function TaskView({ id, task }: { id: string; task: "lift" | "jud
         {offerCopy && <CopyBox label={t.actionPrompt} text={`Read ${briefUrl} and follow it.`} />}
       </div>
     </section>
+    <BlockActivity id={b.id} />
     <section className="block"><p className="kicker">{t.briefKicker}</p><h2>{t.briefFullH2}</h2>
       <pre className="brief">{briefText}</pre>
       <p className="sub" style={{ marginTop: 24 }}><Link href={`/b/${b.id}`}>{t.backToBlock}</Link> · <Link href="/contribute">{t.backDesk}</Link> · <Link href="/report">{t.reportFlaw}</Link></p>

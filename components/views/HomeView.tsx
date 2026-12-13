@@ -623,15 +623,6 @@ export default function HomeView() {
     </section>
 
     <section className="block">
-      <div className="card big">
-        <p className="kicker">{t.liveKicker}</p>
-        <h2>{fill(t.liveH2, { n: live.submissions.counts.open })}</h2>
-        <p className="sub" style={{marginBottom:18}}>{t.liveSub}</p>
-        <p style={{margin:"18px 0 0"}}><Link href="/contribute">{t.liveCta}</Link></p>
-      </div>
-    </section>
-
-    <section className="block">
       <p className="kicker">{t.jurKicker}</p>
       <h2>{t.jurH2}</h2>
       <p className="sub">{t.jurSub}</p>
