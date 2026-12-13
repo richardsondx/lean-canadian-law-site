@@ -236,10 +236,27 @@ function merge(raw: Record<string, unknown>): SiteData {
     const byId = new Map(lb.map(b => [b.id, b]));
     // The live JSON decides every status field. The baked entry only
     // supplies the text the JSON does not carry (scope and notes).
-    d.blocks = bakedBlocks.map(b => {
+    const merged = bakedBlocks.map(b => {
       const l = byId.get(b.id);
       return l ? { ...b, title: l.title ?? b.title, act: l.act ?? b.act, claimIssue: l.claimIssue ?? b.claimIssue, status: l.status as Block["status"], holder: l.holder, claimedOn: l.claimedOn ?? b.claimedOn, landedOn: l.landedOn ?? b.landedOn, verifications: Array.isArray(l.verifications) ? l.verifications : b.verifications, updated: l.updated ?? b.updated, dependsOn: Array.isArray(l.dependsOn) ? l.dependsOn : b.dependsOn, pr: typeof l.pr === "number" ? l.pr : b.pr ?? null, prRules: typeof l.prRules === "number" ? l.prRules : b.prRules ?? null } : b;
     });
+    // Blocks the baked copy predates join the list on the live
+    // fields alone, with empty scope and notes until the next bake.
+    // Mapping over the baked list only dropped every newer block:
+    // the home page grouped 40 finished blocks while the picture on
+    // the same page counted 55 done, and whole Acts read Complete
+    // over the lifted few because their unlifted blocks never
+    // reached a row.
+    const bakedIds = new Set(bakedBlocks.map(b => b.id));
+    const extras: Block[] = lb.filter(l => !bakedIds.has(l.id)).map(l => ({
+      id: l.id, title: l.title ?? l.id, act: l.act ?? "", scope: "", notes: "",
+      status: l.status as Block["status"], holder: l.holder, claimIssue: l.claimIssue ?? null,
+      claimedOn: l.claimedOn ?? null, landedOn: l.landedOn ?? null, updated: l.updated ?? "",
+      verifications: Array.isArray(l.verifications) ? l.verifications : [],
+      dependsOn: Array.isArray(l.dependsOn) ? l.dependsOn : [],
+      pr: typeof l.pr === "number" ? l.pr : null, prRules: typeof l.prRules === "number" ? l.prRules : null,
+    }));
+    d.blocks = [...merged, ...extras];
   }
   const lj = raw.jurisdictions as LiveJur[] | undefined;
   if (Array.isArray(lj) && lj.length) {
