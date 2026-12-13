@@ -465,10 +465,17 @@ export default function HomeView() {
                       clock = expStr >= todayStr ? fill(t.claimClock, { date: dateTxt }) : fill(t.claimClockLapsed, { date: dateTxt });
                     }
                   }
+                  // While a block is in review, its merged count is
+                  // still zero; the count that means anything is the
+                  // one in its open pull request, published on the
+                  // block as prRules with the PR number in pr (the
+                  // claim's PR is the fallback for the number).
+                  const prNum = dispSt === "in-review" ? (b.pr ?? claim?.pr ?? null) : null;
+                  const prRules = prNum !== null && typeof b.prRules === "number" ? b.prRules : null;
                   return (
                     <Link key={b.id} href={b.status === "done" ? `/b/${b.id}/judge` : `/b/${b.id}/write`} className={`btile btile-${displayStatus(b, live.claimsByBlock)}`}>
                       <span className="btile-name">{blockTitle(b.id, b.title, lang)}</span>
-                      <span className="btile-meta"><span className={`status ${statusClass(displayStatus(b, live.claimsByBlock))}`}>{c.blockStatus[displayStatus(b, live.claimsByBlock)] ?? displayStatus(b, live.claimsByBlock)}</span>{rules !== null && <span className="btile-count">{fill(t.tileRules, { n: rules })}</span>}</span>
+                      <span className="btile-meta"><span className={`status ${statusClass(displayStatus(b, live.claimsByBlock))}`}>{c.blockStatus[displayStatus(b, live.claimsByBlock)] ?? displayStatus(b, live.claimsByBlock)}</span>{prRules !== null && prNum !== null ? <span className="btile-count">{fill(t.tileRulesInPr, { n: prRules, pr: prNum })}</span> : rules !== null && <span className="btile-count">{fill(t.tileRules, { n: rules })}</span>}</span>
                       {ready && <span className="btile-ready">{ready}</span>}
                       {b.status === "done" && <span className="btile-ready">{pictureStage(picture, b.id) === "logic-lifted" ? d.stageLifted : pictureStage(picture, b.id) === "bilingual-m3-verified" ? d.stageBilingual : d.stageProse}</span>}
                       {(primary || claim?.pr) ? (
