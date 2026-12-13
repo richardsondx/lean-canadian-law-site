@@ -505,6 +505,10 @@ export default function HomeView() {
                   // block as prRules with the PR number in pr (the
                   // claim's PR is the fallback for the number).
                   const prNum = dispSt === "in-review" ? (b.pr ?? claim?.pr ?? null) : null;
+                  // The chip every taken tile should carry: the claim's
+                  // own PR when the record has one, else the open PR
+                  // the submissions list ties to this block.
+                  const tilePr = claim?.pr ?? live.prsByBlock?.[b.id] ?? null;
                   const prRules = prNum !== null && typeof b.prRules === "number" ? b.prRules : null;
                   return (
                     <Link key={b.id} href={b.status === "done" ? `/b/${b.id}/judge` : `/b/${b.id}/write`} className={`btile btile-${displayStatus(b, live.claimsByBlock)}`}>
@@ -512,10 +516,10 @@ export default function HomeView() {
                       <span className="btile-meta"><span className={`status ${statusClass(displayStatus(b, live.claimsByBlock))}`}>{c.blockStatus[displayStatus(b, live.claimsByBlock)] ?? displayStatus(b, live.claimsByBlock)}</span>{prRules !== null && prNum !== null ? <span className="btile-count">{fill(t.tileRulesInPr, { n: prRules, pr: prNum })}</span> : rules !== null && <span className="btile-count">{fill(t.tileRules, { n: rules })}</span>}</span>
                       {ready && <span className="btile-ready">{ready}</span>}
                       {b.status === "done" && <span className="btile-ready">{pictureStage(picture, b.id) === "logic-lifted" ? d.stageLifted : pictureStage(picture, b.id) === "bilingual-m3-verified" ? d.stageBilingual : d.stageProse}</span>}
-                      {(primary || claim?.pr) ? (
+                      {(primary || tilePr) ? (
                         <span className="person-row">
                           {primary && <PersonLine github={primary.github} role={primary.role ? (t.cardRoles[primary.role] ?? null) : null} links={false} />}
-                          {claim?.pr ? <PrBadge n={claim.pr} /> : null}
+                          {tilePr ? <PrBadge n={tilePr} /> : null}
                         </span>
                       ) : null}
                       {clock && <span className="btile-clock">{clock}</span>}
@@ -588,6 +592,7 @@ export default function HomeView() {
                     const stage = pictureStage(picture, b.id);
                     const rules = blockRules(b);
                     const lc = stage === "prose-encoded" ? liftClaimFor(picture, b.id) : null;
+                    const lcPr = lc?.pr ?? live.prsByBlock?.[b.id] ?? null;
                     const rec = liftRecordFor(picture, b.id);
                     return (
                       <Link key={b.id} href={`/b/${b.id}/lift`} className={stage !== "prose-encoded" ? "btile btile-done" : lc ? "btile btile-claim-waiting" : "btile btile-unclaimed"}>
@@ -602,7 +607,7 @@ export default function HomeView() {
                         ) : lc ? (
                           <span className="person-row">
                             <PersonLine github={lc.claimant} role={t.cardRoles.liftClaimant} links={false} />
-                            {lc.pr ? <PrBadge n={lc.pr} /> : null}
+                            {lcPr ? <PrBadge n={lcPr} /> : null}
                           </span>
                         ) : null}
                       </Link>

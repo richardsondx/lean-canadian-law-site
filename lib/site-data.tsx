@@ -57,6 +57,7 @@ export interface SiteData {
   contributorsByBlock: ContributorsByBlock;
   contributors: Contributor[] | null;
   claimsByBlock: Record<string, ClaimIssue>;
+  prsByBlock: Record<string, number>;
   findings: Finding[];
   challenge: { note: string; current: NamedChallenge | null; exampleBlockId: string };
   federalPicture: FederalPicture;
@@ -110,6 +111,7 @@ export const bakedSiteData: SiteData = {
   contributorsByBlock: buildContributors(bakedBlocks, bakedSubmissions, bakedEvents),
   contributors: null,
   claimsByBlock: Object.fromEntries(bakedSubmissions.claims.filter(c => c.block).map(c => [c.block as string, c])),
+  prsByBlock: buildPrsByBlock(bakedSubmissions),
   findings: bakedFindings,
   challenge: bakedChallenge,
   federalPicture: bakedPicture,
@@ -236,7 +238,11 @@ function merge(raw: Record<string, unknown>): SiteData {
     const byId = new Map(lb.map(b => [b.id, b]));
     // The live JSON decides every status field. The baked entry only
     // supplies the text the JSON does not carry (scope and notes).
-    const merged = bakedBlocks.map(b => {
+    // Blocks the live list no longer carries are retired (the split
+    // parents: cc-foundations, cc-offences-person, cpp-survivor-death,
+    // csfa-loans, oas-pension) and leave the list; keeping them
+    // resurrected them as ghost tiles and inflated every count.
+    const merged = bakedBlocks.filter(b => byId.has(b.id)).map(b => {
       const l = byId.get(b.id);
       return l ? { ...b, title: l.title ?? b.title, act: l.act ?? b.act, claimIssue: l.claimIssue ?? b.claimIssue, status: l.status as Block["status"], holder: l.holder, claimedOn: l.claimedOn ?? b.claimedOn, landedOn: l.landedOn ?? b.landedOn, verifications: Array.isArray(l.verifications) ? l.verifications : b.verifications, updated: l.updated ?? b.updated, dependsOn: Array.isArray(l.dependsOn) ? l.dependsOn : b.dependsOn, pr: typeof l.pr === "number" ? l.pr : b.pr ?? null, prRules: typeof l.prRules === "number" ? l.prRules : b.prRules ?? null } : b;
     });
@@ -293,7 +299,35 @@ function merge(raw: Record<string, unknown>): SiteData {
   if (lchAll && Array.isArray(lchAll.write) && Array.isArray(lchAll.lift) && Array.isArray(lchAll.completed)) { d.challenges = lchAll; d.challengesLive = true; }
   d.contributorsByBlock = buildContributors(d.blocks, d.submissions, d.finishedEvents);
   d.claimsByBlock = Object.fromEntries(d.submissions.claims.filter(c => c.block).map(c => [c.block as string, c]));
+  d.prsByBlock = buildPrsByBlock(d.submissions);
   return d;
+}
+
+// The pull request a taken tile should point at. The claim record
+// rarely carries its PR (the generator fills claim.pr only on a
+// narrow match), while the submissions list knows which open PR
+// belongs to which block, and which claim a PR cites. A PR that
+// cites the block's open claim wins, then a ready PR over a draft,
+// then the newest. A PR with no block tag is still attributed when
+// it cites a block's claim.
+export function buildPrsByBlock(subs: { open?: unknown[]; claims?: unknown[] }): Record<string, number> {
+  const claimNoByBlock = new Map<string, number>();
+  const blockByClaimNo = new Map<number, string>();
+  for (const c of (subs.claims ?? []) as { block?: string | null; number?: number }[]) {
+    if (c.block && typeof c.number === "number") { claimNoByBlock.set(c.block, c.number); blockByClaimNo.set(c.number, c.block); }
+  }
+  const best = new Map<string, { n: number; score: number }>();
+  for (const p of (subs.open ?? []) as { block?: string | null; number?: number; draft?: boolean; claimIssue?: number | null }[]) {
+    if (typeof p.number !== "number") continue;
+    const bid = p.block ?? (p.claimIssue != null ? blockByClaimNo.get(p.claimIssue) : undefined);
+    if (!bid) continue;
+    let score = p.number;
+    if (!p.draft) score += 100000;
+    if (p.claimIssue != null && claimNoByBlock.get(bid) === p.claimIssue) score += 1000000;
+    const cur = best.get(bid);
+    if (!cur || score > cur.score) best.set(bid, { n: p.number, score });
+  }
+  return Object.fromEntries([...best].map(([k, v]) => [k, v.n]));
 }
 
 // The status a block shows. A block the registry still calls

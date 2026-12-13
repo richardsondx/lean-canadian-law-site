@@ -106,7 +106,7 @@ export default function BlockView({ id }: { id: string }) {
       <div className="card"><div className="stat-label">{t.status}</div><p style={{marginTop:8}}><span className={`status ${statusClass(displayStatus(b, live.claimsByBlock))}`}>{c.blockStatus[displayStatus(b, live.claimsByBlock)] ?? displayStatus(b, live.claimsByBlock)}</span></p></div>
       <div className="card"><div className="stat-label">{t.holder}</div><h3 style={{marginTop:8}}><HolderLink holder={b.holder} avatar /></h3><p>{t.claimedOn}{b.claimedOn ? fmtDate(b.claimedOn) : c.notRecorded}. {b.landedOn ? <>{t.landedOn}{fmtDate(b.landedOn)}.</> : <>{t.leaseState}{t.lease[leaseState(b, "2026-12-09")]}.</>}</p></div>
       <div className="card"><div className="stat-label">{t.hash}</div><h3 style={{marginTop:8}}>{statementHash(b.id, b.scope)}</h3><p>{t.hashNote}</p></div>
-      <div className="card"><div className="stat-label">{t.claimState}</div><p style={{marginTop:8}}>{claimText}{claimWaiting?.pr ? <>{" "}<PrBadge n={claimWaiting.pr} /></> : null}</p></div>
+      <div className="card"><div className="stat-label">{t.claimState}</div><p style={{marginTop:8}}>{claimText}{(claimWaiting?.pr ?? live.prsByBlock?.[b.id]) ? <>{" "}<PrBadge n={(claimWaiting?.pr ?? live.prsByBlock?.[b.id]) as number} /></> : null}</p></div>
       <div className="card"><div className="stat-label">{t.verifs}</div><div className="stat-num">{b.verifications?.length || 0}</div><p>{t.verifsNote}</p></div>
     </div>
     <p className="sub" style={{marginTop:24}}>{t.registryNote}{b.notes}</p></section>
