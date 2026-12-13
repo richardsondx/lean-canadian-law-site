@@ -394,7 +394,7 @@ export default function HomeView() {
               <p className="shape-note">{fmt(picture.layers.structural.definitionsClosed)} / {fmt(picture.layers.structural.definitionsTotal)}</p>
             </div>
             <p className="shape-caption">{d.closureScopeLine}</p>
-            <p className="shape-caption">{fill(d.dupLine, { n: fmt(picture.layers.structural.duplicatesFederal) })}<br />{fill(d.danglingLine, { n: fmt(picture.layers.structural.danglingRefs), m: fmt(picture.layers.structural.refsToTombstones) })}</p>
+            <p className="shape-caption">{fill(d.noFederalLine, { n: fmt(picture.layers.structural.definitionsNoFederal ?? Math.max(0, picture.layers.structural.definitionsTotal - picture.layers.structural.definitionsClosed)) })}<br />{fill(d.dupLine, { n: fmt(picture.layers.structural.duplicatesFederal) })}<br />{fill(d.danglingLine, { n: fmt(picture.layers.structural.danglingRefs), m: fmt(picture.layers.structural.refsToTombstones) })}</p>
           </div>
           <ul className="map-stats">
             <li><strong>{fmt(counts.sections)}</strong>{t.structSections}</li>
