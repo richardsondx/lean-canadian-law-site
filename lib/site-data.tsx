@@ -183,8 +183,8 @@ function merge(raw: Record<string, unknown>): SiteData {
     if (lcRaw && typeof lcRaw === "object") {
       const clean: Record<string, BlockLiftClaim> = {};
       for (const [k, v] of Object.entries(lcRaw as Record<string, unknown>)) {
-        const c = v as { state?: unknown; claimant?: unknown; issue?: unknown; lifter?: unknown; liftPr?: unknown; pr?: unknown };
-        if (c && typeof c.state === "string") clean[k] = { state: c.state, claimant: typeof c.claimant === "string" ? c.claimant : null, issue: typeof c.issue === "number" ? c.issue : null, lifter: typeof c.lifter === "string" ? c.lifter : null, liftPr: typeof c.liftPr === "number" ? c.liftPr : null, pr: typeof c.pr === "number" ? c.pr : null };
+        const c = v as { state?: unknown; claimant?: unknown; issue?: unknown; lifter?: unknown; liftPr?: unknown; pr?: unknown; lastProgress?: unknown };
+        if (c && typeof c.state === "string") clean[k] = { state: c.state, claimant: typeof c.claimant === "string" ? c.claimant : null, issue: typeof c.issue === "number" ? c.issue : null, lifter: typeof c.lifter === "string" ? c.lifter : null, liftPr: typeof c.liftPr === "number" ? c.liftPr : null, pr: typeof c.pr === "number" ? c.pr : null, lastProgress: typeof c.lastProgress === "string" ? c.lastProgress : null };
       }
       d.federalPicture = { ...d.federalPicture, blockLiftClaims: clean };
     }

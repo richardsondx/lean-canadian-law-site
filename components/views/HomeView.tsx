@@ -13,6 +13,7 @@ import JurPeople from "@/components/JurPeople";
 import JurStatusPill from "@/components/JurStatusPill";
 import { useSiteData, updatedLabel, displayStatus, pictureStage, liftClaimFor, liftRecordFor } from "@/lib/site-data";
 import { dict, fill, jurName, blockTitle, actLabel, contributionTypesFr, layersFr, layerLabel, rankingRuleFr, flagAlt } from "@/lib/i18n";
+import { latestDay } from "@/lib/claims";
 import BoardTable from "@/components/BoardTable";
 import PriorityWork from "@/components/PriorityWork";
 import AgentCopy from "@/components/AgentCopy";
@@ -449,15 +450,20 @@ export default function HomeView() {
                     : (claim ? { github: claim.author, role: "claimant" as string | null } : (people.find(p => p.role === "holder" || p.role === "claimant") ?? null));
                   const rest = primary ? people.filter(p => p.github !== primary.github) : people;
                   // The claim clock, discreet: the lease runs 48 hours from
-                  // the last recorded progress (the later of the claim date
-                  // and the registry's last update; for a claim still
-                  // waiting on the registry, from the claim's filing date).
+                  // the last recorded progress. The base is the latest of
+                  // the claim date, the registry's last update, and the
+                  // claim's lastProgress date when the generator publishes
+                  // one (the holder's latest progress comment on the claim
+                  // issue, or the last update on the holder's pull request
+                  // under the claim); for a claim still waiting on the
+                  // registry, the base starts from the claim's filing date,
+                  // with lastProgress counting the same way.
                   const dispSt = displayStatus(b, live.claimsByBlock);
                   let clock: string | null = null;
                   if (dispSt === "claimed" || dispSt === "claim-waiting") {
                     const base = dispSt === "claimed"
-                      ? (b.claimedOn ? (b.updated && b.updated > b.claimedOn ? b.updated : b.claimedOn) : (claim?.createdAt ?? null))
-                      : (claim?.createdAt ?? b.claimedOn ?? null);
+                      ? latestDay(b.claimedOn, b.updated, claim?.lastProgress) ?? claim?.createdAt ?? null
+                      : latestDay(claim?.createdAt, b.claimedOn, claim?.lastProgress);
                     if (base) {
                       const exp = new Date(base + "T12:00:00"); exp.setDate(exp.getDate() + 2);
                       const expStr = exp.toISOString().slice(0, 10);

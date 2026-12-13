@@ -2,15 +2,25 @@
 export type ClaimStatus = "unclaimed" | "claimed" | "in-review" | "done";
 export interface Block { id: string; title: string; act: string; scope: string; status: ClaimStatus; holder: string | null; claimIssue: number | null; claimedOn: string | null; landedOn: string | null; updated: string; notes: string; verifications: unknown[]; dependsOn?: string[]; pr?: number | null; prRules?: number | null; }
 // The claim lease: 48 hours, renewed for 48 hours by each recorded
-// progress event. In this read model the registry entry's `updated`
-// date is the last recorded progress event, so the lease runs 48 hours
-// from the later of claimedOn and updated. The 14 day hard ceiling and
-// Steward's extension on recorded evidence live in the federal
-// protocol; the mirror records no extension field, so nothing here
-// models one.
+// progress event. The generator now publishes the claim's own
+// lastProgress date (the holder's latest progress comment on the
+// claim issue, or the last update on the holder's pull request
+// under the claim), so the lease runs 48 hours from the latest of
+// claimedOn, the registry entry's `updated` date, and lastProgress
+// when the data carries one. Older data carries no lastProgress;
+// the rule then falls back to claimedOn and updated, as before. The
+// 14 day hard ceiling and Steward's extension on recorded evidence
+// live in the federal protocol; the mirror records no extension
+// field, so nothing here models one.
 export const LEASE_DAYS = 2;
-export function leaseExpiry(claimedOn: string, lastUpdate: string): string {
-  const base = new Date(lastUpdate > claimedOn ? lastUpdate : claimedOn);
+/** The latest of the given ISO dates (YYYY-MM-DD), ignoring empty ones. */
+export function latestDay(...days: (string | null | undefined)[]): string | null {
+  let last: string | null = null;
+  for (const d of days) if (d && (!last || d > last)) last = d;
+  return last;
+}
+export function leaseExpiry(claimedOn: string, lastUpdate: string, lastProgress?: string | null): string {
+  const base = new Date(latestDay(claimedOn, lastUpdate, lastProgress) ?? claimedOn);
   base.setUTCDate(base.getUTCDate() + LEASE_DAYS);
   return base.toISOString().slice(0, 10);
 }
