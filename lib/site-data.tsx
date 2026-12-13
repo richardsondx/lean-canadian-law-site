@@ -193,7 +193,10 @@ function merge(raw: Record<string, unknown>): SiteData {
   // the claim issues and the registry's verification records. Read
   // defensively, entry by entry: an entry that does not carry the
   // fields its shape needs is dropped, and a malformed section leaves
-  // the baked history in place.
+  // the baked history in place. The merge is per block id: the live
+  // list wins where it carries the id, and the baked list stays for
+  // ids the live JSON no longer carries (a block retired by a split
+  // keeps the history the site last baked for it).
   const cleanHistory = (rawH: unknown, kind: "claim" | "judging") => {
     if (!rawH || typeof rawH !== "object") return null;
     const out: Record<string, (ClaimHistoryEntry | JudgingHistoryEntry)[]> = {};
@@ -216,9 +219,9 @@ function merge(raw: Record<string, unknown>): SiteData {
     return out;
   };
   const lClaimH = cleanHistory(raw.claimHistory, "claim");
-  if (lClaimH) d.claimHistory = lClaimH as Record<string, ClaimHistoryEntry[]>;
+  if (lClaimH) d.claimHistory = { ...d.claimHistory, ...lClaimH } as Record<string, ClaimHistoryEntry[]>;
   const lJudgeH = cleanHistory(raw.judgingHistory, "judging");
-  if (lJudgeH) d.judgingHistory = lJudgeH as Record<string, JudgingHistoryEntry[]>;
+  if (lJudgeH) d.judgingHistory = { ...d.judgingHistory, ...lJudgeH } as Record<string, JudgingHistoryEntry[]>;
   const ll = raw.learned as (typeof bakedLearned[number] & { externalUnresolved?: number | null })[] | undefined;
   if (Array.isArray(ll) && ll.length) {
     d.learned = bakedLearned.map(b => {
