@@ -296,6 +296,66 @@ const en = {
         { label: "External references that match nothing in the index", note: "Every one of these sits in the not-in-index class: the citation points outside Alberta's own law, and the index holds no entry for its target. Most point at real law that a provincial index does not carry, such as federal statutes and regulations, so failing to resolve here is expected, and it is not an error in the law." },
       ],
     },
+    foundBC: {
+      title: "What the checking found in British Columbia.",
+      scope: "British Columbia's Acts and regulations: {sections} sections and {subdivisions} smaller parts inside them, in English, with {refs} cross-references checked, across {instruments} instrument files. The counts below come from the British Columbia repo's own results file.",
+      repoLine: "The full lists are in the British Columbia repo, results/ folder, next to the counts.",
+      cards: [
+        { label: "References inside one law that do not resolve", note: "A section sends the reader to another section, and the target is not in the extracted law. This is a raw count from the results file, not a proved residue like the federal 132." },
+        { label: "Duplicate section numbers inside one law", note: "Two different pieces of law carry the same section number, so a citation of that number can mean either one." },
+        { label: "Definition references to a term not defined in the same law", note: "A section uses a defined term, and the checker found no definition for that term in that law. Each row is a candidate to check, not a verdict." },
+      ],
+    },
+    foundManitoba: {
+      title: "What the checking found in Manitoba.",
+      scope: "Manitoba's Acts and regulations: {sections} sections and {subdivisions} smaller parts inside them, in English and in French, with {refs} cross-references checked, across {instruments} instrument files. The counts below come from the Manitoba repo's own results file.",
+      repoLine: "The full lists are in the Manitoba repo, results/ folder, next to the counts.",
+      cards: [
+        { label: "References inside one law that do not resolve", note: "A section sends the reader to another section, and the target is not in the extracted law. This is a raw count from the results file, not a proved residue like the federal 132." },
+        { label: "Duplicate section numbers inside one law", note: "Two different pieces of law carry the same section number, so a citation of that number can mean either one." },
+        { label: "Places where the English and French versions differ", note: "Each row is a candidate to check, not a verdict." },
+      ],
+    },
+    foundSaskatchewan: {
+      title: "What the checking found in Saskatchewan.",
+      scope: "Saskatchewan's Acts and regulations: {sections} sections and {subdivisions} smaller parts inside them, in English, with {refs} cross-references checked, across {instruments} instrument files. The counts below come from the Saskatchewan repo's own results file.",
+      repoLine: "The full lists are in the Saskatchewan repo, results/ folder, next to the counts.",
+      cards: [
+        { label: "References inside one law that do not resolve", note: "A section sends the reader to another section, and the target is not in the extracted law. This is a raw count from the results file, not a proved residue like the federal 132." },
+        { label: "Duplicate section numbers inside one law", note: "Two different pieces of law carry the same section number, so a citation of that number can mean either one." },
+        { label: "References to law outside this set", note: "{cited} of these cite a document by name. {notInIndex} do not resolve to any instrument in the index. A reference to outside law is not an error by itself: it is a candidate to check." },
+      ],
+    },
+    foundNewBrunswick: {
+      title: "What the checking found in New Brunswick.",
+      scope: "New Brunswick's Acts and regulations: {sections} sections and {subdivisions} smaller parts inside them, in English and in French, with {refs} cross-references checked, across {instruments} instrument files. The counts below come from the New Brunswick repo's own results file.",
+      repoLine: "The full lists are in the New Brunswick repo, results/ folder, next to the counts.",
+      cards: [
+        { label: "References inside one law that do not resolve", note: "A section sends the reader to another section, and the target is not in the extracted law. This is a raw count from the results file, not a proved residue like the federal 132." },
+        { label: "Duplicate section numbers inside one law", note: "The checker found none. No two pieces of law in this set carry the same section number inside one law." },
+        { label: "Places where the English and French versions differ", note: "The checker found none on this check. The English count and the French count match exactly: {sectionsPerLang} sections in each language." },
+      ],
+    },
+    foundNorthwest: {
+      title: "What the checking found in the Northwest Territories.",
+      scope: "Northwest Territories Acts and regulations: {sections} sections ({sectionsEn} in English, {sectionsFr} in French) and {subdivisions} smaller parts inside them, with {refs} cross-references checked, across {instruments} instrument files. The counts below come from the Northwest Territories repo's own results file, which reports English and French separately.",
+      repoLine: "The full lists are in the Northwest Territories repo, results/ folder, next to the counts.",
+      cards: [
+        { label: "Dangling references, English and French combined", note: "{danglingEn} in English and {danglingFr} in French. A section sends the reader to another section, and the target is not there in the extracted law. This is a raw count from the results file, not a proved residue like the federal 132." },
+        { label: "Duplicate section numbers, as reported in the results file", note: "This repo counts a repeat for every section label that appears more than once inside one part, one schedule, or the body of a law, with English and French counted separately (2,314 English rows and 2,275 French rows). Numbering restarts inside schedules and forms, so most of these rows are restarts, not two different laws sharing one number. The other provinces count duplicates across a whole law in one pass, so this number is not comparable with theirs." },
+        { label: "Structural differences between the English and French versions", note: "Each row is a candidate to check, not a verdict. The same file also lists {named} references that name a chapter not in the index." },
+      ],
+    },
+    foundNunavut: {
+      title: "What the checking found in Nunavut.",
+      scope: "Nunavut's Acts and regulations: {sections} sections and {subdivisions} smaller parts inside them, in English and in French, with {refs} cross-references checked, across {instruments} inventoried instruments, {parsed} parsed in each language. The counts below come from the Nunavut repo's own results file.",
+      repoLine: "The full lists are in the Nunavut repo, results/ folder, next to the counts.",
+      cards: [
+        { label: "References inside one law that do not resolve", note: "A section sends the reader to another section, and the target is not in the extracted law. This is a raw count from the results file, not a proved residue like the federal 132." },
+        { label: "Duplicate section numbers inside one law", note: "Two different pieces of law carry the same section number, so a citation of that number can mean either one." },
+        { label: "Places where the English and French versions differ", note: "Each row is a candidate to check, not a verdict." },
+      ],
+    },
     priorityKicker: "Start here",
     priorityH2: "First, this work",
     priorityIntro: "The work that matters most right now, in the order the roadmap needs it first. Each row hands its brief to your agent in one copy.",
@@ -1321,6 +1381,66 @@ const fr: Dict = {
         { label: "Citations extraites qui ne se résolvent vers aucun article de la loi qui les cite", note: "À lire comme des citations extraites non résolues, pas comme des défauts dans le droit. Le projet a vérifié à la main un échantillon de 200 de ces lignes : 74 pour cent sont des citations d'une autre loi ou d'un autre document que l'extracteur a lues comme des renvois à l'intérieur de la même loi, 22,5 pour cent pointent vers des articles qui sont dans la même loi mais que l'index a manqués, et 3,5 pour cent ne sont pas des citations de ce numéro du tout. Aucune des 200 n'était un défaut véritable, ce qui met le compte véritable à quelques dizaines tout au plus, environ 40." },
         { label: "Désignations d'article répétées, la plupart des recommencements de numérotation", note: "Ce compte demande sa nuance : 13 des 81 sont des artefacts d'étiquette seulement, où une étiquette combinée a été divisée et une moitié est entrée en collision avec un article réel après la perte d'un zéro. La plupart des autres sont des recommencements de numérotation dans des annexes et des sous-annexes que le modèle ne divise pas, ce qui est le contraire d'un doublon. Les vrais doublons sont la minorité de cette liste, donc le 81 n'est jamais cité comme 81 doublons simples." },
         { label: "Renvois externes sans correspondance dans l'index", note: "Chacun de ces renvois tombe dans la classe sans correspondance dans l'index : la citation pointe hors du droit propre de l'Alberta, et l'index ne contient aucune entrée pour sa cible. La plupart pointent vers du droit réel qu'un index provincial ne contient pas, comme les lois et règlements fédéraux, donc l'absence de résolution ici est attendue, et ce n'est pas une erreur dans le droit." },
+      ],
+    },
+    foundBC: {
+      title: "Ce que la vérification a trouvé en Colombie-Britannique.",
+      scope: "Les lois et règlements de la Colombie-Britannique : {sections} articles et {subdivisions} plus petites parties à l'intérieur, en anglais seulement, avec {refs} renvois vérifiés, dans {instruments} fichiers de textes. Les comptes ci-dessous viennent du fichier de résultats du dépôt de la Colombie-Britannique.",
+      repoLine: "Les listes complètes sont dans le dépôt de la Colombie-Britannique, dossier results/, à côté des comptes.",
+      cards: [
+        { label: "Renvois à l'intérieur d'une même loi qui ne se résolvent pas", note: "Un article renvoie le lecteur à un autre article, et la cible ne se trouve pas dans la loi extraite. C'est un compte brut tiré du fichier de résultats, pas un résidu prouvé comme le 132 fédéral." },
+        { label: "Numéros d'article en double à l'intérieur d'une même loi", note: "Deux textes de loi différents portent le même numéro d'article, donc une citation de ce numéro peut désigner l'un ou l'autre." },
+        { label: "Renvois à un terme qui n'est pas défini dans la même loi", note: "Un article emploie un terme défini, et le vérificateur n'a trouvé aucune définition de ce terme dans cette loi. Chaque ligne est un candidat à vérifier, pas un verdict." },
+      ],
+    },
+    foundManitoba: {
+      title: "Ce que la vérification a trouvé au Manitoba.",
+      scope: "Les lois et règlements du Manitoba : {sections} articles et {subdivisions} plus petites parties à l'intérieur, en anglais et en français, avec {refs} renvois vérifiés, dans {instruments} fichiers de textes. Les comptes ci-dessous viennent du fichier de résultats du dépôt du Manitoba.",
+      repoLine: "Les listes complètes sont dans le dépôt du Manitoba, dossier results/, à côté des comptes.",
+      cards: [
+        { label: "Renvois à l'intérieur d'une même loi qui ne se résolvent pas", note: "Un article renvoie le lecteur à un autre article, et la cible ne se trouve pas dans la loi extraite. C'est un compte brut tiré du fichier de résultats, pas un résidu prouvé comme le 132 fédéral." },
+        { label: "Numéros d'article en double à l'intérieur d'une même loi", note: "Deux textes de loi différents portent le même numéro d'article, donc une citation de ce numéro peut désigner l'un ou l'autre." },
+        { label: "Endroits où les versions anglaise et française diffèrent", note: "Chaque ligne est un candidat à vérifier, pas un verdict." },
+      ],
+    },
+    foundSaskatchewan: {
+      title: "Ce que la vérification a trouvé en Saskatchewan.",
+      scope: "Les lois et règlements de la Saskatchewan : {sections} articles et {subdivisions} plus petites parties à l'intérieur, en anglais seulement, avec {refs} renvois vérifiés, dans {instruments} fichiers de textes. Les comptes ci-dessous viennent du fichier de résultats du dépôt de la Saskatchewan.",
+      repoLine: "Les listes complètes sont dans le dépôt de la Saskatchewan, dossier results/, à côté des comptes.",
+      cards: [
+        { label: "Renvois à l'intérieur d'une même loi qui ne se résolvent pas", note: "Un article renvoie le lecteur à un autre article, et la cible ne se trouve pas dans la loi extraite. C'est un compte brut tiré du fichier de résultats, pas un résidu prouvé comme le 132 fédéral." },
+        { label: "Numéros d'article en double à l'intérieur d'une même loi", note: "Deux textes de loi différents portent le même numéro d'article, donc une citation de ce numéro peut désigner l'un ou l'autre." },
+        { label: "Renvois à du droit hors de cet ensemble", note: "{cited} de ces renvois citent un document par son nom. {notInIndex} ne se résolvent vers aucun texte dans l'index. Un renvoi à du droit extérieur n'est pas une erreur en soi : c'est un candidat à vérifier." },
+      ],
+    },
+    foundNewBrunswick: {
+      title: "Ce que la vérification a trouvé au Nouveau-Brunswick.",
+      scope: "Les lois et règlements du Nouveau-Brunswick : {sections} articles et {subdivisions} plus petites parties à l'intérieur, en anglais et en français, avec {refs} renvois vérifiés, dans {instruments} fichiers de textes. Les comptes ci-dessous viennent du fichier de résultats du dépôt du Nouveau-Brunswick.",
+      repoLine: "Les listes complètes sont dans le dépôt du Nouveau-Brunswick, dossier results/, à côté des comptes.",
+      cards: [
+        { label: "Renvois à l'intérieur d'une même loi qui ne se résolvent pas", note: "Un article renvoie le lecteur à un autre article, et la cible ne se trouve pas dans la loi extraite. C'est un compte brut tiré du fichier de résultats, pas un résidu prouvé comme le 132 fédéral." },
+        { label: "Numéros d'article en double à l'intérieur d'une même loi", note: "Le vérificateur n'en a trouvé aucun. Aucun texte de cet ensemble ne partage le même numéro d'article à l'intérieur d'une même loi." },
+        { label: "Endroits où les versions anglaise et française diffèrent", note: "Le vérificateur n'en a trouvé aucun dans cette vérification. Le compte anglais et le compte français correspondent exactement : {sectionsPerLang} articles dans chaque langue." },
+      ],
+    },
+    foundNorthwest: {
+      title: "Ce que la vérification a trouvé dans les Territoires du Nord-Ouest.",
+      scope: "Les lois et règlements des Territoires du Nord-Ouest : {sections} articles ({sectionsEn} en anglais, {sectionsFr} en français) et {subdivisions} plus petites parties à l'intérieur, avec {refs} renvois vérifiés, dans {instruments} fichiers de textes. Les comptes ci-dessous viennent du fichier de résultats du dépôt des Territoires du Nord-Ouest, qui rapporte l'anglais et le français séparément.",
+      repoLine: "Les listes complètes sont dans le dépôt des Territoires du Nord-Ouest, dossier results/, à côté des comptes.",
+      cards: [
+        { label: "Renvois sans cible, anglais et français combinés", note: "{danglingEn} en anglais et {danglingFr} en français. Un article renvoie le lecteur à un autre article, et la cible ne se trouve pas dans la loi extraite. C'est un compte brut tiré du fichier de résultats, pas un résidu prouvé comme le 132 fédéral." },
+        { label: "Numéros d'article en double, tels que rapportés dans le fichier de résultats", note: "Ce dépôt compte un doublon pour chaque étiquette d'article qui paraît plus d'une fois à l'intérieur d'une partie, d'une annexe ou du corps d'une loi, l'anglais et le français comptés séparément (2 314 lignes en anglais et 2 275 en français). La numérotation recommence dans les annexes et les formulaires, donc la plupart de ces lignes sont des recommencements, pas deux lois différentes partageant un même numéro. Les autres provinces comptent les doublons à travers une loi entière en un seul passage, donc ce nombre n'est pas comparable aux leurs." },
+        { label: "Différences structurelles entre les versions anglaise et française", note: "Chaque ligne est un candidat à vérifier, pas un verdict. Le même fichier liste aussi {named} renvois qui nomment un chapitre absent de l'index." },
+      ],
+    },
+    foundNunavut: {
+      title: "Ce que la vérification a trouvé au Nunavut.",
+      scope: "Les lois et règlements du Nunavut : {sections} articles et {subdivisions} plus petites parties à l'intérieur, en anglais et en français, avec {refs} renvois vérifiés, dans {instruments} textes inventoriés, {parsed} analysés dans chaque langue. Les comptes ci-dessous viennent du fichier de résultats du dépôt du Nunavut.",
+      repoLine: "Les listes complètes sont dans le dépôt du Nunavut, dossier results/, à côté des comptes.",
+      cards: [
+        { label: "Renvois à l'intérieur d'une même loi qui ne se résolvent pas", note: "Un article renvoie le lecteur à un autre article, et la cible ne se trouve pas dans la loi extraite. C'est un compte brut tiré du fichier de résultats, pas un résidu prouvé comme le 132 fédéral." },
+        { label: "Numéros d'article en double à l'intérieur d'une même loi", note: "Deux textes de loi différents portent le même numéro d'article, donc une citation de ce numéro peut désigner l'un ou l'autre." },
+        { label: "Endroits où les versions anglaise et française diffèrent", note: "Chaque ligne est un candidat à vérifier, pas un verdict." },
       ],
     },
     priorityKicker: "Commencez ici",
