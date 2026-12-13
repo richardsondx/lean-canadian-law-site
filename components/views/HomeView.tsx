@@ -385,6 +385,7 @@ export default function HomeView() {
               </div>
               <p className="shape-note">{fmt(picture.layers.structural.definitionsClosed)} / {fmt(picture.layers.structural.definitionsTotal)}</p>
             </div>
+            <p className="shape-caption">{d.closureScopeLine}</p>
             <p className="shape-caption">{fill(d.dupLine, { n: fmt(picture.layers.structural.duplicatesFederal) })}<br />{fill(d.danglingLine, { n: fmt(picture.layers.structural.danglingRefs), m: fmt(picture.layers.structural.refsToTombstones) })}</p>
           </div>
           <ul className="map-stats">
