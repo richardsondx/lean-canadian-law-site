@@ -21,6 +21,13 @@ import FoundCarousel from "@/components/FoundCarousel";
 
 export default function HomeView() {
   const [doneOpen, setDoneOpen] = useState(false);
+  // Minimize state for Act groups in the Layer 2 and Layer 3 sections:
+  // a group whose every block is complete for that layer starts
+  // minimized as one compact bar. The record below only stores groups
+  // the reader has toggled; anything untouched follows that default.
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
+  const groupOpen = (key: string, complete: boolean) => openGroups[key] ?? !complete;
+  const toggleGroup = (key: string, complete: boolean) => setOpenGroups(s => ({ ...s, [key]: !(s[key] ?? !complete) }));
   const live = useSiteData();
   const picture = live.federalPicture;
   const blocks = live.blocks;
@@ -429,11 +436,31 @@ export default function HomeView() {
           const gTaken = g.items.filter(b => { const st = displayStatus(b, live.claimsByBlock); return st === "claimed" || st === "in-review" || st === "claim-waiting"; }).length;
           const gOpen = g.items.filter(b => displayStatus(b, live.claimsByBlock) === "unclaimed").length;
           const gRules = g.items.reduce((n, b) => n + (live.rulesByBlock[b.id] ?? blockRulesCount(b) ?? 0), 0);
+          const gCounts = <>{fill(t.actPieces, { n: g.items.length })} · {fill(gDone === 1 ? t.actProgressDoneOne : t.actProgressDone, { n: gDone })} · {fill(t.actProgressTaken, { n: gTaken })} · {fill(gOpen === 1 ? t.actProgressOpenOne : t.actProgressOpen, { n: gOpen })}{gRules > 0 ? ` · ${fill(gRules === 1 ? t.actProgressRulesOne : t.actProgressRules, { n: gRules })}` : ""}</>;
+          // Layer 2 completeness: every block in the Act is done.
+          const gComplete = g.items.length > 0 && gDone === g.items.length;
+          const gKey = `l2:${g.act}`;
+          const gExpanded = groupOpen(gKey, gComplete);
+          const gPeople = [...new Map(g.items.flatMap(b => mergeBlockContributors(b, live.contributorsByBlock[b.id] ?? [])).map(p => [p.github, p] as const)).values()];
+          if (gComplete && !gExpanded) {
+            return (
+              <div className="act-group" key={g.act}>
+                <button type="button" className="act-bar" aria-expanded={false} onClick={() => toggleGroup(gKey, gComplete)}>
+                  <span className="act-bar-name">{actLabel(g.act, lang)}</span>
+                  <span className="status done">{d.groupComplete}</span>
+                  <span className="act-progress">{gCounts}</span>
+                  {gPeople.length > 0 && <span className="act-bar-people"><AvatarFaces people={gPeople} links={false} />{fill(gPeople.length === 1 ? d.groupContributorOne : d.groupContributors, { n: gPeople.length })}</span>}
+                  <span className="act-bar-action">{d.showBlocks}<span className="done-chevron" aria-hidden="true">▾</span></span>
+                </button>
+              </div>
+            );
+          }
           return (
             <div className="act-group" key={g.act}>
               <div className="act-head">
                 <h4>{actLabel(g.act, lang)}</h4>
-                <p className="act-progress">{fill(t.actPieces, { n: g.items.length })} · {fill(gDone === 1 ? t.actProgressDoneOne : t.actProgressDone, { n: gDone })} · {fill(t.actProgressTaken, { n: gTaken })} · {fill(gOpen === 1 ? t.actProgressOpenOne : t.actProgressOpen, { n: gOpen })}{gRules > 0 ? ` · ${fill(gRules === 1 ? t.actProgressRulesOne : t.actProgressRules, { n: gRules })}` : ""}</p>
+                <p className="act-progress">{gCounts}</p>
+                {gComplete && <button type="button" className="act-min-btn" aria-expanded={true} onClick={() => toggleGroup(gKey, gComplete)}>{d.hideBlocks}<span className="done-chevron" aria-hidden="true">▴</span></button>}
               </div>
               <div className="bt-grid">
                 {g.items.map(b => {
@@ -528,11 +555,33 @@ export default function HomeView() {
             const gLifted = g.items.filter(b => pictureStage(picture, b.id) !== "prose-encoded").length;
             const gClaimed = g.items.filter(b => liftClaimFor(picture, b.id)).length;
             const gOpen = g.items.length - gLifted - gClaimed;
+            const gCounts = <>{fill(t.actPieces, { n: g.items.length })} · {fill(d.liftLegendLifted, { n: gLifted })} · {fill(d.liftLegendClaimed, { n: gClaimed })} · {fill(d.liftLegendOpen, { n: gOpen })}</>;
+            // Layer 3 completeness: every block in the group is lifted
+            // (nothing lift claimed, nothing unclaimed), the same
+            // counts this group's own header line shows.
+            const gComplete = g.items.length > 0 && gLifted === g.items.length && gClaimed === 0 && gOpen === 0;
+            const gKey = `l3:${g.act}`;
+            const gExpanded = groupOpen(gKey, gComplete);
+            const gPeople = [...new Map(g.items.flatMap(b => mergeBlockContributors(b, live.contributorsByBlock[b.id] ?? [])).map(p => [p.github, p] as const)).values()];
+            if (gComplete && !gExpanded) {
+              return (
+                <div className="act-group" key={g.act}>
+                  <button type="button" className="act-bar" aria-expanded={false} onClick={() => toggleGroup(gKey, gComplete)}>
+                    <span className="act-bar-name">{actLabel(g.act, lang)}</span>
+                    <span className="status done">{d.groupComplete}</span>
+                    <span className="act-progress">{gCounts}</span>
+                    {gPeople.length > 0 && <span className="act-bar-people"><AvatarFaces people={gPeople} links={false} />{fill(gPeople.length === 1 ? d.groupContributorOne : d.groupContributors, { n: gPeople.length })}</span>}
+                    <span className="act-bar-action">{d.showBlocks}<span className="done-chevron" aria-hidden="true">▾</span></span>
+                  </button>
+                </div>
+              );
+            }
             return (
               <div className="act-group" key={g.act}>
                 <div className="act-head">
                   <h4>{actLabel(g.act, lang)}</h4>
-                  <p className="act-progress">{fill(t.actPieces, { n: g.items.length })} · {fill(d.liftLegendLifted, { n: gLifted })} · {fill(d.liftLegendClaimed, { n: gClaimed })} · {fill(d.liftLegendOpen, { n: gOpen })}</p>
+                  <p className="act-progress">{gCounts}</p>
+                  {gComplete && <button type="button" className="act-min-btn" aria-expanded={true} onClick={() => toggleGroup(gKey, gComplete)}>{d.hideBlocks}<span className="done-chevron" aria-hidden="true">▴</span></button>}
                 </div>
                 <div className="bt-grid">
                   {g.items.map(b => {
