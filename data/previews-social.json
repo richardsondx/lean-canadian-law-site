@@ -83,5 +83,16 @@
     "en":["Submissions","Track claims, open pull requests and recent contributions to the federal law repository."],
     "fr":["Contributions","Suivez les réservations, les demandes de fusion et les contributions récentes au dépôt fédéral."],
     "headline":"See what’s under review."
+  },
+  "research-library": {
+    "en": [
+      "Federal Law Research Library",
+      "Search federal rules, compare the original text with Lean code and test how a different deadline or condition changes the result with Semantica."
+    ],
+    "fr": [
+      "Bibliothèque de recherche en droit fédéral",
+      "Explorez les règles fédérales, comparez le texte au code Lean et testez des modifications avec Semantica."
+    ],
+    "headline": "What changes when a rule changes?"
   }
 }

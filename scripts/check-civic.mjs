@@ -28,3 +28,18 @@ for(const [id,topics] of Object.entries(json("data/paths.json"))) {
   const rules=json("out/rules/"+id+".json");
   for(const [section] of topics) assert(rules.some(r=>r.provision===section || r.provision.split("(")[0]===section),id+" § "+section);
 }
+
+const thumbnails = new Set();
+for (const route of Object.keys(json("data/previews-social.json"))) {
+  const path = route === "home" ? "" : route + "/";
+  const html = readFileSync("out/" + path + "index.html", "utf8").split("<body")[0];
+  const image = "social/" + route + ".png";
+  for (const tag of ["og:image", "twitter:image"]) {
+    assert(html.includes(`"${tag}" content="https://law.nshipyard.com/${image}"`), route + " " + tag);
+  }
+  const png = readFileSync("out/" + image);
+  assert(png.readUInt32BE(16) === 1200 && png.readUInt32BE(20) === 630, image);
+  thumbnails.add(png.toString("base64"));
+}
+assert.equal(thumbnails.size, Object.keys(json("data/previews-social.json")).length);
+console.log("Checked", thumbnails.size, "unique social thumbnails.");

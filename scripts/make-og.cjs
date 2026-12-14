@@ -19,7 +19,8 @@ const palette=[
  const page=await browser.newPage({viewport:{width:1200,height:630}});
  fs.mkdirSync("public/social",{recursive:true});
  for(const [index,[key,card]] of Object.entries(sections).entries()){
- const [bg,ink,accent]=palette[index%palette.length];
+ if(process.argv[2] && process.argv[2]!==key) continue;
+ const [bg,ink,accent]=key==="research-library"?["#101113","#f3efe7","#f0bf76"]:palette[index%palette.length];
  const shape=(x,y,fill,stroke,opacity=1)=>`<path d="${leaf}" transform="translate(${x} ${y}) scale(.098)" fill="${fill}" stroke="${stroke}" stroke-width="18" opacity="${opacity}"/>`;
  await page.setContent(`<!doctype html><meta charset="UTF-8"><style>
  ${font("fraunces")}${font("jetbrains-mono")}
