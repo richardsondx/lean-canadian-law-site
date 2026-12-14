@@ -1,6 +1,7 @@
 "use client";
 import files from "@/data/rule-files.json";
-import { useState } from "react";
+import CopyBox from "@/components/CopyBox";
+import { blockBrief, liftBrief } from "@/lib/briefs";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import {
@@ -36,13 +37,6 @@ export default function BlockView({ id }: { id: string }) {
     blocks.find((x) => x.id === id) ?? bakedBlocks.find((x) => x.id === id)!;
   const claimWaiting =
     live.submissions.claims.find((cl) => cl.block === b.id) ?? null;
-  let claimText: string;
-  if (b.status === "done") claimText = t.claimDone;
-  else if (b.status === "claimed" || b.status === "in-review" || claimWaiting)
-    claimText = t.claimHeldPrefix + t.reasonOpenIssue;
-  else if (leaseState(b, "2026-12-09") === "active")
-    claimText = t.claimHeldPrefix + t.reasonActiveLease;
-  else claimText = t.claimFree;
   const title = blockTitle(b.id, b.title, lang);
   const heldClaim = claimWaiting ?? null;
   const releaseText =
@@ -112,16 +106,33 @@ export default function BlockView({ id }: { id: string }) {
   const relatedPrs = live.submissions.open.filter(
     (p) => p.block === b.id && !p.draft,
   );
-  const [copied, setCopied] = useState(false);
+
   const tr = (en: string, fr: string) => (lang === "fr" ? fr : en);
   const status = displayStatus(b, live.claimsByBlock);
   const pr = claimWaiting?.pr ?? live.prsByBlock?.[b.id];
   const lifted = liftStage !== "prose-encoded";
   const code = b.act.match(/\(([^()]+)\)$/)?.[1];
-  const template = [
-    title + " (" + id + ")",
-    ...t.evidence.map((label) => "- " + label + " — "),
-  ].join("\n");
+  // Give queued independent reviews priority over an available lift.
+  const queued = live.judgeQueue.some(
+    (item) => item.kind === "block" && item.id === id,
+  );
+  const needsLift =
+    isDone && live.generatedAt && !queued && !lifted && !liftClaim;
+  const taken =
+    !isDone &&
+    (status !== "unclaimed" ||
+      leaseState(b, live.generatedAt?.slice(0, 10) || b.updated) === "active");
+  const briefUrl = pageUrl + (needsLift ? "/lift.txt" : "/agent.txt");
+  const prompt = taken
+    ? `Read ${briefUrl} and verify the GitHub claim. If it’s mine, continue the work. Otherwise draft a waitlist request and stop.`
+    : `Read ${briefUrl} and follow it.`;
+  const nextTask = taken
+    ? tr("Check the claim", "Vérifier la réservation")
+    : !isDone
+      ? tr("Write the rules", "Rédiger les règles")
+      : needsLift
+        ? tr("Encode the logic", "Formaliser la logique")
+        : tr("Review the rules", "Vérifier les règles");
   const date = (v: string) =>
     new Date(v + "T12:00:00").toLocaleDateString(lang + "-CA", {
       month: "short",
@@ -201,6 +212,14 @@ export default function BlockView({ id }: { id: string }) {
               {tr("Checks recorded", "Vérifications")}
             </span>
           </div>
+          {!isDone && claimWaiting && !b.holder && (
+            <div>
+              <a href={claimWaiting.url}>
+                {tr("Claim", "Réservation")} #{claimWaiting.number}
+              </a>
+              <HolderLink holder={claimWaiting.author} avatar />
+            </div>
+          )}
           {b.holder && (
             <div>
               <span>{isDone ? tr("Written by", "Rédaction") : t.holder}</span>
@@ -231,67 +250,77 @@ export default function BlockView({ id }: { id: string }) {
           )}
         </aside>
       </header>
-      {releaseText && <ReleaseClaim text={releaseText} />}
-      <div className="blockTasks">
-        {isDone ? (
-          <>
-            <div>
-              <p className="kicker">{t.judgeLayer}</p>
-              <h2>
-                <Link href={`/b/${id}/judge`}>
-                  {tr("Review the rules", "Vérifier les règles")} →
-                </Link>
-              </h2>
-              <p>
-                {tr(
-                  "Compare the Lean rules with the Act. You can review this block without claiming it.",
-                  "Comparez les règles Lean au texte de loi. Aucune réservation nécessaire.",
-                )}
-              </p>
-            </div>
-            <div>
-              <p className="kicker">{t.liftLayer}</p>
-              <h2>
-                <Link href={`/b/${id}/lift`}>
-                  {lifted
-                    ? tr("View the logic", "Voir la logique")
-                    : tr("Encode the logic", "Formaliser la logique")}{" "}
-                  →
-                </Link>
-              </h2>
-              {lifted ? (
-                <div className="blockActions">
-                  <strong>✓ {tr("Logic lifted", "Logique formalisée")}</strong>
-                  {liftRec?.lifter && (
-                    <HolderLink holder={liftRec.lifter} avatar />
-                  )}
-                  {liftRec?.liftPr && <PrBadge n={liftRec.liftPr} />}
-                </div>
-              ) : (
-                <p>
-                  {tr(
-                    "Turn written conditions into predicates Lean can evaluate.",
-                    "Traduisez les conditions en prédicats que Lean peut évaluer.",
-                  )}{" "}
-                  {liftClaim
-                    ? fill(t.rowLiftClaimed, { name: "@" + liftClaim.claimant })
-                    : t.rowLiftOpen}
-                </p>
+      <section id="agent" className="agentStart">
+        <div>
+          <h2>{tr("Start with your agent", "Démarrer avec votre agent")}</h2>
+          <p>
+            <strong>{nextTask}</strong> ·{" "}
+            {tr(
+              "Paste this prompt into your coding agent.",
+              "Collez cette consigne dans votre agent de programmation.",
+            )}
+          </p>
+          {taken && (
+            <p>
+              {tr(
+                "Your agent can resume your work or draft a waitlist request.",
+                "Votre agent peut reprendre votre travail ou préparer une demande de mise en attente.",
               )}
-            </div>
-          </>
-        ) : (
+            </p>
+          )}
+          {!isDone && !taken && <p>{t.pointsWrite}</p>}
+        </div>
+        <CopyBox text={prompt} />
+      </section>
+      {releaseText && <ReleaseClaim text={releaseText} />}
+      {isDone && (
+        <div className="blockTasks">
           <div>
-            <p className="kicker">{t.writeLayer}</p>
+            <p className="kicker">{t.judgeLayer}</p>
             <h2>
-              <Link href={`/b/${id}/write`}>
-                {tr("Write the rules", "Rédiger les règles")} →
+              <Link href={`/b/${id}/judge`}>
+                {tr("Review the rules", "Vérifier les règles")} →
               </Link>
             </h2>
-            <p>{claimText}</p>
+            <p>
+              {tr(
+                "Your agent compares the rules with the Act. No claim needed.",
+                "Votre agent compare les règles Lean au texte de loi. Aucune réservation nécessaire.",
+              )}
+            </p>
           </div>
-        )}
-      </div>
+          <div>
+            <p className="kicker">{t.liftLayer}</p>
+            <h2>
+              <Link href={`/b/${id}/lift`}>
+                {lifted
+                  ? tr("View the logic", "Voir la logique")
+                  : tr("Encode the logic", "Formaliser la logique")}{" "}
+                →
+              </Link>
+            </h2>
+            {lifted ? (
+              <div className="blockActions">
+                <strong>✓ {tr("Logic lifted", "Logique formalisée")}</strong>
+                {liftRec?.lifter && (
+                  <HolderLink holder={liftRec.lifter} avatar />
+                )}
+                {liftRec?.liftPr && <PrBadge n={liftRec.liftPr} />}
+              </div>
+            ) : (
+              <p>
+                {tr(
+                  "Your agent turns written conditions into tests Lean can run.",
+                  "Votre agent traduit les conditions en tests exécutables par Lean.",
+                )}{" "}
+                {liftClaim
+                  ? fill(t.rowLiftClaimed, { name: "@" + liftClaim.claimant })
+                  : t.rowLiftOpen}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
       {isDone && liftClaim && (
         <ReleaseClaim
           text={
@@ -308,55 +337,13 @@ export default function BlockView({ id }: { id: string }) {
         />
       )}
 
-      <section className="blockChecks" id="checks">
-        <div>
-          <h2>{t.checksH2}</h2>
-          <ol>
-            {t.checks.map((s, i) => (
-              <li key={i}>
-                {s
-                  .split("`")
-                  .map((part, n) =>
-                    n % 2 ? <code key={n}>{part}</code> : part,
-                  )}
-              </li>
-            ))}
-          </ol>
-        </div>
-        <aside>
-          <h3>
-            {tr(
-              "Include in your pull request",
-              "À joindre à la demande de fusion",
-            )}
-          </h3>
-          <p>{title} ({id})</p>
-          <ul>
-            {t.evidence.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-          <button
-            className="btn"
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(template);
-                setCopied(true);
-                setTimeout(() => setCopied(false), 2000);
-              } catch {
-                window.prompt(
-                  tr("Copy template", "Copier le modèle"),
-                  template,
-                );
-              }
-            }}
-          >
-            {copied
-              ? tr("Copied", "Copié")
-              : tr("Copy PR template", "Copier le modèle")}
-          </button>
-        </aside>
-      </section>
+      <details>
+        <summary>
+          {tr("Full agent instructions", "Consignes complètes pour l’agent")} ·{" "}
+          {nextTask}
+        </summary>
+        <pre className="brief">{needsLift ? liftBrief(b) : blockBrief(b)}</pre>
+      </details>
       {relatedPrs.length > 0 && (
         <section>
           <h2>{tr("Open pull requests", "Demandes de fusion ouvertes")}</h2>

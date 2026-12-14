@@ -12,3 +12,6 @@
 /showcase  /  301
 /showcase/  /  301
 /showcase.txt  /  301
+
+# Writing starts directly on the block page.
+/b/:id/write/  /b/:id/  301!

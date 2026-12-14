@@ -1740,10 +1740,11 @@ table.compactGrid {
 }
 .taskPage .blockHero h2{font:600 clamp(18px,1.65vw,23px)/1.35 var(--sans);margin:0 0 8px}
 .taskPage .blockHero{margin-bottom:32px}
-.taskPage .agentStart{scroll-margin-top:110px;margin-bottom:32px}
+.blockPage .agentStart{scroll-margin-top:110px;margin-bottom:32px}
 .taskPage .taskState,.taskNotice strong{color:var(--green)}
 .taskNotice{margin:28px 0;padding:22px;background:var(--surface);border-left:4px solid var(--green);border-radius:6px}
 .taskPage .blockChecks aside p{margin:12px 0 18px}
 .taskPage .block{padding:16px 0 26px}
 .taskPage .block .kicker{display:none}
-.taskPage pre.brief{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px}
+.blockPage pre.brief{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px}
+.blockPage .agentStart .copybox-row{align-items:center}

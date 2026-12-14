@@ -1,18 +1,12 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { blocks } from "@/lib/data";
-import { pageMeta } from "@/lib/meta";
-import TaskView from "@/components/views/TaskView";
-export function generateStaticParams() { return blocks.map(b => ({ "block-id": b.id })); }
-export async function generateMetadata({ params }: { params: Promise<{ "block-id": string }> }): Promise<Metadata> {
-  const { "block-id": id } = await params;
-  const b = blocks.find(x => x.id === id);
-  if (!b) return {};
-  return pageMeta(`/b/${b.id}/write`, `${b.title}: Write · Lean Canadian Law`, `The Write task for ${b.title}, a piece of the ${b.act}.`);
+import { redirect } from "next/navigation";
+
+export function generateStaticParams() {
+  return blocks.map(b => ({ "block-id": b.id }));
 }
+
+// Keep existing bookmarks working on static hosts without Netlify redirects.
 export default async function Page({ params }: { params: Promise<{ "block-id": string }> }) {
   const { "block-id": id } = await params;
-  const b = blocks.find(x => x.id === id);
-  if (!b) notFound();
-  return <TaskView id={id} task="write" />;
+  redirect(`/b/${id}/#agent`);
 }

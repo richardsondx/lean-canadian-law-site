@@ -11,6 +11,11 @@ assert(!existsSync("out/stats/index.html"));
 assert.equal(blocks.length, blocksSummary.total);
 for (const block of blocks) {
   for (const action of ["", "write/", "judge/", "lift/"]) check("b/" + block.id + "/" + action);
+  const dir = "out/b/" + block.id + "/";
+  const html = readFileSync(dir + "index.html", "utf8");
+  assert(html.includes('id="agent"') && html.includes('class="copybox"'), block.id);
+  assert(!html.includes("Copy PR template"), block.id);
+  assert(readFileSync(dir + "write/index.html", "utf8").includes("/b/" + block.id + "/#agent"), block.id);
   if (block.status === "done") assert(files.includes(block.id), block.id);
 }
 for (const {slug} of jurisdictions) check("jurisdictions/" + slug + "/");

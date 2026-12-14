@@ -426,7 +426,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                           href={
                             b.status === "done"
                               ? `/b/${b.id}/judge`
-                              : `/b/${b.id}/write`
+                              : `/b/${b.id}/`
                           }
                           className="tile-link"
                         >
