@@ -1,4 +1,5 @@
 "use client";
+import { ResearchLibrary } from "./ResearchLibrary";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -209,6 +210,7 @@ export function Footer() {
           <Link href="/about">{lang === "fr" ? "À propos" : "About"}</Link>
           <Link href="/contributors">{t.footerLeaderboard}</Link>
           <Link href="/backers">{t.footerBackers}</Link>
+          <ResearchLibrary footer />
           <Link href="/report">{t.footerReport}</Link>
           <Link href="/findings">{t.footerFindings}</Link>
           <Link href="/submissions">{t.footerSubmissions}</Link>

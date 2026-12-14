@@ -1646,3 +1646,19 @@ table.compactGrid {
 .rulesHeading h3 {margin:0}
 .rulesHeading .btn {background:var(--red);color:white}
 .rulesHeading .btn:hover {background:var(--red-dark)}
+
+.research-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  padding: 20px clamp(16px, 2vw, 30px);
+  border-block: 1px solid var(--line);
+  text-decoration: none;
+  margin: 18px 0;
+}
+.research-entry strong { font: 600 21px/1.25 var(--display); }
+.research-entry span { flex: 1 1 310px; color: var(--ink-soft); font-size: 15px; }
+.research-entry b { color: var(--red); font-size: 15px; }
+.research-entry:hover b { text-decoration: underline; }

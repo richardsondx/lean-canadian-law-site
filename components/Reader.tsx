@@ -1,4 +1,5 @@
 "use client";
+import { ResearchLibrary } from "./ResearchLibrary";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Intro, useCivic } from "./Civic";
@@ -926,6 +927,7 @@ export function Library({ explore = false }: { explore?: boolean }) {
           "Modifiez les faits pour comparer les résultats. Ces exemples ne constituent pas un avis juridique ou fiscal.",
         )}
       />
+      {!explore && <ResearchLibrary />}
       {!explore && (
         <Coverage
           openBlock={(v) => {

@@ -1,4 +1,5 @@
 "use client";
+import { ResearchLibrary } from "./ResearchLibrary";
 import Link from "next/link";
 import { useState } from "react";
 import { useLanguage } from "./LanguageProvider";
@@ -190,6 +191,7 @@ export function Landing() {
           </Link>
         </div>
       </section>
+      <ResearchLibrary />
       <div className="metrics">
         {[
           [live.counts.sections, tr("Federal sections", "Articles fédéraux")],

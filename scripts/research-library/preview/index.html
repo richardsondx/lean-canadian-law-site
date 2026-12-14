@@ -1,0 +1,102 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Federal Law Research Library · Semantica</title>
+<link rel=stylesheet href="style.css">
+<header><div><div class=brand><svg viewBox="0 0 100 104" aria-hidden="true" fill="#ff514c"><path d="M50 1 40 21Q39 23 37 22L27 16 33 47Q33 50 31 48L17 33 15 41Q15 43 13 43L1 40 5 54Q6 56 4 57L0 59 25 79Q27 80 26 82L23 89 47 85Q49 85 49 87L48 103H52L51 87Q51 85 53 85L77 89 74 82Q73 80 75 79L100 59 96 57Q94 56 95 54L99 40 87 43Q85 43 85 41L83 33 69 48Q67 50 67 47L73 16 63 22Q61 23 60 21Z"/></svg>Federal Law Research Library</div><nav></nav><button id=lang>FR</button></div></header>
+<main><div id=resources></div><h1 id=title></h1><div id=note></div><div id=tools><input type=search id=q><select id=filter></select></div><div class=line><b id=msg role=status></b><button id=reset></button></div>
+<section><aside><div id=list></div><footer><button id=prev aria-label="Previous / Précédent">←</button><small id=pg></small><button id=next aria-label="Next / Suivant">→</button></footer></aside><article></article></section><div id=info></div></main>
+<script src="meta.js"></script>
+<script>
+const $=s=>document.querySelector(s),el=(tag,text,parent)=>{let n=document.createElement(tag);n.textContent=text;parent.append(n);return n}, link=(label,url,p)=>el('a',label,p).href=url
+const pending={},cache={},fmt=x=>x.toLocaleString(fr?'fr-CA':'en-CA'),tr=(en,f)=>fr?f:en
+async function receive(key,data){try{const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));pending[key].ok(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json())}catch(e){pending[key].bad(e)}}
+function load(key){return cache[key]??=new Promise((ok,bad)=>{pending[key]={ok,bad};const s=document.createElement('script');s.onerror=bad;s.src='data/'+key+'.js';document.head.append(s)})}
+let scenarios,fr=new URLSearchParams(location.search).get('lang')==='fr',tab=0,page=0,rows=[],view=[],blocks,rules,books,cols,token=0,timer,choice='',size=30
+const law='https://github.com/richardsondx/lean-canadian-law/blob/'+meta.law+'/', justice='https://github.com/justicecanada/laws-lois-xml/blob/'+meta.lookup+'/lookup/lookup.xml'
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+function go(i,filter='',q=''){clearTimeout(timer);window.scrollTo(0,0);tab=i;choice=filter;$('#q').value=q;return init()}
+async function init(){
+ const id=++token;const labels=fr?['Règles','Explorer','Audit des lois','Lois et règlements','Simulateur','Vérification']:['Rule library','Explorer','Law audit','Acts & regulations','Playground','Verification']
+ $('.brand').lastChild.textContent=document.title=tr('Federal Law Research Library','Bibliothèque de recherche en droit fédéral')
+ $('#title').textContent=[
+ tr('What changes when a rule changes?','Que change une modification de la règle ?'),
+ tr('How do the rules fit together?','Comment les règles sont-elles liées ?'),
+ tr('Which references need a closer look?','Quels renvois faut-il examiner ?'),
+ tr('Find the original legislation','Retrouver la législation originale'),
+ tr('Test a change with Semantica','Tester une modification avec Semantica'),
+ tr('What did the checks establish?','Que démontrent les contrôles ?')][tab];
+ $('#lang').textContent=fr?'EN':'FR';document.documentElement.lang=fr?'fr':'en'
+ $('nav').replaceChildren();labels.forEach((s,i)=>{const b=el('button',s,$('nav'));b.className=tab===i?'active':'';b.onclick=()=>go(i)})
+ $('#note').textContent=[
+ tr('Search selected federal datasets or choose a highlighted phrase to see how it appears in Lean. Then change a value with Semantica to find a case where the two readings disagree. These models are research interpretations.','Explorez des données fédérales ou sélectionnez un passage pour voir le code Lean. Modifiez une valeur avec Semantica pour trouver un cas où les deux lectures divergent. Ces modèles sont expérimentaux.'),
+ tr('Follow links between 90 groups of related rules. See which provisions each group covers, what it depends on and where the model has gaps.','Parcourez 90 groupes de règles, leurs dépendances, leur portée et leurs lacunes.'),
+ tr('Inspect citations, bilingual differences and review samples across 21 datasets. Choose a dataset to search its rows. A flag can reflect a parsing error.','Examinez les renvois, les écarts linguistiques et les échantillons dans 21 jeux de données. Un signalement peut provenir d’une erreur d’analyse.'),
+ tr('Look up 898 federal acts and 3,917 regulations by title or identifier in either language. This Justice Canada index includes laws outside the model.','Recherchez 898 lois et 3 917 règlements fédéraux dans le répertoire bilingue de Justice Canada, y compris les textes hors modèle.'),
+ tr('Try a hypothetical edit. The browser evaluates each case and compares its answer with a saved Semantica run. The original rule stays unchanged.','Simulez une modification. Le navigateur compare son calcul à un résultat Semantica enregistré. La règle originale reste intacte.'),
+ tr('All 6,316 records passed an 11-field comparison with Lean. Semantica also tested values in 3,052 records. Filter by evidence to inspect the limits of each check.','Les 6 316 fiches concordent sur 11 champs Lean. Semantica a aussi testé les valeurs de 3 052 fiches. Filtrez par type de contrôle.')][tab]
+ $('#q').placeholder=[tr('Search a provision, actor or Lean name…','Disposition, personne ou nom Lean…'),tr('Search a topic, Act or review…','Sujet, loi ou examen…'),tr('Search this dataset…','Rechercher dans ce jeu…'),tr('Search by title or identifier…','Titre ou identifiant…')][tab]||tr('Search by rule or Act…','Règle ou loi…');$('#q').ariaLabel=$('#q').placeholder;$('#reset').textContent=tr('Reset','Réinitialiser')
+ $('#info').replaceChildren();el('span',tr('Research snapshot · Source records retain their original language. ','Instantané de recherche · Les fiches conservent leur langue d’origine. '),$('#info'));link('Lean Canadian Law ↗',law+'results/counts.json',$('#info'));el('span','  /  ',$('#info'));link('Justice Canada ↗',justice,$('#info'))
+ const resources=$('#resources');resources.replaceChildren()
+ if(location.pathname.includes('/research-library/')){
+  link(tr('← Interactive Law Library','← Bibliothèque interactive'),'/library/',resources)
+  const save=el('a',tr('Save offline copy ↓','Enregistrer hors ligne ↓'),resources)
+  save.href='./index.html';save.download='Federal-Library.html'
+ }
+ $('#msg').textContent=tr('Loading…','Chargement…');$('#list').replaceChildren();$('article').replaceChildren();$('#q').disabled=true
+ try{
+ [rules,blocks,books,scenarios]=await Promise.all(['rules','blocks','books','scenarios'].map(load));if(id!==token)return
+ const f=$('#filter');f.replaceChildren();f.ariaLabel=tr('Collection','Collection')
+ const add=(k,s)=>{el('option',s,f).value=k}
+ if(tab!==2)add('',tr('All records','Toutes les fiches'))
+ if(tab===0)Array.from(new Set(rules.map(r=>r.block))).sort().forEach(k=>add(k,blocks[k].title))
+ if(tab===1)Array.from(new Set(Object.values(blocks).map(x=>x.act))).sort().forEach(k=>add(k,k))
+ if(tab===2){choice=choice||'faults-internal';Object.entries(meta.tables).forEach(([k,n])=>add(k,dataset(k)+' · '+fmt(n)))}
+ if(tab===3){add('Statutes',tr('Acts','Lois'));add('Regulations',tr('Regulations','Règlements'))}
+ if(tab===4){add('conditions',tr('Condition logic','Logique des conditions'));add('amounts',tr('Quantities','Quantités'));add('overrides',tr('Override flags','Indicateurs de dérogation'))}
+ if(tab===5){add('tested',tr('Lean + Semantica','Lean + Semantica'));add('projection',tr('Lean fields only','Champs Lean uniquement'));add('gap',tr('Unencoded targets','Cibles non encodées'))}
+ f.value=choice
+ if(tab===2){let data=await load(choice);if(id!==token)return;[cols,rows]=data}
+ else rows=tab===4?rules.filter(playable):tab===5?rules:tab===0?rules:tab===1?Object.values(blocks):books
+ $('#q').disabled=false;search()
+ }catch(e){$('#msg').textContent=tr('Could not load this collection. Open the extracted folder in a current browser.','Échec du chargement. Ouvrez le dossier extrait dans un navigateur récent.');console.error(e)}
+}
+const texts=new WeakMap()
+function searchText(r){
+ if(tab===2)return norm(r.join(' '))
+ if(!texts.has(r))texts.set(r,norm(JSON.stringify(r)+(r.lean?' '+r.lean[2]:' ')))
+ return texts.get(r)
+}
+function search(){
+ const query=norm($('#q').value.trim());page=0
+ view=rows.filter(r=>(!choice||tab===2||(tab>=4?evidenceFilter(r,choice):[r.block,r.act,null,r[0]][tab]===choice))&&(!query||searchText(r).includes(query)))
+ if(query&&tab!==1&&tab!==2){
+  const exact=r=>(tab===3?[r[1],r[3]]:[r.id,r.provision]).some(k=>norm(k)===query)
+  if(view.some(exact))view=[...view.filter(exact),...view.filter(r=>!exact(r))]
+ }
+ if(tab===1&&Object.hasOwn(blocks,query))view=view.filter(r=>r.id===query)
+ if((!tab||tab>=4)&&!query&&!choice){const i=view.findIndex(x=>x.id==='BIA-102-1');if(i>0)view.unshift(...view.splice(i,1))}
+ $('#msg').textContent=fmt(view.length)+tr(' results',' résultats');render()
+}
+function render(){
+ const list=$('#list');list.replaceChildren();list.scrollTop=0
+ $('#prev').disabled=!page;$('#next').disabled=(page+1)*size>=view.length;$('#pg').textContent=(view.length?page+1:0)+' / '+fmt(Math.ceil(view.length/size))
+ view.slice(page*size,page*size+size).forEach((r,i)=>{
+ const name=tab===0||tab>=4?'§ '+r.provision+'  ·  '+pretty(r.kind):tab===1?r.title:tab===2?r.slice(0,4).join(' · '):r[fr?4:2]
+ const sub=tab===0||tab>=4?r.id+'  /  '+r.act:tab===1?r.status:tab===2?dataset(choice):r[1]+' / '+r[3]
+ const b=el('button',name,list);el('small',sub,b)
+ b.onclick=e=>{list.querySelector('.active')?.classList.remove('active');b.classList.add('active');detail(r);if(e.isTrusted&&matchMedia('(max-width:820px)').matches)$('article').scrollIntoView()}
+ })
+ if(view.length)list.firstChild.click();else $('article').textContent=tr('No matches. Clear search or change the filter.','Aucun résultat. Changez le filtre ou la recherche.')
+}
+</script><script src="reader.js"></script><script src="meaning.js"></script><script>
+$('#lang').onclick=async()=>{
+ clearTimeout(timer)
+ const index=page*size+Array.from($('#list').children).indexOf($('#list .active'))
+ const mode=Array.from(document.querySelectorAll('article .actions:first-of-type button')).indexOf($('article .active'))
+ fr=!fr;await init()
+ if(index>=0&&view[index]){
+  page=Math.floor(index/size);render()
+  const target=$('#list').children[index%size];target.click()
+  if(!tab&&mode>0)detail(view[index],mode)
+  $('#list').scrollTop=target.offsetTop-$('#list').firstChild.offsetTop
+ }
+};$('#prev').onclick=()=>{page--;render()};$('#next').onclick=()=>{page++;render()};$('#filter').onchange=e=>go(tab,e.target.value);$('#reset').onclick=()=>go(tab);$('#q').oninput=()=>{clearTimeout(timer);timer=setTimeout(search,180)};init()
+</script></html>
