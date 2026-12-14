@@ -1,4 +1,5 @@
 "use client";
+import { score } from "./points";
 // Live site data. The federal repo publishes one JSON file with every
 // number and status this site shows (tools/make-site-data.mjs there,
 // published to its site-data branch by a GitHub Action on every push,
@@ -391,7 +392,7 @@ export function rankedPersons(d: SiteData): RankedPerson[] {
 
   for (const ev of d.finishedEvents) { if (!ev.github.endsWith("[bot]")) bump(get(ev.github), ev.date); }
   for (const p of byName.values()) {
-    p.points = p.written * 100 + (p.checked + p.judge) * 25 + p.rules;
+    p.points = score(p.written, p.checked + p.judge, p.rules);
     p.landed = p.points > 0;
   }
   return [...byName.values()].sort((a, b) => b.points - a.points || (b.checked + b.judge) - (a.checked + a.judge) || b.rules - a.rules || a.github.localeCompare(b.github));

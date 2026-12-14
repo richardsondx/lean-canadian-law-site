@@ -1,4 +1,5 @@
 "use client";
+import PointsGuide from "@/components/PointsGuide";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import { dict } from "@/lib/i18n";
@@ -24,7 +25,7 @@ export default function ContributorsView() {
       </section>
       <section className="block">
         <h2>{t.boardH2}</h2>
-        <p className="sub">{t.boardLead}</p>
+        <PointsGuide lang={lang} />
         <BoardTable limit={10} showHolding={false} />
       </section>
       <section className="block">
