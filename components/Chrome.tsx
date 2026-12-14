@@ -7,20 +7,6 @@ import { useLanguage } from "./LanguageProvider";
 import { dict } from "@/lib/i18n";
 import { supporters } from "@/lib/data";
 
-function StarMark() {
-  return (
-    <svg
-      width="13"
-      height="13"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M12 2l2.94 6.36 6.96.8-5.16 4.73 1.38 6.86L12 17.27 5.88 20.75l1.38-6.86L2.1 9.16l6.96-.8L12 2z" />
-    </svg>
-  );
-}
-
 function GithubMark() {
   return (
     <svg
@@ -105,7 +91,7 @@ export function Header() {
                 {label}
               </Link>
             ))}
-            <a className="navGithub" href="https://github.com/richardsondx/lean-canadian-law" aria-label={t.footerRepo} title={t.footerRepo} target="_blank" rel="noreferrer"><GithubMark /></a>
+            <Link className="navGithub" href="/github" aria-label={t.footerRepo} title={t.footerRepo} aria-current={path === "/github" ? "page" : undefined}><GithubMark /></Link>
           </nav>
           <Link className="btn library-link" href="/library">
             {fr ? "Bibliothèque" : "Law Library"}
@@ -181,16 +167,7 @@ export function Header() {
             <Link href="/report" onClick={close}>
               {t.navReport}
             </Link>
-            <a
-              href="https://github.com/richardsondx/lean-canadian-law"
-              target="_blank"
-              rel="noreferrer"
-              onClick={close}
-            >
-              <GithubMark />
-              <StarMark />
-              <span>{t.navStar}</span>
-            </a>
+            <Link href="/github" onClick={close}><GithubMark /> {t.footerRepo}</Link>
           </nav>
         </div>
       ) : null}
@@ -216,12 +193,7 @@ export function Footer() {
           <Link href="/submissions">{t.footerSubmissions}</Link>
           <Link href="/changelog">{t.footerChangelog}</Link>
           <Link href="/faq">{t.footerFaq}</Link>
-          <a
-            aria-label={t.footerRepo}
-            href="https://github.com/richardsondx/lean-canadian-law"
-          >
-            <GithubMark />
-          </a>
+          <Link href="/github" aria-label={t.footerRepo}><GithubMark /></Link>
         </nav>
         <div className="footer-sponsor" data-sponsor-slot="footer">
           {supporters.filter(

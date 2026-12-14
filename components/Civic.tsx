@@ -74,7 +74,7 @@ export function Landing() {
         {fmt(live.counts.sections)}{" "}
         {tr("federal sections", "articles fédéraux")} · {built + 1}{" "}
         {tr("jurisdictions compiled", "territoires de compétence compilés")}
-        <a href="https://github.com/richardsondx/lean-canadian-law">GitHub ↗</a>
+        <Link href="/github">GitHub →</Link>
       </div>
       <section className="opening">
         <div>

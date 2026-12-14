@@ -1662,3 +1662,20 @@ table.compactGrid {
 .research-entry span { flex: 1 1 310px; color: var(--ink-soft); font-size: 15px; }
 .research-entry b { color: var(--red); font-size: 15px; }
 .research-entry:hover b { text-decoration: underline; }
+.projectIndex{padding-bottom:60px}
+.repoFeatures,.repoRegions{display:grid;gap:14px;margin:24px 0}
+.repoFeatures{grid-template-columns:1.25fr 1fr 1fr;margin-bottom:48px}
+.repoFeatures a,.repoRegions a{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:22px;text-decoration:none;color:var(--ink)}
+.repoFeatures a:first-child{background:var(--green);color:var(--paper)}
+.repoFeatures small{display:flex;gap:10px;align-items:center;font:13px var(--mono);min-height:24px}
+.repoFeatures h2{font-size:clamp(25px,2.35vw,36px);margin:20px 0 12px;color:inherit}
+.repoFeatures p{margin:0;color:inherit}
+.repoRegions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.repoRegions a{display:flex;align-items:center;gap:16px;background:var(--paper-pure);padding:20px}
+.repoRegions img{width:60px;max-height:40px;object-fit:contain}
+.repoRegions small{display:block;font:12px var(--mono);color:var(--ink-soft);overflow-wrap:anywhere;margin-top:5px}
+.repoRegions span{font-size:13px;margin-left:auto;color:var(--red-dark)}
+.repoRegions .finished{color:var(--green)}
+.repoFeatures a:hover,.repoRegions a:hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+@media(max-width:950px){.repoFeatures,.repoRegions{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:550px){.repoRegions a{display:grid;grid-template-columns:48px 1fr;gap:6px 14px;padding:15px}.repoRegions span{grid-column:2;margin:0}}

@@ -94,5 +94,10 @@
       "Explorez les règles fédérales, comparez le texte au code Lean et testez des modifications avec Semantica."
     ],
     "headline": "What changes when a rule changes?"
+  },
+  "github": {
+    "en":["GitHub projects","Browse the open source repositories for federal, provincial and territorial law, Semantica and Steward."],
+    "fr":["Projets GitHub","Consultez les dépôts des lois fédérales, provinciales et territoriales, ainsi que Semantica et Steward."],
+    "headline":"Canadian law on GitHub."
   }
 }
