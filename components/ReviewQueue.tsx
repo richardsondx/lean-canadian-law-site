@@ -13,16 +13,20 @@ export default function ReviewQueue() {
   const { lang } = useLanguage();
   const t = dict[lang].reviewQueue;
   const live = useSiteData();
-  // The queue, derived live: open pull requests that pass the stated
-  // gate (not a draft, checks green, no Steward review yet, block
-  // named), one per block, first in first out.
+  // A follow-up stays visible even for a fix without a registry block.
   const byBlock = new Map<string, ReviewQueueItem>();
-  for (const p of live.submissions.open.filter(p => !p.draft && p.checks === "green" && !p.stewardReviewed && p.block).sort((a, b) => (a.createdAt < b.createdAt ? -1 : 1))) {
-    if (byBlock.has(p.block!)) continue;
-    const blk = live.blocks.find(b => b.id === p.block);
-    // PR titles can yield a hyphenated phrase that is not a real block ID.
-    if (!blk) continue;
-    byBlock.set(p.block!, { id: p.block!, title: blk?.title ?? p.title, holder: blk?.holder ?? p.author, holderGithub: p.author, sinceDate: p.createdAt } as ReviewQueueItem);
+  const candidates = live.submissions.open.filter(p =>
+    !p.draft && !p.awaitingDetermination && p.checks === "green" &&
+    (!p.stewardReviewed || p.authorReplied)
+  ).sort((a,b) => a.number - b.number);
+  for (const p of candidates) {
+    const claim = live.submissions.claims.find(c => c.pr === p.number);
+    const block = live.blocks.find(b => b.id === (claim?.block ?? p.block));
+    if (!block && !p.authorReplied && !claim) continue;
+    const key = p.authorReplied || p.kind === "verification" ? `pr-${p.number}` : block?.id ?? claim!.block;
+    if (byBlock.has(key)) continue;
+    byBlock.set(key, { id: key, title: p.title, holder: p.author, holderGithub: p.author,
+      sinceDate: p.createdAt, pr: p.number, reply: p.authorReplied });
   }
   const reviewQueue: ReviewQueueItem[] = live.generatedAt ? [...byBlock.values()] : bakedQueue;
   const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
@@ -36,7 +40,9 @@ export default function ReviewQueue() {
           {reviewQueue.map((item, i) => (
             <article className="card" key={item.id}>
               <div className="finding-head">
-                <h3><Link href={`/b/${item.id}`}>{blockTitle(item.id, item.title, lang)}</Link></h3>
+                <h3>{item.pr ? <a href={`https://github.com/richardsondx/lean-canadian-law/pull/${item.pr}`}>#{item.pr} {item.title}</a> :
+                  <Link href={`/b/${item.id}`}>{blockTitle(item.id, item.title, lang)}</Link>}</h3>
+                {item.reply && <span>{lang === "fr" ? "Réponse à examiner" : "Author replied · recheck"}</span>}
                 <span className="status progress">{t.positionLabel} {i + 1}</span>
               </div>
               <p className="finding-meta">

@@ -43,7 +43,7 @@ export default function ContributeView() {
   // is still being prepared by its author and cannot be merged, so it
   // stays off this list until the author marks it ready.
   const blockPrsWaiting = (id: string) =>
-    liveSubs.open.filter((pr) => pr.block === id && !pr.draft);
+    liveSubs.open.filter((pr) => (pr.block === id || pr.number === blockClaimWaiting(id)?.pr) && !pr.draft);
   return (
     <div className="wrap">
       <Intro
@@ -124,7 +124,7 @@ export default function ContributeView() {
                     <td data-label={t.thStatus}>
                       {b.status === "unclaimed" && cw ? (
                         <span className="status progress">
-                          {t.claimWaiting}
+                          {cw.branch || cw.pr ? c.blockStatus.claimed : t.claimWaiting}
                         </span>
                       ) : (
                         <span className={`status ${statusClass(b.status)}`}>

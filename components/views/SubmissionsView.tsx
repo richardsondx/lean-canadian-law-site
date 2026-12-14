@@ -46,8 +46,8 @@ export default function SubmissionsView() {
           <article className="card" key={p.number}>
             <div className="finding-head">
               <h3><a href={p.url}>#{p.number} {p.title}</a></h3>
-              <span className={`status ${p.stewardReviewed ? "done" : "progress"}`}>
-                {p.stewardReviewed ? (fr ? "Steward a regardé" : "Steward reviewed") : (fr ? "Pas encore regardé" : "Not yet reviewed")}
+              <span className={`status ${p.stewardReviewed && !p.authorReplied ? "done" : "progress"}`}>
+                {p.authorReplied ? (fr ? "Réponse à examiner" : "Author replied · recheck") : p.stewardReviewed ? (fr ? "Steward a regardé" : "Steward reviewed") : (fr ? "Pas encore regardé" : "Not yet reviewed")}
               </span>
             </div>
             <p className="finding-meta">
@@ -70,6 +70,9 @@ export default function SubmissionsView() {
         {submissions.claims.map(cl => (
           <article className="card" key={cl.number}>
             <div className="finding-head"><h3><a href={cl.url}>#{cl.number} {cl.block}</a></h3></div>
+            {cl.pr && <a href={`https://github.com/${submissions.repo}/pull/${cl.pr}`}>PR #{cl.pr}</a>}
+            {cl.branch && <a href={`https://github.com/${submissions.repo}/tree/${cl.branch}`}>{fr ? "Branche sans demande ouverte" : "Branch without an open PR"} · {cl.branch}</a>}
+            {cl.landedChildren?.length ? <p>{fr ? "Vérifier la réservation après la fusion" : "Check parent claim after merge"} · {cl.landedChildren.join(", ")}</p> : null}
             <p className="finding-meta">{fr ? "Revendiqué le" : "Claimed"} {fmt(cl.createdAt)} · <AuthorChip avatar={cl.avatar} name={cl.author} /></p>
           </article>
         ))}

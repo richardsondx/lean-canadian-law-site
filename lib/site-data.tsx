@@ -245,7 +245,7 @@ function merge(raw: Record<string, unknown>): SiteData {
     // resurrected them as ghost tiles and inflated every count.
     const merged = bakedBlocks.filter(b => byId.has(b.id)).map(b => {
       const l = byId.get(b.id);
-      return l ? { ...b, title: l.title ?? b.title, act: l.act ?? b.act, claimIssue: l.claimIssue ?? b.claimIssue, status: l.status as Block["status"], holder: l.holder, claimedOn: l.claimedOn ?? b.claimedOn, landedOn: l.landedOn ?? b.landedOn, verifications: Array.isArray(l.verifications) ? l.verifications : b.verifications, updated: l.updated ?? b.updated, dependsOn: Array.isArray(l.dependsOn) ? l.dependsOn : b.dependsOn, pr: typeof l.pr === "number" ? l.pr : b.pr ?? null, prRules: typeof l.prRules === "number" ? l.prRules : b.prRules ?? null } : b;
+      return l ? { ...b, title: l.title ?? b.title, act: l.act ?? b.act, claimIssue: l.claimIssue ?? b.claimIssue, status: l.status as Block["status"], holder: l.holder, claimedOn: l.claimedOn ?? b.claimedOn, landedOn: l.landedOn ?? b.landedOn, verifications: Array.isArray(l.verifications) ? l.verifications : b.verifications, updated: l.updated ?? b.updated, dependsOn: Array.isArray(l.dependsOn) ? l.dependsOn : b.dependsOn, pr: typeof l.pr === "number" ? l.pr : null, prRules: typeof l.prRules === "number" ? l.prRules : null } : b;
     });
     // Blocks the baked copy predates join the list on the live
     // fields alone, with empty scope and notes until the next bake.
@@ -318,10 +318,10 @@ export function buildPrsByBlock(subs: { open?: unknown[]; claims?: unknown[] }):
     if (c.block && typeof c.number === "number") { claimNoByBlock.set(c.block, c.number); blockByClaimNo.set(c.number, c.block); }
   }
   const best = new Map<string, { n: number; score: number }>();
-  for (const p of (subs.open ?? []) as { block?: string | null; number?: number; draft?: boolean; claimIssue?: number | null }[]) {
-    if (typeof p.number !== "number") continue;
-    const bid = p.block ?? (p.claimIssue != null ? blockByClaimNo.get(p.claimIssue) : undefined);
-    if (!bid) continue;
+  for (const p of (subs.open ?? []) as { block?: string | null; number?: number; kind?: string; title?: string; draft?: boolean; claimIssue?: number | null }[]) {
+    if (typeof p.number !== "number" || p.kind === "verification" || /^Lift[: ]/i.test(p.title ?? "")) continue;
+    const bid = (p.claimIssue != null ? blockByClaimNo.get(p.claimIssue) : undefined) ?? p.block;
+    if (!bid || (claimNoByBlock.has(bid) && claimNoByBlock.get(bid) !== p.claimIssue)) continue;
     let score = p.number;
     if (!p.draft) score += 100000;
     if (p.claimIssue != null && claimNoByBlock.get(bid) === p.claimIssue) score += 1000000;
@@ -352,7 +352,7 @@ export function pictureStage(picture: FederalPicture, id: string): BlockStage {
 }
 
 export function displayStatus(b: Block, claimsByBlock: Record<string, ClaimIssue>): string {
-  if (b.status === "unclaimed" && claimsByBlock[b.id]) return "claim-waiting";
+  if (b.status === "unclaimed" && claimsByBlock[b.id]) return claimsByBlock[b.id].pr || claimsByBlock[b.id].branch ? "claimed" : "claim-waiting";
   return b.status;
 }
 
