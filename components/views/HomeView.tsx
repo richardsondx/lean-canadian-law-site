@@ -449,7 +449,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                                 })}
                               </span>
                             ) : (
-                              rules !== null && (
+                              !claim?.branch && rules !== null && (
                                 <span className="btile-count">
                                   {fill(t.tileRules, { n: rules })}
                                 </span>
@@ -483,6 +483,14 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                             primary?.role ? t.cardRoles[primary.role] : null
                           }
                         />
+                        {claim?.branch && !claim.pr && (
+                          <a className="btile-clock" href={`https://github.com/richardsondx/lean-canadian-law/tree/${claim.branch}`}>
+                            {lang === "fr" ? "Branche publiée · aucune demande ouverte" : "Branch pushed · no open PR"}
+                          </a>
+                        )}
+                        {claim?.pr && live.submissions.open.find(p => p.number === claim.pr)?.draft && (
+                          <span className="btile-clock">{lang === "fr" ? "Brouillon" : "Draft PR"}</span>
+                        )}
                         {clock && <span className="btile-clock">{clock}</span>}
                       </article>
                     );
@@ -676,7 +684,8 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                                 </span>
                               ) : lc ? (
                                 <span className="status progress">
-                                  {d.liftPillClaimed}
+                                  {lc.pr ? (live.submissions.open.find(p => p.number === lc.pr)?.draft
+                                    ? (lang === "fr" ? "Brouillon" : "Draft PR") : c.blockStatus["in-review"]) : d.liftPillClaimed}
                                 </span>
                               ) : (
                                 <span
@@ -710,8 +719,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                             ]}
                             pr={
                               rec?.liftPr ??
-                              lc?.pr ??
-                              (lc ? live.prsByBlock[b.id] : null)
+                              lc?.pr ?? null
                             }
                             role={
                               rec?.lifter
@@ -721,6 +729,16 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                                   : null
                             }
                           />
+                          {rec?.branch && !rec.pr && (
+                            <a className="btile-clock" href={`https://github.com/richardsondx/lean-canadian-law/tree/${rec.branch}`}>
+                              {lang === "fr" ? "Branche publiée · aucune demande ouverte" : "Branch pushed · no open PR"}
+                            </a>
+                          )}
+                          {rec?.liftPr && rec.issue && (
+                            <a className="btile-clock" href={`https://github.com/richardsondx/lean-canadian-law/issues/${rec.issue}`}>
+                              {lang === "fr" ? "Fusion effectuée · réservation ouverte" : "Merged · claim still open"} #{rec.issue}
+                            </a>
+                          )}
                         </article>
                       );
                     })}

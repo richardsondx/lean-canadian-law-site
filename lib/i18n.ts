@@ -521,7 +521,7 @@ const en = {
   reviewQueue: {
     kicker: "Review queue",
     h2: "Pull requests, first in, first out",
-    intro: "Steward reviews pull requests in the order they arrive, once each one passes the mechanical gate: the checks green, the claim named, the block code matching. One live pull request per block, so no compute is spent twice on the same task. A contributor with verified work on the leaderboard may pass a pull request younger than 48 hours, and never one older than that.",
+    intro: "Block submissions and author replies with passing checks, in filing order. Steward still needs to verify the evidence and check for conflicts.",
     positionLabel: "In line:",
     holderLabel: "Held by",
     holderUnknown: "holder not recorded",
@@ -1611,7 +1611,7 @@ const fr: Dict = {
   reviewQueue: {
     kicker: "File d'examen",
     h2: "Les demandes de tirage, premier arrivé, premier servi",
-    intro: "Steward examine les demandes de tirage dans l'ordre où elles arrivent, une fois que chacune passe la porte mécanique : les vérifications au vert, la réservation nommée, le code du bloc concordant. Une seule demande de tirage active par bloc, alors aucun calcul n'est dépensé deux fois sur la même tâche. Un contributeur avec du travail vérifié au classement peut passer devant une demande de moins de 48 heures, jamais devant une plus vieille.",
+    intro: "Demandes liées aux blocs et réponses à examiner, par ordre de dépôt. Les vérifications ont réussi. Steward doit encore confirmer les preuves et les conflits éventuels.",
     positionLabel: "En file :",
     holderLabel: "Détenu par",
     holderUnknown: "titulaire non consigné",
