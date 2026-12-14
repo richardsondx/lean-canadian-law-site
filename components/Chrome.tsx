@@ -93,6 +93,7 @@ export function Header() {
             ))}
             <Link className="navGithub" href="/github" aria-label={t.footerRepo} title={t.footerRepo} aria-current={path === "/github" ? "page" : undefined}><GithubMark /></Link>
           </nav>
+          <Link className="btn support-link" href="/sponsors/">{t.navSupport}</Link>
           <Link className="btn library-link" href="/library">
             {fr ? "Bibliothèque" : "Law Library"}
           </Link>
