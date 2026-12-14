@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: { params: Promise<{ username:
   const e = boardEntries.find(x => x.github === username);
   if (!e) return {};
   const title = `@${e.github} · Lean Canadian Law`;
-  const description = `Contributor @${e.github} on Lean Canadian Law: ${e.verifiedBlocks} blocks checked, ${e.judgeRuns} checks of other people's blocks, ${e.rulesEncoded} rules written.`;
+  const description = `Blocks written, verification checks and rules contributed by @${e.github} to Lean Canadian Law.`;
   return pageMeta(`/a/${e.github}`, title, description);
 }
 export default async function Page({ params }: { params: Promise<{ username: string }> }) {

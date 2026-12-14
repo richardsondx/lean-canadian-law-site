@@ -17,6 +17,7 @@ import {
   claimHistory as bakedClaimHistory, judgingHistory as bakedJudgingHistory, type ClaimHistoryEntry, type JudgingHistoryEntry,
 } from "@/lib/data";
 import type { Block } from "@/lib/claims";
+import contributorSnapshot from "@/data/contributor-snapshot.json";
 import progress from "@/data/progress.json";
 import bakedChallengesJson from "@/lib/challenges-baked.json";
 
@@ -32,7 +33,7 @@ export interface BlockPerson { github: string; avatar: string; role: "writer" | 
 // finished events. One list for the cards, the block page, and every
 // other place, so a face can never show on one page and miss on another.
 export type ContributorsByBlock = Record<string, BlockPerson[]>;
-export interface ContributorPr { number: number; title: string; block: string | null; kind: string; mergedAt?: string; draft?: boolean; stewardReviewed?: boolean; checks?: string; url: string }
+export interface ContributorPr { updatedAt?: string; number: number; title: string; block: string | null; kind: string; mergedAt?: string; draft?: boolean; stewardReviewed?: boolean; checks?: string; url: string }
 export interface Contributor { login: string; avatar: string; landed: { mergedPrs: ContributorPr[]; blocksWritten: string[]; checksRun: string[]; rulesWritten: number }; waiting: { claims: ClaimIssue[]; openPrs: ContributorPr[] } }
 export interface ChallengeSponsor { blockId: string; kind: string; sponsor: string; sponsorUrl?: string; tier?: string; namedOn: string; status: string; title: string; act: string; percentComplete: number; blockUrl: string; agentUrl: string }
 export interface ChallengeWrite { blockId: string; title: string; act: string; status: string; holder: string | null; rules: number; percentComplete: number; agentUrl: string; blockUrl: string }
@@ -357,87 +358,46 @@ export function displayStatus(b: Block, claimsByBlock: Record<string, ClaimIssue
 }
 
 export interface RankedPerson { github: string; avatar: string; checked: number; judge: number; written: number; rules: number; points: number; last: string | null; landed: boolean }
-// The ranking, computed from the live data every time it is shown:
-// the recorded board is the starting point, merged pull requests from
-// the JSON are counted in as they land (a rules block adds its block
-// and its rule count, a verification run adds a check), and open work
-// still moves the last-active date. One computation for the home
-// leaderboard section, the Contributors page, and profile pages, so
-// they can never disagree. The order is by points, Richardson's
-// weights from Dec 10, 2026: a block written is 100, a check run is
-// 25, a rule written is 1. A block counts as written only when it
-// stands done, so the two pilot blocks credit richardsondx (they
-// landed before pull requests) and the claimed Workers Benefit block
-// does not count yet.
+// Both tables and contributor profiles score the same completed work.
 export function rankedPersons(d: SiteData): RankedPerson[] {
   const byName = new Map<string, RankedPerson>();
-  const writtenBlocks = new Map<string, Set<string>>();
   const get = (github: string, avatar?: string) => {
-    if (!writtenBlocks.has(github)) writtenBlocks.set(github, new Set());
     if (!byName.has(github)) byName.set(github, { github, avatar: avatar || `https://github.com/${github}.png?size=64`, checked: 0, judge: 0, written: 0, rules: 0, points: 0, last: null, landed: false });
     const p = byName.get(github)!;
     if (avatar) p.avatar = avatar;
     return p;
   };
   const bump = (p: RankedPerson, dt: string | null | undefined) => { if (dt && (!p.last || dt > p.last)) p.last = dt; };
+  // Only pre-PR checks survive from the old board. Its credits also
+  // contain claims, which cannot establish authorship.
   for (const e of bakedBoard) {
+    if (!e.verifiedBlocks && !e.judgeRuns) continue;
     const p = get(e.github);
-    p.checked = Math.max(p.checked, e.verifiedBlocks);
-    p.judge = Math.max(p.judge, e.judgeRuns);
-    p.rules = Math.max(p.rules, e.rulesEncoded);
-    for (const c of e.credits) writtenBlocks.get(p.github)!.add(c.blockId);
-    if (e.verifiedBlocks > 0 || e.judgeRuns > 0 || e.rulesEncoded > 0) p.landed = true;
+    p.checked = e.verifiedBlocks;
+    p.judge = e.judgeRuns;
     bump(p, boardLastActive(e));
   }
-  // The live contributors list is the full landed record: every merged
-  // rules and verification pull request, plus registry credit for done
-  // blocks. It must drive the ranking. The baked board and the recent
-  // merged list alone miss most contributors: they held only the two
-  // pilot-era names and the last ten merged pull requests, which ranked
-  // a docs pull request at 0 points and dropped everyone else.
-  const liveLogins = new Set<string>();
-  if (d.contributors) {
-    for (const c of d.contributors) {
-      if (c.login.endsWith("[bot]")) continue;
-      liveLogins.add(c.login);
-      const p = get(c.login, c.avatar);
-      for (const bid of c.landed.blocksWritten) writtenBlocks.get(p.github)!.add(bid);
-      p.checked = Math.max(p.checked, c.landed.checksRun.length);
-      p.rules = Math.max(p.rules, c.landed.rulesWritten);
-      for (const pr of c.landed.mergedPrs) bump(p, pr.mergedAt);
-      for (const cl of c.waiting.claims) bump(p, cl.createdAt);
-    }
+  for (const c of d.contributors ?? []) {
+    if (c.login.endsWith("[bot]")) continue;
+    const p = get(c.login, c.avatar);
+    p.written = new Set(c.landed.blocksWritten).size;
+    p.checked += c.landed.checksRun.length;
+    p.rules = c.landed.rulesWritten;
+    for (const pr of c.landed.mergedPrs) bump(p, pr.mergedAt);
+    for (const cl of c.waiting.claims) bump(p, cl.createdAt);
+    for (const pr of c.waiting.openPrs) bump(p, pr.updatedAt?.slice(0, 10));
   }
-  for (const pr of d.submissions.mergedRecent) {
-    if (pr.author.endsWith("[bot]")) continue;
-    const p = get(pr.author, pr.avatar);
-    // A merged pull request on its own is not landed scoring work: the
-    // number of pull requests never counts. Only count it here when the
-    // live contributors list is absent (the baked fallback path); when
-    // it is present, it already counted this work once.
-    if (!liveLogins.has(pr.author)) {
-      if (/^rules block/i.test(pr.title)) { if (pr.block) { writtenBlocks.get(p.github)!.add(pr.block); p.rules += d.rulesByBlock[pr.block] ?? 0; } }
-      if (/^verification/i.test(pr.title)) p.judge += 1;
-    }
-    bump(p, pr.mergedAt);
-  }
-  for (const pr of d.submissions.open) { if (!pr.author.endsWith("[bot]")) bump(get(pr.author, pr.avatar), pr.updatedAt?.slice(0, 10)); }
-  for (const cl of d.submissions.claims) { if (!cl.author.endsWith("[bot]")) bump(get(cl.author, cl.avatar), cl.createdAt); }
+  for (const pr of d.submissions.open) { const p = byName.get(pr.author); if (p) bump(p, pr.updatedAt?.slice(0, 10)); }
+
   for (const ev of d.finishedEvents) { if (!ev.github.endsWith("[bot]")) bump(get(ev.github), ev.date); }
-  const statusById = new Map(d.blocks.map(b => [b.id, b.status]));
   for (const p of byName.values()) {
-    p.written = [...(writtenBlocks.get(p.github) ?? [])].filter(id => statusById.get(id) === "done").length;
     p.points = p.written * 100 + (p.checked + p.judge) * 25 + p.rules;
-    // Ranked only on landed scoring work. A person the live record
-    // credits with a written block counts even when the baked board
-    // never named them; a baked credit with no checks and no rules
-    // (a name recorded before the work landed) does not rank alone.
-    p.landed = p.checked + p.judge > 0 || p.rules > 0 || (liveLogins.has(p.github) && p.written > 0);
+    p.landed = p.points > 0;
   }
   return [...byName.values()].sort((a, b) => b.points - a.points || (b.checked + b.judge) - (a.checked + a.judge) || b.rules - a.rules || a.github.localeCompare(b.github));
 }
 
-const initial = merge(progress);
+const initial = merge({ ...progress, ...contributorSnapshot });
 const Ctx = createContext<SiteData>(initial);
 export function SiteDataProvider({ children }: { children: React.ReactNode }) {
   const [data, setData] = useState<SiteData>(initial);
@@ -445,7 +405,12 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
     let live = true;
     fetch(SITE_DATA_URL, { cache: "no-store" })
       .then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then(j => { if (live && j && typeof j === "object") setData(merge(j as Record<string, unknown>)); })
+      .then(j => {
+        if (!live || !j || typeof j !== "object") return;
+        // A cached feed from before the export must not erase historical checks.
+        const fresh = j.generatedAt >= contributorSnapshot.snapshotAt && Array.isArray(j.contributors) && j.contributors.length > 0;
+        setData(merge(fresh ? j : { ...j, ...contributorSnapshot }));
+      })
       .catch(() => { /* baked values stay */ });
     return () => { live = false; };
   }, []);

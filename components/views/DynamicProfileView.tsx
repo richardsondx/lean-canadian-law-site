@@ -28,10 +28,11 @@ export default function DynamicProfileView() {
   if (!username) return (<div className="wrap"><section className="block"><p className="sub">{fr ? "Chargement…" : "Loading…"}</p></section></div>);
 
   const board = boardEntries.find(x => x.github === username) ?? null;
-  const person = rankedPersons(live).find(p => p.github === username) ?? null;
+  const ranked = rankedPersons(live);
+  const person = ranked.find(p => p.github === username) ?? null;
   const heldBlocks = live.blocks.filter(b => holderUsername(b.holder) === username);
   const perBlock = Object.entries(live.contributorsByBlock).filter(([, ps]) => ps.some(p => p.github === username));
-  const merged = live.submissions.mergedRecent.filter(p => p.author === username);
+  const merged = live.contributors?.find(c => c.login === username)?.landed.mergedPrs ?? [];
   const open = live.submissions.open.filter(p => p.author === username);
   const claims = live.submissions.claims.filter(c => c.author === username);
   const events = live.finishedEvents.filter(e => e.github === username);
@@ -47,7 +48,7 @@ export default function DynamicProfileView() {
         <img className="avatar-lg" src={avatar} alt={`@${username}`} width={84} height={84} />
         <h1>@{username}</h1>
       </div>
-      <p className="lead"><a href={`https://github.com/${username}`} target="_blank" rel="noreferrer">{fill(t.onGithub ?? "@{github} on GitHub", { github: username })}</a>{board ? <> · {t.rankLabel}: #{board.rank}</> : null}</p>
+      <p className="lead"><a href={`https://github.com/${username}`} target="_blank" rel="noreferrer">{fill(t.onGithub ?? "@{github} on GitHub", { github: username })}</a>{person?.landed ? <> · {t.rankLabel}: #{ranked.indexOf(person) + 1}</> : null}</p>
     </div>
     {!known ? (
       <section className="block">
@@ -57,9 +58,9 @@ export default function DynamicProfileView() {
     ) : (<>
     <section className="block">
       <div className="profile-stats">
-        <div className="card"><div className="stat-num">{person?.checked ?? board?.verifiedBlocks ?? 0}</div><div className="stat-label">{t.statVerified}</div></div>
-        <div className="card"><div className="stat-num">{person?.judge ?? board?.judgeRuns ?? 0}</div><div className="stat-label">{t.statJudge}</div></div>
-        <div className="card"><div className="stat-num">{person?.rules ?? board?.rulesEncoded ?? 0}</div><div className="stat-label">{t.statRules}</div></div>
+        <div className="card"><div className="stat-num">{person?.written ?? 0}</div><div className="stat-label">{dict[lang].contributors.colBlocks}</div></div>
+        <div className="card"><div className="stat-num">{(person?.checked ?? 0) + (person?.judge ?? 0)}</div><div className="stat-label">{dict[lang].contributors.colChecks}</div></div>
+        <div className="card"><div className="stat-num">{person?.rules ?? 0}</div><div className="stat-label">{t.statRules}</div></div>
       </div>
     </section>
     {board && board.credits.length > 0 && (

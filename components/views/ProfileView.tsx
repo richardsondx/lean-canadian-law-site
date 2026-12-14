@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import { boardEntries, blocks } from "@/lib/data";
-import { useSiteData } from "@/lib/site-data";
+import { useSiteData, rankedPersons } from "@/lib/site-data";
 import { dict, fill, blockTitle } from "@/lib/i18n";
 export default function ProfileView({ username }: { username: string }) {
   const { lang } = useLanguage();
@@ -16,7 +16,9 @@ export default function ProfileView({ username }: { username: string }) {
   // The latest state from the live JSON, so this page never waits for
   // a rebuild to show a new claim, pull request, or merge.
   const live = useSiteData();
-  const liveMerged = live.submissions.mergedRecent.filter(p => p.author === username);
+  const ranked = rankedPersons(live);
+  const person = ranked.find(p => p.github === username);
+  const liveMerged = live.contributors?.find(c => c.login === username)?.landed.mergedPrs ?? [];
   const liveOpen = live.submissions.open.filter(p => p.author === username);
   const liveClaims = live.submissions.claims.filter(c => c.author === username);
   const liveHeld = live.blocks.filter(b => (b.holder ?? "").replace(/\s*\([^)]*\)\s*$/, "").trim() === username);
@@ -28,13 +30,13 @@ export default function ProfileView({ username }: { username: string }) {
         <img className="avatar-lg" src={`https://github.com/${e.github}.png?size=192`} alt={`@${e.github}`} width={84} height={84} />
         <h1>@{e.github}</h1>
       </div>
-      <p className="lead"><a href={`https://github.com/${e.github}`} target="_blank" rel="noreferrer">{fill(t.onGithub, { github: e.github })}</a> · {t.rankLabel}: #{e.rank}</p>
+      <p className="lead"><a href={`https://github.com/${e.github}`} target="_blank" rel="noreferrer">{fill(t.onGithub, { github: e.github })}</a>{person?.landed && <> · {t.rankLabel}: #{ranked.indexOf(person) + 1}</>}</p>
     </div>
     <section className="block">
       <div className="profile-stats">
-        <div className="card"><div className="stat-num">{e.verifiedBlocks}</div><div className="stat-label">{t.statVerified}</div></div>
-        <div className="card"><div className="stat-num">{e.judgeRuns}</div><div className="stat-label">{t.statJudge}</div></div>
-        <div className="card"><div className="stat-num">{e.rulesEncoded}</div><div className="stat-label">{t.statRules}</div></div>
+        <div className="card"><div className="stat-num">{person?.written ?? 0}</div><div className="stat-label">{dict[lang].contributors.colBlocks}</div></div>
+        <div className="card"><div className="stat-num">{(person?.checked ?? 0) + (person?.judge ?? 0)}</div><div className="stat-label">{dict[lang].contributors.colChecks}</div></div>
+        <div className="card"><div className="stat-num">{person?.rules ?? 0}</div><div className="stat-label">{t.statRules}</div></div>
       </div>
     </section>
     <section className="block">
