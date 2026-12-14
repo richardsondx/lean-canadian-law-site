@@ -2316,7 +2316,7 @@ export const layersFr: [string, string, string][] = [
 ];
 export const layerLabel = (lang: Lang, enName: string) => (lang === "fr" ? enName.replace("Step", "Étape") : enName);
 
-export const rankingRuleFr = "Classé par points : 100 pour un bloc écrit, 25 pour une vérification faite sur un bloc arrivé, 1 pour une règle écrite. Un bloc est l'unité de travail entière, une vérification est un passage de contrôle, et une règle est une disposition encodée, donc les points suivent l'effort et la complexité. Le nombre de demandes de tirage ne compte jamais.";
+export const rankingRuleFr = "Gagnez 100 points par bloc rédigé, 25 par vérification d’un bloc intégré et 1 par règle codée. Le nombre de demandes de fusion ne change pas votre score.";
 export const boardDetailFr: Record<string, string> = {
   "project maintainers": "A encodé 104 règles du Code criminel, de la Loi de l'impôt sur le revenu et de l'Allocation canadienne pour les travailleurs, vérifiées et consignées.",
   "lizkenyon": "A réservé le bloc Allocation canadienne pour enfants. Rien de vérifié pour le moment.",

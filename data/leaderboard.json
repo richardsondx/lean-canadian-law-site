@@ -77,5 +77,5 @@
       "verifiedBlocks": 0
     }
   ],
-  "rankingRule": "Ranked by points: 100 for a block written, 25 for a check run on a landed block, 1 for a rule written. A block is the whole unit of work, a check is one verification run, and a rule is one encoded provision, so the points track the effort and the complexity. The number of pull requests never counts."
+  "rankingRule": "Earn 100 points for each block you write, 25 for each check you complete on a merged block, and 1 for every rule you encode. Points reward the work itself, regardless of how many pull requests you submit."
 }
