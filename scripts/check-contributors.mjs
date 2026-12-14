@@ -6,11 +6,11 @@ const { contributors } = read("data/contributor-snapshot.json");
 const legacy = new Map(read("data/leaderboard.json").entries.map(e => [e.github, e.verifiedBlocks + e.judgeRuns]));
 const written = contributors.flatMap(c => c.landed.blocksWritten);
 assert.equal(new Set(written).size, written.length, "Duplicate block credit");
-const expected = contributors.map(({ login, landed, waiting }) => {
+const expected = contributors.map(({ login, landed }) => {
   const blocks = landed.blocksWritten.length;
   const checks = landed.checksRun.length + (legacy.get(login) ?? 0);
   const rules = landed.rulesWritten;
-  return ["@" + login, blocks, checks, rules, blocks * 100 + checks * 25 + rules, waiting.claims.length, waiting.openPrs.length];
+  return ["@" + login, blocks, checks, rules, blocks * 100 + checks * 25 + rules];
 }).sort((a,b) => b[4]-a[4] || b[2]-a[2] || b[3]-a[3] || a[0].localeCompare(b[0]));
 const html = readFileSync("out/contributors/index.html", "utf8");
 const [board, everyone] = [...html.matchAll(/<tbody>(.*?)<\/tbody>/gs)].map(t =>
