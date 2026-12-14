@@ -3169,6 +3169,88 @@
       "title": "FINTRAC: money services business reporting, records and the 24-hour rule (PCMLTFR)",
       "updated": "2026-12-13",
       "verifications": []
+    },
+    {
+      "act": "Employment Insurance Act (E-5.6)",
+      "claimIssue": null,
+      "claimedOn": "2026-12-13",
+      "holder": "richardsondx",
+      "id": "ei-self-employed-benefits",
+      "landedOn": null,
+      "notes": "",
+      "scope": "",
+      "status": "done",
+      "title": "Special benefits for self-employed persons (Part VII.1)",
+      "updated": "2026-12-13",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "second reading by a separate same-family pass (Anthropic Claude, Muse Spark, the drafter's own family, so this files as a second reading and the block stays in the judgement queue); read the encoded rules against the official EN and FR E-5.6 XML text, docs/rule-shape.md, and the comparator and accounting scan outputs",
+          "date": "2026-12-13",
+          "sourceVersion": "Employment Insurance Act (E-5.6), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-18), English and French",
+          "scope": "173 of 173 rules, 1,384 of 1,384 fields (kind, actor, conditions, statement, overrides, quote, formula/amounts, defLinks), plus a subsection-by-subsection coverage check of ss. 152.01 to 152.34",
+          "found": "Sustained and fixed before the pull request: 94 D1 definition-link items from the accounting scan (defined terms, chiefly 'self-employed person', used in provision texts without a link to the s. 152.01 definitions; links added, defLinks 114 to 208) and the missing notwithstanding edge on EIA-152.07-1 for the 'despite any amount fixed or determined in accordance with the regulations' clauses in s. 152.07(1)(d)(i)(A) and (B) (edge added, generator re-run). Not sustained: 6 T1 'deemed' flags (ss. 152.07(1), 152.21(1), 152.21(3) twice, 152.33 twice), all cross-references to the s. 152.02(4) deeming or to the subject matter of the s. 152.33 regulation power, which create no deeming in the flagged provisions; the kind of EIA-152.02-4 (definition, kept); the two-rule split of s. 152.16(1) by rate (kept, the sibling s. 23(4) pattern). Bilingual spot check: EN and FR agree on ss. 152.16, 152.18(2) and 152.21(2). Coverage: every operative unit of ss. 152.01 to 152.34 has a rule; repealed units are named in the block note.",
+          "artifact": "the pull request body for this block (no separate verifications file in this pull request)",
+          "notChecked": [
+            "the Employment Insurance Regulations content the Part prescribes",
+            "provisions of other Parts the Part applies (ss. 4, 7.1, 22, 23, 23.1 to 23.3, 38, 49, 50, 69(1)) beyond their EN/FR text at the cross-reference points"
+          ]
+        }
+      ],
+      "dependsOn": [
+        "ei-special-benefits"
+      ]
+    },
+    {
+      "act": "Employment Insurance Act (E-5.6)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "ei-fishing-provincial-plans",
+      "landedOn": null,
+      "notes": "",
+      "scope": "",
+      "status": "unclaimed",
+      "title": "Benefits for fishers and provincial plans",
+      "updated": "2026-12-13",
+      "verifications": [],
+      "dependsOn": [
+        "ei-self-employed-benefits"
+      ]
+    },
+    {
+      "act": "Canada Pension Plan (C-8)",
+      "claimIssue": null,
+      "claimedOn": "2026-12-13",
+      "holder": "richardsondx",
+      "id": "cpp-post-retirement-sharing",
+      "landedOn": null,
+      "notes": "",
+      "scope": "",
+      "status": "done",
+      "title": "Post-retirement benefit, drop-outs, pension sharing and credit splitting",
+      "updated": "2026-12-13",
+      "verifications": [],
+      "dependsOn": [
+        "cpp-retirement"
+      ]
+    },
+    {
+      "act": "Canada Pension Plan (C-8)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cpp-admin-appeals",
+      "landedOn": null,
+      "notes": "",
+      "scope": "",
+      "status": "unclaimed",
+      "title": "Administration, reconsideration and appeals",
+      "updated": "2026-12-13",
+      "verifications": [],
+      "dependsOn": [
+        "cpp-post-retirement-sharing"
+      ]
     }
   ],
   "claimRule": "To claim a block, open a GitHub issue titled 'Claim: <block-id>' from the block-claim issue template BEFORE starting any encoding, and check first that no open claim issue exists for the same block ID. A claim lapses 30 days after its last update if no pull request has appeared; posting any progress update on the claim issue restarts the 30 days. A lapsed claim is closed and the block returns to unclaimed. The block's landing pull request updates this entry to done (the change takes effect at merge) and closes the claim issue by naming it with 'Closes #N' in the pull request body. Maintainers may set a block to in-review while its pull request is under active review, and mirror fresh claims into this file so the record does not lag the issues.",
