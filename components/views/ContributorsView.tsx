@@ -80,7 +80,7 @@ export default function ContributorsView() {
       </section>
       <section className="block">
         <h2>{t.everyoneH2}</h2>
-        <p className="sub">{t.lead}</p>
+        <p className="sub">{t.everyoneLead}</p>
         <AllContributorsTable lang={lang} />
       </section>
     </div>

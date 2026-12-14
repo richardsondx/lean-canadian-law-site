@@ -1,128 +1,231 @@
 "use client";
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
-import { useLanguage } from "@/components/LanguageProvider";
+import { useCivic, Intro } from "../Civic";
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/lib/data";
-import JurStatusPill from "@/components/JurStatusPill";
-import { useSiteData } from "@/lib/site-data";
-import { dict, fill, jurName } from "@/lib/i18n";
 
-// The /report page: how raw feedback becomes findings, and findings
-// become contributions. The reporter's agent splits the feedback,
-// checks each claim on the reporter's compute, files only what holds
-// with its validation pack attached, and prepares the fix. A confirmed
-// finding then turns into a fix claim on the Contribute page by itself. Findings
-// live as GitHub issues in the repo they describe; no form, no database.
+import { dict, blockTitle, jurName } from "@/lib/i18n";
+
 export default function ReportView() {
-  const { lang } = useLanguage();
+  const { lang, live, tr } = useCivic();
+  const { jurisdictions, findings, blocks } = live;
   const t = dict[lang].report;
-  // The corrections table is derived from the findings record, read
-  // live from the site-data JSON like everything else on the site (the
-  // baked data/findings.json is only the fallback before it arrives):
-  // a finding at status "fixed" with its fix fields filled in produces
-  // one row. No second corrections file exists.
-  const findings = useSiteData().findings;
-  const jurisdictions = useSiteData().jurisdictions;
-  const c = dict[lang].common;
-  // A jurisdiction page can send the reader here with ?jur=<slug>:
-  // that jurisdiction's card is marked and scrolled to.
-  const [picked, setPicked] = useState<string | null>(null);
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("jur");
-    if (q) {
-      setPicked(q);
-      const el = document.getElementById("jur-" + q);
-      if (el) el.scrollIntoView({ block: "center" });
-    }
-  }, []);
-  const reportHref = (slug: string, repoUrl: string) =>
-    slug === "federal" ? `${repoUrl}/issues/new?template=finding.md`
-    : slug === "british-columbia" ? `${repoUrl}/issues/new`
-    : `${repoUrl}/issues/new?template=defect-report.md`;
-  const reportLabel = (slug: string, repo: string) =>
-    slug === "federal" ? fill(t.fileFinding, { repo })
-    : slug === "british-columbia" ? fill(t.filePlain, { repo })
-    : fill(t.fileDefect, { repo });
+  const [params, set] = useState(new URLSearchParams());
+  useEffect(() => set(new URLSearchParams(location.search)), []);
+  const block = blocks.find((b) => b.id === params.get("block"));
+  const rule = block ? params.get("rule")?.slice(0, 100) : null;
+  const selected = jurisdictions.find(
+    (j) => j.slug === (block ? "federal" : params.get("jur")),
+  );
+  const topic = block
+    ? [blockTitle(block.id, block.title, lang), rule]
+        .filter(Boolean)
+        .join(" · ")
+    : "";
+  const source = block
+    ? siteConfig.domain +
+      "/library/?block=" +
+      block.id +
+      (rule ? "&rule=" + encodeURIComponent(rule) : "")
+    : "";
+  const reportHref = (slug: string, repo: string) => {
+    const url = new URL(repo + "/issues/new");
+    if (slug !== "british-columbia")
+      url.searchParams.set(
+        "template",
+        slug === "federal" ? "finding.md" : "defect-report.md",
+      );
+    if (topic && slug === "federal")
+      url.searchParams.set("title", "[" + block!.id + "] " + topic);
+    return url.href;
+  };
   const corrections = findings
-    .filter(f => f.status === "fixed" && f.fixedBy && f.fixDate)
+    .filter((f) => f.status === "fixed" && f.fixedBy && f.fixDate)
     .sort((a, b) => (b.fixDate! < a.fixDate! ? -1 : 1));
-  const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
-  return (<div className="wrap">
-    <div className="report-top">
-      <div className="report-intro">
-        <p className="eyebrow">{t.eyebrow}</p>
-        <h1>{t.h1}</h1>
-        <p className="civic-line">{t.civicLine}</p>
-        <p className="lead">{t.lead}</p>
-      </div>
-      <div className="report-boxes">
-        <CopyBox label={t.copyLabelWith} text={`Read ${siteConfig.domain}/report.txt and follow it with the feedback below it: check each claim yourself, file only the claims that hold as findings, and prepare the fix for each one.`} />
-        <CopyBox compact label={t.copyLabelPlain} text={`Read ${siteConfig.domain}/report.txt and follow it.`} />
-      </div>
-    </div>
-    <section className="block"><p className="kicker">{t.splitKicker}</p><h2>{t.splitH2}</h2>
-      <ol className="steps">
-        {t.splitSteps.map((s, i) => <li key={i}>{s}</li>)}
-      </ol>
-      <p className="sub" style={{ marginBottom: 0 }}>{t.storageLine}</p>
-    </section>
-    <section className="block"><p className="kicker">{t.byJurKicker}</p><h2>{t.byJurH2}</h2>
-      <p className="sub">{t.byJurIntro}</p>
-      <div className="grid c3">
-        {jurisdictions.map(j => (
-          <div className="card" key={j.slug} id={`jur-${j.slug}`} style={picked === j.slug ? { outline: "2px solid currentColor" } : undefined}>
-            <h3>{jurName(j.slug, j.name, lang)}</h3>
-            <p>{j.repoName}</p>
-            <p><JurStatusPill status={j.status} /></p>
-            {picked === j.slug ? <p className="muted">{t.pickedNote}</p> : null}
-            {j.repoUrl ? <p style={{ marginBottom: 0 }}><a href={reportHref(j.slug, j.repoUrl)}>{reportLabel(j.slug, j.repoName)}</a></p> : <p className="muted" style={{ marginBottom: 0 }}>{t.noRepoYet}</p>}
+  const fmtDate = (d: string) =>
+    new Date(d + "T12:00:00").toLocaleDateString(
+      lang === "fr" ? "fr-CA" : "en-US",
+      { year: "numeric", month: "long", day: "numeric" },
+    );
+  return (
+    <div className="wrap reporting">
+      <Intro
+        tag={tr("Contribute", "Contribuer")}
+        title={tr("Report a problem", "Signaler un problème")}
+        description={tr(
+          "Choose where the law applies. On GitHub, include the section, what looks wrong and a link to the source. Reports are public. Leave out personal details.",
+          "Choisissez le territoire concerné. Sur GitHub, précisez l’article, le problème et le lien vers la source. Les signalements sont publics. Omettez les renseignements personnels.",
+        )}
+      />
+      {selected && (
+        <section className="reportFocus">
+          <div>
+            <small>{jurName(selected.slug, selected.name, lang)}</small>
+            <h3>
+              {topic || tr("Selected jurisdiction", "Territoire sélectionné")}
+            </h3>
+            {source && (
+              <CopyBox
+                compact
+                text={source}
+                label={tr(
+                  "Include this link in your report",
+                  "Joignez ce lien au signalement",
+                )}
+              />
+            )}
           </div>
-        ))}
-      </div>
-    </section>
-    <section className="block"><p className="kicker">{t.gatesKicker}</p><h2>{t.gatesH2}</h2>
-      <p className="sub">{t.gatesIntro}</p>
-      <div className="grid c2">{t.gates.map(g => (<div className="card" key={g.lead}><h3>{g.lead}</h3><p>{g.text}</p></div>))}</div>
-    </section>
-    <section className="block" id="corrections"><p className="kicker">{t.correctionsKicker}</p><h2>{t.correctionsH2}</h2>
-      <p className="sub">{t.correctionsIntro}</p>
-      {corrections.length ? (
-        <table><thead><tr><th>{t.corrThDate}</th><th>{t.corrThWhat}</th><th>{t.corrThWhere}</th><th>{t.corrThBy}</th><th>{t.corrThFix}</th></tr></thead>
-        <tbody>{corrections.map(f => (
-          <tr key={f.id}>
-            <td data-label={t.corrThDate}>{fmtDate(f.fixDate!)}</td>
-            <td data-label={t.corrThWhat}>{lang === "fr" ? f.claim.fr : f.claim.en}</td>
-            <td data-label={t.corrThWhere}><a href={f.repoUrl}>{f.repo}</a> · {f.jurisdiction}</td>
-            <td data-label={t.corrThBy}>
-              <span className="contributor-cell">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="avatar" src={`https://github.com/${f.fixedBy}.png?size=64`} alt={`@${f.fixedBy}`} width={34} height={34} loading="lazy" />
-                <Link href={`/a/${f.fixedBy}`}>@{f.fixedBy}</Link>
-              </span>
-            </td>
-            <td data-label={t.corrThFix}>{f.fixUrl ? <a href={f.fixUrl}>{t.corrFixLink}</a> : t.corrFixLink}</td>
-          </tr>
-        ))}</tbody></table>
-      ) : (
-        <div className="card"><p style={{ margin: 0 }}>{t.correctionsEmpty}</p></div>
+          {selected.repoUrl ? (
+            <a
+              className="btn"
+              href={reportHref(selected.slug, selected.repoUrl)}
+            >
+              {tr("Continue on GitHub", "Continuer sur GitHub")} ↗
+            </a>
+          ) : (
+            <Link href={"/jurisdictions/" + selected.slug + "/"}>
+              {tr("Check availability", "Vérifier la disponibilité")} →
+            </Link>
+          )}
+        </section>
       )}
-    </section>
-    <section className="block"><p className="kicker">{t.formatKicker}</p><h2>{t.formatH2}</h2>
-      <p className="sub">{t.formatIntro}</p>
-      <table><thead><tr><th>{t.formatThField}</th><th>{t.formatThWhat}</th></tr></thead>
-      <tbody>{t.formatFields.map(f => (<tr key={f.name}><td data-label={t.formatThField}><strong>{f.name}</strong></td><td data-label={t.formatThWhat}>{f.text}</td></tr>))}</tbody></table>
-    </section>
-    <section className="block"><p className="kicker">{t.barsKicker}</p><h2>{t.barsH2}</h2>
-      <p className="sub">{t.barsIntro}</p>
-      <ol className="steps">
-        {t.bars.map((s, i) => <li key={i}>{s}</li>)}
-      </ol>
-    </section>
-    <section className="block"><p className="kicker">{t.humanKicker}</p><h2>{t.humanH2}</h2>
-      <p className="sub" style={{ marginBottom: 0 }}>{t.humanText}</p>
-      <p className="sub" style={{ marginTop: 12 }}><a href="https://github.com/richardsondx/lean-canadian-law/issues/new?template=finding.md">{t.templateLink}</a></p>
-      <div className="cta-row"><Link className="btn secondary" href="/findings">{t.boardLink}</Link></div>
-    </section>
-  </div>);
+      <div className="reportHeading">
+        <h2>{tr("By jurisdiction", "Par territoire")}</h2>
+        <Link href="/findings/">
+          {tr("Already reported?", "Déjà signalé ?")} →
+        </Link>
+      </div>
+      <table className="compactGrid">
+        <thead>
+          <tr>
+            <th>{tr("Jurisdiction", "Territoire")}</th>
+            <th>{tr("Project", "Projet")}</th>
+            <th>{tr("Report", "Signaler")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {jurisdictions.map((j) => (
+            <tr
+              key={j.slug}
+              id={"jur-" + j.slug}
+              className={j === selected ? "picked" : ""}
+            >
+              <td>
+                <Link href={"/jurisdictions/" + j.slug + "/"}>
+                  {jurName(j.slug, j.name, lang)}
+                </Link>
+              </td>
+              <td>
+                {j.repoUrl ? (
+                  <a href={j.repoUrl}>{j.repoUrl.split("/").pop()} ↗</a>
+                ) : (
+                  "—"
+                )}
+              </td>
+              <td>
+                {j.repoUrl ? (
+                  <a href={reportHref(j.slug, j.repoUrl)}>
+                    {tr("Open issue", "Signaler")} ↗
+                  </a>
+                ) : (
+                  <span>{tr("Unavailable", "Indisponible")}</span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <details>
+        <summary>
+          {tr("Check a finding with your agent", "Vérifier avec votre agent")}
+        </summary>
+        <CopyBox
+          text={
+            "Read " +
+            siteConfig.domain +
+            "/report.txt and follow it. " +
+            (selected?.repoUrl ? "Repository " + selected.repoUrl + " " : "") +
+            (source ? "Review " + source + " " : "") +
+            "Check the evidence and prepare a draft for my review."
+          }
+        />
+        <a href="/report.txt">
+          {tr(
+            "Read the full reporting instructions",
+            "Lire le protocole complet",
+          )}{" "}
+          ↗
+        </a>
+      </details>
+      <details>
+        <summary>
+          {tr("What happens after I report it?", "Et après le signalement ?")}
+        </summary>
+        <p>
+          {tr(
+            "Contributors check the evidence. A confirmed finding becomes a task, and the reporter gets the first opportunity to fix it.",
+            "Les bénévoles vérifient les preuves. Une anomalie confirmée devient une tâche et la personne qui l’a signalée a la priorité pour la corriger.",
+          )}
+        </p>
+        <Link href="/findings/">{t.boardLink} →</Link>
+      </details>
+      <details id="corrections">
+        <summary>
+          {tr("Corrections", "Corrections")} · {corrections.length}
+        </summary>
+        {corrections.length ? (
+          <table>
+            <thead>
+              <tr>
+                <th>{t.corrThDate}</th>
+                <th>{t.corrThWhat}</th>
+                <th>{t.corrThWhere}</th>
+                <th>{t.corrThBy}</th>
+                <th>{t.corrThFix}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {corrections.map((f) => (
+                <tr key={f.id}>
+                  <td data-label={t.corrThDate}>{fmtDate(f.fixDate!)}</td>
+                  <td data-label={t.corrThWhat}>
+                    {lang === "fr" ? f.claim.fr : f.claim.en}
+                  </td>
+                  <td data-label={t.corrThWhere}>
+                    <a href={f.repoUrl}>{f.repo}</a> · {f.jurisdiction}
+                  </td>
+                  <td data-label={t.corrThBy}>
+                    <span className="contributor-cell">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        className="avatar"
+                        src={`https://github.com/${f.fixedBy}.png?size=64`}
+                        alt={`@${f.fixedBy}`}
+                        width={34}
+                        height={34}
+                        loading="lazy"
+                      />
+                      <Link href={`/a/${f.fixedBy}`}>@{f.fixedBy}</Link>
+                    </span>
+                  </td>
+                  <td data-label={t.corrThFix}>
+                    {f.fixUrl ? (
+                      <a href={f.fixUrl}>{t.corrFixLink}</a>
+                    ) : (
+                      t.corrFixLink
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <div className="card">
+            <p style={{ margin: 0 }}>{t.correctionsEmpty}</p>
+          </div>
+        )}
+      </details>
+    </div>
+  );
 }

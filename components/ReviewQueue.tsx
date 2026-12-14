@@ -20,6 +20,8 @@ export default function ReviewQueue() {
   for (const p of live.submissions.open.filter(p => !p.draft && p.checks === "green" && !p.stewardReviewed && p.block).sort((a, b) => (a.createdAt < b.createdAt ? -1 : 1))) {
     if (byBlock.has(p.block!)) continue;
     const blk = live.blocks.find(b => b.id === p.block);
+    // PR titles can yield a hyphenated phrase that is not a real block ID.
+    if (!blk) continue;
     byBlock.set(p.block!, { id: p.block!, title: blk?.title ?? p.title, holder: blk?.holder ?? p.author, holderGithub: p.author, sinceDate: p.createdAt } as ReviewQueueItem);
   }
   const reviewQueue: ReviewQueueItem[] = live.generatedAt ? [...byBlock.values()] : bakedQueue;

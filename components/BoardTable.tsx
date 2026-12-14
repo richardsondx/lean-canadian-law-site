@@ -47,7 +47,7 @@ export default function BoardTable({ limit, showHolding = true }: { limit?: numb
 
   return (
     <>
-    <table>
+    <table className="rankings">
       <thead><tr><th>{t.thRank}</th><th>{t.thContributor}</th><th>{t.thWritten}</th><th>{t.thChecks}</th><th>{t.thRules}</th><th>{t.thPoints}</th><th>{t.thLastActive}</th></tr></thead>
       <tbody>
         {ranked.map((p, i) => (

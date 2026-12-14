@@ -142,7 +142,7 @@ export default function FoundCarousel() {
         { n: fault("nunavut", "divergences"), ...t.foundNunavut.cards[2] },
       ],
     },
-  ].filter(s => bySlug.has(s.slug));
+  ].filter(s => s.slug !== "federal" && bySlug.has(s.slug));
 
   const nameOf = (slug: string) => {
     const j = jurisdictions.find(x => x.slug === slug);
@@ -188,6 +188,7 @@ export default function FoundCarousel() {
         onFocus={() => setFocusWithin(true)}
         onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocusWithin(false); }}
       >
+        <select aria-label={t.foundKicker} value={index} onChange={e=>setIndex(Number(e.target.value))}>{slides.map((s,i)=><option value={i} key={s.slug}>{nameOf(s.slug)}</option>)}</select>
         <div className="found-stack">
           {slides.map((s, i) => {
             const max = Math.max(...s.cards.map(card => card.n), 1);

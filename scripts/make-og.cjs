@@ -1,60 +1,53 @@
-const fs = require("fs");
-const path = require("path");
-// Renders public/og.png from the composition below. Needs a Playwright
-// chromium: uses a local "playwright" package if one resolves, else the
-// copy in the auren-revamp workspace. Run: node scripts/make-og.mjs is not
-// possible (this file is CommonJS); run: node scripts/make-og.cjs
-let chromium;
-try { ({ chromium } = require("playwright")); }
-catch { ({ chromium } = require("/home/hatch/workspace/auren-revamp/auren/node_modules/playwright")); }
-
-const SITE = require("path").join(__dirname, "..");
-const leafSvg = fs.readFileSync(path.join(SITE, "public/maple-leaf.svg"), "utf8");
-const leafPath = leafSvg.match(/<path[^>]*>/)[0].replace('fill="#FF0000"', 'fill="#d80621"');
-const registry = JSON.parse(fs.readFileSync(path.join(SITE, "data/rules-blocks.json"), "utf8"));
-const totalBlocks = registry.blocks.length;
-const fmt = (n) => n.toLocaleString("en-US");
-
-const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { width:1200px; height:630px; background:#fbfbfa; color:#080d19;
-    font-family:"Iowan Old Style", Baskerville, "Baskerville Old Face", Georgia, "Times New Roman", serif; }
-  .frame { width:1200px; height:630px; padding:60px 76px 52px; display:flex; flex-direction:column; }
-  .top { display:flex; justify-content:space-between; align-items:flex-start; }
-  .top svg { height:84px; width:81px; display:block; }
-  .domain { font-family:-apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size:21px; font-weight:600; color:#080d19; opacity:.55; padding-top:10px; letter-spacing:.01em; }
-  .hero { margin-top:auto; margin-bottom:auto; padding-bottom:26px; }
-  h1 { font-size:97px; font-weight:700; letter-spacing:-0.015em; line-height:1.04; white-space:nowrap; }
-  .line { margin-top:24px; font-size:47px; font-style:italic; color:#080d19; opacity:.8; }
-  .rule { width:72px; height:5px; background:#d80621; border-radius:2px; margin-bottom:30px; }
-  .strip { display:flex; border-top:1px solid #e4e2db; padding-top:28px; }
-  .stat { flex:1; }
-  .stat + .stat { border-left:1px solid #e4e2db; padding-left:34px; }
-  .num { font-size:43px; font-weight:700; line-height:1.1; }
-  .lab { margin-top:7px; font-family:-apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size:19px; line-height:1.35; color:#080d19; opacity:.62; }
-</style></head><body><div class="frame">
-  <div class="top">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-1953 -2031 3906 4061">${leafPath}</svg>
-    <div class="domain">law.nshipyard.com</div>
-  </div>
-  <div class="hero">
-    <h1>Lean Canadian Law</h1>
-    <div class="line">Canadian law, checked by Lean.</div>
-  </div>
-  <div class="rule"></div>
-  <div class="strip">
-    <div class="stat"><div class="num">${fmt(269084)}</div><div class="lab">sections of federal law</div></div>
-    <div class="stat"><div class="num">${fmt(11748)}</div><div class="lab">instruments, in English and French</div></div>
-    <div class="stat"><div class="num">${totalBlocks}</div><div class="lab">pieces of rules work to claim</div></div>
-  </div>
-</div></body></html>`;
-
-(async () => {
-  const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 2 });
-  await page.setContent(html, { waitUntil: "load" });
-  await page.screenshot({ path: "/tmp/og-2x.png" });
-  console.log("Wrote /tmp/og-2x.png at 2400x1260. Downscale to 1200x630 into public/og.png (PIL LANCZOS) to finish.");
-  await browser.close();
-  console.log("rendered, blocks =", totalBlocks);
-})();
+// Run with Playwright and Chromium installed. Set CHROME_CHANNEL=chrome for local Chrome.
+const {chromium}=require("playwright");
+const fs=require("node:fs");
+const path=require("node:path");
+const sections=require("../data/previews-social.json");
+process.chdir(path.join(__dirname,".."));
+const data=file=>fs.readFileSync(file).toString("base64");
+const font=(name)=>`@font-face{font-family:${name};font-weight:100 900;src:url(data:font/woff2;base64,${data("node_modules/@fontsource-variable/"+name+"/files/"+name+"-latin-wght-normal.woff2")})}`;
+const leaf=fs.readFileSync("public/maple-leaf.svg","utf8").match(/<path[^>]* d="([^"]+)"/)[1];
+const palette=[
+ ["#fbf8f0","#1e1916","#bb301e"],
+ ["#123e36","#fff7e9","#9ce4bf"],
+ ["#962719","#fff7e9","#ffcb82"],
+ ["#163859","#fff7e9","#96d2ff"]
+];
+(async()=>{
+ const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL});
+ try{
+ const page=await browser.newPage({viewport:{width:1200,height:630}});
+ fs.mkdirSync("public/social",{recursive:true});
+ for(const [index,[key,card]] of Object.entries(sections).entries()){
+ const [bg,ink,accent]=palette[index%palette.length];
+ const shape=(x,y,fill,stroke,opacity=1)=>`<path d="${leaf}" transform="translate(${x} ${y}) scale(.098)" fill="${fill}" stroke="${stroke}" stroke-width="18" opacity="${opacity}"/>`;
+ await page.setContent(`<!doctype html><meta charset="UTF-8"><style>
+ ${font("fraunces")}${font("jetbrains-mono")}
+ body{margin:0;padding:54px 66px;color:${ink};background:${bg};font-family:fraunces}
+ header{font-size:38px;letter-spacing:-1.6px;font-weight:600;display:flex;align-items:center;gap:14px}
+ header img{width:38px}
+ small,footer{font:600 21px jetbrains-mono;letter-spacing:1.5px}
+ small{color:${accent};display:block;text-transform:uppercase;margin-bottom:22px}
+ main{width:670px;position:absolute;top:314px;transform:translateY(-50%)}
+ h1{font-weight:580;font-size:89px;line-height:1.02;letter-spacing:-.047em;margin:0;text-wrap:balance}
+ footer{position:absolute;bottom:43px;left:66px;right:66px;padding-top:22px;border-top:2px solid ${ink}55;display:flex;justify-content:space-between;letter-spacing:0}
+ svg{position:absolute;right:0;top:0}
+ </style><svg width="490" height="530">
+ <defs><pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M0 35V0H35" stroke="${ink}" opacity=".19" fill="none"/></pattern></defs>
+ <rect width="455" height="490" y="35" fill="url(#grid)"/>
+ ${[4,3,2,1].map(i=>shape(249-i*10,241+i*14,bg,accent,1-i*.12)).join("")}
+ ${shape(249,241,accent,accent)}
+ <path d="m202 207-42 38 42 38m91-76 42 38-42 38m-25-100-41 124" stroke="${bg}" stroke-width="15" fill="none"/>
+ </svg><header><img src="data:image/svg+xml;base64,${data("public/maple-leaf.svg")}">Lean Canadian Law</header>
+ <main><small></small><h1></h1></main><footer><span>law.nshipyard.com</span><span>CANADA &nbsp; / &nbsp; LEAN 4</span></footer>`);
+ await page.evaluate(async({key,card})=>{
+ document.querySelector("small").textContent=key==="home"?"Open source civic project":card.en[0].replace(" Lean Canadian Law","");
+ const h=document.querySelector("h1");h.textContent=card.headline;
+ await document.fonts.ready;
+ for(let size=89;size>52&&(h.offsetHeight>307||h.scrollWidth>670);size--)h.style.fontSize=size+"px";
+ },{key,card});
+ await page.screenshot({path:"public/social/"+key+".png"});
+ }
+ fs.copyFileSync("public/social/home.png","public/og.png");
+ }finally{await browser.close()}
+})().catch(error=>{console.error(error);process.exitCode=1});

@@ -129,7 +129,8 @@ export const sponsorCount: number = supporters.length;
 export interface DayActivity { date: string; commits: number; }
 export const activity = activityData as { note: string; generatedOn: string; repo: string; total: number; from: string; to: string; days: DayActivity[] };
 import type { Block } from "./claims";
-export const blocks = registry.blocks as unknown as Block[];
+import additional from "@/data/additional-blocks.json";
+export const blocks = [...registry.blocks, ...additional.filter(b=>!registry.blocks.some(old=>old.id===b.id))] as unknown as Block[];
 export const agentsLive = live;
 export const leaderboard = board;
 export const siteConfig = config;

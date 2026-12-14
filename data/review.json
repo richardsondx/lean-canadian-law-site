@@ -1,0 +1,2313 @@
+{
+ "regions": {
+  "ontario": {
+   "faults-internal": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "en-statutes",
+     "statute/00c01",
+     "body:10.1",
+     "42"
+    ],
+    [
+     "en-statutes",
+     "statute/00c43",
+     "body:8",
+     "18"
+    ],
+    [
+     "en-statutes",
+     "statute/00o19",
+     "body:1",
+     "38"
+    ],
+    [
+     "en-statutes",
+     "statute/00p18",
+     "body:33",
+     "15.2"
+    ],
+    [
+     "en-statutes",
+     "statute/00t16",
+     "body:13",
+     "69"
+    ],
+    [
+     "en-statutes",
+     "statute/01a10",
+     "body:26",
+     "83"
+    ],
+    [
+     "en-statutes",
+     "statute/01f05",
+     "body:1",
+     "23"
+    ],
+    [
+     "en-statutes",
+     "statute/01m25",
+     "body:318",
+     "372.2"
+    ],
+    [
+     "en-statutes",
+     "statute/01o31",
+     "body:23",
+     "142"
+    ],
+    [
+     "en-statutes",
+     "statute/01r28",
+     "body:11.1",
+     "320.15"
+    ],
+    [
+     "en-statutes",
+     "statute/02a16",
+     "body:13",
+     "4.6"
+    ],
+    [
+     "en-statutes",
+     "statute/02f33",
+     "body:73",
+     "70"
+    ]
+   ],
+   "duplicates": [
+    [
+     "group",
+     "chapter",
+     "designation"
+    ],
+    [
+     "en-statutes",
+     "statute/15p30",
+     "body:1"
+    ],
+    [
+     "en-statutes",
+     "statute/17i02b",
+     "sch1:3"
+    ],
+    [
+     "en-statutes",
+     "statute/17i02c",
+     "sch1:5"
+    ],
+    [
+     "en-statutes",
+     "statute/23i09",
+     "sch1:9"
+    ],
+    [
+     "en-statutes",
+     "statute/90e02",
+     "body:257.31"
+    ],
+    [
+     "en-statutes",
+     "statute/90i10",
+     "sch3:3"
+    ],
+    [
+     "en-statutes",
+     "statute/90p07",
+     "body:9"
+    ],
+    [
+     "en-statutes",
+     "statute/93s05",
+     "body:9"
+    ],
+    [
+     "en-regulations",
+     "regulation/020263",
+     "body:6"
+    ],
+    [
+     "en-regulations",
+     "regulation/030170",
+     "sch4:9"
+    ],
+    [
+     "en-regulations",
+     "regulation/050657",
+     "body:2"
+    ],
+    [
+     "en-regulations",
+     "regulation/060516",
+     "body:54"
+    ]
+   ],
+   "divergences": [
+    [
+     "kind",
+     "chapter",
+     "divergence",
+     "english",
+     "french"
+    ],
+    [
+     "statutes",
+     "00c01",
+     "internal ref target only in French",
+     "",
+     "490.011"
+    ],
+    [
+     "statutes",
+     "00e17",
+     "internal ref target only in English",
+     "32",
+     ""
+    ],
+    [
+     "statutes",
+     "00e41",
+     "internal ref target only in French",
+     "",
+     "7.0.8"
+    ],
+    [
+     "statutes",
+     "00o19",
+     "internal ref target only in English",
+     "38",
+     ""
+    ],
+    [
+     "statutes",
+     "00p18",
+     "internal ref target only in French",
+     "",
+     "2"
+    ],
+    [
+     "statutes",
+     "00t16",
+     "internal ref target only in English",
+     "69",
+     ""
+    ],
+    [
+     "statutes",
+     "01a10",
+     "internal ref target only in English",
+     "48",
+     ""
+    ],
+    [
+     "statutes",
+     "01f20",
+     "internal ref target only in English",
+     "9",
+     ""
+    ],
+    [
+     "statutes",
+     "01m25",
+     "internal ref target only in French",
+     "",
+     "83"
+    ],
+    [
+     "statutes",
+     "01o31",
+     "internal ref target only in French",
+     "",
+     "1"
+    ],
+    [
+     "statutes",
+     "01o32",
+     "internal ref target only in French",
+     "",
+     "68"
+    ],
+    [
+     "statutes",
+     "02f33",
+     "internal ref target only in English",
+     "8",
+     ""
+    ]
+   ],
+   "faults-defRefs": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "en-statutes",
+     "statute/00c01",
+     "body:8",
+     "secondary offence"
+    ],
+    [
+     "en-statutes",
+     "statute/01a10",
+     "body:29",
+     "ambulance workers"
+    ],
+    [
+     "en-statutes",
+     "statute/01m25",
+     "body:327",
+     "municipal electricity utility"
+    ],
+    [
+     "en-statutes",
+     "statute/02n04",
+     "body:59",
+     "farm animals"
+    ],
+    [
+     "en-statutes",
+     "statute/06c11",
+     "body:289",
+     "municipal electricity utility"
+    ],
+    [
+     "en-statutes",
+     "statute/07t11",
+     "body:103",
+     "flow-through critical mining expenditure"
+    ],
+    [
+     "en-statutes",
+     "statute/10e08",
+     "body:35",
+     "multi-unit complexes"
+    ],
+    [
+     "en-statutes",
+     "statute/15f38",
+     "body:8",
+     "provincial property"
+    ],
+    [
+     "en-statutes",
+     "statute/15p09",
+     "sch1:1",
+     "common-law partner"
+    ],
+    [
+     "en-statutes",
+     "statute/17c14",
+     "body:347",
+     "children's residence"
+    ],
+    [
+     "en-statutes",
+     "statute/90b16",
+     "body:272",
+     "“solicit"
+    ],
+    [
+     "en-statutes",
+     "statute/90c30",
+     "body:88",
+     "nuclear facility"
+    ]
+   ],
+   "faults-external": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "en-statutes",
+     "statute/00a03",
+     "body:5",
+     "Competition Act"
+    ],
+    [
+     "en-statutes",
+     "statute/00c01",
+     "body:1",
+     "Criminal Code"
+    ],
+    [
+     "en-statutes",
+     "statute/00e41",
+     "body:1",
+     "National Defence Act"
+    ],
+    [
+     "en-statutes",
+     "statute/00i37",
+     "body:1",
+     "Criminal Code"
+    ],
+    [
+     "en-statutes",
+     "statute/00t16",
+     "body:3.10",
+     "Rebuilding Consumer Confidence Act, 2020"
+    ],
+    [
+     "en-statutes",
+     "statute/01f05",
+     "body:1",
+     "Canadian Charter of Rights and Freedoms"
+    ],
+    [
+     "en-statutes",
+     "statute/01m25",
+     "body:12",
+     "Regional Municipality of Waterloo Act"
+    ],
+    [
+     "en-statutes",
+     "statute/01o31",
+     "body:16",
+     "former Act"
+    ],
+    [
+     "en-statutes",
+     "statute/01r28",
+     "body:1.1",
+     "Police Services Act"
+    ],
+    [
+     "en-statutes",
+     "statute/02a16",
+     "body:18",
+     "Restoring Ontario's Competitiveness Act, 2019"
+    ],
+    [
+     "en-statutes",
+     "statute/02c30",
+     "body:43",
+     "Putting Consumers First Act (Consumer Protection Statute Law Amendment), 2017"
+    ],
+    [
+     "en-statutes",
+     "statute/02f33",
+     "body:72",
+     "Bank Act"
+    ]
+   ]
+  },
+  "alberta": {
+   "faults-internal": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "acts",
+     "Acts/A20",
+     "body:22",
+     "104"
+    ],
+    [
+     "acts",
+     "Acts/A24",
+     "body:1",
+     "16"
+    ],
+    [
+     "acts",
+     "Acts/A25",
+     "sch1:1",
+     "33.1"
+    ],
+    [
+     "acts",
+     "Acts/A29",
+     "body:1",
+     "16"
+    ],
+    [
+     "acts",
+     "Acts/A33P5",
+     "body:29",
+     "137"
+    ],
+    [
+     "acts",
+     "Acts/A35",
+     "body:2",
+     "273"
+    ],
+    [
+     "acts",
+     "Acts/A36",
+     "body:0.1",
+     "8"
+    ],
+    [
+     "acts",
+     "Acts/A43",
+     "body:56",
+     "58"
+    ],
+    [
+     "acts",
+     "Acts/B05",
+     "body:1",
+     "16"
+    ],
+    [
+     "acts",
+     "Acts/C13P5",
+     "body:3",
+     "16"
+    ],
+    [
+     "acts",
+     "Acts/D16",
+     "body:79",
+     "175"
+    ],
+    [
+     "acts",
+     "Acts/E00P3",
+     "body:27",
+     "195.01"
+    ]
+   ],
+   "duplicates": [
+    [
+     "group",
+     "chapter",
+     "designation"
+    ],
+    [
+     "acts",
+     "Acts/E01",
+     "body:153.8"
+    ],
+    [
+     "acts",
+     "Acts/M26",
+     "body:708.5"
+    ],
+    [
+     "acts",
+     "Acts/P25p5",
+     "body:45"
+    ],
+    [
+     "acts",
+     "Acts/S07P88",
+     "body:2021"
+    ],
+    [
+     "regulations",
+     "Regs/1993_365",
+     "body:19.2"
+    ],
+    [
+     "regulations",
+     "Regs/1995_130",
+     "sch1:8"
+    ],
+    [
+     "regulations",
+     "Regs/1995_203",
+     "sch1:9"
+    ],
+    [
+     "regulations",
+     "Regs/1997_014",
+     "body:13.38"
+    ],
+    [
+     "regulations",
+     "Regs/1997_143",
+     "body:5"
+    ],
+    [
+     "regulations",
+     "Regs/1998_226",
+     "sch1:2"
+    ],
+    [
+     "regulations",
+     "Regs/1999_198",
+     "body:1"
+    ],
+    [
+     "regulations",
+     "Regs/2000_039",
+     "sch1:1"
+    ]
+   ],
+   "faults-external": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "acts",
+     "Acts/A07",
+     "body:18.1",
+     "Agricultural Operation Practices Amendment Act, 2001"
+    ],
+    [
+     "acts",
+     "Acts/A09",
+     "body:2",
+     "Citizenship Act (Canada)"
+    ],
+    [
+     "acts",
+     "Acts/A18p5",
+     "body:1",
+     "Criminal Code (Canada)"
+    ],
+    [
+     "acts",
+     "Acts/A29p5",
+     "body:1",
+     "Canada Pension Plan (Canada)"
+    ],
+    [
+     "acts",
+     "Acts/A33P5",
+     "body:7",
+     "Constitution Act, 1867"
+    ],
+    [
+     "acts",
+     "Acts/A33p8",
+     "body:1",
+     "Constitution Act, 1982"
+    ],
+    [
+     "acts",
+     "Acts/B00p5",
+     "body:1",
+     "Constitution Act, 1867"
+    ],
+    [
+     "acts",
+     "Acts/B05",
+     "body:12.1",
+     "Constitution Act, 1982"
+    ],
+    [
+     "acts",
+     "Acts/B09",
+     "body:1",
+     "Alberta Act (Canada)"
+    ],
+    [
+     "acts",
+     "Acts/C12",
+     "body:4",
+     "Youth Criminal Justice Act (Canada)"
+    ],
+    [
+     "acts",
+     "Acts/C13P5",
+     "body:3",
+     "Lloydminster Municipal Amalgamation Act"
+    ],
+    [
+     "acts",
+     "Acts/C16P5",
+     "body:17.1",
+     "Class Proceedings Amendment Act, 2010"
+    ]
+   ]
+  },
+  "british-columbia": {
+   "faults-internal": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "acts",
+     "21019",
+     "body:32",
+     "27"
+    ],
+    [
+     "acts",
+     "96005",
+     "body:100",
+     "13.2"
+    ],
+    [
+     "acts",
+     "96006",
+     "body:63",
+     "27"
+    ],
+    [
+     "acts",
+     "96018",
+     "body:2",
+     "215"
+    ],
+    [
+     "acts",
+     "10008",
+     "body:17",
+     "51"
+    ],
+    [
+     "acts",
+     "96021",
+     "body:19.1",
+     "6.1"
+    ],
+    [
+     "acts",
+     "09024",
+     "body:18",
+     "51"
+    ],
+    [
+     "acts",
+     "96038",
+     "body:17.1",
+     "6.1"
+    ],
+    [
+     "acts",
+     "00023",
+     "body:53",
+     "51"
+    ],
+    [
+     "acts",
+     "04002",
+     "body:211",
+     "212"
+    ],
+    [
+     "acts",
+     "18029",
+     "body:105.3",
+     "91.1"
+    ],
+    [
+     "acts",
+     "08040",
+     "body:95",
+     "128"
+    ]
+   ],
+   "duplicates": [
+    [
+     "group",
+     "chapter",
+     "designation"
+    ],
+    [
+     "acts",
+     "24001",
+     "body:4"
+    ],
+    [
+     "acts",
+     "02029",
+     "sch1:9."
+    ],
+    [
+     "acts",
+     "60261",
+     "body:71A"
+    ],
+    [
+     "regs",
+     "168_2009",
+     "sch4:3"
+    ],
+    [
+     "regs",
+     "169_2009",
+     "sch3:3"
+    ],
+    [
+     "regs",
+     "387_99",
+     "sch1:3"
+    ],
+    [
+     "regs",
+     "490_88",
+     "sch1:4"
+    ],
+    [
+     "regs",
+     "190_84",
+     "sch8:7"
+    ]
+   ],
+   "faults-defRefs": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "acts",
+     "96001",
+     "body:14",
+     "justice"
+    ],
+    [
+     "acts",
+     "04045",
+     "body:61",
+     "decision maker"
+    ],
+    [
+     "acts",
+     "96005",
+     "body:3.1",
+     "family"
+    ],
+    [
+     "acts",
+     "96006",
+     "body:46",
+     "discipline"
+    ],
+    [
+     "acts",
+     "sup00600",
+     "body:20",
+     "pre-expressed wishes"
+    ],
+    [
+     "acts",
+     "96007",
+     "body:4",
+     "minor"
+    ],
+    [
+     "acts",
+     "02036",
+     "body:46",
+     "bylaw"
+    ],
+    [
+     "acts",
+     "96013",
+     "body:1",
+     "body"
+    ],
+    [
+     "acts",
+     "14016",
+     "body:83",
+     "order"
+    ],
+    [
+     "acts",
+     "22018",
+     "body:32",
+     "examiner"
+    ],
+    [
+     "acts",
+     "96020",
+     "body:66",
+     "net taxable value"
+    ],
+    [
+     "acts",
+     "12029",
+     "body:33",
+     "determination"
+    ]
+   ],
+   "faults-external": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "acts",
+     "21019",
+     "body:19",
+     "http://laws.justice.gc.ca/eng/Const/page-15.html#h-38"
+    ],
+    [
+     "acts",
+     "04045",
+     "body:45",
+     "http://laws-lois.justice.gc.ca/eng/const/page-15.html#docCont"
+    ],
+    [
+     "acts",
+     "96005",
+     "body:3.2",
+     "http://laws.justice.gc.ca/eng/Const/page-15.html#h-38"
+    ],
+    [
+     "acts",
+     "96006",
+     "body:1",
+     "http://laws-lois.justice.gc.ca/eng/acts/D-3.4/"
+    ],
+    [
+     "acts",
+     "02036",
+     "body:1",
+     "http://laws-lois.justice.gc.ca/eng/acts/I-21/index.html"
+    ],
+    [
+     "acts",
+     "96020",
+     "body:20.3",
+     "http://laws-lois.justice.gc.ca/eng/acts/S-19/index.html"
+    ],
+    [
+     "acts",
+     "96021",
+     "body:20",
+     "http://laws-lois.justice.gc.ca/eng/acts/m-13/index.html"
+    ],
+    [
+     "acts",
+     "04058",
+     "body:1",
+     "http://laws-lois.justice.gc.ca/eng/acts/i-5/"
+    ],
+    [
+     "acts",
+     "96032",
+     "body:2.1",
+     "http://laws.justice.gc.ca/eng/Const/page-15.html#h-38"
+    ],
+    [
+     "acts",
+     "96038",
+     "body:16",
+     "http://laws-lois.justice.gc.ca/eng/acts/m-13/index.html"
+    ],
+    [
+     "acts",
+     "02057",
+     "body:51.91",
+     "http://laws-lois.justice.gc.ca/eng/acts/I-3.3/index.html"
+    ],
+    [
+     "acts",
+     "04002",
+     "body:112.17",
+     "http://laws-lois.justice.gc.ca/eng/acts/C-46/"
+    ]
+   ]
+  },
+  "manitoba": {
+   "faults-internal": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "fr-acts",
+     "A132",
+     "body:43",
+     "36"
+    ],
+    [
+     "fr-acts",
+     "A150",
+     "body:16.2",
+     "11"
+    ],
+    [
+     "fr-acts",
+     "C130",
+     "body:40",
+     "20A"
+    ],
+    [
+     "fr-acts",
+     "C223",
+     "body:404",
+     "398"
+    ],
+    [
+     "fr-acts",
+     "C225",
+     "body:254",
+     "21.2"
+    ],
+    [
+     "fr-acts",
+     "C308",
+     "body:2",
+     "194"
+    ],
+    [
+     "en-acts",
+     "D93",
+     "body:4",
+     "42"
+    ],
+    [
+     "fr-acts",
+     "D104",
+     "body:166",
+     "327"
+    ],
+    [
+     "fr-acts",
+     "E110",
+     "body:145",
+     "153"
+    ],
+    [
+     "fr-acts",
+     "F55",
+     "body:113",
+     "110"
+    ],
+    [
+     "en-acts",
+     "F157",
+     "schB",
+     "147.1"
+    ],
+    [
+     "fr-acts",
+     "G110",
+     "body:23",
+     "18"
+    ]
+   ],
+   "duplicates": [
+    [
+     "group",
+     "chapter",
+     "designation"
+    ],
+    [
+     "fr-acts",
+     "L10",
+     "body:94.1"
+    ],
+    [
+     "fr-regs",
+     "48/97",
+     "body:1"
+    ],
+    [
+     "fr-regs",
+     "62/2013",
+     "body:8"
+    ],
+    [
+     "fr-regs",
+     "73/90",
+     "body:5"
+    ],
+    [
+     "fr-regs",
+     "81/2011",
+     "body:1"
+    ],
+    [
+     "en-regs",
+     "109/89",
+     "schA:1"
+    ],
+    [
+     "fr-regs",
+     "553/88",
+     "body:1"
+    ]
+   ],
+   "divergences": [
+    [
+     "kind",
+     "chapter",
+     "divergence",
+     "english",
+     "french"
+    ],
+    [
+     "acts",
+     "a002.php",
+     "internal ref target only in English",
+     "88",
+     ""
+    ],
+    [
+     "acts",
+     "a004.php",
+     "internal ref target only in English",
+     "32",
+     ""
+    ],
+    [
+     "acts",
+     "a006-1.php",
+     "internal ref target only in French",
+     "",
+     "4"
+    ],
+    [
+     "acts",
+     "a006-7.php",
+     "internal ref target only in French",
+     "",
+     "19"
+    ],
+    [
+     "acts",
+     "a085.php",
+     "internal ref target only in English",
+     "4",
+     ""
+    ],
+    [
+     "acts",
+     "a150.php",
+     "internal ref target only in English",
+     "22.1",
+     ""
+    ],
+    [
+     "acts",
+     "b015.php",
+     "internal ref target only in English",
+     "1",
+     ""
+    ],
+    [
+     "acts",
+     "b063.php",
+     "internal ref target only in French",
+     "",
+     "2"
+    ],
+    [
+     "acts",
+     "b091.php",
+     "internal ref target only in French",
+     "",
+     "3"
+    ],
+    [
+     "acts",
+     "c030.php",
+     "internal ref target only in French",
+     "",
+     "5"
+    ],
+    [
+     "acts",
+     "c045-1.php",
+     "internal ref target only in French",
+     "",
+     "3"
+    ],
+    [
+     "acts",
+     "c090.php",
+     "internal ref target only in English",
+     "29",
+     ""
+    ]
+   ],
+   "faults-defRefs": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "en-acts",
+     "C160",
+     "body:38",
+     "sponsoring corporations"
+    ],
+    [
+     "fr-acts",
+     "F47",
+     "body:36",
+     "ancienne loi"
+    ],
+    [
+     "fr-acts",
+     "I63",
+     "schB",
+     "opération interne"
+    ],
+    [
+     "fr-acts",
+     "L175",
+     "body:34",
+     "ferme d'élevage de gibier"
+    ],
+    [
+     "fr-acts",
+     "M110",
+     "body:125",
+     "personne compétente"
+    ],
+    [
+     "en-acts",
+     "P80",
+     "body:71",
+     "affordable housing"
+    ],
+    [
+     "fr-acts",
+     "P94.5",
+     "body:87",
+     "employé"
+    ],
+    [
+     "en-acts",
+     "P215",
+     "body:13",
+     "civil service"
+    ],
+    [
+     "en-acts",
+     "V30",
+     "body:57",
+     "former Act"
+    ],
+    [
+     "fr-acts",
+     "A84",
+     "body:39",
+     "lieux d'élevage d'animaux de compagnie"
+    ],
+    [
+     "fr-acts",
+     "D35",
+     "body:23",
+     "mauvaise conduite"
+    ],
+    [
+     "fr-acts",
+     "D104",
+     "body:87",
+     "commerçant de véhicules à caractère non routier"
+    ]
+   ],
+   "faults-external": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "en-acts",
+     "A1.7",
+     "body:33",
+     "Designated Public Sector Bodies Regulation"
+    ],
+    [
+     "en-acts",
+     "A2",
+     "body:70",
+     "Convention to have the effect of an adoption under this Act"
+    ],
+    [
+     "en-acts",
+     "A3",
+     "body:2",
+     "Convention on Protection of Children and Co-operation in Respect of Intercountry Adoption"
+    ],
+    [
+     "en-acts",
+     "A6.3",
+     "body:9.7",
+     "The Council on Post-Secondary Education Act"
+    ],
+    [
+     "en-acts",
+     "A6.7",
+     "body:1",
+     "Constitution Act, 1982"
+    ],
+    [
+     "en-acts",
+     "A120",
+     "body:38.1",
+     "Court of King's Bench Rules"
+    ],
+    [
+     "en-acts",
+     "A132",
+     "body:43",
+     "The Electronic Commerce and Information, Consumer Protection Amendment and Manitoba Evidence Amendment Act"
+    ],
+    [
+     "en-acts",
+     "B40",
+     "body:6.4",
+     "The Gasoline Tax Act"
+    ],
+    [
+     "en-acts",
+     "B65",
+     "body:1",
+     "Criminal Code"
+    ],
+    [
+     "en-acts",
+     "B90",
+     "body:27",
+     "the Code"
+    ],
+    [
+     "en-acts",
+     "C71",
+     "body:109",
+     "Chartered Accountants Act"
+    ],
+    [
+     "en-acts",
+     "C80",
+     "body:1",
+     "Constitution Act, 1982"
+    ]
+   ]
+  },
+  "saskatchewan": {
+   "duplicates": [
+    [
+     "instrument",
+     "context",
+     "label",
+     "count"
+    ],
+    [
+     "T-12",
+     "body",
+     "1",
+     "2"
+    ],
+    [
+     "I-10.01",
+     "sch1",
+     "1",
+     "19"
+    ],
+    [
+     "L-16",
+     "sch2",
+     "19",
+     "2"
+    ],
+    [
+     "O-1.1 Reg 1",
+     "sch4",
+     "10",
+     "2"
+    ],
+    [
+     "A-35 Reg 3",
+     "sch22",
+     "1.1",
+     "2"
+    ],
+    [
+     "S-63.1 Reg 2",
+     "sch8",
+     "10",
+     "3"
+    ],
+    [
+     "S-63.1 Reg 2",
+     "sch9",
+     "15",
+     "2"
+    ],
+    [
+     "S-63.1 Reg 2",
+     "sch11",
+     "24",
+     "2"
+    ],
+    [
+     "S-63.1 Reg 2",
+     "sch15",
+     "21",
+     "2"
+    ],
+    [
+     "S-15.1 Reg 10",
+     "sch6",
+     "2",
+     "2"
+    ]
+   ]
+  },
+  "new-brunswick": {
+   "faults-internal": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "fr-acts",
+     "2011, c.175",
+     "body:2",
+     "43"
+    ],
+    [
+     "fr-acts",
+     "2011, c.176",
+     "body:8",
+     "28"
+    ],
+    [
+     "fr-acts",
+     "2011, c.177",
+     "body:3",
+     "99"
+    ],
+    [
+     "fr-acts",
+     "2011, c.178",
+     "body:5",
+     "22"
+    ],
+    [
+     "fr-acts",
+     "2012, c.109",
+     "body:17",
+     "6.2"
+    ],
+    [
+     "fr-acts",
+     "2012, c.15",
+     "body:48",
+     "67"
+    ],
+    [
+     "fr-acts",
+     "2013, c.7",
+     "body:163",
+     "28.2"
+    ],
+    [
+     "fr-acts",
+     "2014, c.34",
+     "body:5",
+     "57"
+    ],
+    [
+     "fr-acts",
+     "2015, c.44",
+     "body:112",
+     "1.1"
+    ],
+    [
+     "fr-acts",
+     "2016, c.112",
+     "body:22",
+     "61.1"
+    ],
+    [
+     "fr-acts",
+     "2016, c.53",
+     "body:27",
+     "85"
+    ],
+    [
+     "fr-acts",
+     "2017, c.3",
+     "body:26",
+     "33.2"
+    ]
+   ],
+   "faults-defRefs": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "fr-acts",
+     "2011, c.135",
+     "body:1",
+     "fonds publics"
+    ],
+    [
+     "fr-acts",
+     "2011, c.175",
+     "body:1",
+     "Convention"
+    ],
+    [
+     "fr-acts",
+     "2011, c.177",
+     "body:1",
+     "Convention"
+    ],
+    [
+     "fr-acts",
+     "2011, c.178",
+     "body:1",
+     "Convention"
+    ],
+    [
+     "fr-acts",
+     "2011, c.200",
+     "body:1",
+     "minéral"
+    ],
+    [
+     "fr-acts",
+     "2011, c.205",
+     "body:1",
+     "Cour"
+    ],
+    [
+     "fr-acts",
+     "2011, c.223",
+     "body:1",
+     "sport"
+    ],
+    [
+     "fr-acts",
+     "2011, c.227",
+     "body:1",
+     "cause d’action"
+    ],
+    [
+     "fr-acts",
+     "2011, c.235",
+     "body:1",
+     "salaire"
+    ],
+    [
+     "fr-acts",
+     "2012, c.106",
+     "body:1",
+     "Fonds"
+    ],
+    [
+     "fr-acts",
+     "2012, c.110",
+     "body:1",
+     "Cour"
+    ],
+    [
+     "fr-acts",
+     "2013, c.7",
+     "body:142",
+     "transaction entre partenaires stratégiques"
+    ]
+   ],
+   "faults-external": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "en-acts",
+     "2011, c.126",
+     "body:2",
+     "Bank Act"
+    ],
+    [
+     "en-acts",
+     "2011, c.127",
+     "body:3",
+     "Immigration and Refugee Protection Act"
+    ],
+    [
+     "en-acts",
+     "2011, c.132",
+     "body:14",
+     "Criminal Code"
+    ],
+    [
+     "en-acts",
+     "2011, c.137",
+     "body:1",
+     "Youth Criminal Justice Act"
+    ],
+    [
+     "en-acts",
+     "2011, c.152",
+     "body:7",
+     "First Schedule of the Public Service Labour Relations Act"
+    ],
+    [
+     "en-acts",
+     "2011, c.154",
+     "body:13.1",
+     "Legislature or a regulation or order under any such Act"
+    ],
+    [
+     "en-acts",
+     "2011, c.159",
+     "body:8",
+     "Director or the Minister under this Act"
+    ],
+    [
+     "en-acts",
+     "2011, c.160",
+     "body:1",
+     "C-32.2"
+    ],
+    [
+     "en-acts",
+     "2011, c.171",
+     "body:21",
+     "2011, c. 150"
+    ],
+    [
+     "en-acts",
+     "2011, c.186",
+     "body:1",
+     "C-32.2"
+    ],
+    [
+     "en-acts",
+     "2011, c.193",
+     "body:8",
+     "Historic Sites Protection Act"
+    ],
+    [
+     "en-acts",
+     "2011, c.196",
+     "body:6",
+     "Commissioner under the Revenue Administration Act"
+    ]
+   ]
+  },
+  "northwest-territories": {
+   "duplicates": [
+    [
+     "language",
+     "instrument",
+     "context",
+     "label"
+    ],
+    [
+     "fr",
+     "act-access-to-information-and-protection-of-privacy-act-0004",
+     "part:1",
+     "24"
+    ],
+    [
+     "fr",
+     "regulation-alcohol-ignition-interlock-device-program-regulations-0014",
+     "schedule:A",
+     "3"
+    ],
+    [
+     "fr",
+     "act-arbitration-act-0025",
+     "body",
+     "3"
+    ],
+    [
+     "fr",
+     "regulation-asphalt-paving-industry-emission-regulations-0033",
+     "body",
+     "4"
+    ],
+    [
+     "fr",
+     "regulation-assignment-of-debt-regulations-0034",
+     "body",
+     "5"
+    ],
+    [
+     "fr",
+     "regulation-behchoko-personal-property-transfer-order-0054",
+     "body",
+     "1"
+    ],
+    [
+     "fr",
+     "regulation-big-game-hunting-regulations-0056",
+     "part:13",
+     "4"
+    ],
+    [
+     "fr",
+     "regulation-builders-lien-regulations-0061",
+     "schedule:B",
+     "5"
+    ],
+    [
+     "fr",
+     "regulation-business-licence-and-registration-fees-regulations-0065",
+     "body",
+     "2"
+    ],
+    [
+     "fr",
+     "act-cannabis-products-act-0067",
+     "part:7",
+     "44"
+    ],
+    [
+     "fr",
+     "regulation-captive-birds-of-prey-regulations-0070",
+     "part:I",
+     "1"
+    ],
+    [
+     "en",
+     "regulation-carrier-fitness-regulations-0071",
+     "body",
+     "14"
+    ]
+   ]
+  },
+  "nunavut": {
+   "faults-internal": [
+    [
+     "instrument",
+     "language",
+     "site",
+     "target"
+    ],
+    [
+     "youth-court-jurisdiction-regulations-consolidation",
+     "en",
+     "body:3",
+     "body|50"
+    ],
+    [
+     "youth-court-jurisdiction-regulations-consolidation",
+     "fr",
+     "body:3",
+     "body|50"
+    ]
+   ],
+   "duplicates": [
+    [
+     "instrument",
+     "language",
+     "section_key",
+     "occurrences"
+    ],
+    [
+     "youth-court-jurisdiction-regulations-consolidation",
+     "en",
+     "body|3",
+     "2"
+    ],
+    [
+     "youth-court-jurisdiction-regulations-consolidation",
+     "fr",
+     "body|3",
+     "2"
+    ]
+   ],
+   "divergences": [
+    [
+     "instrument",
+     "section_key",
+     "present_in"
+    ],
+    [
+     "access-information-and-protection-privacy-act-official-consolidation",
+     "part:2/division:C|42",
+     "en_only"
+    ],
+    [
+     "access-information-and-protection-privacy-act-official-consolidation",
+     "part:2/division:C|42.1",
+     "en_only"
+    ],
+    [
+     "access-information-and-protection-privacy-act-official-consolidation",
+     "part:4/division:A|68",
+     "en_only"
+    ],
+    [
+     "access-information-and-protection-privacy-act-official-consolidation",
+     "part:2/division:A|42",
+     "fr_only"
+    ],
+    [
+     "access-information-and-protection-privacy-act-official-consolidation",
+     "part:2/division:A|42.1",
+     "fr_only"
+    ],
+    [
+     "occupational-health-and-safety-regulations-official-consolidation",
+     "sch:A|1",
+     "fr_only"
+    ],
+    [
+     "spill-contingency-planning-and-reporting-regulations-consolidation",
+     "sch:A|10",
+     "en_only"
+    ],
+    [
+     "spill-contingency-planning-and-reporting-regulations-consolidation",
+     "sch:A|11",
+     "en_only"
+    ],
+    [
+     "spill-contingency-planning-and-reporting-regulations-consolidation",
+     "sch:A|12",
+     "en_only"
+    ],
+    [
+     "spill-contingency-planning-and-reporting-regulations-consolidation",
+     "sch:A|13",
+     "en_only"
+    ],
+    [
+     "spill-contingency-planning-and-reporting-regulations-consolidation",
+     "sch:A|14",
+     "en_only"
+    ],
+    [
+     "spill-contingency-planning-and-reporting-regulations-consolidation",
+     "sch:A|15",
+     "en_only"
+    ]
+   ]
+  }
+ },
+ "details": {
+  "faults-internal00c01": {
+   "name": "Christopher's Law (Sex Offender Registry), 2000",
+   "url": "https://www.ontario.ca/laws/statute/00c01",
+   "quotes": [
+    [
+     "BK17",
+     "…f personal information made under subsection (1) or (2) shall be deemed to be in compliance with clauses 42 (1) (e) of the Freedom of Information and Protection of Privacy Act and 32 (e) of the Municipal Freedom of Information and Protection of Priva…",
+     true
+    ]
+   ]
+  },
+  "faults-internal00c43": {
+   "name": "City of Kawartha Lakes Act, 2000",
+   "url": "https://www.ontario.ca/laws/statute/00c43",
+   "quotes": []
+  },
+  "faults-internal00o19": {
+   "name": "OC Transpo Payments Act, 2000",
+   "url": "https://www.ontario.ca/laws/statute/00o19",
+   "quotes": []
+  },
+  "faults-internal00p18": {
+   "name": "Professional Foresters Act, 2000",
+   "url": "https://www.ontario.ca/laws/statute/00p18",
+   "quotes": [
+    [
+     "BK37",
+     "…hall be based exclusively on evidence admissible or matters that may be noticed under sections 15, 15.1, 15.2 and 16 of the Statutory Powers Procedure Act. 2000, c. 18, s. 33. Examination of documentary evidence…",
+     true
+    ]
+   ]
+  },
+  "faults-internal00t16": {
+   "name": "Technical Standards and Safety Act, 2000",
+   "url": "https://www.ontario.ca/laws/statute/00t16",
+   "quotes": [
+    [
+     "BK48",
+     "…Corporation, of a fine imposed on conviction for an offence under this Act or an order made under clause 69 (2) (a) or (b) of the Provincial Offences Act, a director may, (a) suspend the holder’s authorization; or (b) refuse to grant an authorization…",
+     true
+    ]
+   ]
+  },
+  "faults-internal01a10": {
+   "name": "Ambulance Services Collective Bargaining Act, 2001",
+   "url": "https://www.ontario.ca/laws/statute/01a10",
+   "quotes": [
+    [
+     "BK25",
+     "26 Except where they are inconsistent with this Act, subsection 79 (6), sections 81 and 82, subsection 83 (1), and sections 84, 85, 104, 105, 106, 107 and 109 of the Labour Relations Act, 1995 apply with necessary modifications as if they were enacte…",
+     true
+    ]
+   ]
+  },
+  "faults-internal01f05": {
+   "name": "Franco-Ontarian Emblem Act, 2001",
+   "url": "https://www.ontario.ca/laws/statute/01f05",
+   "quotes": []
+  },
+  "faults-internal01m25": {
+   "name": "Municipal Act, 2001",
+   "url": "https://www.ontario.ca/laws/statute/01m25",
+   "quotes": [
+    [
+     "BK426",
+     "…tion year and up to the next seven taxation years. 2. The by-law may replace a by-law made under section 372.2 of the old Act or this section so long as the first-mentioned by-law applies for at least the same number of years as remains outstanding u…",
+     true
+    ]
+   ]
+  },
+  "faults-internal01o31": {
+   "name": "Oak Ridges Moraine Conservation Act, 2001",
+   "url": "https://www.ontario.ca/laws/statute/01o31",
+   "quotes": [
+    [
+     "BK24",
+     "…ier municipalities with jurisdiction in the Oak Ridges Moraine Area to pass by-laws under section 135 or 142, or both, of the Municipal Act, 2001 and specify the municipalities and the by-law provisions; (f.1) prescribe powers that must be exercised …",
+     true
+    ]
+   ]
+  },
+  "faults-internal01r28": {
+   "name": "Civil Remedies Act, 2001",
+   "url": "https://www.ontario.ca/laws/statute/01r28",
+   "quotes": [
+    [
+     "BK28",
+     "…) “vehicular unlawful activity” means an act or omission that, (a) is an offence under section 320.14 or 320.15 or a predecessor to those sections of the Criminal Code (Canada) or another provision of the Criminal Code (Canada) that is prescribed by …",
+     true
+    ]
+   ]
+  },
+  "faults-internal02a16": {
+   "name": "Agricultural Employees Protection Act, 2002",
+   "url": "https://www.ontario.ca/laws/statute/02a16",
+   "quotes": [
+    [
+     "BK19",
+     "…r entity affected by the delay. 2002, c. 16, s. 13 (1). Same (2) This section applies instead of section 4.6 of the Statutory Powers Procedure Act, except that subsections 4.6 (2) to (6) apply with necessary modifications and, for the purpose, (a) th…",
+     true
+    ]
+   ]
+  },
+  "faults-internal02f33": {
+   "name": "Funeral, Burial and Cremation Services Act, 2002",
+   "url": "https://www.ontario.ca/laws/statute/02f33",
+   "quotes": [
+    [
+     "BK90",
+     "…n a building, dwelling, receptacle or place, in respect of which a warrant has been issued under section 70; (b) the affidavit sets out facts supporting the allegation mentioned in clause (a); and (c) the director, based on the affidavit, finds reaso…",
+     true
+    ]
+   ]
+  },
+  "duplicates15p30": {
+   "name": "Police Record Checks Reform Act, 2015",
+   "url": "https://www.ontario.ca/laws/statute/15p30",
+   "quotes": [
+    [
+     "BK1",
+     "1 (1) In this Act, “authorized body” means a body authorized for the purposes of section 6.3 of the Criminal Records Act (Canada); (“organisme autorisé”) Note: On a day to be named by order of the Lieutenant Governor in Council, the definition of “au…",
+     false
+    ]
+   ]
+  },
+  "duplicates17i02b": {
+   "name": "International Commercial Arbitration Act, 2017",
+   "url": "https://www.ontario.ca/laws/statute/17i02b",
+   "quotes": [
+    [
+     "BK3",
+     "3 For the purpose of seeking recognition and enforcement of an arbitral award pursuant to the Convention, application shall be made to the Superior Court of Justice. Part II The Model Law Interpretation…",
+     false
+    ]
+   ]
+  },
+  "duplicates17i02c": {
+   "name": "International Electronic Communications Convention Act, 2017",
+   "url": "https://www.ontario.ca/laws/statute/17i02c",
+   "quotes": []
+  },
+  "duplicates23i09": {
+   "name": "International Recovery of Child Support and Family Maintenance Convention Act, 2023",
+   "url": "https://www.ontario.ca/laws/statute/23i09",
+   "quotes": [
+    [
+     "BK8",
+     "9 If a Contracting State is a reciprocating jurisdiction as defined in the Interjurisdictional Support Orders Act, 2002, that Contracting State and Ontario are deemed to have between them a reciprocity arrangement that meets the requirements of Artic…",
+     false
+    ]
+   ]
+  },
+  "duplicates90e02": {
+   "name": "Education Act, R.S.O. 1990, c. E.2",
+   "url": "https://www.ontario.ca/laws/statute/90e02",
+   "quotes": [
+    [
+     "BK336",
+     "257.31 (1) Nothing in this Division authorizes the Minister to interfere with or control, (a) the denominational aspects of a Roman Catholic board; (b) the denominational aspects of a Protestant separate school board; or (c) the linguistic or cultura…",
+     false
+    ]
+   ]
+  },
+  "duplicates90i10": {
+   "name": "International Sales Conventions Act, R.S.O. 1990, c. I.10",
+   "url": "https://www.ontario.ca/laws/statute/90i10",
+   "quotes": [
+    [
+     "BK2",
+     "3 (1) The United Nations Convention on Contracts for the International Sale of Goods that was opened for signature at Vienna on April 11, 1980, set out in Schedule 1, has force of law in Ontario. 2017, c. 2, Sched. 8, s. 2. Limitation Convention (2) …",
+     false
+    ],
+    [
+     "BK9",
+     "3 In this Convention: (a) “buyer”, “seller” and “party” mean persons who buy or sell, or agree to buy or sell, goods, and the successors to and assigns of their rights or obligations under the contract of sale; (b) “creditor” means a party who assert…",
+     false
+    ]
+   ]
+  },
+  "duplicates90p07": {
+   "name": "Pay Equity Act, R.S.O. 1990, c. P.7",
+   "url": "https://www.ontario.ca/laws/statute/90p07",
+   "quotes": [
+    [
+     "BK13",
+     "9 (1) An employer shall not reduce the compensation payable to any employee or reduce the rate of compensation for any position in order to achieve pay equity. Intimidation prohibited (2) No employer, employee or bargaining agent and no one acting on…",
+     false
+    ]
+   ]
+  },
+  "duplicates93s05": {
+   "name": "Social Contract Act, 1993",
+   "url": "https://www.ontario.ca/laws/statute/93s05",
+   "quotes": [
+    [
+     "BK12",
+     "9 (1) The Lieutenant Governor in Council shall appoint a person to administer the Fund. 1993, c. 5, s. 9 (1). Audit (2) The accounts and financial transactions of the Fund shall be audited annually by the Auditor General. 1993, c. 5, s. 9 (2); 2004, …",
+     false
+    ]
+   ]
+  },
+  "divergences00c01": {
+   "name": "Christopher's Law (Sex Offender Registry), 2000",
+   "url": "https://www.ontario.ca/laws/statute/00c01",
+   "quotes": []
+  },
+  "divergences00e17": {
+   "name": "Electronic Commerce Act, 2000",
+   "url": "https://www.ontario.ca/laws/statute/00e17",
+   "quotes": []
+  },
+  "divergences00e41": {
+   "name": "Employment Standards Act, 2000",
+   "url": "https://www.ontario.ca/laws/statute/00e41",
+   "quotes": []
+  },
+  "divergences00o19": {
+   "name": "OC Transpo Payments Act, 2000",
+   "url": "https://www.ontario.ca/laws/statute/00o19",
+   "quotes": []
+  },
+  "divergences00p18": {
+   "name": "Professional Foresters Act, 2000",
+   "url": "https://www.ontario.ca/laws/statute/00p18",
+   "quotes": []
+  },
+  "divergences00t16": {
+   "name": "Technical Standards and Safety Act, 2000",
+   "url": "https://www.ontario.ca/laws/statute/00t16",
+   "quotes": []
+  },
+  "divergences01a10": {
+   "name": "Ambulance Services Collective Bargaining Act, 2001",
+   "url": "https://www.ontario.ca/laws/statute/01a10",
+   "quotes": []
+  },
+  "divergences01f20": {
+   "name": "Food Safety and Quality Act, 2001",
+   "url": "https://www.ontario.ca/laws/statute/01f20",
+   "quotes": []
+  },
+  "divergences01m25": {
+   "name": "Municipal Act, 2001",
+   "url": "https://www.ontario.ca/laws/statute/01m25",
+   "quotes": []
+  },
+  "divergences01o31": {
+   "name": "Oak Ridges Moraine Conservation Act, 2001",
+   "url": "https://www.ontario.ca/laws/statute/01o31",
+   "quotes": []
+  },
+  "divergences01o32": {
+   "name": "Ontarians with Disabilities Act, 2001",
+   "url": "https://www.ontario.ca/laws/statute/01o32",
+   "quotes": []
+  },
+  "divergences02f33": {
+   "name": "Funeral, Burial and Cremation Services Act, 2002",
+   "url": "https://www.ontario.ca/laws/statute/02f33",
+   "quotes": []
+  },
+  "faults-defRefs00c01": {
+   "name": "Christopher's Law (Sex Offender Registry), 2000",
+   "url": "https://www.ontario.ca/laws/statute/00c01",
+   "quotes": [
+    [
+     "BK11",
+     "…section 490.012 of the Criminal Code (Canada) in respect of an offence referred to in the definition of “secondary offence” in subsection 490.011 (1) of that Act for as long as the order is in force. 2024, c. 27, Sched. 3, s. 7 (4). Exception (2) Exc…",
+     true
+    ]
+   ]
+  },
+  "faults-defRefs01a10": {
+   "name": "Ambulance Services Collective Bargaining Act, 2001",
+   "url": "https://www.ontario.ca/laws/statute/01a10",
+   "quotes": [
+    [
+     "BK28",
+     "…tenant Governor in Council may make regulations, (a) prescribing employees or classes of employees to be ambulance workers for the purposes of clause (c) of the definition of “ambulance workers” in subsection 1 (1); (b) specifying what work is incide…",
+     true
+    ]
+   ]
+  },
+  "faults-defRefs01m25": {
+   "name": "Municipal Act, 2001",
+   "url": "https://www.ontario.ca/laws/statute/01m25",
+   "quotes": [
+    [
+     "BK434",
+     "…ection 19.0.1 (5) of the Assessment Act or a corporation referred to in clause (d) of the definition of “municipal electricity utility” in section 88 of the Electricity Act, 1998; (d) a bridge or tunnel that crosses a river forming the boundary betwe…",
+     true
+    ]
+   ]
+  },
+  "faults-defRefs02n04": {
+   "name": "Nutrient Management Act, 2002",
+   "url": "https://www.ontario.ca/laws/statute/02n04",
+   "quotes": [
+    [
+     "BK71",
+     "…on” in section 2; (d) prescribing additional animals, birds or fish to be included in the definition of “farm animals” in section 2; (e) exempting any agricultural operation, person or thing or class of agricultural operation, person or thing from th…",
+     true
+    ]
+   ]
+  },
+  "faults-defRefs06c11": {
+   "name": "City of Toronto Act, 2006",
+   "url": "https://www.ontario.ca/laws/statute/06c11",
+   "quotes": [
+    [
+     "BK417",
+     "…ection 19.0.1 (5) of the Assessment Act or a corporation referred to in clause (d) of the definition of “municipal electricity utility” in section 88 of the Electricity Act, 1998; (c) an eligible convention centre that is exempt from taxes for school…",
+     true
+    ]
+   ]
+  },
+  "faults-defRefs07t11": {
+   "name": "Taxation Act, 2007",
+   "url": "https://www.ontario.ca/laws/statute/07t11",
+   "quotes": [
+    [
+     "BK162",
+     "…subsection 66.1 (6) of the Federal Act, as that definition applies for the purpose of the definition of “flow-through critical mining expenditure” in subsection 127 (9) of that Act, were read as a reference to “Ontario”; and (b) the amount of the ind…",
+     true
+    ]
+   ]
+  },
+  "faults-defRefs10e08": {
+   "name": "Energy Consumer Protection Act, 2010",
+   "url": "https://www.ontario.ca/laws/statute/10e08",
+   "quotes": [
+    [
+     "BK43",
+     "… regulations, (a) prescribing properties or classes of properties for the purposes of the definition of “multi-unit complexes” in section 31 and excluding properties or classes of properties for the purposes of that definition; (b) prescribing proper…",
+     true
+    ]
+   ]
+  },
+  "faults-defRefs15f38": {
+   "name": "Forfeited Corporate Property Act, 2015",
+   "url": "https://www.ontario.ca/laws/statute/15f38",
+   "quotes": [
+    [
+     "BK8",
+     "…ssistance Act does not apply in respect of forfeited corporate real property, despite the definition of “provincial property” in section 1 of that Act, until the day the Minister registers a notice under section 24 on title to the property indicating…",
+     true
+    ]
+   ]
+  },
+  "faults-defRefs15p09": {
+   "name": "Pooled Registered Pension Plans Act, 2015",
+   "url": "https://www.ontario.ca/laws/statute/15p09",
+   "quotes": [
+    [
+     "BK1",
+     "1 The purpose of this Act is to provide a legal framework for the establishment and administration of a type of pension plan that is accessible to employees and self-employed persons and that pools the funds in members’ accounts to achieve lower cost…",
+     false
+    ]
+   ]
+  },
+  "faults-defRefs17c14": {
+   "name": "Child, Youth and Family Services Act, 2017",
+   "url": "https://www.ontario.ca/laws/statute/17c14",
+   "quotes": [
+    [
+     "BK505",
+     "347 (1) The Lieutenant Governor in Council may make regulations for the purposes of Part IX, 1. prescribing other residences for the purposes of paragraph 3 of the definition of “children’s residence” in section 243; 2. prescribing other places for t…",
+     false
+    ]
+   ]
+  },
+  "faults-defRefs90b16": {
+   "name": "Business Corporations Act, R.S.O. 1990, c. B.16",
+   "url": "https://www.ontario.ca/laws/statute/90b16",
+   "quotes": [
+    [
+     "BK275",
+     "…ing public announcements and circumstances for the purposes of clauses (i) and (j) of the definition of ““solicit” and “solicitation”” in section 109; 15.6 prescribing circumstances for the purpose of clause 112 (1.2); 16. prescribing the form of the…",
+     true
+    ]
+   ]
+  },
+  "faults-defRefs90c30": {
+   "name": "Construction Act, R.S.O. 1990, c. C.30",
+   "url": "https://www.ontario.ca/laws/statute/90c30",
+   "quotes": [
+    [
+     "BK136",
+     "…bcontracts for improvements to land used in connection with a facility referred to in the definition of “nuclear facility” in the Nuclear Safety and Control Act (Canada) that are specified by the regulations. (l) for the purposes of Part VIII, govern…",
+     true
+    ]
+   ]
+  },
+  "faults-external00a03": {
+   "name": "Arthur Wishart Act (Franchise Disclosure), 2000",
+   "url": "https://www.ontario.ca/laws/statute/00a03",
+   "quotes": []
+  },
+  "faults-external00c01": {
+   "name": "Christopher's Law (Sex Offender Registry), 2000",
+   "url": "https://www.ontario.ca/laws/statute/00c01",
+   "quotes": [
+    [
+     "BK1",
+     "… 11, Sched. 2, s. 1 (2)) “obligation” means, (a) an obligation under section 490.019 or 490.02901 of the Criminal Code (Canada) to comply with the Sex Offender Information Registration Act (Canada), or (b) an obligation under section 36.1 of the Inte…",
+     true
+    ]
+   ]
+  },
+  "faults-external00e41": {
+   "name": "Employment Standards Act, 2000",
+   "url": "https://www.ontario.ca/laws/statute/00e41",
+   "quotes": [
+    [
+     "BK1",
+     "…vist” means a member of the reserve force of the Canadian Forces referred to in subsection 15 (3) of the National Defence Act (Canada); (“réserviste”) “standard vacation entitlement year” means, with respect to an employee, a recurring 12-month perio…",
+     true
+    ]
+   ]
+  },
+  "faults-external00i37": {
+   "name": "Imitation Firearms Regulation Act, 2000",
+   "url": "https://www.ontario.ca/laws/statute/00i37",
+   "quotes": []
+  },
+  "faults-external00t16": {
+   "name": "Technical Standards and Safety Act, 2000",
+   "url": "https://www.ontario.ca/laws/statute/00t16",
+   "quotes": [
+    [
+     "BK16",
+     "…visory council established by by-law under this section as it read before section 5 of Schedule 9 to the Rebuilding Consumer Confidence Act, 2020 came into force continues until such time as the Minister exercises the power under subsection (1). 2020…",
+     true
+    ]
+   ]
+  },
+  "faults-external01f05": {
+   "name": "Franco-Ontarian Emblem Act, 2001",
+   "url": "https://www.ontario.ca/laws/statute/01f05",
+   "quotes": []
+  },
+  "faults-external01m25": {
+   "name": "Municipal Act, 2001",
+   "url": "https://www.ontario.ca/laws/statute/01m25",
+   "quotes": [
+    [
+     "BK18",
+     "…y-law passed under section 209, 209.2 or 209.4 of the old Act or a by-law passed under section 41 of the Regional Municipality of Waterloo Act or under section 150 of the Regional Municipalities Act, as they read on that day, was in force, the order …",
+     true
+    ]
+   ]
+  },
+  "faults-external01o31": {
+   "name": "Oak Ridges Moraine Conservation Act, 2001",
+   "url": "https://www.ontario.ca/laws/statute/01o31",
+   "quotes": [
+    [
+     "BK17",
+     "…nsent under section 53 of that Act if, (a) the application relates to land described in section 1 of the former Act; (b) the application is commenced during the 12-month period beginning on November 17, 2000; and (c) approval of the application is co…",
+     true
+    ]
+   ]
+  },
+  "faults-external01r28": {
+   "name": "Civil Remedies Act, 2001",
+   "url": "https://www.ontario.ca/laws/statute/01r28",
+   "quotes": [
+    [
+     "BK3",
+     "…oses of paragraph 1 of subsection 19 (4), or (c) a chief of police as defined in subsection 2 (1) of the Police Services Act; (“organisme public”) Note: On a day to be named by proclamation of the Lieutenant Governor, clause (c) of the definition of …",
+     true
+    ]
+   ]
+  },
+  "faults-external02a16": {
+   "name": "Agricultural Employees Protection Act, 2002",
+   "url": "https://www.ontario.ca/laws/statute/02a16",
+   "quotes": [
+    [
+     "BK24",
+     "18 (1) The Labour Relations Act, 1995 does not apply to employees or employers in agriculture. 2002, c. 16, s. 18. Exception (2) Despite subsection (1) of this section and clause 3 (b.1) of the Labour Relations Act, 1995, if, on or before the day sub…",
+     false
+    ]
+   ]
+  },
+  "faults-external02c30": {
+   "name": "Consumer Protection Act, 2002",
+   "url": "https://www.ontario.ca/laws/statute/02c30",
+   "quotes": [
+    [
+     "BK53",
+     "…e subsection (1), that subsection, as it read immediately before the day section 15 of Schedule 2 to the Putting Consumers First Act (Consumer Protection Statute Law Amendment), 2017 comes into force, continues to apply to a direct agreement that req…",
+     true
+    ]
+   ]
+  },
+  "faults-external02f33": {
+   "name": "Funeral, Burial and Cremation Services Act, 2002",
+   "url": "https://www.ontario.ca/laws/statute/02f33",
+   "quotes": [
+    [
+     "BK89",
+     "…de under subsection (1) against a bank or authorized foreign bank within the meaning of section 2 of the Bank Act (Canada), a credit union within the meaning of the Credit Unions and Caisses Populaires Act, 2020 or a loan or trust corporation applies…",
+     true
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,932 @@
+{
+ "pilot-ita": [
+  [
+   "2",
+   "Tax liability"
+  ],
+  [
+   "9",
+   "Business income"
+  ],
+  [
+   "153",
+   "Withholding"
+  ]
+ ],
+ "bia-claims-priorities": [
+  [
+   "102",
+   "Creditor meetings"
+  ],
+  [
+   "129",
+   "Secured claims"
+  ],
+  [
+   "157",
+   "Summary administration"
+  ]
+ ],
+ "bia-discharge": [
+  [
+   "168.1",
+   "Automatic discharge"
+  ],
+  [
+   "172",
+   "Court orders"
+  ],
+  [
+   "178",
+   "Debts that remain"
+  ]
+ ],
+ "bia-property-exemptions": [
+  [
+   "67",
+   "What belongs to the estate"
+  ],
+  [
+   "69",
+   "Stay of proceedings"
+  ],
+  [
+   "71",
+   "Transfer to trustee"
+  ]
+ ],
+ "bia-proposals": [
+  [
+   "50",
+   "Making a proposal"
+  ],
+  [
+   "54",
+   "Creditor vote"
+  ],
+  [
+   "66.4",
+   "Consumer proposals"
+  ]
+ ],
+ "cc-authority-peace-officers": [
+  [
+   "25",
+   "Authority"
+  ],
+  [
+   "26",
+   "Limits"
+  ],
+  [
+   "29",
+   "Notice"
+  ]
+ ],
+ "cc-bodily-harm-threats": [
+  [
+   "263",
+   "Duty of care"
+  ],
+  [
+   "264",
+   "Criminal harassment"
+  ]
+ ],
+ "cc-conjugal-marriage": [
+  [
+   "290",
+   "Bigamy"
+  ],
+  [
+   "293.1",
+   "Forced marriage"
+  ],
+  [
+   "294",
+   "Marriage ceremonies"
+  ]
+ ],
+ "cc-defamatory-libel": [
+  [
+   "298",
+   "Meaning of libel"
+  ],
+  [
+   "299",
+   "Publication"
+  ],
+  [
+   "311",
+   "Truth and public benefit"
+  ]
+ ],
+ "cc-duties-negligence": [
+  [
+   "215",
+   "Duty to provide necessities"
+  ],
+  [
+   "217.1",
+   "Workplace duty"
+  ],
+  [
+   "219",
+   "Negligence"
+  ]
+ ],
+ "cc-extraterritorial-jurisdiction": [
+  [
+   "7(1)",
+   "Aircraft jurisdiction"
+  ],
+  [
+   "7(11)",
+   "Evidence"
+  ]
+ ],
+ "cc-foundations-general": [
+  [
+   "2",
+   "Definitions"
+  ],
+  [
+   "6",
+   "Presumption of innocence"
+  ],
+  [
+   "13",
+   "Age"
+  ]
+ ],
+ "cc-hate-conversion-therapy": [
+  [
+   "319",
+   "Hate propaganda"
+  ],
+  [
+   "320.1",
+   "Online material"
+  ],
+  [
+   "320.101",
+   "Conversion therapy"
+  ]
+ ],
+ "cc-homicide-causation": [
+  [
+   "222",
+   "Definition"
+  ],
+  [
+   "225",
+   "Causation"
+  ],
+  [
+   "228",
+   "Legal limits"
+  ]
+ ],
+ "cc-kidnapping-trafficking-abduction": [
+  [
+   "279.01",
+   "Trafficking"
+  ],
+  [
+   "279.04",
+   "Exploitation"
+  ],
+  [
+   "282",
+   "Custody orders"
+  ]
+ ],
+ "cc-maid-suicide-organs": [
+  [
+   "241.1",
+   "Definitions"
+  ],
+  [
+   "241.31",
+   "Reporting obligations"
+  ]
+ ],
+ "cc-murder-manslaughter": [
+  [
+   "231",
+   "Classification"
+  ],
+  [
+   "234",
+   "Manslaughter"
+  ],
+  [
+   "236",
+   "Sentencing"
+  ]
+ ],
+ "cc-parties-defences": [
+  [
+   "22.1",
+   "Organizations"
+  ],
+  [
+   "34",
+   "Defence of person"
+  ],
+  [
+   "35",
+   "Defence of property"
+  ]
+ ],
+ "cc-sexual-activity-evidence": [
+  [
+   "276",
+   "Admissibility"
+  ],
+  [
+   "276.02",
+   "Hearing"
+  ],
+  [
+   "277",
+   "Reputation evidence"
+  ]
+ ],
+ "cc-sexual-commodification": [
+  [
+   "286.2",
+   "Material benefit"
+  ],
+  [
+   "286.4",
+   "Advertising"
+  ],
+  [
+   "286.5",
+   "Immunity"
+  ]
+ ],
+ "cpp-admin-core": [
+  [
+   "95",
+   "Earnings record"
+  ],
+  [
+   "96",
+   "Request a review"
+  ],
+  [
+   "99",
+   "Signing an application"
+  ]
+ ],
+ "cpp-contributions": [
+  [
+   "6",
+   "Pensionable employment"
+  ],
+  [
+   "8",
+   "Employee"
+  ],
+  [
+   "9",
+   "Employer"
+  ],
+  [
+   "10",
+   "Self-employed"
+  ]
+ ],
+ "cpp-disability": [
+  [
+   "42",
+   "Disability definition"
+  ],
+  [
+   "44",
+   "Entitlement"
+  ],
+  [
+   "56",
+   "Amount"
+  ],
+  [
+   "69",
+   "Start date"
+  ]
+ ],
+ "cpp-post-retirement-sharing": [
+  [
+   "55",
+   "Credit splitting"
+  ],
+  [
+   "59.1",
+   "Post-retirement benefit"
+  ],
+  [
+   "65.1",
+   "Pension sharing"
+  ]
+ ],
+ "cpp-survivor-death-amounts": [
+  [
+   "57",
+   "Death benefit"
+  ],
+  [
+   "58",
+   "Survivor pension"
+  ]
+ ],
+ "cpp-survivor-death-entitlement": [
+  [
+   "44",
+   "Entitlement"
+  ],
+  [
+   "44.1",
+   "Exclusions"
+  ],
+  [
+   "63",
+   "Remarriage"
+  ]
+ ],
+ "cpp-survivor-death-payment": [
+  [
+   "60",
+   "Apply"
+  ],
+  [
+   "71",
+   "Death benefit"
+  ],
+  [
+   "72",
+   "Survivor pension"
+  ]
+ ],
+ "csfa-forgiveness-recovery": [
+  [
+   "9.2",
+   "Forgiveness"
+  ],
+  [
+   "10",
+   "Death"
+  ],
+  [
+   "16.01",
+   "Recovery"
+  ]
+ ],
+ "csfa-loans-agreements": [
+  [
+   "4",
+   "Agreements"
+  ],
+  [
+   "5",
+   "Financing agreements"
+  ],
+  [
+   "6.2",
+   "Service providers"
+  ]
+ ],
+ "csfa-loans-certificates-limits": [
+  [
+   "12",
+   "Individual limit"
+  ],
+  [
+   "13",
+   "Total loan limit"
+  ]
+ ],
+ "ei-benefit-repayment": [
+  [
+   "145",
+   "Repayment"
+  ],
+  [
+   "146",
+   "Filing"
+  ],
+  [
+   "147",
+   "Estimate the repayment"
+  ]
+ ],
+ "ei-premiums-earnings": [
+  [
+   "67",
+   "Employee premium"
+  ],
+  [
+   "68",
+   "Employer premium"
+  ],
+  [
+   "82",
+   "Payroll deductions"
+  ]
+ ],
+ "ei-self-employed-benefits": [
+  [
+   "152.02",
+   "Participation"
+  ],
+  [
+   "152.07",
+   "Qualification"
+  ],
+  [
+   "152.09",
+   "Benefit coordination"
+  ]
+ ],
+ "ei-special-benefits": [
+  [
+   "21",
+   "Sickness"
+  ],
+  [
+   "22",
+   "Pregnancy"
+  ],
+  [
+   "23",
+   "Parental leave"
+  ],
+  [
+   "23.1",
+   "Compassionate care"
+  ]
+ ],
+ "eta-admin-collection-liability": [
+  [
+   "321",
+   "Collection"
+  ],
+  [
+   "323",
+   "Directors"
+  ],
+  [
+   "325",
+   "Property transfers"
+  ]
+ ],
+ "eta-admin-general": [
+  [
+   "275",
+   "Administration"
+  ],
+  [
+   "276",
+   "Inquiries"
+  ],
+  [
+   "277",
+   "Regulations"
+  ]
+ ],
+ "eta-admin-offences": [
+  [
+   "326",
+   "Filing failures"
+  ],
+  [
+   "327",
+   "False statements"
+  ],
+  [
+   "332",
+   "Filing a complaint"
+  ]
+ ],
+ "eta-admin-return-interest": [
+  [
+   "278",
+   "Paying tax"
+  ],
+  [
+   "280",
+   "Interest"
+  ],
+  [
+   "280.1",
+   "Late filing"
+  ]
+ ],
+ "eta-admin-service": [
+  [
+   "333",
+   "Service"
+  ],
+  [
+   "334",
+   "Timing"
+  ],
+  [
+   "335",
+   "Proof"
+  ]
+ ],
+ "eta-import-goods": [
+  [
+   "212",
+   "Tax on import"
+  ],
+  [
+   "213",
+   "Exemptions"
+  ],
+  [
+   "215",
+   "Value"
+  ]
+ ],
+ "eta-imported-taxable-supplies": [
+  [
+   "217",
+   "Definitions"
+  ],
+  [
+   "218",
+   "Tax payable"
+  ],
+  [
+   "219",
+   "Payment and returns"
+  ],
+  [
+   "220",
+   "Intangible capital"
+  ]
+ ],
+ "eta-input-tax-credits": [
+  [
+   "169",
+   "Claim a credit"
+  ],
+  [
+   "170",
+   "Restrictions"
+  ],
+  [
+   "175",
+   "Employee reimbursements"
+  ]
+ ],
+ "eta-interprovincial-imports": [
+  [
+   "220.01",
+   "Definitions"
+  ],
+  [
+   "220.05",
+   "Moving goods"
+  ],
+  [
+   "220.09",
+   "Payment and returns"
+  ]
+ ],
+ "eta-rebates": [
+  [
+   "253",
+   "Employees"
+  ],
+  [
+   "254",
+   "New housing"
+  ],
+  [
+   "259",
+   "Public bodies"
+  ]
+ ],
+ "eta-registration-filing": [
+  [
+   "148",
+   "Small suppliers"
+  ],
+  [
+   "240",
+   "Registration"
+  ],
+  [
+   "238",
+   "Returns"
+  ],
+  [
+   "228",
+   "Remittance"
+  ]
+ ],
+ "ita-administration": [
+  [
+   "150",
+   "Filing"
+  ],
+  [
+   "152",
+   "Assessment"
+  ],
+  [
+   "165",
+   "Objection"
+  ],
+  [
+   "169",
+   "Appeal"
+  ]
+ ],
+ "ita-capital-gains-acb": [
+  [
+   "45",
+   "Change of use"
+  ],
+  [
+   "47",
+   "Identical properties"
+  ],
+  [
+   "53",
+   "Cost adjustments"
+  ]
+ ],
+ "ita-capital-gains-definitions": [
+  [
+   "54",
+   "Definitions"
+  ],
+  [
+   "55",
+   "Dividends"
+  ],
+  [
+   "110.6",
+   "Exemptions"
+  ]
+ ],
+ "ita-capital-gains-dispositions": [
+  [
+   "39",
+   "Classifying gains"
+  ],
+  [
+   "43",
+   "Partial sale"
+  ],
+  [
+   "44",
+   "Replacement property"
+  ]
+ ],
+ "ita-cca": [
+  [
+   "20",
+   "Deduction"
+  ],
+  [
+   "13",
+   "Recapture"
+  ],
+  [
+   "1100",
+   "Allowance classes"
+  ]
+ ],
+ "ita-corp-basics": [
+  [
+   "123",
+   "Basic tax"
+  ],
+  [
+   "124",
+   "Provincial abatement"
+  ],
+  [
+   "125",
+   "Small business"
+  ]
+ ],
+ "ita-dividends-integration": [
+  [
+   "82",
+   "Income inclusion"
+  ],
+  [
+   "121",
+   "Dividend credit"
+  ],
+  [
+   "112",
+   "Corporate recipient"
+  ]
+ ],
+ "ita-gst-credit": [
+  [
+   "122.5",
+   "GST credit"
+  ],
+  [
+   "122.6",
+   "Shared custody"
+  ],
+  [
+   "252",
+   "Who counts as a child"
+  ]
+ ],
+ "ita-income-basics": [
+  [
+   "5",
+   "Salary"
+  ],
+  [
+   "6",
+   "Benefits"
+  ],
+  [
+   "8",
+   "Employment expenses"
+  ],
+  [
+   "9",
+   "Business profit"
+  ]
+ ],
+ "ita-international": [
+  [
+   "212",
+   "Non-resident tax"
+  ],
+  [
+   "215",
+   "Withholding"
+  ],
+  [
+   "216",
+   "Rental income"
+  ]
+ ],
+ "ita-losses": [
+  [
+   "111",
+   "Deducting losses"
+  ],
+  [
+   "251.2",
+   "Loss restriction events"
+  ],
+  [
+   "256",
+   "Change of control"
+  ]
+ ],
+ "ita-non-refundable-credits": [
+  [
+   "118.2",
+   "Medical expenses"
+  ],
+  [
+   "118.3",
+   "Disability"
+  ],
+  [
+   "118.5",
+   "Tuition"
+  ],
+  [
+   "118.62",
+   "Loan interest"
+  ]
+ ],
+ "ita-partnerships-trusts": [
+  [
+   "96",
+   "Partnership income"
+  ],
+  [
+   "104",
+   "Trust income"
+  ],
+  [
+   "107",
+   "Distributions"
+  ]
+ ],
+ "ita-registered-plans": [
+  [
+   "146",
+   "RRSP"
+  ],
+  [
+   "146.2",
+   "TFSA"
+  ],
+  [
+   "146.6",
+   "FHSA"
+  ],
+  [
+   "146.1",
+   "RESP"
+  ]
+ ],
+ "ita-seniors-families": [
+  [
+   "60.03",
+   "Pension splitting"
+  ],
+  [
+   "118",
+   "Personal amounts"
+  ],
+  [
+   "118.8",
+   "Spouse transfers"
+  ]
+ ],
+ "ita-sred": [
+  [
+   "37",
+   "Research expenses"
+  ],
+  [
+   "127",
+   "Investment credit"
+  ],
+  [
+   "127.1",
+   "Refundable credit"
+  ]
+ ],
+ "oas-allowance": [
+  [
+   "19",
+   "Partner allowance"
+  ],
+  [
+   "21",
+   "Survivor allowance"
+  ],
+  [
+   "22",
+   "Payment amount"
+  ]
+ ],
+ "oas-general-recovery": [
+  [
+   "27.1",
+   "Reconsideration"
+  ],
+  [
+   "28",
+   "Appeal"
+  ],
+  [
+   "37",
+   "Overpayments"
+  ]
+ ],
+ "oas-gis": [
+  [
+   "11",
+   "Eligibility"
+  ],
+  [
+   "12",
+   "Amount"
+  ],
+  [
+   "14",
+   "Income changes"
+  ]
+ ],
+ "oas-pension-payment": [
+  [
+   "8",
+   "Start"
+  ],
+  [
+   "9",
+   "Suspension"
+  ],
+  [
+   "9.1",
+   "Reinstatement"
+  ],
+  [
+   "9.3",
+   "Cancellation"
+  ]
+ ]
+}

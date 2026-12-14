@@ -17,6 +17,7 @@ import {
   claimHistory as bakedClaimHistory, judgingHistory as bakedJudgingHistory, type ClaimHistoryEntry, type JudgingHistoryEntry,
 } from "@/lib/data";
 import type { Block } from "@/lib/claims";
+import progress from "@/data/progress.json";
 import bakedChallengesJson from "@/lib/challenges-baked.json";
 
 export const SITE_DATA_URL = process.env.NEXT_PUBLIC_SITE_DATA_URL
@@ -126,7 +127,7 @@ interface LiveBlock { id: string; status: string; holder: string | null; claimed
 interface LiveJur { slug: string; status: string; repoUrl: string | null; counts: { sections: number | null; subdivisions: number | null; refsChecked?: number; faultsInternal?: number | null; duplicates?: number | null; divergences?: number | null } | null; createdAt: string | null; pushedAt: string | null; reasonEn?: string; reasonFr?: string; claimedBy?: { login: string; avatar: string } | null; people?: { login: string; avatar: string }[]; statusFile?: { claimIssue?: string | null } | null }
 
 function merge(raw: Record<string, unknown>): SiteData {
-  const d: SiteData = { ...bakedSiteData };
+  const d: SiteData = { ...bakedSiteData, rulesByBlock: {} };
   if (typeof raw.generatedAt === "string") d.generatedAt = raw.generatedAt;
   const lc = raw.counts as (LiveCounts & Record<string, number | null>) | undefined;
   if (lc && typeof lc.sections === "number") {
@@ -436,9 +437,10 @@ export function rankedPersons(d: SiteData): RankedPerson[] {
   return [...byName.values()].sort((a, b) => b.points - a.points || (b.checked + b.judge) - (a.checked + a.judge) || b.rules - a.rules || a.github.localeCompare(b.github));
 }
 
-const Ctx = createContext<SiteData>(bakedSiteData);
+const initial = merge(progress);
+const Ctx = createContext<SiteData>(initial);
 export function SiteDataProvider({ children }: { children: React.ReactNode }) {
-  const [data, setData] = useState<SiteData>(bakedSiteData);
+  const [data, setData] = useState<SiteData>(initial);
   useEffect(() => {
     let live = true;
     fetch(SITE_DATA_URL, { cache: "no-store" })

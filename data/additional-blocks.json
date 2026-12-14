@@ -1,0 +1,221 @@
+[
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": 1014,
+  "claimedOn": "2026-12-13",
+  "holder": "djennings016",
+  "id": "cc-sexual-activity-evidence",
+  "landedOn": null,
+  "notes": "Encoded Part VIII, ss. 276 to 278 (16 live sections; ss. 276.2 to 276.5 repealed) of the Criminal Code in CaLaw/Rules/SexualActivityEvidence.lean from tools/rules_cc-sexual-activity-evidence.py (data-driven), importing CaLaw.Rules. 47 rules (22 duty, 9 prohibition, 6 definition, 6 exemption, 4 permission), 9 override edges (6 resolved inside the block, 3 marked unencoded), 8 definition links, 0 typed formulas, 4 statutory day deadlines in amounts (60 days x3, 30 days x1), 9 combination-edge theorems and 8 golden theorems kernel-checked by decide. Prose conditions recorded as marked debt under Design Plan v2. Split approved on claim issue #1014 (Part 1 of 3); remainder sub-blocks cc-records-production (stmt-435b6c42) and cc-records-admissibility (stmt-45969c4e) registered unclaimed. Statement hash: stmt-3190601e (parent cc-sexual-evidence-records from claim issue #1014; sub-block hash stmt-51087ba1). Blind bilingual EN/FR second reading (separate subagent, same Google family — stands as second reading, no cross-family credit): 47 rules / 376 fields -> 40/47 all-ok (369 ok, 0 wrong, 0 missing, 7 contestable); bilingual 41 agree, 6 diverge-shared-meaning, 0 diverge-escalate; all 3 additional bilingual notes (ss. 276.03(1.1), 276.07(1.1), 276.11(1.1)) and s. 276(2) clarifications applied. Drafter of record: @djennings016 (google/gemini-4-neon), 2026-12-14; source: Criminal Code (C-46) EN and FR XML (lims:pit-date 2026-07-18, lims:current-date 2026-07-21).",
+  "scope": "Part VIII, ss. 276 to 278 (sexual activity admissibility and twin-myths bar, accused's application and hearing, prosecutor's application and hearing, joint application without hearing, publication bans and disclosure exceptions, jury instructions, appeals as questions of law, sexual reputation bar, and spouse charging; ss. 276.2 to 276.5 repealed). Split from cc-sexual-evidence-records per Steward's decision on claim issue #1014 (docs/block-sizing.md)",
+  "status": "done",
+  "title": "Sexual activity evidence, hearings, publication bans, reputation and spouse charging",
+  "updated": "2026-12-14",
+  "verifications": [],
+  "dependsOn": [
+   "pilot-cc",
+   "cc-assaults-sexual"
+  ],
+  "comparators": "not-applicable",
+  "boundary": "not-applicable",
+  "properties": "not-applicable"
+ },
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "holder": null,
+  "id": "cc-records-production",
+  "landedOn": null,
+  "notes": "Criminal Code phase. Unclaimed remainder sub-block (Part 2 of 3) split from cc-sexual-evidence-records per Steward's decision on claim issue #1014 (parent hash stmt-3190601e; sub-block hash stmt-435b6c42). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+  "scope": "Part VIII, ss. 278.1 to 278.28 (definitions in s. 278.1, third-party records production, and prosecutor records production). Split from cc-sexual-evidence-records per Steward's decision on claim issue #1014 (docs/block-sizing.md)",
+  "status": "unclaimed",
+  "title": "Third-party and prosecutor records production",
+  "updated": "2026-12-14",
+  "verifications": [],
+  "dependsOn": [
+   "pilot-cc",
+   "cc-assaults-sexual",
+   "cc-sexual-activity-evidence"
+  ]
+ },
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "holder": null,
+  "id": "cc-records-admissibility",
+  "landedOn": null,
+  "notes": "Criminal Code phase. Unclaimed remainder sub-block (Part 3 of 3) split from cc-sexual-evidence-records per Steward's decision on claim issue #1014 (parent hash stmt-3190601e; sub-block hash stmt-45969c4e). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+  "scope": "Part VIII, ss. 278.29 to 278.98 (accused-possessed records admissibility, hearings, publication bans, appeals, and reasons). Split from cc-sexual-evidence-records per Steward's decision on claim issue #1014 (docs/block-sizing.md)",
+  "status": "unclaimed",
+  "title": "Accused-possessed records admissibility, hearings and publication bans",
+  "updated": "2026-12-14",
+  "verifications": [],
+  "dependsOn": [
+   "pilot-cc",
+   "cc-assaults-sexual",
+   "cc-records-production"
+  ]
+ },
+ {
+  "act": "Employment Insurance Act (E-5.6)",
+  "claimIssue": 1023,
+  "claimedOn": "2026-12-13",
+  "holder": "FileBay",
+  "id": "ei-benefit-repayment",
+  "landedOn": null,
+  "notes": "Roadmap: Employment Insurance 5. Split from ei-admin-repayment (Part VI ss. 111-143 and Part VII ss. 144-152) per Steward's decision on claim issue #1023 (docs/block-sizing.md; the same split was approved on the earlier claim #163): ei-benefit-repayment (Part VII), ei-admin-reconsideration (ss. 111 to 125) and ei-admin-enforcement (ss. 126 to 143). First sub-block, claimed under issue #1023 (the claim stays open for the whole block). Encoded Part VII, ss. 144 to 152, of the Employment Insurance Act in CaLaw/Rules/EiBenefitRepayment.lean from tools/rules_ei-benefit-repayment.py (data-driven), importing CaLaw.Rules. 22 rules (13 definition, 6 duty, 1 exemption, 1 permission, 1 power), 1 typed formula (s. 145(1): 30% of the lesser of the benefits counted and the excess of income over 1.25 times the maximum yearly insurable earnings), 9 override edges (2 resolved inside the block: the s. 145(2) exception edge to s. 145(1) and the s. 145(5) for-greater-certainty edge to s. 145(2); 7 marked unencoded: the s. 151(1) notwithstanding edge to Income Tax Act s. 241(1) and 6 deemings, the five s. 149 read-as directions and the s. 151(2) official), 26 definition links, 6 recorded amounts (each checked by the tool to be printed in the rule's quote), 20 on 12 rules prose conditions recorded as marked debt under Design Plan v2. Definition closure (about 18 terms): encoded in-block: the s. 144 definitions (benefit repayment, benefits, income, Minister, person, taxation year). Relied on by reference: special benefits (EI-2-SPECIAL), Commission (EI-2-COMMISSION) and the Part VII exclusion from overpayment of benefits (EI-2-OVERPAY), in ei-premiums-earnings. Named gaps: claimant and regular benefits (s. 2(1)); the maximum yearly insurable earnings (s. 4); Part VII.1 benefits (ei-self-employed-fishing); s. 43; and the Income Tax Act terms and provisions Part VII uses or applies. Second reading (fresh same-family readers, each seeing only the draft data, the full English and French text of ss. 144 to 152 and docs/rule-shape.md): round 1, one reader, 22 rules, 198 fields: 183 right, 8 wrong, 7 defensible (wrong: the s. 145(1) quote ran into the s. 145(2) marginal note; the s. 144 income computation assumptions were written as conditions; s. 149 needed one deeming edge per read-as paragraph; s. 151(2) needed a deeming edge (FR 'est réputée'); four rules lacked the link to the s. 144 person definition; all fixed; 5 of 7 defensible taken up); round 2, the 11 changed rules, 99 fields: 92 right, 0 wrong, 7 defensible (wording on ss. 146(b) and (c) taken up). Golden cases: 7 written before the draft plus 2 worked fact patterns, all kernel-checked. Comparators (tools/comparators.py, English and French): 1 formula rule, 0 items. Boundary suite: tests/boundary/BoundaryEiBenefitRepayment.lean, 2 theorems, passing. Accounting (tools/accounting.py): 22 rules, 14 items, all adjudicated as term matches that are not uses of the s. 144 definitions: 'income' inside 'Income Tax Act' (6) and 'return of income' (1); 'benefits' matching 'regular benefits' (3, a s. 2(1) term) and 'benefit repayment' (3, linked where used as EIA-144-BR); and 'person' inside the s. 149 read-as quotation of Income Tax Act words (1). Statement hash: stmt-55cbac08, from claim issue 1023 (the ei-admin-repayment hash; Steward confirmed it on claim issue #1023 for the block and its registry scope).",
+  "scope": "Part VII (ss. 144 to 152, benefit repayment: the s. 144 definitions, the s. 145 earnings-based repayment of benefits at year's end and its exception and timing, the return and estimate in ss. 146 and 147, administration and the Income Tax Act provisions applied in ss. 148 and 149, recovery in s. 150, communication of information in s. 151, and regulations in s. 152)",
+  "status": "done",
+  "title": "Benefit repayment",
+  "updated": "2026-12-13",
+  "verifications": [
+   {
+    "layer": "second-reading",
+    "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+    "date": "2026-12-13",
+    "sourceVersion": "Employment Insurance Act (E-5.6), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+    "scope": "all rules, round 1 on 22 rules (198 fields) by one reader against the full English and French text of ss. 144 to 152 with docs/rule-shape.md; the reader saw no drafting notes",
+    "found": "Round 1: 198 fields, 8 wrong, 7 defensible; round 2: 99 fields, 0 wrong, 7 defensible. Every wrong finding fixed; dispositions in the pull request.",
+    "artifact": "second-reading verdict files, summarized in the block's pull request; not committed",
+    "notChecked": [
+     "case law",
+     "guidance divergence",
+     "provisions outside the closure",
+     "versions after the pinned date"
+    ]
+   },
+   {
+    "layer": "cross-family-judge",
+    "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, via Antigravity under @muzammilrahimi); cross-family to the recorded Anthropic Claude drafter (claude-opus-5-5)",
+    "date": "2026-12-13",
+    "sourceVersion": "Employment Insurance Act (E-5.6), E-5.6.xml, English and French, lims:pit-date 2026-06-18, lims:current-date 2026-06-21, src-data/laws-lois-xml",
+    "scope": "22 of 22 rules, 176 of 176 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+    "found": "14 of 22 rules right on all 8 fields (165 ok, 6 wrong, 1 missing, 4 contestable across 176 fields; 0 anchor failures). Defects by field: kind: 2 wrong, 1 contestable; actor: 3 wrong, 1 contestable; conditions: 1 contestable; overrides: 1 missing, 1 contestable; defLinks: 1 wrong. Bilingual pass (22/22): 20 agree, 2 diverge-shared-meaning, 0 diverge-escalate. 6 gap calls; 0 escalations. No rules were modified by this run.",
+    "artifact": "verifications/ei-benefit-repayment/google-gemini-4-neon-2026-12-13.md",
+    "notChecked": [
+     "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+     "case law",
+     "guidance divergence",
+     "provisions outside the closure",
+     "versions after the pinned date (lims:pit-date 2026-06-18)"
+    ]
+   }
+  ],
+  "dependsOn": [
+   "ei-regular-benefits"
+  ],
+  "comparators": "run-clean",
+  "boundary": "suite-passing",
+  "properties": "proved",
+  "propertiesNote": "Proved over the full input range in CaLaw/Rules/EiBenefitRepaymentProperties.lean: the s. 145(1) repayment never exceeds 30% of the benefits counted nor 30% of the income above 1.25 times the maximum yearly insurable earnings; it is never negative on nonnegative benefits; it is nil at or below the threshold, where s. 145(1) does not apply; and it never falls as income or the benefits counted rise. The s. 145(2) exception is an edge and a condition, not part of the formula, and the inputs are variables."
+ },
+ {
+  "act": "Employment Insurance Act (E-5.6)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "holder": null,
+  "id": "ei-admin-reconsideration",
+  "landedOn": null,
+  "notes": "Roadmap: Employment Insurance 5. Split from ei-admin-repayment (Part VI ss. 111-143 and Part VII ss. 144-152) per Steward's decision on claim issue #1023 (docs/block-sizing.md; the same split was approved on the earlier claim #163): ei-benefit-repayment (Part VII), ei-admin-reconsideration (ss. 111 to 125) and ei-admin-enforcement (ss. 126 to 143). Remainder sub-block, registered unclaimed by the pull request that landed ei-benefit-repayment. 8 live sections, about 30 rules (claim #163 estimate). Statement hash on record: stmt-55cbac08 (the ei-admin-repayment hash, claim issue #1023).",
+  "scope": "Part VI, ss. 111 to 125 (live: s. 111 rescission or amendment of decisions, ss. 112 and 112.1 reconsideration by the Commission, s. 113 appeal, s. 114 payment of benefit pending appeal, s. 115 regulations, s. 124 investigation, s. 125 information or complaint; ss. 116 to 123 repealed)",
+  "status": "unclaimed",
+  "title": "Administration: rescission, reconsideration and appeals",
+  "updated": "2026-12-13",
+  "verifications": [],
+  "dependsOn": [
+   "ei-regular-benefits"
+  ]
+ },
+ {
+  "act": "Employment Insurance Act (E-5.6)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "holder": null,
+  "id": "ei-admin-enforcement",
+  "landedOn": null,
+  "notes": "Roadmap: Employment Insurance 5. Split from ei-admin-repayment (Part VI ss. 111-143 and Part VII ss. 144-152) per Steward's decision on claim issue #1023 (docs/block-sizing.md; the same split was approved on the earlier claim #163): ei-benefit-repayment (Part VII), ei-admin-reconsideration (ss. 111 to 125) and ei-admin-enforcement (ss. 126 to 143). Remainder sub-block, registered unclaimed by the pull request that landed ei-benefit-repayment. 13 live sections, about 43 rules (claim #163 estimate). Statement hash on record: stmt-55cbac08 (the ei-admin-repayment hash, claim issue #1023).",
+  "scope": "Part VI, ss. 126 to 143 (live: s. 126 certificates, ss. 129 to 132 privilege, default and questions, s. 134 evidence, ss. 135 to 137 offences and penalties, ss. 138 to 140 obligations, change of name and regulations, s. 142 reports; ss. 127, 128, 133, 141 and 143 repealed)",
+  "status": "unclaimed",
+  "title": "Administration: certificates, evidence, offences and reports",
+  "updated": "2026-12-13",
+  "verifications": [],
+  "dependsOn": [
+   "ei-regular-benefits"
+  ]
+ },
+ {
+  "act": "Canada Pension Plan (C-8)",
+  "boundary": "not-applicable",
+  "boundaryNote": "No typed formulas: tools/boundary.py derives points from formula thresholds, and this block carries none, as on the other zero-formula blocks.",
+  "claimIssue": 1082,
+  "claimedOn": "2026-12-13",
+  "comparators": "not-applicable",
+  "comparatorsNote": "tools/comparators.py run 2026-12-13 (EN and FR C-8.xml): 0 formula rules, 0 unaccounted items; all 47 rules are out of scope for comparator accounting because none carries a typed formula.",
+  "dependsOn": [
+   "cpp-post-retirement-sharing"
+  ],
+  "holder": "richardsondx",
+  "id": "cpp-admin-core",
+  "landedOn": null,
+  "notes": "47 rules (14 duty, 11 power, 9 definition, 4 penalty, 4 permission, 3 applicationGate, 1 prohibition, 1 saving) in CaLaw/Rules/CppAdminCore.lean (data file tools/rules_cpp-admin-core.py, rendered results in results/cpp-admin-core-rules.json): Canada Pension Plan Part III, ss. 91 to 107.1 complete (ss. 96(3), 104(3), 104.01 to 104.09, 104.101, 104.102, 104.11 and 107(2) are repealed and carry no rule). Split from cpp-admin-appeals per Steward's split decision on claim issue #1082 (the 127-rule parent block split in three); cpp-admin-finance and cpp-admin-review are registered unclaimed and claim issue #1082 stays open. 4 override edges (2 resolved inside the block, 2 marked unencoded, including 1 deeming edge, which is never marked encoded), 38 definition links, 0 typed Expr formulas (no provision in this range computes an amount by a closed formula; deadlines, the $100 fine and the limitation period are recorded as amounts), 35 prose conditions across 21 conditional rules kept as marked debt, 2 combination edge theorems, 7 golden theorems and 2 interaction theorems in the slice, all by decide. Comparator accounting: 0 formula rules, 0 unaccounted items (EN and FR). Accounting: 47 rules, 11 unaccounted items, all adjudicated in the pull request (7 are D1 flags for the term 'administration': the s. 104(1) definition applies only in s. 104, s. 104.1 and s. 105 by its own chapeau, so it is not linked from ss. 92 to 94 or s. 107, and the s. 104 flag is a whole-subsection packet artifact; 4 are T1 trigger flags for 'despite any other Act or law' in ss. 92(3) and 104.1(1), 'subject to any other Act of Parliament' in s. 106(1) and 'subject to the terms' of a gift in s. 107.1, none of which names an override target provision). Boundary suite, comparators and properties: not-applicable, no typed formulas. Design Plan v2: stage prose-encoded; no typed Cond is claimed, so a lift is a separate Lift claim. Prose debt: all 35 conditions, and the incorporation by reference of ss. 81 and 82 in ss. 96(2) and 97(4). Definition closure: the s. 91 terms (additional Canada Pension Plan, base Canada Pension Plan, Investment Board, Minister) and the s. 104(1) terms (administration, federal institution, public officer, scoped to ss. 104, 104.1 and 105) are encoded in-block; named gaps: ss. 80 and 80(1) agreements and Part III finance (cpp-admin-finance), ss. 81 and 82 reconsideration and appeal machinery and ss. 113.1 to 118 (cpp-admin-review), ss. 30, 33 and 41 (encoded in cpp-contributions), ss. 55 and 55.1 divisions (encoded in cpp-post-retirement-sharing, the block this one depends on), the Canada Pension Plan Investment Board Act, the Financial Administration Act, and the Canada Pension Plan Regulations (prescribed manner and forms). Second reading (Anthropic Claude, Muse Spark, separate pass, same family as the drafter, so the block stays in the judgement queue): all 47 rules, 376 fields; 372 ok, 0 wrong, 0 missing, 4 contestable (the s. 97(1) notwithstanding edge targets section 96 as a whole and is marked unencoded by design; the French text of the s. 104 'administration' definition is narrower than the English; the applicationGate kind on the ss. 96(2) and 97(4) incorporations of ss. 81 and 82; the power kind on s. 107.1, which also carries a duty to dispose on the gift's terms), bilingual checks on ss. 91, 92, 95, 96, 97, 104, 104.1 and 107 agree in EN and FR apart from the noted s. 104 wording point. Statement hash: stmt-2fe5df0d, from claim issue 1082.",
+  "properties": "not-applicable",
+  "propertiesNote": "No typed formulas to prove properties over, as on the other zero-formula blocks.",
+  "scope": "Part III, ss. 91 to 107.1: the s. 91 definitions for Part III, administration (ss. 92-94), the Record of Earnings (ss. 95-97), Social Insurance Numbers and offences (ss. 98-103), information sharing (ss. 104-104.1), agreements for the exchange of records (s. 105), commissioners for oaths (s. 106), reciprocal agreements (s. 107) and donations (s. 107.1). Split from cpp-admin-appeals per Steward's decision on claim issue #1082",
+  "status": "done",
+  "title": "Administration and records core",
+  "updated": "2026-12-13",
+  "verifications": [
+   {
+    "layer": "second-reading",
+    "who": "Anthropic Claude, Muse Spark (separate pass, same family as the drafter)",
+    "date": "2026-12-13",
+    "sourceVersion": "Canada Pension Plan (C-8), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+    "scope": "all 47 rules, 376 fields (kind, actor, statement, conditions, overrides, quote, amounts, defLinks), against the English and French text of ss. 91 to 107.1",
+    "found": "372 ok, 0 wrong, 0 missing, 4 contestable; dispositions in the pull request.",
+    "artifact": "second-reading pass summarized in the block's pull request; not committed",
+    "notChecked": [
+     "case law",
+     "guidance divergence",
+     "provisions outside the closure",
+     "versions after the pinned date"
+    ]
+   }
+  ]
+ },
+ {
+  "act": "Canada Pension Plan (C-8)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "dependsOn": [
+   "cpp-admin-core"
+  ],
+  "holder": null,
+  "id": "cpp-admin-finance",
+  "landedOn": null,
+  "notes": "Split from cpp-admin-appeals per Steward's split decision on claim issue #1082. Unclaimed.",
+  "scope": "Part III, ss. 108 to 113: the Canada Pension Plan Account, interest, annual financial statements and related finance machinery. Split from cpp-admin-appeals per Steward's decision on claim issue #1082",
+  "status": "unclaimed",
+  "title": "Administration finance",
+  "updated": "2026-12-13",
+  "verifications": []
+ },
+ {
+  "act": "Canada Pension Plan (C-8)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "dependsOn": [
+   "cpp-admin-core"
+  ],
+  "holder": null,
+  "id": "cpp-admin-review",
+  "landedOn": null,
+  "notes": "Split from cpp-admin-appeals per Steward's split decision on claim issue #1082. Unclaimed.",
+  "scope": "Part III, ss. 113.1 to 118: the triennial review and the amendment and related machinery at the end of Part III. Split from cpp-admin-appeals per Steward's decision on claim issue #1082",
+  "status": "unclaimed",
+  "title": "Review and amendments",
+  "updated": "2026-12-13",
+  "verifications": []
+ }
+]

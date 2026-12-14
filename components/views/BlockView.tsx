@@ -1,4 +1,5 @@
 "use client";
+import files from "@/data/rule-files.json";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import { blocks as bakedBlocks, statusClass, rulesCount, verificationLines, profileExists, mergeBlockContributors, siteConfig } from "@/lib/data";
@@ -63,6 +64,7 @@ export default function BlockView({ id }: { id: string }) {
   return (<div className="wrap">
     <div className="hero hero-block"><p className="eyebrow eyebrow-row"><span>{fill(t.eyebrow, { id: b.id })}</span><span className={`status ${statusClass(displayStatus(b, live.claimsByBlock))}`}>{c.blockStatus[displayStatus(b, live.claimsByBlock)] ?? displayStatus(b, live.claimsByBlock)}</span></p><h1>{title}</h1>
     <p className="lead">{actLabel(b.act, lang)}. {b.scope}</p>
+    {isDone && files.includes(id) && <div className="cta-row"><Link className="btn" href={"/library/?block="+id}>{lang==="fr"?"Ouvrir dans la bibliothèque interactive":"Open in Interactive Library"} →</Link></div>}
     {b.status === "unclaimed" && !claimWaiting && <p className="civic-line">{t.civicOpen}</p>}
     {releaseText && <ReleaseClaim text={releaseText} />}
 </div>

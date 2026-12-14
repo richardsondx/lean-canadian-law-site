@@ -1,0 +1,87 @@
+{
+  "home": {
+    "en":["Lean Canadian Law | Canadian law in code","Explore Canadian statutes, test how rules work and help volunteers translate Canadian law into code checked by Lean."],
+    "fr":["Lean Canadian Law | Le droit canadien en code","Explorez les lois canadiennes, testez des règles et aidez les bénévoles à traduire le droit canadien en code vérifié par Lean."],
+    "headline":"Turning Canadian law into code."
+  },
+  "explore": {
+    "en":["Explore Canadian law","See which federal Acts cite each other, follow connections between laws and share charts from the project."],
+    "fr":["Explorer le droit canadien","Suivez les renvois entre les lois fédérales et partagez les graphiques du projet."],
+    "headline":"Which laws connect to yours?"
+  },
+  "audit": {
+    "en":["Law Audit","Check broken citations, duplicate section numbers and differences between English and French texts against the original legislation."],
+    "fr":["Audit des lois","Comparez les renvois introuvables, les numéros en double et les écarts entre versions anglaise et française avec les textes officiels."],
+    "headline":"Where do the references break?"
+  },
+  "statutes": {
+    "en":["Statutes","Find federal and selected provincial laws by title or chapter. Open the official text and see which rules are available in Lean."],
+    "fr":["Lois","Cherchez une loi fédérale ou provinciale par titre ou chapitre. Consultez le texte officiel et les règles disponibles en Lean."],
+    "headline":"Find the law behind a rule."
+  },
+  "library": {
+    "en":["Interactive Law Library","Change the facts in examples about benefits, taxes and more. See how the results change and read the provisions behind them."],
+    "fr":["Bibliothèque interactive","Modifiez les données des exemples de prestations et de taxes. Comparez les résultats et consultez les dispositions applicables."],
+    "headline":"Change the facts. See what changes."
+  },
+  "contribute": {
+    "en":["Contribute","Connect your coding agent, choose a section of Canadian law to write in Lean or review another contributor’s work."],
+    "fr":["Contribuer","Connectez votre agent pour traduire un article de loi en Lean ou vérifier le travail d’un autre bénévole."],
+    "headline":"Turn a section of law into code."
+  },
+  "contributors": {
+    "en":["Contributors","Meet the volunteers writing and checking Canadian law in Lean. See the leaderboard and follow each contributor’s work."],
+    "fr":["Contributeurs","Découvrez les bénévoles qui traduisent le droit canadien en Lean. Consultez le classement et les contributions de chacun."],
+    "headline":"The people behind the code."
+  },
+  "about": {
+    "en":["About Lean Canadian Law","Learn why volunteers translate Canadian laws into code, how Lean and Semantica help them check interpretations, and how the project began."],
+    "fr":["À propos de Lean Canadian Law","Découvrez les origines du projet et comment les bénévoles utilisent Lean et Semantica pour vérifier leurs interprétations des lois."],
+    "headline":"What does the law require of us?"
+  },
+  "sponsors": {
+    "en":["Sponsor the project","Meet our sponsors and help fund the tools, computing time and reviews behind Canada’s computable law library."],
+    "fr":["Commanditer le projet","Découvrez nos commanditaires et financez les outils, le calcul et les vérifications de la bibliothèque de droit canadien."],
+    "headline":"Support the work behind the library."
+  },
+  "report": {
+    "en":["Report a problem","Found a missing citation or a rule that doesn’t match its source? Choose a jurisdiction and report it on GitHub."],
+    "fr":["Signaler un problème","Un renvoi manque ou une règle diffère du texte original ? Choisissez le territoire et signalez le problème sur GitHub."],
+    "headline":"Spot a problem in the rules?"
+  },
+  "findings": {
+    "en":["Findings","Follow reported problems from the first piece of evidence through review and correction."],
+    "fr":["Anomalies signalées","Suivez les signalements depuis la première preuve jusqu’à la vérification et à la correction."],
+    "headline":"What the checks uncovered."
+  },
+  "jurisdictions": {
+    "en":["Provinces and territories","See how much law has been processed in each province and territory and explore the available audit results."],
+    "fr":["Provinces et territoires","Suivez les progrès et consultez les résultats disponibles pour chaque province et territoire."],
+    "headline":"Across Canada, one law at a time."
+  },
+  "faq": {
+    "en":["Frequently asked questions","Learn what Lean checks, how the project handles interpretation and how to claim or review a block of rules."],
+    "fr":["Questions fréquentes","Découvrez ce que Lean vérifie et comment réserver ou examiner un bloc de règles."],
+    "headline":"What can Lean actually check?"
+  },
+  "challenges": {
+    "en":["Community challenges","Explore challenges to write and verify Canadian law in Lean. Find open work or sponsor the next challenge."],
+    "fr":["Défis collectifs","Explorez les défis de rédaction et de vérification en Lean. Participez ou commanditez le prochain défi."],
+    "headline":"Take on a community challenge."
+  },
+  "changelog": {
+    "en":["Project changelog","Follow updates to the Canadian law data, rule translations and verification tools."],
+    "fr":["Journal des modifications","Suivez les changements apportés aux données, aux règles et aux outils de vérification."],
+    "headline":"What changed in the project?"
+  },
+  "backers": {
+    "en":["TokenFuel backers","Meet the people contributing computing resources to help check Canadian law in Lean."],
+    "fr":["Soutiens TokenFuel","Découvrez qui fournit les ressources de calcul nécessaires à la vérification du droit canadien."],
+    "headline":"The computing power behind the proofs."
+  },
+  "submissions": {
+    "en":["Submissions","Track claims, open pull requests and recent contributions to the federal law repository."],
+    "fr":["Contributions","Suivez les réservations, les demandes de fusion et les contributions récentes au dépôt fédéral."],
+    "headline":"See what’s under review."
+  }
+}

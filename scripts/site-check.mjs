@@ -329,10 +329,11 @@ const home = pageText("/");
     } else {
       report("fail", "challenge card", "a sponsor has named a challenge, but the home page does not show it, or still shows the example");
     }
-  } else if (home.includes("An example challenge:")) {
-    report("pass", "challenge card", "the home page shows the example challenge, because no sponsor has named one yet");
+  } else if (challenge.upcoming) {
+    const ok = home.includes(challenge.upcoming.title) && home.includes(challenge.upcoming.sponsor) && pageResults.get("/").body.includes('data-state="upcoming"');
+    report(ok ? "pass" : "fail", "challenge card", "upcoming challenge and sponsor");
   } else {
-    report("fail", "challenge card", "no challenge is named, and the home page does not show the example challenge either");
+    report(pageResults.get("/").body.includes('data-state="available"') ? "pass" : "fail", "challenge card", "invitation to sponsor a challenge");
   }
 }
 

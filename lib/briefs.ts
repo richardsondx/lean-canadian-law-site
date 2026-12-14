@@ -273,7 +273,7 @@ export function joinBrief(): string {
 `Read ${base}/contribute for the full claim rules. This file is the short form.`,
 "",
 "WHAT THIS IS",
-"Canadian federal law in Lean 4: 269,084 sections, 972,401 subdivisions, 186,888 cross-references checked, in English and French. The rules layer is built one block at a time. " + blocks.length + " blocks are in the registry: " + blocks.filter(b => b.status === "done").length + " done, " + blocks.filter(b => b.status === "claimed").length + " claimed, " + blocks.filter(b => b.status === "unclaimed").length + " unclaimed.",
+`Canadian federal law in Lean 4, in English and French. Check ${base}/contribute for current block counts and always confirm availability in the federal registry and open GitHub issues.`,
 "",
 "Recommended runner: Steward (https://github.com/richardsondx/steward). It keeps the run record this project asks for as it works. Any agent that follows this brief is welcome.",
 "",

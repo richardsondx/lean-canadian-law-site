@@ -1,0 +1,2757 @@
+{
+ "samples": [
+  [
+   "def",
+   "A-1",
+   "3",
+   "alternative format",
+   "alternative format, with respect to a record, means a format that allows a person with a sensory disability to read or listen to that record; (support de substitution)"
+  ],
+  [
+   "def",
+   "A-1",
+   "3",
+   "business day",
+   "business day means a day other than(a)a Saturday;(b)a Sunday or other holiday; and(c)a day that falls during the Christmas recess, as defined in section 2 of the Federal Courts Rules; (jour ouvrable)"
+  ],
+  [
+   "def",
+   "A-1",
+   "3",
+   "Court",
+   "Court means the Federal Court; (Cour)"
+  ],
+  [
+   "def",
+   "A-1",
+   "3",
+   "designated Minister",
+   "designated Minister means a person who is designated as the Minister under subsection 3.2(1); (ministre désigné)"
+  ],
+  [
+   "def",
+   "A-1",
+   "3",
+   "foreign state",
+   "foreign state means any state other than Canada; (État étranger)"
+  ],
+  [
+   "def",
+   "A-1",
+   "3",
+   "government institution",
+   "government institution means(a)any department or ministry of state of the Government of Canada, or any body or office, listed in Schedule I, and(b)any parent Crown corporation, and any wholly-owned subsidiary of such a c"
+  ],
+  [
+   "def",
+   "A-1",
+   "3",
+   "head",
+   "head, in respect of a government institution, means(a)in the case of a department or ministry of state, the member of the Queen’s Privy Council for Canada who presides over the department or ministry, or(b)in any other c"
+  ],
+  [
+   "def",
+   "A-1",
+   "3",
+   "Information Commissioner",
+   "Information Commissioner means the Commissioner appointed under section 54; (Commissaire à l’information)"
+  ],
+  [
+   "def",
+   "A-1",
+   "3",
+   "personal information",
+   "personal information has the same meaning as in section 3 of the Privacy Act; (renseignements personnels)"
+  ],
+  [
+   "def",
+   "A-1",
+   "3",
+   "record",
+   "record means any documentary material, regardless of medium or form; (document)"
+  ],
+  [
+   "def",
+   "A-1",
+   "15",
+   "defence of Canada or any state allied or associated with Canada",
+   "defence of Canada or any state allied or associated with Canada includes the efforts of Canada and of foreign states toward the detection, prevention or suppression of activities of any foreign state directed toward actu"
+  ],
+  [
+   "def",
+   "A-1",
+   "15",
+   "subversive or hostile activities",
+   "subversive or hostile activities means(a)espionage against Canada or any state allied or associated with Canada,(b)sabotage,(c)activities directed toward the commission of terrorist acts, including hijacking, in or again"
+  ],
+  [
+   "def",
+   "A-1",
+   "72",
+   "minister",
+   "minister includes the Prime Minister and any Minister of State or Associate Minister. (ministre)"
+  ],
+  [
+   "def",
+   "A-1",
+   "72",
+   "ministerial adviser",
+   "ministerial adviser has the same meaning as in subsection 2(1) of the Conflict of Interest Act. (conseiller ministériel)"
+  ],
+  [
+   "def",
+   "A-1",
+   "72",
+   "ministerial staff",
+   "ministerial staff has the same meaning as in subsection 2(1) of the Conflict of Interest Act. (personnel ministériel)"
+  ],
+  [
+   "def",
+   "A-1",
+   "72",
+   "quarter",
+   "quarter means a three-month period that begins on the first day of April, July, October or January. (trimestre)"
+  ],
+  [
+   "def",
+   "A-1",
+   "81",
+   "government entity",
+   "government entity means a government institution that is(a)a department named in Schedule I to the Financial Administration Act,(b)a division or branch of the federal public administration set out in column I of Schedule"
+  ],
+  [
+   "def",
+   "A-1",
+   "81",
+   "quarter",
+   "quarter means a three-month period that begins on the first day of April, July, October or January. (trimestre)"
+  ],
+  [
+   "def",
+   "A-1",
+   "81",
+   "senior officer or employee",
+   "senior officer or employee means, in respect of a government institution, any person who exercises the powers or performs the duties and functions of a deputy minister, an associate deputy minister, an assistant deputy m"
+  ],
+  [
+   "def",
+   "A-1",
+   "90.01",
+   "Chief Administrator",
+   "Chief Administrator means the Chief Administrator of the Courts Administration Service. (administrateur en chef)"
+  ],
+  [
+   "def",
+   "A-1",
+   "90.01",
+   "Commissioner",
+   "Commissioner means the Commissioner for Federal Judicial Affairs. (commissaire)"
+  ],
+  [
+   "def",
+   "A-1",
+   "90.01",
+   "quarter",
+   "quarter means a three-month period that begins on the first day of January, April, July or October. (trimestre)"
+  ],
+  [
+   "def",
+   "A-1",
+   "90.01",
+   "Registrar",
+   "Registrar means the Registrar of the Supreme Court of Canada. (registraire)"
+  ],
+  [
+   "def",
+   "A-1",
+   "90.02",
+   "Deputy Registrar",
+   "Deputy Registrar means the Deputy Registrar of the Supreme Court. (registraire adjoint)"
+  ],
+  [
+   "def",
+   "A-1",
+   "90.02",
+   "Office of the Registrar of the Supreme Court",
+   "Office of the Registrar of the Supreme Court means the Registrar and that portion of the federal public administration appointed under subsection 12(2) of the Supreme Court Act. (Bureau du registraire de la Cour Suprême)"
+  ],
+  [
+   "def",
+   "A-1",
+   "90.02",
+   "Supreme Court",
+   "Supreme Court means the Supreme Court of Canada. (Cour suprême)"
+  ],
+  [
+   "def",
+   "A-1",
+   "90.14",
+   "judge",
+   "judge means a judge of a superior court other than the Supreme Court of Canada. (juge)"
+  ],
+  [
+   "def",
+   "A-1",
+   "90.14",
+   "Office",
+   "Office means the Office of the Commissioner for Federal Judicial Affairs. (Bureau)"
+  ],
+  [
+   "def",
+   "A-1",
+   "18",
+   "former agency",
+   "former agency means the portion of the public service of Canada known as the Economic Development Agency of Canada for the Regions of Quebec. (ancienne agence)"
+  ],
+  [
+   "def",
+   "A-1",
+   "18",
+   "new agency",
+   "new agency means the Economic Development Agency of Canada for the Regions of Quebec established by section 8. (nouvelle agence)"
+  ],
+  [
+   "def",
+   "A-1",
+   "16",
+   "former agency",
+   "former agency means the portion of the federal public administration known as the Canada Border Services Agency. (ancienne agence)"
+  ],
+  [
+   "def",
+   "A-1",
+   "16",
+   "new agency",
+   "new agency means the Canada Border Services Agency established under subsection 3(1). (nouvelle agence)"
+  ],
+  [
+   "def",
+   "A-1",
+   "16",
+   "order P.C. 2003-2064",
+   "order P.C. 2003-2064 means Order in Council P.C. 2003-2064 of December 12, 2003, registered as SI/2003-216. (décret C.P. 2003-2064)"
+  ],
+  [
+   "def",
+   "A-1",
+   "16",
+   "former agency",
+   "former agency means the portion of the federal public administration known as the Public Health Agency of Canada. (ancienne agence)"
+  ],
+  [
+   "def",
+   "A-1",
+   "16",
+   "new agency",
+   "new agency means the Public Health Agency of Canada established under section 3. (nouvelle agence)"
+  ],
+  [
+   "def",
+   "A-1",
+   "25",
+   "commencement day",
+   "commencement day means the day on which this Act receives royal assent. (date d’entrée en vigueur)"
+  ],
+  [
+   "def",
+   "A-1",
+   "25",
+   "copy",
+   "copy means a copy referred to in subsection 29(1) or (2) of the Ending the Long-gun Registry Act. (copie)"
+  ],
+  [
+   "def",
+   "A-1",
+   "25",
+   "personal information",
+   "personal information means any personal information, as defined in section 3 of the Privacy Act, that is contained in a record or copy. (renseignements personnels)"
+  ],
+  [
+   "def",
+   "A-1",
+   "25",
+   "record",
+   "record means, other than in section 28, a record referred to in subsection 29(1) or (2) of the Ending the Long-gun Registry Act. (registres)"
+  ],
+  [
+   "def",
+   "A-1",
+   "25",
+   "specified proceeding",
+   "specified proceeding means any request, complaint, investigation, application, judicial review, appeal or other proceeding under the Access to Information Act or the Privacy Act that is with respect to a record or copy o"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Act",
+   "Provision"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Aeronautics Act",
+   "subsection 4.79(1), section 5.32 and subsections 6.5(5), 22(2) and 24.2(4)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Anti-Inflation Act, S.C. 1974-75-76, c. 75",
+   "section 14"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Broadcasting Act",
+   "subsection 25.3(2)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Business Development Bank of Canada Act",
+   "section 37"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Canada Business Corporations Act",
+   "subsection 266.1(1)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Canada Deposit Insurance Corporation Act",
+   "subsection 45.3(1)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Canada Development Investment Corporation Act",
+   "section 21"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Canada Elections Act",
+   "section 540"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Canada Infrastructure Bank Act",
+   "section 28"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Canada Labour Code",
+   "subsection 144(3)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Canada–Newfoundland and Labrador Atlantic Accord Implementation and Offshore Renewable Energy Management Act",
+   "section 119 and subsection 205.086(1)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Canada–Nova Scotia Offshore Petroleum Resources Accord Implementation and Offshore Renewable Energy Management Act, S.C. 1988, c. 28",
+   "section 122 and subsection 210.087(1)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Canada-Nova Scotia Oil and Gas Agreement Act, S.C. 1984, c. 29",
+   "section 53"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Canada Petroleum Resources Act",
+   "section 101"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Canada Transportation Act",
+   "subsection 51(1) and section 167"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Canadian Energy Regulator Act",
+   "subsections 58(1) and (2), 113(2) and 114(4)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Canadian Human Rights Act",
+   "subsection 47(3)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Canadian International Trade Tribunal Act",
+   "sections 45 and 49"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Canadian Navigable Waters Act",
+   "subsections 26.2(1) and (2)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Canadian Ownership and Control Determination Act",
+   "section 17"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Canadian Security Intelligence Service Act",
+   "sections 18 and 18.1"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Canadian Transportation Accident Investigation and Safety Board Act",
+   "subsections 28(2) and 31(4)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Competition Act",
+   "subsections 29(1), 29.1(5) and 29.2(5)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Consumer-Driven Banking Act",
+   "sections 131 and 132"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Corporations and Labour Unions Returns Act",
+   "section 18"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Criminal Code",
+   "sections 187, 193 and 487.3"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Criminal Records Act",
+   "subsection 6(2) and section 9"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Customs Act",
+   "sections 107 and 107.1"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Defence Production Act",
+   "section 30"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Department of Industry Act",
+   "subsection 16(2)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "DNA Identification Act",
+   "section 6.6"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Energy Administration Act",
+   "section 98"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Energy Efficiency Act",
+   "section 23"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Energy Monitoring Act",
+   "section 33"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Energy Supplies Emergency Act",
+   "section 40.1"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Excise Act, 2001",
+   "section 211"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Excise Tax Act",
+   "section 295"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Export Development Act",
+   "section 24.3"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Family Allowances Act",
+   "section 18"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Fisheries Act",
+   "subsections 61.2(1) and (2)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Global Minimum Tax Act",
+   "section 121"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Greenhouse Gas Pollution Pricing Act",
+   "section 107 and subsection 255(3)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Hazardous Products Act",
+   "section 12"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "High Speed-Rail Network Act",
+   "subsections 25(1) and (2)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Impact Assessment Act",
+   "section 30, subsections 53(4) and (5), section 57 and subsections 119(1) and (2) and 141(4)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Income Tax Act",
+   "section 241"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Industrial Design Act",
+   "subsections 8.3(2) and (5)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Industrial Research and Development Incentives Act, R.S.C. 1970, c. I-10",
+   "section 13"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Investment Canada Act",
+   "section 36"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Mackenzie Valley Resource Management Act",
+   "paragraph 30(1)(b)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Marine Transportation Security Act",
+   "subsection 13(1)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Motor Vehicle Fuel Consumption Standards Act",
+   "subsection 27(1)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Nuclear Safety and Control Act",
+   "paragraphs 44(1)(d) and 48(b)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Online News Act",
+   "subsections 55(2) and 58(4)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Parliament of Canada Act",
+   "subsection 79.21(9)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Patent Act",
+   "section 10, subsection 20(7), and sections 87 and 88"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Personal Information Protection and Electronic Documents Act",
+   "subsection 20(1.1)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Petroleum Incentives Program Act",
+   "section 17"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Proceeds of Crime (Money Laundering) and Terrorist Financing Act",
+   "subsection 9.11(1) and paragraphs 55(1)(a), (d) and (e)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Railway Safety Act",
+   "subsection 39.2(1)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Royal Canadian Mounted Police Act",
+   "subsection 45.47(1)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Select Luxury Items Tax Act",
+   "section 91"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Sex Offender Information Registration Act",
+   "subsections 9(3) and 16(4)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Shipping Conferences Exemption Act, 1987",
+   "section 11"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Softwood Lumber Products Export Charge Act, 2006",
+   "section 84"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Special Import Measures Act",
+   "section 84"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Specific Claims Tribunal Act",
+   "subsections 27(2) and 38(2)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Statistics Act",
+   "section 17"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Telecommunications Act",
+   "subsections 39(2) and 70(4)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Transportation of Dangerous Goods Act, 1992",
+   "subsection 24(4)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Underused Housing Tax Act",
+   "section 32"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Witness Protection Program Act",
+   "section 11"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Yukon Environmental and Socio-economic Assessment Act",
+   "paragraph 121(a)"
+  ],
+  [
+   "table",
+   "A-1",
+   "Schedule II",
+   "Yukon Quartz Mining Act",
+   "subsection 100(16)"
+  ],
+  [
+   "def",
+   "B-8.05",
+   "2",
+   "bridge",
+   "bridge means a bridge that spans the Detroit River and connects Windsor, Ontario to Detroit, Michigan and whose piers, in Ontario, are located within the boundaries of the territory described in the schedule, as well as "
+  ],
+  [
+   "def",
+   "B-8.05",
+   "2",
+   "construction",
+   "construction in relation to the bridge, the parkway or a related work, includes any work or activity related to its construction. (construction)"
+  ],
+  [
+   "def",
+   "B-8.05",
+   "2",
+   "Minister",
+   "Minister means the Minister of Transport. (ministre)"
+  ],
+  [
+   "def",
+   "B-8.05",
+   "2",
+   "operation",
+   "operation in relation to the bridge or a related work, includes its maintenance and repair. (exploitation)"
+  ],
+  [
+   "def",
+   "B-8.05",
+   "2",
+   "parkway",
+   "parkway means a road connecting Highway 401 with any work referred to in paragraph (a) or (b) of the definition related work that is located within the boundaries of the territory described in the schedule and any works "
+  ],
+  [
+   "def",
+   "B-8.05",
+   "2",
+   "person",
+   "person means an individual, corporation, partnership, trust, joint venture or unincorporated association or organization. (personne)"
+  ],
+  [
+   "def",
+   "B-8.05",
+   "2",
+   "related work",
+   "related work means any of the following works:(a)any border services facility related to the bridge that is located in Michigan or within the boundaries of the territory described in the schedule;(b)any work useful to th"
+  ],
+  [
+   "0",
+   "B-8.05",
+   "en § 18",
+   "180",
+   "A corporation that was established before the coming into force of section 180 of the Jobs and Growth Act, 2012 is deemed to have been established under section 29 of the International Bridges and Tunnels Act as amended by that section 180 "
+  ],
+  [
+   "0",
+   "B-8.05",
+   "fr § 18",
+   "180",
+   "Toute personne morale constituée avant l’entrée en vigueur de l’article 180 de la Loi de 2012 sur l’emploi et la croissance est réputée avoir été constituée en vertu de l’article 29 de la Loi sur les ponts et tunnels internationaux, dans sa"
+  ],
+  [
+   "def",
+   "C-3",
+   "2",
+   "affairs",
+   "affairs, with respect to a member institution, means its business and the relationships among the member institution and its affiliates and the shareholders, directors and officers of the member institution and its affil"
+  ],
+  [
+   "def",
+   "C-3",
+   "2",
+   "affiliate",
+   "affiliate, in respect of a member institution that is(a)a bank, means an entity that is affiliated with the bank within the meaning of the Bank Act, or(b)other than a bank, means an entity that would be affiliated with t"
+  ],
+  [
+   "def",
+   "C-3",
+   "2",
+   "appropriate provincial minister",
+   "appropriate provincial minister, in relation to a provincial institution, means the minister of the Crown of the province of incorporation of the institution responsible for the supervision of the provincial institution;"
+  ],
+  [
+   "def",
+   "C-3",
+   "2",
+   "bank",
+   "bank means a bank listed in Schedule I or II to the Bank Act; (banque)"
+  ],
+  [
+   "def",
+   "C-3",
+   "2",
+   "Board",
+   "Board means the Board of Directors of the Corporation; (conseil)"
+  ],
+  [
+   "def",
+   "C-3",
+   "2",
+   "bridge institution",
+   "bridge institution means a federal institution that is designated as a bridge institution by an order made under paragraph 39.13(1)(c); (institution-relais)"
+  ],
+  [
+   "def",
+   "C-3",
+   "2",
+   "by-laws",
+   "by-laws means the by-laws of the Corporation; (règlements administratifs)"
+  ],
+  [
+   "def",
+   "C-3",
+   "2",
+   "Chairman",
+   "Chairman[Repealed, 1996, c. 6, s. 21]"
+  ],
+  [
+   "def",
+   "C-3",
+   "2",
+   "Chairperson",
+   "Chairperson means the Chairperson of the Board; (président)"
+  ],
+  [
+   "def",
+   "C-3",
+   "2",
+   "Corporation",
+   "Corporation means the Canada Deposit Insurance Corporation established by section 3; (Société)"
+  ],
+  [
+   "def",
+   "C-3",
+   "12.1",
+   "continuation day",
+   "continuation day, in respect of a local cooperative credit society continued as a federal credit union, means the day set out in the federal credit union’s letters patent continuing the local cooperative credit society a"
+  ],
+  [
+   "def",
+   "C-3",
+   "12.1",
+   "pre-existing deposit",
+   "pre-existing deposit means a deposit that was made with a local cooperative credit society before it is continued as a federal credit union and that remains outstanding on the continuation day. (dépôt préexistant)"
+  ],
+  [
+   "def",
+   "C-3",
+   "12.1",
+   "transition period",
+   "transition period, in respect of a pre-existing deposit, means(a)in the case of a pre-existing deposit that is to be repaid on a fixed day, the period that begins on the continuation day and ends on that fixed day; and(b"
+  ],
+  [
+   "0",
+   "C-3",
+   "en § 25.3",
+   "11.",
+   "ach order made under subsection 7.1(1) or each direction given under subsection 11.1(1), the Board may make by-laws respecting the recovery from member institutions or any class of member institutions of the loss referred to in section 7.3 "
+  ],
+  [
+   "def",
+   "C-3",
+   "39.15",
+   "business day",
+   "business day means a day, other than a Saturday or a holiday at the location of the head office of the federal member institution. (jour ouvrable)"
+  ],
+  [
+   "def",
+   "C-3",
+   "39.15",
+   "clearing agent",
+   "clearing agent has the same meaning as in section 1 of the Canadian Payments Association By-law No. 3 — Payment Items and Automated Clearing Settlement System. (agent de compensation)"
+  ],
+  [
+   "def",
+   "C-3",
+   "39.15",
+   "clearing house",
+   "clearing house means(a)a clearing house, as defined in section 2 of the Payment Clearing and Settlement Act, that provides clearing, settlement or payment message exchange services for a clearing and settlement system de"
+  ],
+  [
+   "def",
+   "C-3",
+   "39.15",
+   "eligible financial contract",
+   "eligible financial contract means an agreement of a prescribed kind. (contrat financier admissible)"
+  ],
+  [
+   "def",
+   "C-3",
+   "39.15",
+   "financial collateral",
+   "financial collateral has the same meaning as in subsection 13(2) of the Payment Clearing and Settlement Act. (garantie financière)"
+  ],
+  [
+   "def",
+   "C-3",
+   "39.15",
+   "title transfer credit support agreement",
+   "title transfer credit support agreement means an agreement under which title to property has been provided for the purpose of securing the payment or performance of an obligation in respect of an eligible financial contr"
+  ],
+  [
+   "def",
+   "C-3",
+   "1",
+   "date of deposit",
+   "date of deposit means, with respect to any moneys constituting a deposit, the day on which credit for the moneys is given to the account of the depositor or the day on which an instrument is issued for the moneys by the "
+  ],
+  [
+   "def",
+   "C-3",
+   "1",
+   "depositor",
+   "depositor means a person whose account has been or is to be credited in respect of moneys constituting a deposit or part of a deposit or a person to whom a member institution is liable in respect of an instrument issued "
+  ],
+  [
+   "def",
+   "C-3",
+   "1",
+   "loan company",
+   "loan company means a member institution to which the Trust and Loan Companies Act applies and that is not a trust company pursuant to subsection 57(2) of that Act; (société de prêt)"
+  ],
+  [
+   "def",
+   "C-3",
+   "1",
+   "patronage allocation",
+   "patronage allocation has the same meaning as in section 2 of the Bank Act; (ristourne)"
+  ],
+  [
+   "def",
+   "C-3",
+   "1",
+   "person",
+   "person includes an association of persons and a government; (personne)"
+  ],
+  [
+   "def",
+   "C-3",
+   "1",
+   "registered disability savings plan",
+   "registered disability savings plan has the same meaning as in subsection 146.4(1) of the Income Tax Act; (régime enregistré d’épargne-invalidité)"
+  ],
+  [
+   "def",
+   "C-3",
+   "1",
+   "registered education savings plan",
+   "registered education savings plan has the same meaning as in subsection 146.1(1) of the Income Tax Act; (régime enregistré d’épargne-études)"
+  ],
+  [
+   "def",
+   "C-3",
+   "1",
+   "subordinated note",
+   "subordinated note[Repealed, 2007, c. 6, s. 421]"
+  ],
+  [
+   "def",
+   "C-3",
+   "1",
+   "subordinated shareholder loan",
+   "subordinated shareholder loan[Repealed, 2007, c. 6, s. 421]"
+  ],
+  [
+   "def",
+   "C-3",
+   "1",
+   "trust company",
+   "trust company means a member institution to which the Trust and Loan Companies Act applies and that is a trust company pursuant to subsection 57(2) of that Act. (société de fiducie)"
+  ],
+  [
+   "def",
+   "C-3",
+   "338",
+   "pre-existing deposit",
+   "pre-existing deposit means a deposit that was made with a local cooperative credit society before the transaction day and that remains outstanding on that day. (dépôt préexistant)"
+  ],
+  [
+   "def",
+   "C-3",
+   "338",
+   "transaction day",
+   "transaction day, in respect of the assets of a local cooperative credit society acquired by a federal credit union under a purchase agreement referred to in section 236.1 of the Bank Act, means the day on which the acqui"
+  ],
+  [
+   "def",
+   "C-3",
+   "338",
+   "transition period",
+   "transition period, in respect of a pre-existing deposit, means(a)in the case of a pre-existing deposit that is to be repaid on a fixed day, the period that begins on the transaction day and ends on that fixed day; and(b)"
+  ],
+  [
+   "def",
+   "C-3",
+   "12.2",
+   "pre-existing deposit",
+   "pre-existing deposit means a deposit that was made with a local cooperative credit society before the transaction day and that remains outstanding on that day. (dépôt préexistant)"
+  ],
+  [
+   "def",
+   "C-3",
+   "12.2",
+   "transaction day",
+   "transaction day, in respect of the assets of a local cooperative credit society acquired by a federal credit union under a purchase agreement referred to in section 236.1 of the Bank Act, means the day on which the acqui"
+  ],
+  [
+   "def",
+   "C-3",
+   "12.2",
+   "transition period",
+   "transition period, in respect of a pre-existing deposit, means(a)in the case of a pre-existing deposit that is to be repaid on a fixed day, the period that begins on the transaction day and ends on that fixed day; and(b)"
+  ],
+  [
+   "0",
+   "C-7.5",
+   "fr § 205.013",
+   "q)",
+   "de veiller à ce que chaque inspection mentionnée à l’alinéa q) et toute mesure corrective en découlant soient consignées dans un dossier;"
+  ],
+  [
+   "0",
+   "C-7.8",
+   "fr § 210.013",
+   "q)",
+   "de veiller à ce que chaque inspection mentionnée à l’alinéa q) et toute mesure corrective en découlant soient consignées dans un dossier;"
+  ],
+  [
+   "1",
+   "H-5.8",
+   "en § 33.1",
+   "",
+   "33.1[Repealed, 2004, c. 26, s. 19]"
+  ],
+  [
+   "1",
+   "H-5.8",
+   "en § 33.2",
+   "",
+   "33.2[Repealed, 2004, c. 26, s. 19]"
+  ],
+  [
+   "1",
+   "H-5.8",
+   "en § 33.3",
+   "",
+   "33.3[Repealed, 2004, c. 26, s. 19]"
+  ],
+  [
+   "1",
+   "H-5.8",
+   "en § 33.4",
+   "",
+   "33.4[Repealed, 2004, c. 26, s. 19]"
+  ],
+  [
+   "1",
+   "H-5.8",
+   "en § 33.5",
+   "",
+   "33.5[Repealed, 2004, c. 26, s. 19]"
+  ],
+  [
+   "1",
+   "H-5.8",
+   "en § 33.6",
+   "",
+   "33.6[Repealed, 2004, c. 26, s. 19]"
+  ],
+  [
+   "def",
+   "I-9",
+   "2",
+   "article",
+   "article means any thing that is made by hand, tool or machine; (objet)"
+  ],
+  [
+   "def",
+   "I-9",
+   "2",
+   "Convention",
+   "Convention means the Convention of the Union of Paris made on March 20, 1883, including any amendments and revisions made from time to time to which Canada is a party; (Convention)"
+  ],
+  [
+   "def",
+   "I-9",
+   "2",
+   "country of the Union",
+   "country of the Union means(a)a country that is a member of the Union for the Protection of Industrial Property constituted under the Convention, or(b)a member of the World Trade Organization as defined in subsection 2(1)"
+  ],
+  [
+   "def",
+   "I-9",
+   "2",
+   "design",
+   "design or industrial design means features of shape, configuration, pattern or ornament and any combination of those features that, in a finished article, appeal to and are judged solely by the eye; (dessin)"
+  ],
+  [
+   "def",
+   "I-9",
+   "2",
+   "kit",
+   "kit means a complete or substantially complete number of parts that can be assembled to construct a finished article; (prêt-à-monter)"
+  ],
+  [
+   "def",
+   "I-9",
+   "2",
+   "Minister",
+   "Minister means such member of the Queen’s Privy Council for Canada as is designated by the Governor in Council as the Minister for the purposes of this Act; (ministre)"
+  ],
+  [
+   "def",
+   "I-9",
+   "2",
+   "prescribed",
+   "prescribed means prescribed by the regulations and, in relation to fees, includes determined in the manner prescribed by the regulations; (Version anglaise seulement)"
+  ],
+  [
+   "def",
+   "I-9",
+   "2",
+   "set",
+   "set means a number of articles of the same general character ordinarily on sale together or intended to be used together, to each of which the same design or variants thereof are applied; (ensemble)"
+  ],
+  [
+   "def",
+   "I-9",
+   "2",
+   "useful article",
+   "useful article means an article that has a utilitarian function and includes a model of any such article; (objet utilitaire)"
+  ],
+  [
+   "def",
+   "I-9",
+   "2",
+   "utilitarian function",
+   "utilitarian function, in respect of an article, means a function other than merely serving as a substrate or carrier for artistic or literary matter; (fonction utilitaire)"
+  ],
+  [
+   "0",
+   "I-9",
+   "en § 29",
+   "104",
+   "In sections 30 to 32, coming-into-force date means the day on which subsection 104(2) of the Economic Action Plan 2014 Act, No. 2 comes into force."
+  ],
+  [
+   "0",
+   "I-9",
+   "fr § 29",
+   "104",
+   " date d’entrée en vigueur s’entend de la date d’entrée en vigueur du paragraphe 104(2) de la Loi no 2 sur le plan d’action économique de 2014."
+  ],
+  [
+   "2",
+   "N-16.62",
+   "en § 15.1",
+   "",
+   "National Security and Intelligence Committee of Parliamentarians15.1(1)The Review Agency may provide to the National Security and Intelligence Committee of Parliamentarians information that is related, in the Agency’s opinion, to the fulfil"
+  ],
+  [
+   "2",
+   "N-16.62",
+   "en § 15.1",
+   "",
+   "Coordination with Privacy Commissioner15.1(1)When fulfilling its mandate under any of paragraphs 8(1)(a) to (c), the Review Agency may coordinate its activities with those of the Privacy Commissioner under subsection 37(1) of the Privacy Ac"
+  ],
+  [
+   "2",
+   "N-16.62",
+   "fr § 15.1",
+   "",
+   "Comité des parlementaires sur la sécurité nationale et le renseignement15.1(1)L’Office de surveillance peut communiquer au Comité des parlementaires sur la sécurité nationale et le renseignement toute information qu’il estime liée à l’exerc"
+  ],
+  [
+   "2",
+   "N-16.62",
+   "fr § 15.1",
+   "",
+   "Coordination avec le Commissaire à la protection de la vie privée15.1(1)Dans l’exercice des attributions qui lui sont conférées par l’un ou l’autre des alinéas 8(1)a) à c), l’Office de surveillance peut coordonner ses activités avec celles "
+  ],
+  [
+   "0",
+   "P-7.01",
+   "en § 29.03",
+   "9.04",
+   "ssed pension plan workout scheme, as provided for in this section and sections 29.04 to 29.3, unless the employer is in the process of being liquidated, has made an assignment or has become bankrupt or the whole of the pension plan has been"
+  ],
+  [
+   "0",
+   "P-7.01",
+   "en § 29.03",
+   "9.07",
+   "tcy and Insolvency Act, what portion of the payments referred to in subsection 29.07(1) the employer intends to defer; and"
+  ],
+  [
+   "0",
+   "T-13",
+   "fr § 69.1",
+   "339",
+   " laquelle le registraire a reçu, avant la date d’entrée en vigueur de l’article 339 de la Loi no 1 sur le plan d’action économique de 2014, tous les éléments énumérés au paragraphe 33(1), dans sa version édictée par cet article, et qui n’a "
+  ],
+  [
+   "0",
+   "T-13",
+   "fr § 70",
+   "342",
+   "e, au titre du paragraphe 37(1), avant la date d’entrée en vigueur de l’article 342 de la Loi no 1 sur le plan d’action économique de 2014 est régie, à la fois :"
+  ],
+  [
+   "0",
+   "T-13",
+   "fr § 70",
+   "339",
+   "phe (1) pour rendre celui-ci conforme au paragraphe 30(3), édicté par l’article 339 de la Loi no 1 sur le plan d’action économique de 2014."
+  ],
+  [
+   "0",
+   "T-13",
+   "fr § 71",
+   "345",
+   "he 40(2), dans sa version antérieure à la date d’entrée en vigueur de l’article 345 de la Loi no 1 sur le plan d’action économique de 2014, pour que le registraire enregistre la marque de commerce et délivre un certificat de son enregistrem"
+  ],
+  [
+   "0",
+   "T-13",
+   "fr § 72",
+   "345",
+   "Toute question soulevée à compter de la date d’entrée en vigueur de l’article 345 de la Loi no 1 sur le plan d’action économique de 2014 relativement à une marque de commerce enregistrée à compter de cette date au titre d’une demande produi"
+  ],
+  [
+   "0",
+   "T-13",
+   "fr § 73",
+   "345",
+   ", toute question soulevée à compter de la date d’entrée en vigueur de l’article 345 de la Loi no 1 sur le plan d’action économique de 2014 relativement à une marque de commerce enregistrée avant cette date est régie par les dispositions de "
+  ],
+  [
+   "0",
+   "T-13",
+   "fr § 73",
+   "350",
+   "he 46(1), dans sa version antérieure à la date d’entrée en vigueur de l’article 350 de la Loi no 1 sur le plan d’action économique de 2014, continue de s’appliquer aux enregistrements qui figurent au registre la veille de l’entrée en vigueu"
+  ]
+ ],
+ "regions": {
+  "ontario": {
+   "faults-internal": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "en-statutes",
+     "statute/00c01",
+     "body:10.1",
+     "42"
+    ],
+    [
+     "en-statutes",
+     "statute/00c43",
+     "body:8",
+     "18"
+    ],
+    [
+     "en-statutes",
+     "statute/00o19",
+     "body:1",
+     "38"
+    ],
+    [
+     "en-statutes",
+     "statute/00p18",
+     "body:33",
+     "15.2"
+    ],
+    [
+     "en-statutes",
+     "statute/00t16",
+     "body:13",
+     "69"
+    ],
+    [
+     "en-statutes",
+     "statute/01a10",
+     "body:26",
+     "83"
+    ],
+    [
+     "en-statutes",
+     "statute/01f05",
+     "body:1",
+     "23"
+    ],
+    [
+     "en-statutes",
+     "statute/01m25",
+     "body:318",
+     "372.2"
+    ],
+    [
+     "en-statutes",
+     "statute/01o31",
+     "body:23",
+     "142"
+    ],
+    [
+     "en-statutes",
+     "statute/01r28",
+     "body:11.1",
+     "320.15"
+    ],
+    [
+     "en-statutes",
+     "statute/02a16",
+     "body:13",
+     "4.6"
+    ],
+    [
+     "en-statutes",
+     "statute/02f33",
+     "body:73",
+     "70"
+    ]
+   ],
+   "duplicates": [
+    [
+     "group",
+     "chapter",
+     "designation"
+    ],
+    [
+     "en-statutes",
+     "statute/15p30",
+     "body:1"
+    ],
+    [
+     "en-statutes",
+     "statute/17i02b",
+     "sch1:3"
+    ],
+    [
+     "en-statutes",
+     "statute/17i02c",
+     "sch1:5"
+    ],
+    [
+     "en-statutes",
+     "statute/23i09",
+     "sch1:9"
+    ],
+    [
+     "en-statutes",
+     "statute/90e02",
+     "body:257.31"
+    ],
+    [
+     "en-statutes",
+     "statute/90i10",
+     "sch3:3"
+    ],
+    [
+     "en-statutes",
+     "statute/90p07",
+     "body:9"
+    ],
+    [
+     "en-statutes",
+     "statute/93s05",
+     "body:9"
+    ],
+    [
+     "en-regulations",
+     "regulation/020263",
+     "body:6"
+    ],
+    [
+     "en-regulations",
+     "regulation/030170",
+     "sch4:9"
+    ],
+    [
+     "en-regulations",
+     "regulation/050657",
+     "body:2"
+    ],
+    [
+     "en-regulations",
+     "regulation/060516",
+     "body:54"
+    ]
+   ],
+   "divergences": [
+    [
+     "kind",
+     "chapter",
+     "divergence",
+     "english",
+     "french"
+    ],
+    [
+     "statutes",
+     "00c01",
+     "internal ref target only in French",
+     "",
+     "490.011"
+    ],
+    [
+     "statutes",
+     "00e17",
+     "internal ref target only in English",
+     "32",
+     ""
+    ],
+    [
+     "statutes",
+     "00e41",
+     "internal ref target only in French",
+     "",
+     "7.0.8"
+    ],
+    [
+     "statutes",
+     "00o19",
+     "internal ref target only in English",
+     "38",
+     ""
+    ],
+    [
+     "statutes",
+     "00p18",
+     "internal ref target only in French",
+     "",
+     "2"
+    ],
+    [
+     "statutes",
+     "00t16",
+     "internal ref target only in English",
+     "69",
+     ""
+    ],
+    [
+     "statutes",
+     "01a10",
+     "internal ref target only in English",
+     "48",
+     ""
+    ],
+    [
+     "statutes",
+     "01f20",
+     "internal ref target only in English",
+     "9",
+     ""
+    ],
+    [
+     "statutes",
+     "01m25",
+     "internal ref target only in French",
+     "",
+     "83"
+    ],
+    [
+     "statutes",
+     "01o31",
+     "internal ref target only in French",
+     "",
+     "1"
+    ],
+    [
+     "statutes",
+     "01o32",
+     "internal ref target only in French",
+     "",
+     "68"
+    ],
+    [
+     "statutes",
+     "02f33",
+     "internal ref target only in English",
+     "8",
+     ""
+    ]
+   ],
+   "faults-defRefs": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "en-statutes",
+     "statute/00c01",
+     "body:8",
+     "secondary offence"
+    ],
+    [
+     "en-statutes",
+     "statute/01a10",
+     "body:29",
+     "ambulance workers"
+    ],
+    [
+     "en-statutes",
+     "statute/01m25",
+     "body:327",
+     "municipal electricity utility"
+    ],
+    [
+     "en-statutes",
+     "statute/02n04",
+     "body:59",
+     "farm animals"
+    ],
+    [
+     "en-statutes",
+     "statute/06c11",
+     "body:289",
+     "municipal electricity utility"
+    ],
+    [
+     "en-statutes",
+     "statute/07t11",
+     "body:103",
+     "flow-through critical mining expenditure"
+    ],
+    [
+     "en-statutes",
+     "statute/10e08",
+     "body:35",
+     "multi-unit complexes"
+    ],
+    [
+     "en-statutes",
+     "statute/15f38",
+     "body:8",
+     "provincial property"
+    ],
+    [
+     "en-statutes",
+     "statute/15p09",
+     "sch1:1",
+     "common-law partner"
+    ],
+    [
+     "en-statutes",
+     "statute/17c14",
+     "body:347",
+     "children's residence"
+    ],
+    [
+     "en-statutes",
+     "statute/90b16",
+     "body:272",
+     "“solicit"
+    ],
+    [
+     "en-statutes",
+     "statute/90c30",
+     "body:88",
+     "nuclear facility"
+    ]
+   ]
+  },
+  "alberta": {
+   "faults-internal": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "acts",
+     "Acts/A20",
+     "body:22",
+     "104"
+    ],
+    [
+     "acts",
+     "Acts/A24",
+     "body:1",
+     "16"
+    ],
+    [
+     "acts",
+     "Acts/A25",
+     "sch1:1",
+     "33.1"
+    ],
+    [
+     "acts",
+     "Acts/A29",
+     "body:1",
+     "16"
+    ],
+    [
+     "acts",
+     "Acts/A33P5",
+     "body:29",
+     "137"
+    ],
+    [
+     "acts",
+     "Acts/A35",
+     "body:2",
+     "273"
+    ],
+    [
+     "acts",
+     "Acts/A36",
+     "body:0.1",
+     "8"
+    ],
+    [
+     "acts",
+     "Acts/A43",
+     "body:56",
+     "58"
+    ],
+    [
+     "acts",
+     "Acts/B05",
+     "body:1",
+     "16"
+    ],
+    [
+     "acts",
+     "Acts/C13P5",
+     "body:3",
+     "16"
+    ],
+    [
+     "acts",
+     "Acts/D16",
+     "body:79",
+     "175"
+    ],
+    [
+     "acts",
+     "Acts/E00P3",
+     "body:27",
+     "195.01"
+    ]
+   ],
+   "duplicates": [
+    [
+     "group",
+     "chapter",
+     "designation"
+    ],
+    [
+     "acts",
+     "Acts/E01",
+     "body:153.8"
+    ],
+    [
+     "acts",
+     "Acts/M26",
+     "body:708.5"
+    ],
+    [
+     "acts",
+     "Acts/P25p5",
+     "body:45"
+    ],
+    [
+     "acts",
+     "Acts/S07P88",
+     "body:2021"
+    ],
+    [
+     "regulations",
+     "Regs/1993_365",
+     "body:19.2"
+    ],
+    [
+     "regulations",
+     "Regs/1995_130",
+     "sch1:8"
+    ],
+    [
+     "regulations",
+     "Regs/1995_203",
+     "sch1:9"
+    ],
+    [
+     "regulations",
+     "Regs/1997_014",
+     "body:13.38"
+    ],
+    [
+     "regulations",
+     "Regs/1997_143",
+     "body:5"
+    ],
+    [
+     "regulations",
+     "Regs/1998_226",
+     "sch1:2"
+    ],
+    [
+     "regulations",
+     "Regs/1999_198",
+     "body:1"
+    ],
+    [
+     "regulations",
+     "Regs/2000_039",
+     "sch1:1"
+    ]
+   ]
+  },
+  "british-columbia": {
+   "faults-internal": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "acts",
+     "21019",
+     "body:32",
+     "27"
+    ],
+    [
+     "acts",
+     "96005",
+     "body:100",
+     "13.2"
+    ],
+    [
+     "acts",
+     "96006",
+     "body:63",
+     "27"
+    ],
+    [
+     "acts",
+     "96018",
+     "body:2",
+     "215"
+    ],
+    [
+     "acts",
+     "10008",
+     "body:17",
+     "51"
+    ],
+    [
+     "acts",
+     "96021",
+     "body:19.1",
+     "6.1"
+    ],
+    [
+     "acts",
+     "09024",
+     "body:18",
+     "51"
+    ],
+    [
+     "acts",
+     "96038",
+     "body:17.1",
+     "6.1"
+    ],
+    [
+     "acts",
+     "00023",
+     "body:53",
+     "51"
+    ],
+    [
+     "acts",
+     "04002",
+     "body:211",
+     "212"
+    ],
+    [
+     "acts",
+     "18029",
+     "body:105.3",
+     "91.1"
+    ],
+    [
+     "acts",
+     "08040",
+     "body:95",
+     "128"
+    ]
+   ],
+   "duplicates": [
+    [
+     "group",
+     "chapter",
+     "designation"
+    ],
+    [
+     "acts",
+     "24001",
+     "body:4"
+    ],
+    [
+     "acts",
+     "02029",
+     "sch1:9."
+    ],
+    [
+     "acts",
+     "60261",
+     "body:71A"
+    ],
+    [
+     "regs",
+     "168_2009",
+     "sch4:3"
+    ],
+    [
+     "regs",
+     "169_2009",
+     "sch3:3"
+    ],
+    [
+     "regs",
+     "387_99",
+     "sch1:3"
+    ],
+    [
+     "regs",
+     "490_88",
+     "sch1:4"
+    ],
+    [
+     "regs",
+     "190_84",
+     "sch8:7"
+    ]
+   ],
+   "faults-defRefs": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "acts",
+     "96001",
+     "body:14",
+     "justice"
+    ],
+    [
+     "acts",
+     "04045",
+     "body:61",
+     "decision maker"
+    ],
+    [
+     "acts",
+     "96005",
+     "body:3.1",
+     "family"
+    ],
+    [
+     "acts",
+     "96006",
+     "body:46",
+     "discipline"
+    ],
+    [
+     "acts",
+     "sup00600",
+     "body:20",
+     "pre-expressed wishes"
+    ],
+    [
+     "acts",
+     "96007",
+     "body:4",
+     "minor"
+    ],
+    [
+     "acts",
+     "02036",
+     "body:46",
+     "bylaw"
+    ],
+    [
+     "acts",
+     "96013",
+     "body:1",
+     "body"
+    ],
+    [
+     "acts",
+     "14016",
+     "body:83",
+     "order"
+    ],
+    [
+     "acts",
+     "22018",
+     "body:32",
+     "examiner"
+    ],
+    [
+     "acts",
+     "96020",
+     "body:66",
+     "net taxable value"
+    ],
+    [
+     "acts",
+     "12029",
+     "body:33",
+     "determination"
+    ]
+   ]
+  },
+  "manitoba": {
+   "faults-internal": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "fr-acts",
+     "A132",
+     "body:43",
+     "36"
+    ],
+    [
+     "fr-acts",
+     "A150",
+     "body:16.2",
+     "11"
+    ],
+    [
+     "fr-acts",
+     "C130",
+     "body:40",
+     "20A"
+    ],
+    [
+     "fr-acts",
+     "C223",
+     "body:404",
+     "398"
+    ],
+    [
+     "fr-acts",
+     "C225",
+     "body:254",
+     "21.2"
+    ],
+    [
+     "fr-acts",
+     "C308",
+     "body:2",
+     "194"
+    ],
+    [
+     "en-acts",
+     "D93",
+     "body:4",
+     "42"
+    ],
+    [
+     "fr-acts",
+     "D104",
+     "body:166",
+     "327"
+    ],
+    [
+     "fr-acts",
+     "E110",
+     "body:145",
+     "153"
+    ],
+    [
+     "fr-acts",
+     "F55",
+     "body:113",
+     "110"
+    ],
+    [
+     "en-acts",
+     "F157",
+     "schB",
+     "147.1"
+    ],
+    [
+     "fr-acts",
+     "G110",
+     "body:23",
+     "18"
+    ]
+   ],
+   "duplicates": [
+    [
+     "group",
+     "chapter",
+     "designation"
+    ],
+    [
+     "fr-acts",
+     "L10",
+     "body:94.1"
+    ],
+    [
+     "fr-regs",
+     "48/97",
+     "body:1"
+    ],
+    [
+     "fr-regs",
+     "62/2013",
+     "body:8"
+    ],
+    [
+     "fr-regs",
+     "73/90",
+     "body:5"
+    ],
+    [
+     "fr-regs",
+     "81/2011",
+     "body:1"
+    ],
+    [
+     "en-regs",
+     "109/89",
+     "schA:1"
+    ],
+    [
+     "fr-regs",
+     "553/88",
+     "body:1"
+    ]
+   ],
+   "divergences": [
+    [
+     "kind",
+     "chapter",
+     "divergence",
+     "english",
+     "french"
+    ],
+    [
+     "acts",
+     "a002.php",
+     "internal ref target only in English",
+     "88",
+     ""
+    ],
+    [
+     "acts",
+     "a004.php",
+     "internal ref target only in English",
+     "32",
+     ""
+    ],
+    [
+     "acts",
+     "a006-1.php",
+     "internal ref target only in French",
+     "",
+     "4"
+    ],
+    [
+     "acts",
+     "a006-7.php",
+     "internal ref target only in French",
+     "",
+     "19"
+    ],
+    [
+     "acts",
+     "a085.php",
+     "internal ref target only in English",
+     "4",
+     ""
+    ],
+    [
+     "acts",
+     "a150.php",
+     "internal ref target only in English",
+     "22.1",
+     ""
+    ],
+    [
+     "acts",
+     "b015.php",
+     "internal ref target only in English",
+     "1",
+     ""
+    ],
+    [
+     "acts",
+     "b063.php",
+     "internal ref target only in French",
+     "",
+     "2"
+    ],
+    [
+     "acts",
+     "b091.php",
+     "internal ref target only in French",
+     "",
+     "3"
+    ],
+    [
+     "acts",
+     "c030.php",
+     "internal ref target only in French",
+     "",
+     "5"
+    ],
+    [
+     "acts",
+     "c045-1.php",
+     "internal ref target only in French",
+     "",
+     "3"
+    ],
+    [
+     "acts",
+     "c090.php",
+     "internal ref target only in English",
+     "29",
+     ""
+    ]
+   ],
+   "faults-defRefs": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "en-acts",
+     "C160",
+     "body:38",
+     "sponsoring corporations"
+    ],
+    [
+     "fr-acts",
+     "F47",
+     "body:36",
+     "ancienne loi"
+    ],
+    [
+     "fr-acts",
+     "I63",
+     "schB",
+     "opération interne"
+    ],
+    [
+     "fr-acts",
+     "L175",
+     "body:34",
+     "ferme d'élevage de gibier"
+    ],
+    [
+     "fr-acts",
+     "M110",
+     "body:125",
+     "personne compétente"
+    ],
+    [
+     "en-acts",
+     "P80",
+     "body:71",
+     "affordable housing"
+    ],
+    [
+     "fr-acts",
+     "P94.5",
+     "body:87",
+     "employé"
+    ],
+    [
+     "en-acts",
+     "P215",
+     "body:13",
+     "civil service"
+    ],
+    [
+     "en-acts",
+     "V30",
+     "body:57",
+     "former Act"
+    ],
+    [
+     "fr-acts",
+     "A84",
+     "body:39",
+     "lieux d'élevage d'animaux de compagnie"
+    ],
+    [
+     "fr-acts",
+     "D35",
+     "body:23",
+     "mauvaise conduite"
+    ],
+    [
+     "fr-acts",
+     "D104",
+     "body:87",
+     "commerçant de véhicules à caractère non routier"
+    ]
+   ]
+  },
+  "saskatchewan": {
+   "duplicates": [
+    [
+     "instrument",
+     "context",
+     "label",
+     "count"
+    ],
+    [
+     "T-12",
+     "body",
+     "1",
+     "2"
+    ],
+    [
+     "I-10.01",
+     "sch1",
+     "1",
+     "19"
+    ],
+    [
+     "L-16",
+     "sch2",
+     "19",
+     "2"
+    ],
+    [
+     "O-1.1 Reg 1",
+     "sch4",
+     "10",
+     "2"
+    ],
+    [
+     "A-35 Reg 3",
+     "sch22",
+     "1.1",
+     "2"
+    ],
+    [
+     "S-63.1 Reg 2",
+     "sch8",
+     "10",
+     "3"
+    ],
+    [
+     "S-63.1 Reg 2",
+     "sch9",
+     "15",
+     "2"
+    ],
+    [
+     "S-63.1 Reg 2",
+     "sch11",
+     "24",
+     "2"
+    ],
+    [
+     "S-63.1 Reg 2",
+     "sch15",
+     "21",
+     "2"
+    ],
+    [
+     "S-15.1 Reg 10",
+     "sch6",
+     "2",
+     "2"
+    ]
+   ]
+  },
+  "new-brunswick": {
+   "faults-internal": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "fr-acts",
+     "2011, c.175",
+     "body:2",
+     "43"
+    ],
+    [
+     "fr-acts",
+     "2011, c.176",
+     "body:8",
+     "28"
+    ],
+    [
+     "fr-acts",
+     "2011, c.177",
+     "body:3",
+     "99"
+    ],
+    [
+     "fr-acts",
+     "2011, c.178",
+     "body:5",
+     "22"
+    ],
+    [
+     "fr-acts",
+     "2012, c.109",
+     "body:17",
+     "6.2"
+    ],
+    [
+     "fr-acts",
+     "2012, c.15",
+     "body:48",
+     "67"
+    ],
+    [
+     "fr-acts",
+     "2013, c.7",
+     "body:163",
+     "28.2"
+    ],
+    [
+     "fr-acts",
+     "2014, c.34",
+     "body:5",
+     "57"
+    ],
+    [
+     "fr-acts",
+     "2015, c.44",
+     "body:112",
+     "1.1"
+    ],
+    [
+     "fr-acts",
+     "2016, c.112",
+     "body:22",
+     "61.1"
+    ],
+    [
+     "fr-acts",
+     "2016, c.53",
+     "body:27",
+     "85"
+    ],
+    [
+     "fr-acts",
+     "2017, c.3",
+     "body:26",
+     "33.2"
+    ]
+   ],
+   "faults-defRefs": [
+    [
+     "group",
+     "chapter",
+     "site",
+     "target"
+    ],
+    [
+     "fr-acts",
+     "2011, c.135",
+     "body:1",
+     "fonds publics"
+    ],
+    [
+     "fr-acts",
+     "2011, c.175",
+     "body:1",
+     "Convention"
+    ],
+    [
+     "fr-acts",
+     "2011, c.177",
+     "body:1",
+     "Convention"
+    ],
+    [
+     "fr-acts",
+     "2011, c.178",
+     "body:1",
+     "Convention"
+    ],
+    [
+     "fr-acts",
+     "2011, c.200",
+     "body:1",
+     "minéral"
+    ],
+    [
+     "fr-acts",
+     "2011, c.205",
+     "body:1",
+     "Cour"
+    ],
+    [
+     "fr-acts",
+     "2011, c.223",
+     "body:1",
+     "sport"
+    ],
+    [
+     "fr-acts",
+     "2011, c.227",
+     "body:1",
+     "cause d’action"
+    ],
+    [
+     "fr-acts",
+     "2011, c.235",
+     "body:1",
+     "salaire"
+    ],
+    [
+     "fr-acts",
+     "2012, c.106",
+     "body:1",
+     "Fonds"
+    ],
+    [
+     "fr-acts",
+     "2012, c.110",
+     "body:1",
+     "Cour"
+    ],
+    [
+     "fr-acts",
+     "2013, c.7",
+     "body:142",
+     "transaction entre partenaires stratégiques"
+    ]
+   ]
+  },
+  "northwest-territories": {
+   "duplicates": [
+    [
+     "language",
+     "instrument",
+     "context",
+     "label"
+    ],
+    [
+     "fr",
+     "act-access-to-information-and-protection-of-privacy-act-0004",
+     "part:1",
+     "24"
+    ],
+    [
+     "fr",
+     "regulation-alcohol-ignition-interlock-device-program-regulations-0014",
+     "schedule:A",
+     "3"
+    ],
+    [
+     "fr",
+     "act-arbitration-act-0025",
+     "body",
+     "3"
+    ],
+    [
+     "fr",
+     "regulation-asphalt-paving-industry-emission-regulations-0033",
+     "body",
+     "4"
+    ],
+    [
+     "fr",
+     "regulation-assignment-of-debt-regulations-0034",
+     "body",
+     "5"
+    ],
+    [
+     "fr",
+     "regulation-behchoko-personal-property-transfer-order-0054",
+     "body",
+     "1"
+    ],
+    [
+     "fr",
+     "regulation-big-game-hunting-regulations-0056",
+     "part:13",
+     "4"
+    ],
+    [
+     "fr",
+     "regulation-builders-lien-regulations-0061",
+     "schedule:B",
+     "5"
+    ],
+    [
+     "fr",
+     "regulation-business-licence-and-registration-fees-regulations-0065",
+     "body",
+     "2"
+    ],
+    [
+     "fr",
+     "act-cannabis-products-act-0067",
+     "part:7",
+     "44"
+    ],
+    [
+     "fr",
+     "regulation-captive-birds-of-prey-regulations-0070",
+     "part:I",
+     "1"
+    ],
+    [
+     "en",
+     "regulation-carrier-fitness-regulations-0071",
+     "body",
+     "14"
+    ]
+   ]
+  },
+  "nunavut": {
+   "faults-internal": [
+    [
+     "instrument",
+     "language",
+     "site",
+     "target"
+    ],
+    [
+     "youth-court-jurisdiction-regulations-consolidation",
+     "en",
+     "body:3",
+     "body|50"
+    ],
+    [
+     "youth-court-jurisdiction-regulations-consolidation",
+     "fr",
+     "body:3",
+     "body|50"
+    ]
+   ],
+   "duplicates": [
+    [
+     "instrument",
+     "language",
+     "section_key",
+     "occurrences"
+    ],
+    [
+     "youth-court-jurisdiction-regulations-consolidation",
+     "en",
+     "body|3",
+     "2"
+    ],
+    [
+     "youth-court-jurisdiction-regulations-consolidation",
+     "fr",
+     "body|3",
+     "2"
+    ]
+   ],
+   "divergences": [
+    [
+     "instrument",
+     "section_key",
+     "present_in"
+    ],
+    [
+     "access-information-and-protection-privacy-act-official-consolidation",
+     "part:2/division:C|42",
+     "en_only"
+    ],
+    [
+     "access-information-and-protection-privacy-act-official-consolidation",
+     "part:2/division:C|42.1",
+     "en_only"
+    ],
+    [
+     "access-information-and-protection-privacy-act-official-consolidation",
+     "part:4/division:A|68",
+     "en_only"
+    ],
+    [
+     "access-information-and-protection-privacy-act-official-consolidation",
+     "part:2/division:A|42",
+     "fr_only"
+    ],
+    [
+     "access-information-and-protection-privacy-act-official-consolidation",
+     "part:2/division:A|42.1",
+     "fr_only"
+    ],
+    [
+     "occupational-health-and-safety-regulations-official-consolidation",
+     "sch:A|1",
+     "fr_only"
+    ],
+    [
+     "spill-contingency-planning-and-reporting-regulations-consolidation",
+     "sch:A|10",
+     "en_only"
+    ],
+    [
+     "spill-contingency-planning-and-reporting-regulations-consolidation",
+     "sch:A|11",
+     "en_only"
+    ],
+    [
+     "spill-contingency-planning-and-reporting-regulations-consolidation",
+     "sch:A|12",
+     "en_only"
+    ],
+    [
+     "spill-contingency-planning-and-reporting-regulations-consolidation",
+     "sch:A|13",
+     "en_only"
+    ],
+    [
+     "spill-contingency-planning-and-reporting-regulations-consolidation",
+     "sch:A|14",
+     "en_only"
+    ],
+    [
+     "spill-contingency-planning-and-reporting-regulations-consolidation",
+     "sch:A|15",
+     "en_only"
+    ]
+   ]
+  }
+ }
+}

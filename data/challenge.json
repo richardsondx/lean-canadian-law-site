@@ -1,1 +1,12 @@
-{"current":null,"exampleBlockId":"ita-gst-credit","note":"The public challenge shown on the home page. current stays null until a sponsor names a challenge; the home page then shows the example block instead. To set a real challenge, replace null with an object: { \"title\": \"...\", \"sponsor\": \"...\", \"blockId\": \"...\" }. blockId may be null when the challenge is a fix that has no block page."}
+{
+  "current": null,
+  "exampleBlockId": "ita-gst-credit",
+  "upcoming": {
+    "title": "Municipal Building Code",
+    "titleFr": "Code municipal du bâtiment",
+    "sponsor": "Build Canada",
+    "description": "Can a computer check a building plan against local rules? Help us turn municipal building requirements into Lean code.",
+    "descriptionFr": "Un ordinateur peut-il vérifier si un plan respecte les règles locales ? Aidez-nous à traduire les exigences municipales en Lean."
+  },
+  "note": "A live challenge takes priority. Clear upcoming when it launches. Set both entries to null to invite a sponsor."
+}
