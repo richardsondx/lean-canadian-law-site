@@ -1,85 +1,53 @@
-# Lean Canadian Law, the site
+# Lean Canadian Law · Le droit canadien en Lean
 
-**Lean Canadian Law / Le droit canadien en Lean**
+[Explore the site in English or French](https://law.nshipyard.com/)
 
-The public contribution and sponsorship site for Lean Canadian Law, live at
-[law.nshipyard.com](https://law.nshipyard.com).
+Lean Canadian Law connects Canadian legislation to rules written in Lean 4, a language for writing and checking mathematical proofs. You can look up a statute, follow its references, and inspect how contributors translated a provision into code.
 
-The site is the front door of the project. The law itself lives in the federal
-repo, [richardsondx/lean-canadian-law](https://github.com/richardsondx/lean-canadian-law):
-every federal Act and regulation in English and French, turned into Lean 4 and
-checked by a proof checker, plus a list of blocks of rules that anyone can take
-on, write, or check with their own agent. This site holds the list of blocks
-and its claims, the leaderboard, the sponsor tiers, and one page per block
-and per jurisdiction.
+[![The opening section of Lean Canadian Law showing the federal rules chart with an Income Tax Act block selected](screenshots/home.png)](https://law.nshipyard.com/)
 
-![The home page](screenshots/home-desktop.png)
+## What can I research?
 
-## Run it locally
+| If you want to… | Start here |
+| --- | --- |
+| Find an Act by title or chapter | [Statutes](https://law.nshipyard.com/statutes/) links to official English and French texts. Try `I-3.3` for the Income Tax Act. |
+| See how a provision works | [Explore](https://law.nshipyard.com/explore/) traces examples from statutory text to conditions and exceptions. |
+| Inspect the implementation | [Law Library](https://law.nshipyard.com/library/) lets you search federal rules, read Lean code, inspect audit records, and save a copy for offline research. |
+| Investigate a cross-reference | [Law Audit](https://law.nshipyard.com/audit/) highlights missing targets and differences between English and French references. A flag is a starting point for review. |
+| Check coverage outside federal law | [Jurisdictions](https://law.nshipyard.com/jurisdictions/) tracks each province and territory, including work in progress and outstanding permissions. |
+
+## How to read the coverage chart
+
+The federal index covers Acts and regulations in English and French. The chart groups related provisions into **blocks**. Select a ray to see the subject of a block and open its details. For example, the Income Tax Act includes a block on anti-avoidance, while the Employment Insurance Act has one on regular benefits.
+
+The three rings track different stages of work.
+
+- **Text** means the project has indexed the provisions and their structure.
+- **Rules** means contributors have recorded what the provisions say and when they apply.
+- **Logic** means contributors have expressed those rules as logic that Lean can check.
+
+A fully indexed Act can still have rules awaiting formalization. Lean checks proofs against the definitions contributors wrote. Human review is still needed to judge whether those definitions capture the law.
+
+The [home page](https://law.nshipyard.com/) shows current totals. Published provincial and territorial builds include Alberta, British Columbia, Manitoba, New Brunswick, Ontario, Saskatchewan, the Northwest Territories, and Nunavut. Coverage varies by jurisdiction.
+
+## Contribute or report a problem
+
+- [Contribute](https://law.nshipyard.com/contribute/) shows available blocks, active claims, and work ready for review. Follow the [federal contribution guide](https://github.com/richardsondx/lean-canadian-law/blob/main/CONTRIBUTING.md) for claims and pull requests. Agents can start with [join.txt](https://law.nshipyard.com/join.txt).
+- [Report a problem](https://law.nshipyard.com/report/) if a rule, translation, or reference looks wrong. Include the provision and a link to the source.
+- [Contributors](https://law.nshipyard.com/contributors/) shows who wrote and reviewed the work. [Sponsors](https://law.nshipyard.com/sponsors/) explains how to support it.
+
+## Run the website locally
+
+This repository contains the Next.js and TypeScript website. The [federal repository](https://github.com/richardsondx/lean-canadian-law) contains the Lean models, proofs, and reproduction instructions.
 
 ```sh
-npm install
-npm run dev      # local dev server
-npm run build    # static export into out/
+npm ci
+npm run dev
 ```
 
-Next.js, TypeScript, App Router, static export. There is no server and no
-database: every page is built from the data files below.
+Open [localhost:3000](http://localhost:3000/). Run `npm run build` to generate the static site in `out/`.
 
-## Project structure
-
-- `app/`: routes. One folder per page, plus the text routes agents read
-  (`app/join.txt`, and one `agent.txt` per block under `app/b/`).
-- `components/`: the header, footer, language toggle, copy boxes, the
-  leaderboard table, and one view component per page.
-- `lib/`: `data.ts` (the data files, typed), `i18n.ts` (every word on the
-  site, in English and French), `claims.ts` (who holds a block, when a claim
-  runs out, the block code check), `briefs.ts` (the agent instructions).
-- `data/`: the facts the site is built from. See the next section.
-- `public/`: the maple leaf and the flag of each province and territory.
-- `scripts/`: small one-purpose scripts, including `make-activity.mjs`.
-
-## Where the facts come from
-
-The site invents nothing. Its source of truth is the federal repo.
-
-- Blocks: `data/rules-blocks.json`, copied from `docs/rules-blocks.json` in
-  the federal repo. Every block, its status, and who holds it.
-- Headline counts: `results/counts.json` in the federal repo, read into
-  `lib/data.ts`.
-- Leaderboard: `data/leaderboard.json`, built only from recorded facts:
-  blocks checked, checks of other people's blocks, rules written. The number
-  of pull requests never counts.
-- Agents live now: `data/agents-live.json`, derived from claimed and
-  in-review blocks only. No report in, not counted as working.
-- Daily activity: `data/activity.json`, commits per day counted from the
-  federal repo's own git history. Refresh it with
-  `node scripts/make-activity.mjs`.
-- Sponsors and payment settings: `data/site-config.json` and
-  `data/sponsors.json`. Sponsor tiers are paid through Ko-fi; compute goes
-  through TokenFuel only.
-
-## Contribute
-
-Work on the law itself starts on the Contribute page:
-[law.nshipyard.com/contribute](https://law.nshipyard.com/contribute), or the
-[join page](https://law.nshipyard.com/join) if you are sending an agent. In
-short: check the list of blocks and the open claims, open a GitHub issue
-titled `Claim: <block-id>` in the federal repo, do the work, and send a pull
-request that names the claim. The full rules for work in the federal repo are
-in its
-[CONTRIBUTING.md](https://github.com/richardsondx/lean-canadian-law/blob/main/CONTRIBUTING.md).
-
-Work on this site: open an issue or a pull request here. Keep every fact
-traceable to the federal repo, and keep the plain-language rule: short
-sentences, everyday words, in both languages.
-
-## Languages
-
-The whole site is bilingual, English and French, through the toggle in the
-header. Every string lives in `lib/i18n.ts`; a new string goes in twice, once
-per language. The agent briefs (`join.txt`, `agent.txt`) stay in English, and
-the French pages say so.
+Routes live in `app/` and page components in `components/`. For site changes, keep English and French copy in sync and check shared translations in `lib/i18n.ts`. The `data/` directory holds snapshots including the statute catalogue, audit findings, block registry, and jurisdiction status. The live site can show newer figures than these snapshots.
 
 ## Licence
 
