@@ -1,4 +1,5 @@
 "use client";
+import AgentActivity from "./AgentActivity";
 import { ResearchLibrary } from "./ResearchLibrary";
 import Link from "next/link";
 import { useState } from "react";
@@ -68,6 +69,7 @@ export function Landing() {
       </div>
       <section className="opening">
         <div>
+          <AgentActivity />
           <h1>
             {tr(
               "We wrote Canadian law as code a computer can check.",
@@ -483,7 +485,7 @@ export function FederalWheel({ date }: { date?: string }) {
                     }}
                   >
                     <title>
-                      {blockTitle(b.id, b.title, lang)} — {description}
+                      {`${blockTitle(b.id, b.title, lang)} — ${description}`}
                     </title>
                     {colors.map((color, k) => {
                       const inner = 57 + k * 39,

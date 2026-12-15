@@ -1841,3 +1841,64 @@ table.compactGrid {
 .landingSources { margin-top: 12px; font-size: 14px; }
 .landingSources summary { cursor: pointer; color: var(--green); }
 .landingSources a { display: block; margin-top: 8px; }
+
+.agent-bar {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  margin: 0 0 20px;
+  border: 0;
+  border-radius: 24px;
+  background: #eaf0fd;
+  color: #1849a9;
+  font: 500 14px/1.4 var(--sans);
+  text-align: left;
+  text-wrap: balance;
+  cursor: pointer;
+}
+.agent-bar:hover { background: #dfe9ff; }
+.agent-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.agent-bar[data-active="true"] .agent-dot { background: #cd2531; }
+@media (prefers-reduced-motion: no-preference) {
+  .agent-bar[data-active="true"] .agent-dot { animation: agent-pulse 2.6s ease-out infinite; }
+  @keyframes agent-pulse {
+    from { box-shadow: 0 0 0 0 #cd25314d; }
+    70%, to { box-shadow: 0 0 0 6px #cd253100; }
+  }
+}
+.agent-dialog {
+  width: min(560px, 92vw);
+  max-height: 80dvh;
+  padding: clamp(18px, 4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.agent-dialog::backdrop { background: #17161470; }
+.agent-dialog h2 { flex: 1; font-size: 26px; margin: 0; }
+.agent-dialog button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+.opening .agent-dialog p { font-size: 15px; }
+.agent-dialog ul { list-style: none; padding: 0; }
+.agent-dialog li { padding: 14px 0; border-top: 1px solid var(--line); }
+.agent-dialog li a:first-child { color: var(--green); font-weight: 600; }
+.agent-dialog li a:last-child { display: block; margin-top: 5px; }
+.agent-dialog strong { margin-left: 12px; color: #1849a9; font-size: 13px; }
