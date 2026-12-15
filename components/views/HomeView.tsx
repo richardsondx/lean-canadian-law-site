@@ -15,6 +15,7 @@ import {
 } from "@/lib/data";
 import ChallengeBanner from "../ChallengeBanner";
 import AvatarFaces from "@/components/AvatarFaces";
+import { coveragePr } from "@/lib/coverage-pr";
 import PrBadge from "@/components/PrBadge";
 import LayerTip from "@/components/LayerTip";
 
@@ -403,17 +404,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                       dispSt === "in-review"
                         ? (b.pr ?? claim?.pr ?? null)
                         : null;
-                    // The chip every taken tile should carry: the claim's
-                    // own PR when the record has one, else the open PR
-                    // the submissions list ties to this block.
-                    const tilePr =
-                      claim?.pr ??
-                      b.pr ??
-                      live.prsByBlock?.[b.id] ??
-                      live.claimHistory[b.id]?.find(
-                        (h) => h.state === "completed" && h.pr,
-                      )?.pr ??
-                      null;
+                    const tilePr = coveragePr(live, b);
                     const prRules =
                       prNum !== null && typeof b.prRules === "number"
                         ? b.prRules
@@ -484,7 +475,8 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                               (record) => record.judge,
                             ),
                           ]}
-                          pr={tilePr}
+                          pr={tilePr.n}
+                          check={tilePr.check}
                           role={
                             primary?.role ? t.cardRoles[primary.role] : null
                           }
@@ -767,10 +759,12 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
 function Credits({
   names,
   pr,
+  check,
   role,
 }: {
   names: (string | null | undefined)[];
   pr?: number | null;
+  check?: boolean;
   role?: string | null;
 }) {
   const people = Array.from(new Set(names.filter((n): n is string => !!n))).map(
@@ -788,7 +782,7 @@ function Credits({
       )}
       <div>
         <AvatarFaces people={people} />
-        {pr && <PrBadge n={pr} />}
+        {pr && <PrBadge n={pr} check={check} />}
       </div>
     </div>
   );

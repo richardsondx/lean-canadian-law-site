@@ -22,6 +22,7 @@ import { statementHash, leaseState } from "@/lib/claims";
 import { dict, fill, blockTitle, actLabel } from "@/lib/i18n";
 import HolderLink from "@/components/HolderLink";
 import ReleaseClaim from "@/components/ReleaseClaim";
+import { coveragePr } from "@/lib/coverage-pr";
 import PrBadge from "@/components/PrBadge";
 import BlockActivity from "@/components/BlockActivity";
 export default function BlockView({ id }: { id: string }) {
@@ -109,7 +110,7 @@ export default function BlockView({ id }: { id: string }) {
 
   const tr = (en: string, fr: string) => (lang === "fr" ? fr : en);
   const status = displayStatus(b, live.claimsByBlock);
-  const pr = claimWaiting?.pr ?? live.prsByBlock?.[b.id];
+  const { n: pr, check } = coveragePr(live, b);
   const lifted = liftStage !== "prose-encoded";
   const code = b.act.match(/\(([^()]+)\)$/)?.[1];
   // Give queued independent reviews priority over an available lift.
@@ -200,7 +201,7 @@ export default function BlockView({ id }: { id: string }) {
             <span className={`status ${statusClass(status)}`}>
               {c.blockStatus[status] ?? status}
             </span>
-            {pr && <PrBadge n={pr} />}
+            {pr && <PrBadge n={pr} check={check} />}
           </div>
           <div className="blockMetrics">
             <span>
