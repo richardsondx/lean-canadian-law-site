@@ -3,7 +3,7 @@ import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useCivic, Intro } from "../Civic";
 import { useEffect, useState } from "react";
-import { siteConfig } from "@/lib/data";
+import { auditCorrections, fixedFindings, siteConfig } from "@/lib/data";
 
 import { dict, blockTitle, jurName } from "@/lib/i18n";
 
@@ -12,7 +12,12 @@ export default function ReportView() {
   const { jurisdictions, findings, blocks } = live;
   const t = dict[lang].report;
   const [params, set] = useState(new URLSearchParams());
-  useEffect(() => set(new URLSearchParams(location.search)), []);
+  useEffect(() => {
+    set(new URLSearchParams(location.search));
+    if (location.hash === "#corrections") {
+      document.querySelector("#corrections")?.setAttribute("open", "");
+    }
+  }, []);
   const block = blocks.find((b) => b.id === params.get("block"));
   const rule = block ? params.get("rule")?.slice(0, 100) : null;
   const selected = jurisdictions.find(
@@ -40,9 +45,7 @@ export default function ReportView() {
       url.searchParams.set("title", "[" + block!.id + "] " + topic);
     return url.href;
   };
-  const corrections = findings
-    .filter((f) => f.status === "fixed" && f.fixedBy && f.fixDate)
-    .sort((a, b) => (b.fixDate! < a.fixDate! ? -1 : 1));
+  const corrections = fixedFindings(findings);
   const fmtDate = (d: string) =>
     new Date(d + "T12:00:00").toLocaleDateString(
       lang === "fr" ? "fr-CA" : "en-US",
@@ -172,8 +175,15 @@ export default function ReportView() {
       </details>
       <details id="corrections">
         <summary>
-          {tr("Corrections", "Corrections")} · {corrections.length}
+          {tr("Corrections", "Corrections")} · {corrections.length + auditCorrections.length}
         </summary>
+        {auditCorrections.map(event => (
+          <article key={event.id}>
+            <h3>{fmtDate(event.date)} · {event.title[lang]}</h3>
+            <p>{event.body[lang]}</p>
+            <Link href={"/contribute/#" + event.id}>{tr("View history", "Historique")} →</Link>
+          </article>
+        ))}
         {corrections.length ? (
           <table>
             <thead>
@@ -220,7 +230,7 @@ export default function ReportView() {
               ))}
             </tbody>
           </table>
-        ) : (
+        ) : auditCorrections.length ? null : (
           <div className="card">
             <p style={{ margin: 0 }}>{t.correctionsEmpty}</p>
           </div>

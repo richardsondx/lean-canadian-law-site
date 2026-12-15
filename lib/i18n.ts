@@ -292,7 +292,7 @@ const en = {
       cards: [
         { label: "Dangling references, proved", note: "A section sends the reader to another section, and the checker proved the target is not there. This number is the proved residue after the raw lists were worked through, not a raw extraction count, and it stands on firmer ground than the raw counts on the other slides. Beside it sit 149 references that resolve only to sections that were repealed, where a placeholder now stands." },
         { label: "Duplicate section numbers inside one law", note: "Two different pieces of law carry the same section number, so a citation of that number can mean either one. One of the six is a real duplicate in the source itself." },
-        { label: "Places where the English and French versions differ", note: "8 are sections in English only, 2 in French only, 1 is a schedule numbering difference, and 2 are instruments with no version in the other language. Each row is a candidate to check, not a verdict." },
+        { label: "EN/FR structural differences for review", note: "These flags concern section labels, page citations and schedule numbering. Historical repeal notices appear in the audit history." },
       ],
     },
     foundAlberta: {
@@ -1387,7 +1387,7 @@ const fr: Dict = {
       cards: [
         { label: "Renvois sans cible, prouvés", note: "Un article renvoie le lecteur à un autre article, et le vérificateur a prouvé que la cible n'y est pas. Ce nombre est le résidu prouvé après le tri des listes brutes, pas un compte brut d'extraction, et il repose sur un terrain plus ferme que les comptes bruts des autres diapositives. À côté se trouvent 149 renvois qui ne se résolvent que vers des articles abrogés, où se trouve maintenant un repère vide." },
         { label: "Numéros d'article en double à l'intérieur d'une même loi", note: "Deux textes de loi différents portent le même numéro d'article, donc une citation de ce numéro peut désigner l'un ou l'autre. Un des six est un vrai doublon dans la source elle-même." },
-        { label: "Endroits où les versions anglaise et française diffèrent", note: "8 sont des articles en anglais seulement, 2 en français seulement, 1 est une différence de numérotation d'annexe, et 2 sont des textes sans version dans l'autre langue. Chaque ligne est un candidat à vérifier, pas un verdict." },
+        { label: "Écarts structurels EN/FR à examiner", note: "Ces signalements portent sur les numéros d’articles, les pages citées et les annexes. Les avis d’abrogation figurent dans l’historique." },
       ],
     },
     foundAlberta: {

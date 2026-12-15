@@ -11,7 +11,8 @@ import CopyBox from "./CopyBox";
 import Scenarios, { labs } from "./Scenarios";
 import paths from "@/data/paths.json";
 import Coverage from "./Coverage";
-import dates from "@/data/law-dates.json";
+import { LawHistory } from "./LawHistory";
+import historyData from "@/data/law-dates.json";
 import Regional from "./Regional";
 import previews from "@/data/previews.json";
 const { samples } = previews;
@@ -114,6 +115,8 @@ export function Statutes() {
     [id, pick] = useState(""),
     [region, choose] = useState("");
   const rows = [
+    ...historyData.events.filter(e => e.kind === "repeal" && !acts.some(a => a.code === e.code))
+      .map(e => ({ code: e.code, ...e.title, slug: "federal", url: "" })),
     ...acts.map((a) => ({ ...a, slug: "federal", url: "" })),
     ...regional.map(([slug, en, fr, url]) => ({
       slug,
@@ -212,6 +215,7 @@ export function Statutes() {
               {current.url ? jurisdiction(current.slug) : current.code}
             </small>
             <h2>{current[lang]}</h2>
+            {!current.url && <LawHistory code={current.code} />}
             {current.en !== current.fr && (
               <p>
                 <em>{current[lang === "en" ? "fr" : "en"]}</em>
@@ -226,7 +230,9 @@ export function Statutes() {
                 </Link>
               </>
             ) : (
-              <Source code={current.code} />
+              historyData.events.some(e => e.code === current.code && e.kind === "repeal")
+                ? <a href="https://laws-lois.justice.gc.ca/eng/RepealedStatutes/RepealedStatutes.html">{tr("Repealed statutes", "Lois abrogées")} ↗</a>
+                : <Source code={current.code} />
             )}
             {!!current.issues.length && (
               <p>
@@ -254,6 +260,27 @@ export function Statutes() {
     </div>
   );
 }
+const postalNote = {
+  en: "The two files name the Post Office Savings Bank Regulations. The English citation uses page 2561 and the French citation uses page 2802.",
+  fr: "Les deux fichiers désignent le Règlement de la Caisse d’épargne postale. Le texte anglais cite la page 2561 et le français la page 2802.",
+};
+const structuralNotes: Record<string, { en: string; fr: string }> = {
+  "C.R.C. 1955, p. 2561": postalNote,
+  "C.R.C. 1955, p. 2802": postalNote,
+  "C.R.C., c. 1171": {
+    en: "The English label reads “260. 1” immediately before a pipe measurement. The French label reads “260”.",
+    fr: "Le numéro anglais « 260. 1 » précède une mesure de tuyau. Le numéro français est « 260 ».",
+  },
+  "SI/2015-114": {
+    en: "Check the placement of the first item in Schedule I and its label in each language.",
+    fr: "Vérifier la position et le numéro du premier élément de l’annexe I dans les deux langues.",
+  },
+  "SOR/2019-286": {
+    en: "The English XML nests an additional schedule element in Schedule 3.",
+    fr: "Le XML anglais contient un élément d’annexe supplémentaire dans l’annexe 3.",
+  },
+};
+
 export function Audit() {
   const { tr, fmt, live, lang: liveLang } = useCivic();
   const [tab, switchTab] = useState(0),
@@ -268,6 +295,9 @@ export function Audit() {
       if (n >= 0) {
         set(n);
         pick(id);
+      } else {
+        const correction = historyData.events.find(e => e.kind === "correction" && e.code === id);
+        if (correction) location.replace("/contribute/#" + correction.id);
       }
     }
   }, []);
@@ -278,7 +308,7 @@ export function Audit() {
       : index === 4 && s.definitionsClosed === s.definitionsTotal;
   const labels = [
     tr("Broken internal links", "Renvois internes rompus"),
-    tr("EN / FR differences", "Écarts EN / FR"),
+    tr("EN / FR structure to review", "Structure EN / FR à vérifier"),
     tr("Duplicate section IDs", "Identifiants en double"),
     tr("Tables resolved", "Tableaux résolus"),
     tr("Definitions resolved", "Définitions résolues"),
@@ -318,6 +348,10 @@ export function Audit() {
         <Regional />
       ) : (
         <>
+          {index === 1 && <p>{tr(
+            `${audit[1].length} English–French comparisons need review. Differences in numbering, citations or layout can trigger a flag.`,
+            `${audit[1].length} comparaisons entre les versions anglaise et française restent à vérifier. La numérotation, les références ou la présentation peuvent expliquer un signalement.`,
+          )}</p>}
           <div className="columns">
             {[
               ...audit.map((r) => r.length),
@@ -421,6 +455,7 @@ export function Audit() {
                 </div>
                 <div>
                   <h2>{acts.find((x) => x.code === id)?.[liveLang] ?? id}</h2>
+                  {index === 1 && <p>{structuralNotes[id]?.[liveLang]}</p>}
                   {samples
                     .filter((r) => r[0] === String(index) && r[1] === id)
                     .map((r, k) => (
@@ -892,13 +927,6 @@ export function Library({ explore = false }: { explore?: boolean }) {
       (labs[b.b.id] ? order.indexOf(b.b.id) : 999),
   );
   const selected = options.find((o) => o.b.id === id) ?? options[0];
-  const date = dates[selected?.g.code as keyof typeof dates];
-  const formatDate = (v: string) =>
-    new Date(v + "T12:00:00").toLocaleDateString(lang + "-CA", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    });
   useEffect(() => {
     if (q && selected && selected.b.id !== id) {
       const url = new URL(location.href);
@@ -991,21 +1019,7 @@ export function Library({ explore = false }: { explore?: boolean }) {
               {labs[selected.b.id]?.[lang === "fr" ? 1 : 0] ?? selected.name}
             </h2>
             <div className="lawMeta">
-              {date && (
-                <a
-                  href={
-                    "https://laws-lois.justice.gc.ca/" +
-                    (lang === "fr" ? "fra/lois/" : "eng/acts/") +
-                    selected.g.code +
-                    "/"
-                  }
-                >
-                  {tr("Act amended", "Loi modifiée le")}{" "}
-                  {formatDate(date.amended)} ·{" "}
-                  {tr("Source current to", "Source à jour au")}{" "}
-                  {formatDate(date.current)} ↗
-                </a>
-              )}
+              <LawHistory code={selected.g.code} blockId={selected.b.id} />
               <Link
                 href={
                   "/report/?jur=federal&block=" +

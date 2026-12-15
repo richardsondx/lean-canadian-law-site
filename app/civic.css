@@ -1771,3 +1771,35 @@ table.compactGrid {
 .reviewModels summary:hover{text-decoration:underline}
 .reviewModels p{font:inherit;margin:10px 0}
 .agentReviews{margin:12px 0;font-size:15px}
+
+.lawHistory {
+  margin: .75rem 0;
+  color: var(--ink, #202b31);
+  font-size: .94rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
+}
+.lawHistory summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.lawHistory[open] summary {
+  margin-bottom: .6rem;
+}
+
+#project-corrections, .auditCorrection {
+  scroll-margin-top: 7rem;
+}
+.auditCorrection {
+  border-left: 3px solid var(--green);
+  padding-left: 1rem;
+  max-width: 76ch;
+}
+.auditCorrection > summary {
+  color: var(--green);
+}
+.auditCorrection > p {
+  margin: .6rem 0;
+}

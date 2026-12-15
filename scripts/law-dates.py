@@ -1,19 +1,30 @@
-"""Refresh Act-level source dates from Justice Canada's English consolidations."""
+"""Bake a matched core release. Standalone site builds use this checked-in export."""
+import csv
 import json
-import urllib.request
-import xml.etree.ElementTree as ET
+import sys
 from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor
 
-def dates(code):
-    url = f'https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/{code}.xml'
-    with urllib.request.urlopen(url,timeout=40) as source:
-        _, root = next(ET.iterparse(source, events=['start']))
-    ns = '{http://justice.gc.ca/lims}'
-    return code, {'amended': root.attrib[ns+'lastAmendedDate'], 'current': root.attrib[ns+'current-date']}
+site = Path(__file__).resolve().parents[1]
+core = Path(sys.argv[1]) if len(sys.argv) > 1 else site.parent / "lean-canadian-law"
 
-blocks=json.loads(Path('data/progress.json').read_text())['blocks']
-codes=sorted({b['act'].rsplit('(',1)[1].rstrip(')') for b in blocks if b['status']=='done'})
-with ThreadPoolExecutor(4) as pool:
-    result=dict(pool.map(dates,codes))
-Path('data/law-dates.json').write_text(json.dumps(result,indent=2)+'\n')
+
+def read(name):
+    return json.loads((core / name).read_text())
+
+
+def rows(name):
+    with (core / "results" / (name + ".csv")).open() as source:
+        return list(csv.reader(source))[1:]
+
+
+history = read("results/law-history.json")
+history["events"] = read("docs/law-events.json")
+history["historical"] = rows("historical-differences")
+counts = read("results/counts.json")
+audit = [rows(name) for name in ("faults-internal", "divergences", "duplicates")]
+if len(audit[1]) != counts["divergences"] or len(history["historical"]) != counts["historicalDifferences"]:
+    raise ValueError("Mismatched audit release")
+if history["baseline"] != (core / "docs/source-commit.txt").read_text().strip():
+    raise ValueError("Regenerate law history for the selected source commit")
+for name, data in (("law-dates", history), ("audit", audit)):
+    (site / "data" / (name + ".json")).write_text(json.dumps(data, ensure_ascii=False, indent=1))

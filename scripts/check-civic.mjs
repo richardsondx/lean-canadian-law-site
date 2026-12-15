@@ -48,3 +48,17 @@ for (const route of Object.keys(json("data/previews-social.json"))) {
 }
 assert.equal(thumbnails.size, Object.keys(json("data/previews-social.json")).length);
 console.log("Checked", thumbnails.size, "unique social thumbnails.");
+
+const history = json("data/law-dates.json");
+const candidates = json("data/audit.json")[1];
+assert(!candidates.some(row => row[1] === "H-5.8"));
+assert.equal(history.historical.filter(row => row[1] === "H-5.8").length, 6);
+assert.equal(history.laws["H-5.8"].baseline.fr.status, "repealed");
+assert.equal(history.laws["H-5.8"].baseline.en.status, "repealed");
+for (const event of history.events.filter(event => event.kind === "correction")) {
+  assert(!readFileSync("out/audit/index.html", "utf8").includes(event.title.en));
+  for (const route of ["report", "changelog", "contribute"]) {
+    assert(readFileSync("out/" + route + "/index.html", "utf8").includes(event.title.en), route);
+  }
+}
+console.log("Checked audit history, bilingual repeal status and correction pages.");

@@ -1,34 +1,2115 @@
 {
+ "baseline": "855cdfc65207a6906c414e09a77d7f93267c5356",
+ "blocks": {
+  "bia-claims-priorities": {
+   "code": "B-3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    }
+   ]
+  },
+  "bia-discharge": {
+   "code": "B-3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-14"
+    }
+   ]
+  },
+  "bia-property-exemptions": {
+   "code": "B-3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  "bia-proposals": {
+   "code": "B-3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  "bia-surplus-income": {
+   "code": "B-3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-12"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  "cc-assaults": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-14"
+    }
+   ]
+  },
+  "cc-authority-peace-officers": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-14"
+    }
+   ]
+  },
+  "cc-bodily-harm-threats": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "cc-conjugal-marriage": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-12"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-12"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "cc-defamatory-libel": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "cc-duties-negligence": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-12"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-12"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "cc-extraterritorial-jurisdiction": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "cc-foundations-general": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-14"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "cc-hate-conversion-therapy": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-14"
+    }
+   ]
+  },
+  "cc-homicide-causation": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-12"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "cc-kidnapping-trafficking-abduction": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "cc-maid-suicide-organs": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-12"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "cc-murder-manslaughter": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-12"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-12"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "cc-parties-defences": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-12"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "cc-records-admissibility": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "cc-records-production": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "cc-sentencing-principles": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "cc-sexual-activity-evidence": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-14"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "cc-sexual-commodification": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-12"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-12"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "cc-sexual-offences": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "cc-theft-robbery": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "cpp-admin-core": {
+   "code": "C-8",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-14"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-14"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "cpp-admin-finance": {
+   "code": "C-8",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "cpp-admin-review": {
+   "code": "C-8",
+   "dependencies": {},
+   "review": [
+    "en:113.1",
+    "fr:113.1"
+   ],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "cpp-contributions": {
+   "code": "C-8",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "cpp-disability": {
+   "code": "C-8",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-12"
+    }
+   ]
+  },
+  "cpp-post-retirement-sharing": {
+   "code": "C-8",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "cpp-retirement": {
+   "code": "C-8",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-12"
+    }
+   ]
+  },
+  "cpp-survivor-death-amounts": {
+   "code": "C-8",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-14"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "cpp-survivor-death-entitlement": {
+   "code": "C-8",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "cpp-survivor-death-payment": {
+   "code": "C-8",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-14"
+    }
+   ]
+  },
+  "csfa-forgiveness-recovery": {
+   "code": "S-22.7",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  "csfa-loans-agreements": {
+   "code": "S-22.7",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "csfa-loans-certificates-limits": {
+   "code": "S-22.7",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "csfa-repayment": {
+   "code": "S-22.7",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-12"
+    }
+   ]
+  },
+  "ei-admin-enforcement": {
+   "code": "E-5.6",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "ei-admin-reconsideration": {
+   "code": "E-5.6",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "ei-benefit-repayment": {
+   "code": "E-5.6",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-14"
+    }
+   ]
+  },
+  "ei-fishing-provincial-plans": {
+   "code": "E-5.6",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-14"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "ei-premiums-earnings": {
+   "code": "E-5.6",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  "ei-regular-benefits": {
+   "code": "E-5.6",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-12"
+    }
+   ]
+  },
+  "ei-self-employed-benefits": {
+   "code": "E-5.6",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-14"
+    }
+   ]
+  },
+  "ei-special-benefits": {
+   "code": "E-5.6",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-12"
+    }
+   ]
+  },
+  "eta-admin-assessments": {
+   "code": "E-15",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "eta-admin-collection-core": {
+   "code": "E-15",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "eta-admin-collection-liability": {
+   "code": "E-15",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-14"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-14"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "eta-admin-general": {
+   "code": "E-15",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-14"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "eta-admin-objections-appeals": {
+   "code": "E-15",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "eta-admin-offences": {
+   "code": "E-15",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-14"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "eta-admin-return-interest": {
+   "code": "E-15",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "eta-admin-service": {
+   "code": "E-15",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-14"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-14"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "eta-charging-place-of-supply": {
+   "code": "E-15",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  "eta-import-goods": {
+   "code": "E-15",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "eta-imported-taxable-supplies": {
+   "code": "E-15",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-14"
+    }
+   ]
+  },
+  "eta-input-tax-credits": {
+   "code": "E-15",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-10"
+    }
+   ]
+  },
+  "eta-interprovincial-imports": {
+   "code": "E-15",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-14"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-14"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "eta-rebates": {
+   "code": "E-15",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-12"
+    }
+   ]
+  },
+  "eta-registration-filing": {
+   "code": "E-15",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-10"
+    }
+   ]
+  },
+  "ita-administration": {
+   "code": "I-3.3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    }
+   ]
+  },
+  "ita-anti-avoidance": {
+   "code": "I-3.3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    }
+   ]
+  },
+  "ita-capital-gains-acb": {
+   "code": "I-3.3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "ita-capital-gains-core": {
+   "code": "I-3.3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-12"
+    }
+   ]
+  },
+  "ita-capital-gains-definitions": {
+   "code": "I-3.3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "ita-capital-gains-dispositions": {
+   "code": "I-3.3",
+   "dependencies": {},
+   "review": [
+    "en:44.1"
+   ],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10 (re-judgment 2026-12-10)"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-12"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-12"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "ita-cca": {
+   "code": "I-3.3",
+   "dependencies": {
+    "C.R.C., c. 945": [
+     "1100",
+     "1101",
+     "1102"
+    ]
+   },
+   "review": [
+    "C.R.C., c. 945 · check-status"
+   ],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-12"
+    }
+   ]
+  },
+  "ita-ccb": {
+   "code": "I-3.3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    }
+   ]
+  },
+  "ita-corp-basics": {
+   "code": "I-3.3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  "ita-cwb": {
+   "code": "I-3.3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-09 (completion rerun 2026-12-10)"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-12"
+    }
+   ]
+  },
+  "ita-dividends-integration": {
+   "code": "I-3.3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-10"
+    }
+   ]
+  },
+  "ita-gst-credit": {
+   "code": "I-3.3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  "ita-income-basics": {
+   "code": "I-3.3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-12"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  "ita-international": {
+   "code": "I-3.3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  "ita-losses": {
+   "code": "I-3.3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-12"
+    }
+   ]
+  },
+  "ita-non-refundable-credits": {
+   "code": "I-3.3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-10"
+    }
+   ]
+  },
+  "ita-partnerships-trusts": {
+   "code": "I-3.3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-12"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-14"
+    }
+   ]
+  },
+  "ita-registered-plans": {
+   "code": "I-3.3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  "ita-seniors-families": {
+   "code": "I-3.3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-12"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  "ita-sred": {
+   "code": "I-3.3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  "oas-allowance": {
+   "code": "O-9",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-09"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-09"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-09"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  "oas-general-recovery": {
+   "code": "O-9",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-11"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "oas-gis": {
+   "code": "O-9",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  "oas-pension-eligibility-amount": {
+   "code": "O-9",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-12"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-12"
+    }
+   ]
+  },
+  "oas-pension-payment": {
+   "code": "O-9",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-12"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-12"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  "pcmltfr-msb-vasp-reporting-a": {
+   "code": "SOR/2002-184",
+   "dependencies": {},
+   "review": [
+    "check-status"
+   ],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-14"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "pcmltfr-msb-vasp-reporting-b": {
+   "code": "SOR/2002-184",
+   "dependencies": {},
+   "review": [
+    "check-status"
+   ],
+   "reviews": [
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    },
+    {
+     "citesBaseline": false,
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "pilot-cc": {
+   "code": "C-46",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-09"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-09"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-09"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-12"
+    }
+   ]
+  },
+  "pilot-ita": {
+   "code": "I-3.3",
+   "dependencies": {},
+   "review": [],
+   "reviews": [
+    {
+     "citesBaseline": true,
+     "date": "2026-12-09"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-09"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-10"
+    },
+    {
+     "citesBaseline": true,
+     "date": "2026-12-12"
+    }
+   ]
+  }
+ },
+ "candidate": "37bd482b1bbcff2da542853f6b14c7cf5b6f836f",
+ "laws": {
   "B-3": {
-    "amended": "2026-06-20",
-    "current": "2026-06-21"
+   "baseline": {
+    "en": {
+     "date": "2026-06-21",
+     "path": "eng/acts/B-3.xml",
+     "sha256": "4dabd032b1bfda6cd942834ce46732d7a7cbb74845d9058377bb93c2cb58dcc8",
+     "status": "consolidated"
+    },
+    "fr": {
+     "date": "2026-06-21",
+     "path": "fra/lois/B-3.xml",
+     "sha256": "f28367fe27d210f48d3d2c499b762e7ab691cda45c0e856661d57693b98532f0",
+     "status": "consolidated"
+    }
+   },
+   "candidate": {
+    "en": {
+     "date": "2026-06-21",
+     "path": "eng/acts/B-3.xml",
+     "sha256": "4dabd032b1bfda6cd942834ce46732d7a7cbb74845d9058377bb93c2cb58dcc8",
+     "status": "consolidated"
+    },
+    "fr": {
+     "date": "2026-06-21",
+     "path": "fra/lois/B-3.xml",
+     "sha256": "f28367fe27d210f48d3d2c499b762e7ab691cda45c0e856661d57693b98532f0",
+     "status": "consolidated"
+    }
+   }
   },
   "C-46": {
-    "amended": "2026-07-18",
-    "current": "2026-07-21"
+   "baseline": {
+    "en": {
+     "date": "2026-07-21",
+     "path": "eng/acts/C-46.xml",
+     "sha256": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+     "status": "consolidated"
+    },
+    "fr": {
+     "date": "2026-07-21",
+     "path": "fra/lois/C-46.xml",
+     "sha256": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+     "status": "consolidated"
+    }
+   },
+   "candidate": {
+    "en": {
+     "date": "2026-07-21",
+     "path": "eng/acts/C-46.xml",
+     "sha256": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+     "status": "consolidated"
+    },
+    "fr": {
+     "date": "2026-07-21",
+     "path": "fra/lois/C-46.xml",
+     "sha256": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+     "status": "consolidated"
+    }
+   }
   },
   "C-8": {
-    "amended": "2026-10-31",
-    "current": "2026-11-12"
+   "baseline": {
+    "en": {
+     "date": "2026-10-19",
+     "path": "eng/acts/C-8.xml",
+     "sha256": "8cf4d4049fa0dd74a9b372a4f89d59bcb59b9fd0318caf12e52f93614395f5b6",
+     "status": "consolidated"
+    },
+    "fr": {
+     "date": "2026-10-19",
+     "path": "fra/lois/C-8.xml",
+     "sha256": "fd33e1764d74cfb9abbf45576529d8e69f78078602bba20eabaab758fddbdcdd",
+     "status": "consolidated"
+    }
+   },
+   "candidate": {
+    "en": {
+     "date": "2026-11-12",
+     "path": "eng/acts/C-8.xml",
+     "sha256": "d58d0345179cc0063aa43653852f907f27c2546dfbaacd17919a2b29335f0a41",
+     "status": "consolidated"
+    },
+    "fr": {
+     "date": "2026-11-12",
+     "path": "fra/lois/C-8.xml",
+     "sha256": "4d16a4feb0116ae0b29a97a0887b22d7b939bde58dfca77c7aced1730e6a37e4",
+     "status": "consolidated"
+    }
+   }
+  },
+  "C.R.C., c. 945": {
+   "baseline": {
+    "en": {
+     "date": "2026-10-29",
+     "path": "eng/regulations/C.R.C.,_c._945.xml",
+     "sha256": "7cb4590c5d7070cd9f1c1afa1ceebd1545e562fdabcded39e9a262a29ae3cdc3",
+     "status": "unknown"
+    },
+    "fr": {
+     "date": "2026-10-29",
+     "path": "fra/reglements/C.R.C.,_ch._945.xml",
+     "sha256": "3f48be6979abd81f58ea57a267a2666298d27ab9daf763a9ffb3fb743493ea83",
+     "status": "unknown"
+    }
+   },
+   "candidate": {
+    "en": {
+     "date": "2026-11-12",
+     "path": "eng/regulations/C.R.C.,_c._945.xml",
+     "sha256": "ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f",
+     "status": "unknown"
+    },
+    "fr": {
+     "date": "2026-11-12",
+     "path": "fra/reglements/C.R.C.,_ch._945.xml",
+     "sha256": "122211a1b6f10cc88ec4d5b33ba6e316bf664cd266df778c8fc862e07bebda4b",
+     "status": "unknown"
+    }
+   }
   },
   "E-15": {
-    "amended": "2026-10-29",
-    "current": "2026-10-29"
+   "baseline": {
+    "en": {
+     "date": "2026-10-29",
+     "path": "eng/acts/E-15.xml",
+     "sha256": "a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac",
+     "status": "consolidated"
+    },
+    "fr": {
+     "date": "2026-10-29",
+     "path": "fra/lois/E-15.xml",
+     "sha256": "442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61",
+     "status": "consolidated"
+    }
+   },
+   "candidate": {
+    "en": {
+     "date": "2026-10-29",
+     "path": "eng/acts/E-15.xml",
+     "sha256": "a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac",
+     "status": "consolidated"
+    },
+    "fr": {
+     "date": "2026-10-29",
+     "path": "fra/lois/E-15.xml",
+     "sha256": "442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61",
+     "status": "consolidated"
+    }
+   }
   },
   "E-5.6": {
-    "amended": "2026-06-18",
-    "current": "2026-06-21"
+   "baseline": {
+    "en": {
+     "date": "2026-06-21",
+     "path": "eng/acts/E-5.6.xml",
+     "sha256": "21335cfa7e2ffbbced2e84a092d59b59dd4b78bd80c0a8c831caaf81091f15e0",
+     "status": "consolidated"
+    },
+    "fr": {
+     "date": "2026-06-21",
+     "path": "fra/lois/E-5.6.xml",
+     "sha256": "3e725dea0a2f5a36a2cf49c593fe63372c12089ff9884fa13009ddd64ee0e3f6",
+     "status": "consolidated"
+    }
+   },
+   "candidate": {
+    "en": {
+     "date": "2026-06-21",
+     "path": "eng/acts/E-5.6.xml",
+     "sha256": "21335cfa7e2ffbbced2e84a092d59b59dd4b78bd80c0a8c831caaf81091f15e0",
+     "status": "consolidated"
+    },
+    "fr": {
+     "date": "2026-06-21",
+     "path": "fra/lois/E-5.6.xml",
+     "sha256": "3e725dea0a2f5a36a2cf49c593fe63372c12089ff9884fa13009ddd64ee0e3f6",
+     "status": "consolidated"
+    }
+   }
+  },
+  "H-5.8": {
+   "baseline": {
+    "en": {
+     "date": "2025-07-24",
+     "path": "eng/acts/H-5.8.xml",
+     "sha256": "cdffea3d3b25e37a8d988c5e4eb9d0929d8eb550df9eab8765369b2b2788fc7e",
+     "status": "repealed"
+    },
+    "fr": {
+     "date": "2025-07-24",
+     "path": "fra/lois/H-5.8.xml",
+     "sha256": "0e1ddc1d891b94c9d15f075c299f0665224de825aa30088592702c910249eba9",
+     "status": "repealed"
+    }
+   },
+   "candidate": {
+    "en": {
+     "date": "2025-07-24",
+     "path": "eng/acts/H-5.8.xml",
+     "sha256": "cdffea3d3b25e37a8d988c5e4eb9d0929d8eb550df9eab8765369b2b2788fc7e",
+     "status": "repealed"
+    },
+    "fr": {
+     "date": "2025-07-24",
+     "path": "fra/lois/H-5.8.xml",
+     "sha256": "0e1ddc1d891b94c9d15f075c299f0665224de825aa30088592702c910249eba9",
+     "status": "repealed"
+    }
+   }
   },
   "I-3.3": {
-    "amended": "2026-06-18",
-    "current": "2026-11-12"
+   "baseline": {
+    "en": {
+     "date": "2026-10-29",
+     "path": "eng/acts/I-3.3.xml",
+     "sha256": "3d5e4fc578c3784e0fc3793c8ad483258d68db528f3954c89fd68365de11bfec",
+     "status": "consolidated"
+    },
+    "fr": {
+     "date": "2026-10-29",
+     "path": "fra/lois/I-3.3.xml",
+     "sha256": "ee681d8b267f8a4d0c42d2fb6d5d5991b847a50844096e5b8fc21c8d9b328b9d",
+     "status": "consolidated"
+    }
+   },
+   "candidate": {
+    "en": {
+     "date": "2026-11-12",
+     "path": "eng/acts/I-3.3.xml",
+     "sha256": "1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c",
+     "status": "consolidated"
+    },
+    "fr": {
+     "date": "2026-11-12",
+     "path": "fra/lois/I-3.3.xml",
+     "sha256": "b3a960a0ac89edb8682b66c46f9ef4dd6b9edac53735beb6684576be55069c1c",
+     "status": "consolidated"
+    }
+   }
   },
   "O-9": {
-    "amended": "2025-10-01",
-    "current": "2025-10-14"
+   "baseline": {
+    "en": {
+     "date": "2025-10-14",
+     "path": "eng/acts/O-9.xml",
+     "sha256": "33934f3746e0104ff258aeef4a95f9a9677b89213954e0fdd07bc88e2c7ecc2f",
+     "status": "consolidated"
+    },
+    "fr": {
+     "date": "2025-10-14",
+     "path": "fra/lois/O-9.xml",
+     "sha256": "f8d8d0b6fb8730c95b79149685a8551271fc845da9e9041dce0ab9c7eec2f593",
+     "status": "consolidated"
+    }
+   },
+   "candidate": {
+    "en": {
+     "date": "2025-10-14",
+     "path": "eng/acts/O-9.xml",
+     "sha256": "33934f3746e0104ff258aeef4a95f9a9677b89213954e0fdd07bc88e2c7ecc2f",
+     "status": "consolidated"
+    },
+    "fr": {
+     "date": "2025-10-14",
+     "path": "fra/lois/O-9.xml",
+     "sha256": "f8d8d0b6fb8730c95b79149685a8551271fc845da9e9041dce0ab9c7eec2f593",
+     "status": "consolidated"
+    }
+   }
   },
   "S-22.7": {
-    "amended": "2026-03-26",
-    "current": "2026-03-31"
+   "baseline": {
+    "en": {
+     "date": "2026-03-31",
+     "path": "eng/acts/S-22.7.xml",
+     "sha256": "054743466a7c1ce97dd33421ae8cc8be9404b9d7e4e5f22c0dc41e9160537279",
+     "status": "consolidated"
+    },
+    "fr": {
+     "date": "2026-03-31",
+     "path": "fra/lois/S-22.7.xml",
+     "sha256": "3220a8050918700f88e7fd3e2d23082e81f804ce65822ce79bf131365285b580",
+     "status": "consolidated"
+    }
+   },
+   "candidate": {
+    "en": {
+     "date": "2026-03-31",
+     "path": "eng/acts/S-22.7.xml",
+     "sha256": "054743466a7c1ce97dd33421ae8cc8be9404b9d7e4e5f22c0dc41e9160537279",
+     "status": "consolidated"
+    },
+    "fr": {
+     "date": "2026-03-31",
+     "path": "fra/lois/S-22.7.xml",
+     "sha256": "3220a8050918700f88e7fd3e2d23082e81f804ce65822ce79bf131365285b580",
+     "status": "consolidated"
+    }
+   }
+  },
+  "SOR/2002-184": {
+   "baseline": {
+    "en": {
+     "date": "2026-03-31",
+     "path": "eng/regulations/SOR-2002-184.xml",
+     "sha256": "70cd748a111d6a5ff8368152736ad608ddcddcbdb9eef6efeae51d2c2b58de30",
+     "status": "unknown"
+    },
+    "fr": {
+     "date": "2026-03-31",
+     "path": "fra/reglements/DORS-2002-184.xml",
+     "sha256": "46cddda0faf599ac30b7662a08443fefd1e78fb18b9732e84a45c7fa8a3747ed",
+     "status": "unknown"
+    }
+   },
+   "candidate": {
+    "en": {
+     "date": "2026-03-31",
+     "path": "eng/regulations/SOR-2002-184.xml",
+     "sha256": "70cd748a111d6a5ff8368152736ad608ddcddcbdb9eef6efeae51d2c2b58de30",
+     "status": "unknown"
+    },
+    "fr": {
+     "date": "2026-03-31",
+     "path": "fra/reglements/DORS-2002-184.xml",
+     "sha256": "46cddda0faf599ac30b7662a08443fefd1e78fb18b9732e84a45c7fa8a3747ed",
+     "status": "unknown"
+    }
+   }
   }
+ },
+ "events": [
+  {
+   "id": "h58-audit-20261215",
+   "code": "H-5.8",
+   "date": "2026-12-15",
+   "kind": "correction",
+   "title": {
+    "en": "H-5.8 · Our audit counted six repeal notices as possible discrepancies",
+    "fr": "H-5.8 · Notre audit a signalé à tort six avis d’abrogation"
+   },
+   "body": {
+    "en": "Both versions agree that Part III.1 was repealed. The English file also lists a notice for each of sections 33.1–33.6. Our audit counted those extra notices as six possible differences in the law. We removed them from the review count, reducing it from 13 to 7.",
+    "fr": "Les deux versions indiquent que la partie III.1 a été abrogée. Le fichier anglais contient aussi un avis pour chacun des articles 33.1 à 33.6. Notre audit a interprété ces avis comme six écarts possibles dans la loi. Nous les avons retirés du décompte, qui est passé de 13 à 7."
+   },
+   "source": "https://github.com/justicecanada/laws-lois-xml/tree/855cdfc65207a6906c414e09a77d7f93267c5356"
+  },
+  {
+   "id": "h58-repeal-20051005",
+   "code": "H-5.8",
+   "date": "2005-10-05",
+   "kind": "repeal",
+   "title": {
+    "en": "Department of Human Resources Development Act repealed",
+    "fr": "Abrogation de la Loi sur le ministère du Développement des ressources humaines"
+   },
+   "body": {
+    "en": "S.C. 2005, c. 34, s. 84 came into force on October 5, 2005 (SI/2005-99).",
+    "fr": "L’article 84 du chapitre 34 des L.C. 2005 est entré en vigueur le 5 octobre 2005 (TR/2005-99)."
+   },
+   "source": "https://laws-lois.justice.gc.ca/eng/RepealedStatutes/RepealedStatutes.html"
+  }
+ ],
+ "historical": [
+  [
+   "acts",
+   "H-5.8",
+   "section only in English",
+   "body:33.1",
+   ""
+  ],
+  [
+   "acts",
+   "H-5.8",
+   "section only in English",
+   "body:33.2",
+   ""
+  ],
+  [
+   "acts",
+   "H-5.8",
+   "section only in English",
+   "body:33.3",
+   ""
+  ],
+  [
+   "acts",
+   "H-5.8",
+   "section only in English",
+   "body:33.4",
+   ""
+  ],
+  [
+   "acts",
+   "H-5.8",
+   "section only in English",
+   "body:33.5",
+   ""
+  ],
+  [
+   "acts",
+   "H-5.8",
+   "section only in English",
+   "body:33.6",
+   ""
+  ]
+ ]
 }

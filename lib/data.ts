@@ -8,6 +8,7 @@ import activityData from "@/data/activity.json";
 import challengeData from "@/data/challenge.json";
 import backersData from "@/data/tokenfuel-backers.json";
 import findingsData from "@/data/findings.json";
+import lawHistory from "@/data/law-dates.json";
 import changelogData from "@/data/changelog.json";
 import faqData from "@/data/faq.json";
 import judgeQueueData from "@/data/judgement-queue.json";
@@ -25,8 +26,18 @@ export type FindingStatus = "filed" | "awaiting-validation" | "in-review" | "con
 export interface Finding { id: string; claim: { en: string; fr: string }; repo: string; repoUrl: string; jurisdiction: string; reporterGithub: string | null; sampleSize: number | null; sample: { en: string; fr: string }; status: FindingStatus; filedOn: string; issueUrl: string | null; source: { en: string; fr: string }; fixedBy?: string | null; fixDate?: string | null; fixUrl?: string | null; determinationBy?: string | null; }
 export const findings = (findingsData as { note: string; findings: Finding[] }).findings;
 
-export type ChangelogEntry = { date: string; tag: string; title: { en: string; fr: string }; body: { en: string; fr: string } };
-export const changelogEntries = (changelogData as { note: string; entries: ChangelogEntry[] }).entries;
+export type ChangelogEntry = { id?: string; date: string; tag: string; title: { en: string; fr: string }; body: { en: string; fr: string } };
+export function fixedFindings(records: Finding[]) {
+  return records
+    .filter(f => f.status === "fixed" && f.fixedBy && f.fixDate)
+    .sort((a, b) => b.fixDate!.localeCompare(a.fixDate!));
+}
+
+export const auditCorrections = lawHistory.events.filter(event => event.kind === "correction");
+export const changelogEntries: ChangelogEntry[] = [
+  ...auditCorrections.map(event => ({ ...event, tag: "data" })),
+  ...changelogData.entries,
+].sort((a, b) => b.date.localeCompare(a.date));
 export type BlockStage = "prose-encoded" | "logic-lifted" | "bilingual-m3-verified";
 export type FoundBy = "lean-decide" | "m2" | "m3" | "audit";
 export interface BlockLiftClaim { branch?: string; state: string; claimant: string | null; issue: number | null; lifter?: string | null; liftPr?: number | null; pr?: number | null; lastProgress?: string | null }

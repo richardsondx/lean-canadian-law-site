@@ -1,6 +1,7 @@
 "use client";
 import type { Block } from "@/lib/claims";
 import files from "@/data/rule-files.json";
+import { LawHistory } from "@/components/LawHistory";
 import CopyBox from "@/components/CopyBox";
 import { blockBrief, liftBrief } from "@/lib/briefs";
 import Link from "next/link";
@@ -159,6 +160,7 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
               ? tr("Criminal Code pilot", "Projet pilote du Code criminel")
               : title}
           </h1>
+          {isDone && <LawHistory code={b.act} blockId={b.id} />}
           <p className="blockScope">
             {id === "pilot-cc"
               ? tr(

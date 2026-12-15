@@ -25,6 +25,14 @@ for f in sorted((law/'results').glob('*.csv')):
  with f.open(newline='') as fp:
   rows=list(csv.reader(fp));cols=rows.pop(0)
  assert all(len(r)==len(cols) for r in rows),f
+ if f.stem == 'divergences':
+  # The frozen offline release predates the audit split. Reclassify its
+  # own rows without replacing the rest of the archived release.
+  historical = json.loads(Path('../../data/law-dates.json').read_text())['historical']
+  archived = [row for row in rows if row in historical]
+  rows = [row for row in rows if row not in historical]
+  tables['historical-differences'] = len(archived)
+  put('historical-differences', [cols, archived])
  tables[f.stem]=len(rows)
  put(f.stem,[cols,rows])
 root=ET.parse('lookup.xml').getroot()

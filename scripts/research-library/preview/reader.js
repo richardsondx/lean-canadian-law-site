@@ -7,7 +7,8 @@ const dataset=k=>({
  'f1-precision-sample':'Precision sample','f2-remains-sample':'Remaining cases sample',
  'f3-external-classified':'External references by category','f3-sample':'External reference sample',
  'f4-traced':'Traced references','f5-amendments':'Amendment clauses','f6-sample':'Rule sample',
- 'divergences':'Bilingual differences','duplicates':'Duplicate designations',
+ 'divergences':tr('EN/FR structure to review','Structure EN/FR à vérifier'),
+ 'historical-differences':tr('Historical XML differences','Écarts historiques du XML'),'duplicates':'Duplicate designations',
  'block-refs':'Block references','cross-refs':'Cross-references','url-refs':'Web links',
  'quoted-refs':'Quoted references','table-refs':'Table references','tagging-gaps':'Tagging gaps'
 })[k]||pretty(k)
@@ -130,6 +131,7 @@ function detail(r,mode=0,selected=null){
  }else if(tab===2){
   const row=Object.fromEntries(cols.map((c,i)=>[c,r[i]]))
   el('small',choice+' · '+fmt(rows.length)+' '+tr('rows','lignes'),a);el('h2',dataset(choice),a)
+  if(choice==='historical-differences' && row.chapter==='H-5.8')note(a,'H-5.8',tr('Repealed on October 5, 2005. English lists individual repeal notices for sections 33.1–33.6.','Loi abrogée le 5 octobre 2005. Le texte anglais conserve les avis individuels aux articles 33.1 à 33.6.'))
   if(choice==='faults-internal')note(a,tr('What to check','À vérifier'),tr('Look for target ','Cherchez la cible ')+row.target+tr(' in ',' dans ')+row.chapter+tr(' and compare it with the citation at ',' et comparez le renvoi à ')+row.site+'.')
   else if(choice.includes('sample'))note(a,tr('Review sample','Échantillon'),tr('This row belongs to a selected sample. Open the CSV to compare the remaining cases in that sample.','Cette ligne appartient à un échantillon. Consultez le CSV pour comparer les autres cas.'))
   else if(choice.includes('faults'))note(a,tr('Review flag','À vérifier'),tr('Check the cited wording and the intended target in the source before classifying this flag as an error.','Vérifiez le texte cité et la cible dans la source avant de conclure à une erreur.'))
@@ -138,7 +140,7 @@ function detail(r,mode=0,selected=null){
   const chapter=row.chapter||row.source_chapter
   if(chapter)btn(actions(),tr('Look up','Rechercher')+' '+chapter+' →',()=>go(3,'',chapter))
   if(row.rule_id)btn(actions(),row.rule_id+' →',()=>go(0,'',row.rule_id))
-  link('CSV ↗',law+'results/'+choice+'.csv',a)
+  link('CSV ↗',law+'results/'+(choice==='historical-differences'?'divergences':choice)+'.csv',a)
  }else{
   el('small',r[1]+' / '+r[3],a);el('h2',r[fr?4:2],a);el('p',r[fr?2:4],a)
   fields(a,{[tr('Consolidation date','Date de consolidation')]:r[5],EN:r[6],FR:r[7]})

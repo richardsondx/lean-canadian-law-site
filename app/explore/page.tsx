@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useCivic } from "@/components/Civic";
 import catalog from "@/data/acts.json";
 import edges from "@/data/connections.json";
-import audit from "@/data/audit.json";
+
 const network: Record<string, Record<string, number>> = edges;
 const laws = catalog.map((a) => ({
   ...a,
@@ -73,24 +73,18 @@ export default function Explore() {
   const stories = [
     {
       tab: t("Citizens", "Citoyens"),
-      headline: t(
-        "One Act, two languages, six missing matches",
-        "Une loi, deux langues, six correspondances absentes",
-      ),
+      headline: t("Which Acts cite the Criminal Code?", "Quelles lois citent le Code criminel ?"),
       text: t(
-        "For H-5.8, six section labels appear only on the English side of the project’s XML comparison. A difference in markup can explain a gap. Compare the originals before drawing a legal conclusion.",
-        "Pour H-5.8, six numéros figurent uniquement du côté anglais de la comparaison XML. Vérifiez le balisage et les textes originaux.",
+        "Follow the links to see how other federal Acts refer to the Criminal Code. Each Act counts once in each direction.",
+        "Explorez les renvois entre les autres lois fédérales et le Code criminel. Chaque loi compte une fois par direction.",
       ),
-      rows: ["English", "Français"].map(
-        (l, i) =>
-          [
-            l,
-            audit[1].filter((r) => r[1] === "H-5.8" && r[3 + i]).length,
-          ] as const,
-      ),
-      link: "/audit/?code=H-5.8",
-      file: "divergences.csv",
-      unit: "H-5.8 · § 33.1 – 33.6",
+      rows: (["incoming", "outgoing"] as const).map((key, i) => [
+        i === 0 ? t("Acts citing the Code", "Lois citant le Code") : t("Acts cited by the Code", "Lois citées par le Code"),
+        laws.find(a => a.code === "C-46")?.[key].length ?? 0,
+      ] as const),
+      link: "/explore/?act=C-46",
+      file: "f1-plaintext-refs.csv",
+      unit: t("Criminal Code · federal Acts", "Code criminel · lois fédérales"),
     },
     {
       tab: t("Business", "Entreprises"),

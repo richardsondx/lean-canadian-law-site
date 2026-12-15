@@ -1,10 +1,14 @@
 "use client";
+import { useEffect } from "react";
+import { LawHistory } from "../LawHistory";
 import { Intro, Progress, useCivic } from "../Civic";
 import { DetailsBoard } from "./HomeView";
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
 import {
+  auditCorrections,
+  fixedFindings,
   contributionTypes,
   siteConfig,
   statusClass,
@@ -25,6 +29,20 @@ import JudgeQueue from "@/components/JudgeQueue";
 import ReviewQueue from "@/components/ReviewQueue";
 export default function ContributeView() {
   const { lang } = useLanguage();
+  useEffect(() => {
+    function revealCorrection() {
+      const event = auditCorrections.find(e => "#" + e.id === location.hash);
+      if (!event) return;
+      const entry = document.getElementById(event.id);
+      if (entry instanceof HTMLDetailsElement) {
+        entry.open = true;
+        entry.scrollIntoView({ behavior: "instant" });
+      }
+    }
+    revealCorrection();
+    window.addEventListener("hashchange", revealCorrection);
+    return () => window.removeEventListener("hashchange", revealCorrection);
+  }, []);
   const { tr } = useCivic();
   const t = dict[lang].contribute;
   const j = dict[lang].join;
@@ -35,7 +53,16 @@ export default function ContributeView() {
       { year: "numeric", month: "short", day: "numeric" },
     );
   const types = lang === "fr" ? contributionTypesFr : contributionTypes;
-  const liveSubs = useSiteData().submissions;
+  const { submissions: liveSubs, findings } = useSiteData();
+  const corrections = [
+    ...auditCorrections,
+    ...fixedFindings(findings).map(finding => ({
+      id: finding.id,
+      date: finding.fixDate!,
+      title: finding.claim,
+      finding,
+    })),
+  ].sort((a, b) => b.date.localeCompare(a.date));
   const blocks = useSiteData().blocks;
   const blockClaimWaiting = (id: string) =>
     liveSubs.claims.find((cl) => cl.block === id) ?? null;
@@ -75,6 +102,7 @@ export default function ContributeView() {
         <Link href="/report">
           {tr("Report an issue", "Signaler un problème")}
         </Link>
+        <a href="#project-corrections">{tr("Project corrections", "Corrections du projet")}</a>
       </div>
       <Progress ledger />
       <section className="block" id="steps">
@@ -91,6 +119,30 @@ export default function ContributeView() {
           </ul>
           <a href={siteConfig.repo+"/issues?q=is%3Aissue+is%3Aopen+Claim%3A+in%3Atitle"}>{tr("Check open claims on GitHub","Voir les réservations sur GitHub")} ↗</a>
         </details>
+      </section>
+      <section className="block discreet" id="project-corrections">
+        <h3>{tr("Corrections to our work", "Corrections apportées à nos travaux")}</h3>
+        <p className="sub">
+          {tr("Published corrections and merged fixes.", "Corrections publiées et correctifs intégrés.")}{" "}
+          <Link href="/findings/">{tr("See reported findings", "Voir les signalements")} →</Link>
+        </p>
+        {corrections.map(event => (
+          <details key={event.id} id={event.id} className="lawHistory auditCorrection">
+            <summary>{event.date} · {event.title[lang]}</summary>
+            {"finding" in event ? (
+              <p>
+                {event.finding.repo} · @{event.finding.fixedBy} ·{" "}
+                <a href={event.finding.issueUrl ?? "/findings/"}>{tr("Report", "Signalement")} ↗</a>
+                {event.finding.fixUrl && <> · <a href={event.finding.fixUrl}>{tr("Merged fix", "Correctif intégré")} ↗</a></>}
+              </p>
+            ) : (
+              <>
+                <p>{event.body[lang]}</p>
+                <LawHistory code={event.code} evidenceOnly />
+              </>
+            )}
+          </details>
+        ))}
       </section>
       <DetailsBoard />
       <details>

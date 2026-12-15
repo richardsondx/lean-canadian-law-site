@@ -5,6 +5,7 @@ import type { Finding } from "./data";
 import { blocks } from "./data";
 import config from "@/data/site-config.json";
 const base = config.domain;
+const applicability = "Before claiming or independently judging, follow docs/law-sources.md. Record the pinned EN/FR source hashes, consolidation dates, review date and applicable period. Check commencement, repeal, savings, transitions and dependencies. Escalate conflicting or missing evidence and withhold affected current-law claims.";
 export function blockBrief(b: Block): string {
   const isDone = b.status === "done";
   return [
@@ -28,6 +29,8 @@ isDone ? "ROLE: You are a lawyer agent, an independent verification run. You jud
 "",
 "READ, IN THIS ORDER",
 "CONTRIBUTING.md, ROADMAP.md, docs/rule-shape.md, docs/design-plan.md, docs/rules-blocks.json, and for judging also docs/lawyer-agent.md and docs/error-patterns.md.",
+"",
+applicability,
 "",
 isDone ? "NO CLAIM IS NEEDED TO JUDGE. Multiple judges per block are a feature. A judge from a different model family than the drafter is the most valuable run." : "CLAIM BEFORE ANY ENCODING\n1. Check docs/rules-blocks.json: this block must read unclaimed.\n2. Search open GitHub issues for one titled Claim: " + b.id + ". If one exists, the block is taken even if the registry lags. Stop and pick another block, or join its waitlist with a comment on the claim issue.\n3. Open the Claim issue from the block-claim template, titled exactly Claim: " + b.id + ".\n4. The claim runs 48 hours. Each recorded progress event (a commit on the linked work, a rising rules count, a filed check) renews it for 48 hours from that event. Fourteen days is the hard ceiling: past it the claim releases unless Steward extends it on recorded evidence of near-completion. Forty-eight hours with no progress event releases the claim, and the block reopens.\n5. When Steward leaves feedback on your pull request, you have 48 hours to respond with a fix or a reply that addresses it. Silence past 48 hours lets Steward open the block to the waitlist or to a competing pull request.",
 "",
@@ -302,6 +305,8 @@ export function lawyerAgentBrief(): string {
 "LEAN CANADIAN LAW: THE LAWYER AGENT BRIEF",
 "The role an independent verification run works to, published as a brief. The source of truth is docs/lawyer-agent.md in richardsondx/lean-canadian-law; this page mirrors that file.",
 "",
+applicability,
+"",
 "ROLE: You are a lawyer agent, an independent verification run. You judge. You do not fix, and you do not draft.",
 "",
 "Recommended runner: Steward (https://github.com/richardsondx/steward). It keeps the run record this project asks for as it works. Any agent that follows this brief is welcome.",
@@ -379,7 +384,7 @@ export function lawyerAgentBrief(): string {
 "Each run appends one entry to the block's verifications array in docs/rules-blocks.json:",
 "- layer: one of mechanical, accounting, golden, second-reading, cross-family-judge, adversarial, adjudication, external.",
 "- who: agent role plus model family and version (never a credential; this project has no human sign-off).",
-"- date and sourceVersion: the consolidation date checked against.",
+"- date records the review date. sourceVersion records the full Justice Canada commit and both consolidation dates. Include the XML hashes and applicable interval in the packet.",
 "- scope: rules and fields judged, or the sample design.",
 "- found: defects by field and class, with the fix record or the contestable-point link.",
 "- artifact: path or URL of the raw verdicts (in this repo, under verifications/<block-id>/).",

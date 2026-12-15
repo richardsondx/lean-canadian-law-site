@@ -15,7 +15,7 @@ for law in ET.fromstring(read('https://raw.githubusercontent.com/justicecanada/l
     if chapter and title and law.findtext('ConsolidateFlag')=='True':
         acts.setdefault(chapter,{})[law.findtext('Language')]=title
 save('acts',[dict(code=k,en=v.get('en') or v['fr'],fr=v.get('fr') or v['en']) for k,v in acts.items()])
-save('audit',[[row for row in csv.reader(io.StringIO(read('https://raw.githubusercontent.com/richardsondx/lean-canadian-law/main/results/'+name+'.csv')))][1:] for name in ['faults-internal','divergences','duplicates']])
+# Refresh the audit and its historical register together with scripts/law-dates.py.
 
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
