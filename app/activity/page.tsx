@@ -34,18 +34,38 @@ function Daily() {
       month: long ? "long" : "short",
       ...(long ? { weekday: "long", year: "numeric" } : {}),
     });
-  const blocks = live.blocks.filter(
-    (b) =>
-      b.status === "done" &&
-      (
-        b.landedOn ||
-        live.claimHistory[b.id]?.find(
-          (c) => c.state === "completed" && c.closed,
-        )?.closed
-      )?.slice(0, 10) === date,
-  );
+  const done = live.blocks.filter((b) => b.status === "done");
+  const dated = done.flatMap((block) => {
+    const day = (
+      block.landedOn ||
+      live.claimHistory[block.id]?.find(
+        (c) => c.state === "completed" && c.closed,
+      )?.closed
+    )?.slice(0, 10);
+    return day ? [{ block, day }] : [];
+  });
+  const blocks = dated
+    .filter((entry) => entry.day === date)
+    .map((entry) => entry.block);
   const acts = new Set(blocks.map((b) => b.act)).size;
-  const completed = live.blocks.filter((b) => b.status === "done").length;
+  const earlier = dated.filter((entry) => entry.day < (date ?? "")).length;
+  const throughDay = earlier + blocks.length;
+  // Keep a consistent scope across dates without assigning undated completions to a day.
+  const undated = done.length - dated.length;
+  const tracked = live.blocks.length - undated;
+  const segments = [
+    { label: tr("Earlier", "Avant"), count: earlier, color: "var(--green)" },
+    {
+      label: tr("On this day", "Ce jour-là"),
+      count: blocks.length,
+      color: "#cc491e",
+    },
+    {
+      label: tr("Remaining", "Restants"),
+      count: tracked - throughDay,
+      color: "var(--surface-strong)",
+    },
+  ];
   const reviews = live.blocks.flatMap((b) =>
     (live.judgingHistory[b.id] ?? [])
       .filter((v) => v.date?.slice(0, 10) === date)
@@ -108,26 +128,53 @@ function Daily() {
               <p className="kicker">
                 {tr("Federal coverage", "Couverture fédérale")}
               </p>
-              <p>
-                {blocks.length
-                  ? tr(
-                      `These completions span ${acts} federal ${acts === 1 ? "act" : "acts"} and account for ${((100 * blocks.length) / live.blocks.length).toFixed(1)}% of all tracked blocks.`,
-                      `Lois fédérales touchées : ${acts}. Part des blocs suivis terminés ce jour-là : ${((100 * blocks.length) / live.blocks.length).toFixed(1).replace(".", ",")} %.`,
-                    )
-                  : tr(
-                      "No blocks were marked complete on this date.",
-                      "Aucun bloc terminé à cette date.",
-                    )}
-              </p>
-              <progress
-                aria-label={tr("Current coverage", "Couverture actuelle")}
-                value={completed}
-                max={live.blocks.length}
-              />
               <strong>
-                {completed} / {live.blocks.length}{" "}
-                {tr("blocks complete now", "blocs terminés à ce jour")}
+                {tr(
+                  `${throughDay} of ${tracked} blocks complete by ${format(date)}`,
+                  `${throughDay} blocs sur ${tracked} terminés au ${format(date)}`,
+                )}
               </strong>
+              <div className="coverageBar" aria-hidden="true">
+                {segments.map(({ label, count, color }) => (
+                  <span
+                    key={label}
+                    style={{ flex: count, background: color }}
+                  />
+                ))}
+              </div>
+              <div className="coverageKey">
+                {segments.map(({ label, count, color }) => (
+                  <span key={label}>
+                    <i style={{ background: color }} />
+                    {label} <b>{count}</b>
+                  </span>
+                ))}
+              </div>
+              {blocks.length > 0 && (
+                <p>
+                  {tr(
+                    `New completions across ${acts} federal ${acts === 1 ? "act" : "acts"}.`,
+                    `Lois fédérales touchées ce jour-là : ${acts}.`,
+                  )}
+                </p>
+              )}
+              <div className="coverageNow">
+                <strong>
+                  {tr("Overall coverage today", "Couverture globale actuelle")}{" "}
+                  · {done.length} / {live.blocks.length}
+                </strong>
+                <div>
+                  {tr(
+                    "The chart uses today’s block list.",
+                    "Le graphique utilise la liste actuelle des blocs.",
+                  )}{" "}
+                  {undated > 0 &&
+                    tr(
+                      `Completed blocks without a date (${undated}) count only toward today’s total.`,
+                      `Les blocs terminés sans date (${undated}) comptent uniquement dans le total actuel.`,
+                    )}
+                </div>
+              </div>
               <div className="spread">
                 <h2>{tr("Updates", "Mises à jour")}</h2>
                 <AvatarFaces people={people} />

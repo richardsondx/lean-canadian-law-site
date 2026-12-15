@@ -1814,7 +1814,40 @@ table.compactGrid {
 .dailyGrid{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:30px 0;border-block:1px solid var(--line);margin:24px 0 40px}
 .dailyGrid>*{min-width:0}
 .dailyStats{justify-content:space-between;align-items:start;font-size:14px;color:var(--green);margin-bottom:30px}
-.journal progress{display:block;width:100%;accent-color:var(--green);height:14px;margin:12px 0}
+.coverageBar {
+  display: flex;
+  height: 16px;
+  margin: 14px 0 10px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.coverageKey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+}
+.coverageKey span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.coverageKey i {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+}
+.coverageNow {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.coverageNow strong {
+  color: var(--ink);
+}
 .journal .spread{margin:30px 0 12px}
 .dailyEvents{max-height:340px;overflow:auto}
 .dailyRow{padding:15px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;text-decoration:none}
