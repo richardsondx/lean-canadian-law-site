@@ -217,5 +217,448 @@
   "title": "Review and amendments",
   "updated": "2026-12-13",
   "verifications": []
+ },
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": 974,
+  "claimedOn": "2026-12-13",
+  "holder": "richardsondx",
+  "id": "cc-assaults",
+  "landedOn": null,
+  "notes": "40 rules, 6 override edges (4 resolved), 39 definition links, 29 prose conditions, 0 typed formulas. Three combination and six golden theorems. Part VIII ss. 264.1 to 270.1 complete for the approved first slice. Reuses five definitions from landed slices; the remaining definition gaps include the external legislation referenced by s. 2, law enforcement officer in s. 445.01(4), and case-law mental elements. Four accounting flags infer a weapon link from s. 270.1(2) outside its express scope; the affected rules use the general definition from cc-parties-defences. Approved split on #974, which stays open for its other slice. Statement hash: stmt-fc509f1b, from claim issue 974.",
+  "scope": "Criminal Code Part VIII, ss. 264.1 to 270.1. First sub-block of the Steward split approved in #974.",
+  "status": "done",
+  "title": "Uttering threats and assault",
+  "updated": "2026-12-14",
+  "verifications": [
+   {
+    "layer": "cross-family-judge",
+    "who": "Moonshot AI Kimi K3 via Ollama, independent bilingual reading and targeted follow-up",
+    "date": "2026-12-14",
+    "sourceVersion": "Justice Canada Criminal Code (C-46) English and French XML, snapshot 37bd482",
+    "scope": "40 final rules; initial field reading and six targeted follow-up rule rechecks",
+    "found": "Consolidated s. 267 into one penalty rule, documented two bilingual wording differences, and added definition links confirmed by the follow-up.",
+    "artifact": "Independent recheck in the landing pull request review under claim #974",
+    "notChecked": [
+     "case law",
+     "guidance divergence",
+     "cross references outside the source packet",
+     "versions after the source snapshot"
+    ],
+    "bilingual": true
+   }
+  ],
+  "dependsOn": [
+   "pilot-cc",
+   "cc-foundations-general",
+   "cc-parties-defences",
+   "cc-sentencing-principles"
+  ],
+  "comparators": "not-applicable",
+  "boundary": "not-applicable",
+  "properties": "not-applicable"
+ },
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": 1129,
+  "claimedOn": "2026-12-14",
+  "holder": "richardsondx",
+  "id": "cc-sexual-offences",
+  "landedOn": null,
+  "notes": "30 rules for all eight live sections 271–275; four definitions, four override edges, 21 definition links, 23 marked prose conditions, and three golden theorems. The single accounting flag in s. 274 is wording within the rule against requiring corroboration, not an override. The English and French ten-year conviction thresholds are recorded separately at the exact boundary. Statutory penalty text is encoded; enforceability, case law, cross-Act firearm classifications and the general offence vocabulary are outside the verified closure. Statement hash: stmt-fc509f1b, from claim issue 1129.",
+  "scope": "Criminal Code Part VIII, ss. 271 to 275. Remaining sub-block of the Steward split approved in #974.",
+  "status": "done",
+  "title": "Sexual offences and consent",
+  "updated": "2026-12-15",
+  "verifications": [
+   {
+    "layer": "cross-family-judge",
+    "who": "Moonshot AI Kimi K3 via Ollama",
+    "date": "2026-12-15",
+    "sourceVersion": "Justice Canada C-46, EN/FR XML snapshot 37bd482",
+    "scope": "30 rules; field coverage and corrected-record recheck",
+    "found": "Clarified the residual tiers and earlier conviction rules; recorded EN/FR divergence at the exact ten-year boundary.",
+    "artifact": "Independent bilingual reading in the claim 1129 landing PR",
+    "notChecked": [
+     "case law and constitutional enforceability",
+     "later consolidations",
+     "external definitions outside the review packet"
+    ],
+    "bilingual": true
+   }
+  ],
+  "dependsOn": [
+   "cc-assaults",
+   "cc-parties-defences",
+   "cc-sentencing-principles"
+  ],
+  "boundary": "not-applicable",
+  "properties": "not-applicable",
+  "comparators": "not-applicable"
+ },
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": 976,
+  "claimedOn": "2026-12-13",
+  "holder": "richardsondx",
+  "id": "cc-theft-robbery",
+  "landedOn": null,
+  "notes": "43 rules (23 definition, 11 penalty, 6 prohibition, 1 duty, 1 exemption, 1 saving) in CaLaw/Rules/TheftRobbery.lean (data in tools/rules_cc-theft-robbery.py, rendered results in results/cc-theft-robbery-rules.json): ss. 321 (Part IX definitions), 322 (theft), 333.1 (motor vehicle theft), 334 (punishment for theft), 343 (robbery), 344 (robbery punishment), 346 (extortion), 348 (breaking and entering), 349 (being unlawfully in a dwelling-house), 350 (entrance), 354 (possession of property obtained by crime) and 355 (punishment), first sub-block of cc-offences-property per Steward's decision on claim issue #976. 15 override edges (10 resolved inside the block and 5 unencoded), 17 definition links, 15 combination edge theorems and 6 golden theorems in the slice, all by decide. No typed formulas (comparators, boundary, properties: not-applicable); the $5,000 thresholds of ss. 334 and 355 are carried in statements and conditions, and 16 imprisonment-term amounts are recorded in amounts and checked against the quotes. The mixed-unit summary maximum in s. 333.1(1)(b) stays in prose. 40 prose conditions across 25 conditional rules are recorded as marked debt under Design Plan v2. Definition closure: encoded in-block are the seven s. 321 terms, s. 348(3) place, s. 350 entrance and deemed breaking and entering, and s. 354(3) vehicle identification number. Named gaps: dwelling-house, motor vehicle, criminal organization, firearm classes, peace officer and testamentary instrument (s. 2 and other Parts, relied on by reference), and colour of right, fraudulent intent, reasonable justification or excuse and lawful excuse (case law). Second reading (separate same-family bilingual pass, Muse Spark): 43 rules, 344 fields: 342 ok, 0 wrong, 0 missing, 2 contestable (CC-346-1 EN/FR means list, CC-349-1 kind). Accounting: 43 rules, 4 items adjudicated as the presumption rules themselves, not overrides. Statement hash: stmt-6f9f8b01, from claim issue 976. Follow-up corrections at #1123 carry the s. 334 chapeau on both tiers, with resolved edges to the three operative s. 333.1 penalties and a residual edge for other punishments.",
+  "scope": "Part IX selected sections: ss. 321, 322, 333.1, 334, 343, 344, 346, 348, 349, 350, 354, 355 (theft, motor vehicle theft, robbery, extortion, breaking and entering, possession of property obtained by crime, and their punishment tiers). Split from cc-offences-property per Steward's decision on claim issue #976",
+  "status": "done",
+  "title": "Theft and robbery",
+  "updated": "2026-12-13",
+  "verifications": [
+   {
+    "layer": "second-reading",
+    "who": "Muse Spark, separate same-family bilingual second reading, filed openly as a second reading",
+    "date": "2026-12-13",
+    "sourceVersion": "Criminal Code (C-46), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+    "scope": "all 43 rules, 344 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), against the full English and French text of ss. 321, 322, 333.1, 334, 343, 344, 346, 348, 349, 350, 354 and 355",
+    "found": "342 ok, 0 wrong, 0 missing, 2 contestable. CC-346-1.statement: EN lists threats, accusations, menaces or violence, FR lists three means (menaces, accusations ou violence); shared meaning under R. v. Daoust Step 1, EN encoded. CC-349-1.kind: s. 349(1) carries offence and penalty in one subsection, kinded prohibition with the penalty in the statement. Bilingual pass: 42 agree, 1 divergence noted (CC-346-1). Accounting scan: 4 items adjudicated (the 'in the absence of' trigger in the presumption rules CC-348-2, CC-349-2, CC-354-2 is the presumption itself, not an override). Comparator scan: 0 formula rules, 0 unaccounted items.",
+    "artifact": "verifications/cc-theft-robbery/claude-fable-5-second-reading-2026-12-13.md",
+    "notChecked": [
+     "case law",
+     "guidance divergence",
+     "provisions outside the scope sections",
+     "versions after the pinned XML snapshot",
+     "Lean build (not run locally; repository CI does the full build)"
+    ]
+   }
+  ],
+  "dependsOn": [
+   "pilot-cc"
+  ],
+  "comparators": "not-applicable",
+  "boundary": "not-applicable",
+  "properties": "not-applicable"
+ },
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "holder": null,
+  "id": "cc-forgery-false-pretences",
+  "landedOn": null,
+  "notes": "Criminal Code phase. Sub-block of cc-offences-property, split per Steward's decision on claim issue #976.",
+  "scope": "Part IX related sections: forgery, false pretences, and related document and currency offences not in cc-theft-robbery. Split from cc-offences-property per Steward's decision on claim issue #976",
+  "status": "unclaimed",
+  "title": "Forgery and false pretences",
+  "updated": "2026-12-13",
+  "verifications": [],
+  "dependsOn": [
+   "pilot-cc"
+  ]
+ },
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "holder": null,
+  "id": "cc-fraud-trade",
+  "landedOn": null,
+  "notes": "Criminal Code phase. Sub-block of cc-offences-property, split per Steward's decision on claim issue #976.",
+  "scope": "Part IX related sections: fraud (s. 380 extended from pilot-cc, not redone) and trade and market offences not in cc-theft-robbery. Split from cc-offences-property per Steward's decision on claim issue #976",
+  "status": "unclaimed",
+  "title": "Fraud and trade offences",
+  "updated": "2026-12-13",
+  "verifications": [],
+  "dependsOn": [
+   "pilot-cc"
+  ]
+ },
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "holder": null,
+  "id": "cc-mischief-arson",
+  "landedOn": null,
+  "notes": "Criminal Code phase. Sub-block of cc-offences-property, split per Steward's decision on claim issue #976.",
+  "scope": "Part IX and related sections: mischief, arson, and related property-damage offences not in cc-theft-robbery. Split from cc-offences-property per Steward's decision on claim issue #976",
+  "status": "unclaimed",
+  "title": "Mischief and arson",
+  "updated": "2026-12-13",
+  "verifications": [],
+  "dependsOn": [
+   "pilot-cc"
+  ]
+ },
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": 975,
+  "claimedOn": "2026-12-13",
+  "holder": "richardsondx",
+  "id": "cc-sentencing-principles",
+  "landedOn": null,
+  "notes": "Encoded ss. 718.01 to 718.07, 718.1, 718.2, 718.201, 718.21 and 718.3 of the Criminal Code in CaLaw/Rules/SentencingPrinciples.lean from tools/rules_cc-sentencing-principles.py (data-driven), importing CaLaw.Rules. 46 rules (27 duty, 16 definition, 2 power, 1 prohibition), 14 override edges (0 resolved inside the block, 14 marked unencoded: the 12 deemings in s. 718.2(a)(i) to (viii), whose target is a subject matter, and the 2 subjectTo edges in s. 718.3(1) and (2), whose target is the enactment's own limitations), 16 definition links, 0 typed formulas, 28 prose conditions on 27 rules recorded as marked debt under Design Plan v2. Pilot-cc already encodes s. 718 (the fundamental purpose of sentencing); it is not duplicated. Section 718.3(8) is repealed and carries no rule. First sub-block of the split of cc-procedure-sentencing approved on claim issue #975; the eleven remainder sub-blocks stand as unclaimed entries. Definition closure 8 terms: 2 encoded in-block (organization in s. 2, criminal organization in s. 467.1(1)), 6 named gaps (intimate partner, peace officer in s. 2 consumed by s. 718.3(4), offence and every one and victim with no s. 2 definition encoded here, serious offence in s. 467.1(1) named inside the criminal organization definition, and the case-law weighing of Aboriginal offender circumstances under s. 718.2(e)). Accounting (tools/accounting.py): 46 rules, 6 unaccounted items, all adjudicated: 3 D1 flags for 'organization' are substring matches inside 'criminal organization', whose definition CC-467.1-CO is linked on each flagged rule; 2 T1 flags for 'subject to' are the phrase 'subject to a conditional sentence order' in s. 718.2(a)(vi), which states the offender's status and is not an override trigger; 1 T1 flag for 'deemed' on CC-718.2-A is the closing words of s. 718.2(a), carried by the 12 deeming edges on the subparagraph rules. Comparators (tools/comparators.py, EN and FR): 0 formula rules, 0 unaccounted items. Second reading (separate pass, same family, bilingual, 2026-12-13; the reader saw only the draft data, the full provision text EN and FR, and docs/rule-shape.md): 46 rules, 368 fields judged: 356 ok, 1 wrong, 0 missing, 11 contestable; bilingual 41 agree, 5 diverge-shared-meaning (ss. 718.01, 718.05, 718.06, 718.2(a) and 718.21(b)), 0 diverge-escalate. The 1 wrong field (CC-718.2-A statement naming the deeming sub-rules as a range that skipped the .1 and .2 subparagraphs) was corrected and re-rendered. Contestable: the actor on CC-718.1 and the duty kind on the ten s. 718.21 factor rules, whose duty sits in the chapeau rule CC-718.21. The reader and the drafter are both Muse Spark (Meta family), so the reading stands as a second reading, earns no cross-family credit, and the block stays in the judgement queue. Local Lean build skipped on this VM (about 1.5 GB free memory); CI runs the full build. Drafter of record: Steward run, Muse Spark (Meta family), 2026-12-13; source: Criminal Code (C-46) EN and FR XML from the src-data/laws-lois-xml snapshot held in the repo tree. Statement hash: stmt-59db87ce, from claim issue 975. Follow-up corrections at #1124 record each discretion gate in s. 718.3(1) and (2) and preserve the distinct alternatives in s. 718.3(4), including the illustrative circumstances under (b).",
+  "scope": "Part XXIII: ss. 718.01 to 718.07, 718.1, 718.2, 718.201, 718.21 and 718.3 (sentencing objectives for listed offences, the fundamental proportionality principle, the other sentencing principles including the deemed aggravating circumstances, the intimate-partner vulnerability consideration, the organization factors, and degrees of punishment), extending pilot-cc's s. 718. Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+  "status": "done",
+  "title": "Sentencing principles",
+  "updated": "2026-12-13",
+  "verifications": [
+   {
+    "layer": "second-reading",
+    "who": "lawyer agent run as a separate pass, same family: Anthropic Claude, Muse Spark, the same model family as the drafter",
+    "date": "2026-12-13",
+    "sourceVersion": "Criminal Code (C-46), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree (French path fra/lois/)",
+    "scope": "46 of 46 rules, 368 of 368 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+    "found": "356 ok, 1 wrong, 0 missing, 11 contestable. The 1 wrong field (CC-718.2-A statement) was corrected and re-rendered. Bilingual pass (46/46): 41 agree, 5 diverge-shared-meaning, 0 diverge-escalate. No rule was changed by the reading itself.",
+    "artifact": "second-reading verdict summary, recorded in this entry and in the block's pull request; not committed",
+    "notChecked": [
+     "case law",
+     "guidance divergence",
+     "provisions outside the closure",
+     "versions after the pinned date"
+    ],
+    "statementHash": "stmt-59db87ce (claim issue 975; verify in docs/rules-blocks.json)"
+   }
+  ],
+  "dependsOn": [
+   "pilot-cc"
+  ],
+  "comparators": "not-applicable",
+  "boundary": "not-applicable",
+  "properties": "not-applicable"
+ },
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "holder": null,
+  "id": "cc-sentencing-procedure",
+  "landedOn": null,
+  "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+  "scope": "Part XXIII: ss. 716, 718.4, 719 to 729.2 (sentencing procedure). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+  "status": "unclaimed",
+  "title": "Sentencing procedure",
+  "updated": "2026-12-13",
+  "verifications": [],
+  "dependsOn": [
+   "pilot-cc"
+  ]
+ },
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "holder": null,
+  "id": "cc-sentencing-dispositions",
+  "landedOn": null,
+  "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+  "scope": "Part XXIII: ss. 730 to 741.2 (sentencing dispositions). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+  "status": "unclaimed",
+  "title": "Sentencing dispositions",
+  "updated": "2026-12-13",
+  "verifications": [],
+  "dependsOn": [
+   "pilot-cc"
+  ]
+ },
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "holder": null,
+  "id": "cc-sentencing-custody",
+  "landedOn": null,
+  "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+  "scope": "Part XXIII: ss. 742 to 751.1 (conditional sentences, custody and related orders). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+  "status": "unclaimed",
+  "title": "Conditional sentences and custody",
+  "updated": "2026-12-13",
+  "verifications": [],
+  "dependsOn": [
+   "pilot-cc"
+  ]
+ },
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "holder": null,
+  "id": "cc-dangerous-offenders",
+  "landedOn": null,
+  "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+  "scope": "Part XXIV, ss. 752 to 761 (dangerous offenders and long-term offenders). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+  "status": "unclaimed",
+  "title": "Dangerous offenders",
+  "updated": "2026-12-13",
+  "verifications": [],
+  "dependsOn": [
+   "pilot-cc"
+  ]
+ },
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "holder": null,
+  "id": "cc-preliminary-inquiry-trial",
+  "landedOn": null,
+  "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+  "scope": "Parts XVIII, XVIII.1, XIX, XIX.1, ss. 535 to 573.2 (preliminary inquiry and trial procedure). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+  "status": "unclaimed",
+  "title": "Preliminary inquiry and trial procedure",
+  "updated": "2026-12-13",
+  "verifications": [],
+  "dependsOn": [
+   "pilot-cc"
+  ]
+ },
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "holder": null,
+  "id": "cc-jury-trials",
+  "landedOn": null,
+  "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+  "scope": "Part XX, ss. 574 to 672 (jury trials). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+  "status": "unclaimed",
+  "title": "Jury trials",
+  "updated": "2026-12-13",
+  "verifications": [],
+  "dependsOn": [
+   "pilot-cc"
+  ]
+ },
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "holder": null,
+  "id": "cc-mental-disorder",
+  "landedOn": null,
+  "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+  "scope": "Part XX.1, ss. 672.1 to 672.95 (mental disorder). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+  "status": "unclaimed",
+  "title": "Mental disorder",
+  "updated": "2026-12-13",
+  "verifications": [],
+  "dependsOn": [
+   "pilot-cc"
+  ]
+ },
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "holder": null,
+  "id": "cc-appeals-review",
+  "landedOn": null,
+  "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+  "scope": "Parts XXI, XXI.1, XXI.2, ss. 673 to 696.87 (appeals and review). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+  "status": "unclaimed",
+  "title": "Appeals and review",
+  "updated": "2026-12-13",
+  "verifications": [],
+  "dependsOn": [
+   "pilot-cc"
+  ]
+ },
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "holder": null,
+  "id": "cc-attendance-remediation",
+  "landedOn": null,
+  "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+  "scope": "Parts XXII, XXII.01, XXII.1, XXII.2, ss. 697 to 715.6. Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+  "status": "unclaimed",
+  "title": "Attendance, remediation and related orders",
+  "updated": "2026-12-13",
+  "verifications": [],
+  "dependsOn": [
+   "pilot-cc"
+  ]
+ },
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "holder": null,
+  "id": "cc-undertakings-remedies",
+  "landedOn": null,
+  "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+  "scope": "Parts XXV to XXVI, ss. 762 to 784. Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+  "status": "unclaimed",
+  "title": "Undertakings, recognizances and remedies",
+  "updated": "2026-12-13",
+  "verifications": [],
+  "dependsOn": [
+   "pilot-cc"
+  ]
+ },
+ {
+  "act": "Criminal Code (C-46)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "holder": null,
+  "id": "cc-summary-convictions",
+  "landedOn": null,
+  "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+  "scope": "Part XXVII, ss. 785 to 840 (summary conviction offences). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+  "status": "unclaimed",
+  "title": "Summary convictions",
+  "updated": "2026-12-13",
+  "verifications": [],
+  "dependsOn": [
+   "pilot-cc"
+  ]
+ },
+ {
+  "act": "Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501)",
+  "claimIssue": 700,
+  "claimedOn": "2026-12-11",
+  "holder": "bitcoinbrainsweb",
+  "id": "pcmltfr-msb-vasp-reporting-a",
+  "landedOn": null,
+  "notes": "Sub-block a of the former block pcmltfr-msb-vasp-reporting, split by Steward on claim issue #700 (docs/block-sizing.md); the remainder stands as the unclaimed sub-block pcmltfr-msb-vasp-reporting-b. Encoded ss. 29.1, 30, 31, 32, 32.1, 33, 34, 35 and 35.1 of the Proceeds of Crime (Money Laundering) and Terrorist Financing Regulations (SOR/2002-184) and the s. 1(2) definitions they use, in CaLaw/Rules/PcmltfrMsbVaspReportingA.lean from tools/rules_pcmltfr-msb-vasp-reporting-a.py (data-driven), importing CaLaw.Rules. 44 rules (25 operative, 19 definition), 30 override edges (26 resolved inside the block, 4 marked unencoded), 30 combination theorems, 0 typed formulas. The $10,000 thresholds and the prose conditions are kept as marked debt under Design Plan v2. Golden cases written before drafting: verifications/pcmltfr-msb-vasp-reporting-a/golden.md. Second reading (verifications/pcmltfr-msb-vasp-reporting-a/zai-glm-5-3-2026-12-14.json), a different model family from the drafter, judged all 44 rules field by field: 41 right on every field, 8 corrections across 3 rules (electronic funds transfer, financial entity, virtual currency); a separate round of independent checks made 2 corrections (large cash transaction record, large virtual currency transaction record); all 10 applied in fixes-1.md, whose full-definition re-read also rewrote public body paragraphs (b) and (c). A separate re-reading (zai-glm-5-3-2026-12-14-reread.json) re-judged the 6 changed rules: 6 of 6 sustained. Accounting (tools/accounting.py, English): 8 unaccounted items, all D1 substring matches, adjudicated: 'money services business' inside 'foreign money services business' (PCMLTFR-33-1D, 33-1E, 33-2, 34, 35, 35.1-A, which link the foreign definition) and 'electronic funds transfer' inside 'international electronic funds transfer' (PCMLTFR-30-1B, 30-1C, which link the international definition). Named gaps: the s. 126 24-hour rule and ss. 124 to 132 (sub-block b), Act s. 5 and s. 76, the nested definitions inside financial entity, the prescribed Schedules' field contents, and the Act-level reporting duties. Statement hash: stmt-96231549, from claim issue 700.",
+  "scope": "SOR/2002-184 ss. 29.1, 30, 31, 32, 32.1, 33, 34, 35, 35.1 (9 live sections) and the s. 1(2) definitions they use",
+  "status": "done",
+  "title": "FINTRAC: money services business large cash and large virtual currency reporting and records (PCMLTFR)",
+  "updated": "2026-12-14",
+  "verifications": [
+   {
+    "layer": "second-reading",
+    "who": "lawyer agent, separate run from the drafter, cross-family: Z.ai GLM (glm-5.3) reading a draft by Moonshot Kimi (kimi-k3.1-pro)",
+    "date": "2026-12-14",
+    "sourceVersion": "Proceeds of Crime (Money Laundering) and Terrorist Financing Regulations (SOR/2002-184) and Act (P-24.501), justicecanada/laws-lois-xml commit 37bd482b, English",
+    "scope": "44 of 44 rules, field by field (kind, actor, statement, conditions, overrides, quote, defLinks); then a targeted re-reading of the 6 corrected rules after the fix cycle",
+    "found": "Second reading: 8 corrections across 3 rules (definitions of electronic funds transfer, financial entity and virtual currency; 7 in conditions, 1 in defLinks); 41 of 44 rules right on every field. Independent checks (a separate round): 2 corrections (definitions of large cash transaction record and large virtual currency transaction record, itemized paragraph by paragraph). All 10 applied in fixes-1.md. Separately, the fix pass's own full-definition re-read rewrote paragraphs (b) and (c) of the public body definition. Re-reading: the 6 changed rules re-judged, 6 of 6 sustained, 0 reinstated.",
+    "artifact": "verifications/pcmltfr-msb-vasp-reporting-a/zai-glm-5-3-2026-12-14.md and .json; re-reading: verifications/pcmltfr-msb-vasp-reporting-a/zai-glm-5-3-2026-12-14-reread.md and .json; fixes in verifications/pcmltfr-msb-vasp-reporting-a/fixes-1.md; golden cases in verifications/pcmltfr-msb-vasp-reporting-a/golden.md",
+    "notChecked": [
+     "French text",
+     "case law",
+     "guidance divergence",
+     "provisions outside the closure",
+     "versions after the pinned date"
+    ],
+    "statementHash": "stmt-96231549 (claim issue 700)"
+   }
+  ],
+  "dependsOn": [],
+  "comparators": "not-applicable",
+  "boundary": "not-applicable",
+  "properties": "not-applicable"
+ },
+ {
+  "act": "Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501)",
+  "claimIssue": null,
+  "claimedOn": null,
+  "holder": null,
+  "id": "pcmltfr-msb-vasp-reporting-b",
+  "landedOn": null,
+  "notes": "Remainder sub-block of the former block pcmltfr-msb-vasp-reporting, split by Steward on claim issue #700. Covers the 24-hour rule and its deeming, which may need machinery for aggregating transactions over a window (docs/machinery.md).",
+  "scope": "SOR/2002-184 ss. 124, 124.1, 125, 126, 127, 128, 129, 131, 132 (9 live sections)",
+  "status": "unclaimed",
+  "title": "FINTRAC: the 24-hour rule for money services businesses (PCMLTFR)",
+  "updated": "2026-12-14",
+  "verifications": [],
+  "dependsOn": [
+   "pcmltfr-msb-vasp-reporting-a"
+  ]
  }
 ]

@@ -1,4 +1,5 @@
 "use client";
+import type { Block } from "@/lib/claims";
 import files from "@/data/rule-files.json";
 import CopyBox from "@/components/CopyBox";
 import { blockBrief, liftBrief } from "@/lib/briefs";
@@ -25,7 +26,7 @@ import ReleaseClaim from "@/components/ReleaseClaim";
 import { coveragePr } from "@/lib/coverage-pr";
 import PrBadge from "@/components/PrBadge";
 import BlockActivity from "@/components/BlockActivity";
-export default function BlockView({ id }: { id: string }) {
+export default function BlockView({ id, registryBlock }: { id: string; registryBlock?: Block }) {
   const { lang } = useLanguage();
   const t = dict[lang].block;
   const c = dict[lang].common;
@@ -35,7 +36,7 @@ export default function BlockView({ id }: { id: string }) {
   const live = useSiteData();
   const blocks = live.blocks;
   const b =
-    blocks.find((x) => x.id === id) ?? bakedBlocks.find((x) => x.id === id)!;
+    registryBlock ?? blocks.find((x) => x.id === id) ?? bakedBlocks.find((x) => x.id === id)!;
   const claimWaiting =
     live.submissions.claims.find((cl) => cl.block === b.id) ?? null;
   const title = blockTitle(b.id, b.title, lang);
@@ -124,7 +125,10 @@ export default function BlockView({ id }: { id: string }) {
     (status !== "unclaimed" ||
       leaseState(b, live.generatedAt?.slice(0, 10) || b.updated) === "active");
   const briefUrl = pageUrl + (needsLift ? "/lift.txt" : "/agent.txt");
-  const prompt = taken
+  const prompt = registryBlock
+    ? (taken ? "Verify the GitHub claim first. If it is not mine, draft a waitlist request and stop.\n\n" : "") +
+      (needsLift ? liftBrief(b) : blockBrief(b))
+    : taken
     ? `Read ${briefUrl} and verify the GitHub claim. If it’s mine, continue the work. Otherwise draft a waitlist request and stop.`
     : `Read ${briefUrl} and follow it.`;
   const nextTask = taken

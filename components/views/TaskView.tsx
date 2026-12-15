@@ -1,4 +1,5 @@
 "use client";
+import type { Block } from "@/lib/claims";
 import ReviewModels from "../ReviewModels";
 import Link from "next/link";
 import BlockActivity from "@/components/BlockActivity";
@@ -34,7 +35,9 @@ import { CHECK_GOAL, checksRun, checkProgress } from "@/lib/checks";
 export default function TaskView({
   id,
   task,
+  registryBlock,
 }: {
+  registryBlock?: Block;
   id: string;
   task: "lift" | "judge";
 }) {
@@ -44,7 +47,7 @@ export default function TaskView({
   const live = useSiteData();
   const blocks = live.blocks;
   const b =
-    blocks.find((x) => x.id === id) ?? bakedBlocks.find((x) => x.id === id)!;
+    registryBlock ?? blocks.find((x) => x.id === id) ?? bakedBlocks.find((x) => x.id === id)!;
   const title = blockTitle(b.id, b.title, lang);
   const liftStage = pictureStage(live.federalPicture, b.id);
   const liftClaim =
@@ -129,7 +132,8 @@ export default function TaskView({
         ),
       ];
   const issue = held && held.issue ? repo + "/issues/" + held.issue : null;
-  const prompt = <CopyBox text={`Read ${briefUrl} and follow it.`} />;
+  const brief = lift ? liftBrief(b) : blockBrief(b);
+  const prompt = <CopyBox text={registryBlock ? brief : `Read ${briefUrl} and follow it.`} />;
   const showBrief = !blocked && !unknown;
   return (
     <div className="wrap blockPage taskPage">
@@ -359,14 +363,14 @@ export default function TaskView({
           <aside>
             <h3>{tr("Your agent’s task", "Tâche de votre agent")}</h3>
             <p>{intro}</p>
-            <a href={briefUrl}>
+            <a href={registryBlock ? "#instructions" : briefUrl}>
               {tr("Read the full brief", "Lire les consignes")} ↗
             </a>
           </aside>
         </section>
       )}
       {showBrief && (
-        <details>
+        <details id="instructions" open={registryBlock ? true : undefined}>
           <summary>
             {lifted
               ? tr(
@@ -378,7 +382,7 @@ export default function TaskView({
                   "Consignes complètes pour l’agent",
                 )}
           </summary>
-          <pre className="brief">{lift ? liftBrief(b) : blockBrief(b)}</pre>
+          <pre className="brief">{brief}</pre>
         </details>
       )}
       <BlockActivity id={id} />
