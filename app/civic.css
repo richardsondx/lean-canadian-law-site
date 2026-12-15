@@ -1330,7 +1330,7 @@ button.rankbar:hover {
 }
 .coverToggle {
   display: grid;
-  grid-template-columns: 0.7fr repeat(3, 1fr);
+  grid-template-columns: auto repeat(4, minmax(0, 1fr));
   gap: 24px;
   align-items: center;
   text-align: left;
@@ -1771,3 +1771,63 @@ table.compactGrid {
 .reviewModels summary:hover{text-decoration:underline}
 .reviewModels p{font:inherit;margin:10px 0}
 .agentReviews{margin:12px 0;font-size:15px}
+
+.semanticCoverage { scroll-margin-top: 5rem; }
+.semanticHeading {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
+  align-items: end;
+  gap: 1.5rem;
+}
+.semanticHeading h2 { margin-top: 0; }
+.semanticHeading p, .semanticPilots p { color: var(--ink-soft); }
+.semanticMeter {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+.semanticMeter strong {
+  color: var(--green);
+  font: 700 1.75rem var(--mono);
+}
+.semanticMeter progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 0.5rem;
+  accent-color: var(--green);
+}
+.semanticPilots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.semanticPilots li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper-pure);
+}
+.semanticPilots h3 { margin: 0.35rem 0 0; }
+.semanticPilots a { margin-top: auto; }
+.semanticProvision { margin: 0.9rem 0 0; font-size: 0.85rem; }
+.semanticStatus {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--amber-bg);
+  color: var(--amber-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.semanticVerified { background: var(--surface); color: var(--green); }
+
+@media (max-width: 800px) {
+  .semanticHeading, .semanticPilots { grid-template-columns: 1fr; }
+}
