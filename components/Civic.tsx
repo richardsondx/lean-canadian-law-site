@@ -384,7 +384,13 @@ export function Activity() {
   );
 }
 
-export function FederalWheel({ highlight }: { highlight?: Set<string> }) {
+export function FederalWheel({
+  highlight,
+  prior,
+}: {
+  highlight?: Set<string>;
+  prior?: Set<string>;
+}) {
   const { live, groups, tr, lang, fmt } = useCivic();
   const [selected, set] = useState("");
   const group =
@@ -429,7 +435,17 @@ export function FederalWheel({ highlight }: { highlight?: Set<string> }) {
                   <a
                     key={b.id}
                     href={"/b/" + b.id}
-                    aria-label={blockTitle(b.id, b.title, lang)}
+                    aria-label={
+                      blockTitle(b.id, b.title, lang) +
+                      (highlight
+                        ? " · " +
+                          (highlight.has(b.id)
+                            ? tr("On this day", "Ce jour-là")
+                            : prior?.has(b.id)
+                              ? tr("Earlier", "Avant")
+                              : tr("Remaining", "Restants"))
+                        : "")
+                    }
                     onMouseEnter={() => set(b.id)}
                     onFocus={() => set(b.id)}
                     style={{
@@ -449,19 +465,17 @@ export function FederalWheel({ highlight }: { highlight?: Set<string> }) {
                           key={k}
                           d={`M${-inner * w} -${inner} L${-outer * w} -${outer} H${outer * w} L${inner * w} -${inner}Z`}
                           fill={
-                            (highlight ? highlight.has(b.id) : active)
-                              ? "#c8421f"
-                              : color
-                          }
-                          opacity={
                             highlight
                               ? highlight.has(b.id)
-                                ? 1
-                                : 0.2
-                              : g === group
-                                ? 1
-                                : 0.65
+                                ? "#cc491e"
+                                : prior?.has(b.id)
+                                  ? "var(--green)"
+                                  : "var(--surface-strong)"
+                              : active
+                                ? "#c8421f"
+                                : color
                           }
+                          opacity={highlight || g === group ? 1 : 0.65}
                         />
                       );
                     })}
@@ -480,19 +494,27 @@ export function FederalWheel({ highlight }: { highlight?: Set<string> }) {
         })}
         <circle r="53" fill="none" stroke="#dbd5c9" />
         <text y="-1" fontSize="17" fontWeight="600">
-          {fmt(highlight?.size ?? total)}
+          {highlight ? "+" + fmt(highlight.size) : fmt(total)}
         </text>
         <text y="16">
-          {highlight ? tr("DONE", "FINIS") : tr("RULES", "RÈGLES")}
+          {highlight ? tr("THIS DAY", "CE JOUR") : tr("RULES", "RÈGLES")}
         </text>
       </svg>
       {highlight ? (
-        <p className="dayLegend">
-          {tr(
-            "Orange rays mark blocks completed that day.",
-            "Les rayons orange indiquent les blocs terminés ce jour-là.",
-          )}
-        </p>
+        <div className="wheelKey">
+          <span>
+            <i style={{ background: "var(--green)" }} />
+            {tr("Earlier", "Avant")} <b>{prior?.size}</b>
+          </span>
+          <span>
+            <i style={{ background: "#cc491e" }} />
+            {tr("On this day", "Ce jour-là")} <b>{highlight.size}</b>
+          </span>
+          <span>
+            <i style={{ background: "var(--surface-strong)" }} />
+            {tr("Remaining", "Restants")}
+          </span>
+        </div>
       ) : (
         <div className="legend">
           {[
@@ -507,8 +529,17 @@ export function FederalWheel({ highlight }: { highlight?: Set<string> }) {
       {(!highlight || highlight.size > 0 || selected) && (
         <Link className="caption" href={"/b/" + item.id}>
           <small>
-            {group.code} · {fmt(group.rules)} {tr("rules", "règles")} ·{" "}
-            {group.done}/{group.items.length} {tr("blocks", "blocs")}
+            {group.code} ·{" "}
+            {highlight
+              ? tr("By this date", "À cette date")
+              : fmt(group.rules) + " " + tr("rules", "règles")}{" "}
+            ·{" "}
+            {highlight
+              ? group.items.filter(
+                  (b) => highlight.has(b.id) || prior?.has(b.id),
+                ).length
+              : group.done}
+            /{group.items.length} {tr("blocks", "blocs")}
           </small>
           <strong>{blockTitle(item.id, item.title, lang)} →</strong>
         </Link>

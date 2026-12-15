@@ -1,4 +1,5 @@
 "use client";
+import { completion } from "@/lib/completion";
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -36,19 +37,20 @@ function Daily() {
     });
   const done = live.blocks.filter((b) => b.status === "done");
   const dated = done.flatMap((block) => {
-    const day = (
-      block.landedOn ||
-      live.claimHistory[block.id]?.find(
-        (c) => c.state === "completed" && c.closed,
-      )?.closed
-    )?.slice(0, 10);
-    return day ? [{ block, day }] : [];
+    const landing = completion(block, live);
+    return landing ? [{ block, day: landing.date, pr: landing.pr }] : [];
   });
   const blocks = dated
     .filter((entry) => entry.day === date)
     .map((entry) => entry.block);
   const acts = new Set(blocks.map((b) => b.act)).size;
-  const earlier = dated.filter((entry) => entry.day < (date ?? "")).length;
+  const prior = new Set(
+    dated
+      .filter((entry) => entry.day < (date ?? ""))
+      .map((entry) => entry.block.id),
+  );
+  const earlier = prior.size;
+  const sources = dated.filter((entry) => entry.day === date && entry.pr);
   const throughDay = earlier + blocks.length;
   // Keep a consistent scope across dates without assigning undated completions to a day.
   const undated = done.length - dated.length;
@@ -158,6 +160,22 @@ function Daily() {
                   )}
                 </p>
               )}
+              {sources.length > 0 && (
+                <details className="landingSources">
+                  <summary>
+                    {tr(
+                      "Dates verified from GitHub merges",
+                      "Dates vérifiées sur GitHub",
+                    )}{" "}
+                    ({sources.length})
+                  </summary>
+                  {sources.map(({ block, pr }) => (
+                    <a key={block.id} href={repo + "/pull/" + pr}>
+                      #{pr} · {blockTitle(block.id, block.title, lang)} ↗
+                    </a>
+                  ))}
+                </details>
+              )}
               <div className="coverageNow">
                 <strong>
                   {tr("Overall coverage today", "Couverture globale actuelle")}{" "}
@@ -205,6 +223,7 @@ function Daily() {
             </section>
             <FederalWheel
               key={date}
+              prior={prior}
               highlight={new Set(blocks.map((b) => b.id))}
             />
           </div>

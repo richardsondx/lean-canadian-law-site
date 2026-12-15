@@ -1,4 +1,5 @@
 "use client";
+import {completion} from "@/lib/completion";
 import { useState } from "react";
 import Link from "next/link";
 import { useCivic } from "@/components/Civic";
@@ -40,9 +41,7 @@ export default function About() {
   );
   const undated = tr("Undated", "Sans date");
   const finish = (b: (typeof live.blocks)[number]) =>
-    b.landedOn ||
-    live.claimHistory[b.id]?.find((c) => c.state === "completed" && c.closed)
-      ?.closed ||
+    completion(b, live)?.date ||
     undated;
   for (const b of live.blocks) {
     const title = blockTitle(b.id, b.title, lang),

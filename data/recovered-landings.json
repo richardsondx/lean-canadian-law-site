@@ -1,0 +1,72 @@
+{
+  "csfa-loans-agreements": {
+    "date": "2026-12-12",
+    "commit": "59e78ba7cad53e27d88a91931cd867a39c164fd6",
+    "pr": 891
+  },
+  "cc-parties-defences": {
+    "date": "2026-12-12",
+    "commit": "1e59639cf99544afce891b5c5135725efa6c7bdb",
+    "pr": 893
+  },
+  "cpp-survivor-death-entitlement": {
+    "date": "2026-12-13",
+    "commit": "c19fdbe409677e6d397564a7c6a3d91aa3d65def",
+    "pr": 968
+  },
+  "eta-import-goods": {
+    "date": "2026-12-13",
+    "commit": "10e1af3bee5303e101ff564d22b6d39e16da6b27",
+    "pr": 1039
+  },
+  "eta-imported-taxable-supplies": {
+    "date": "2026-12-13",
+    "commit": "94935606c6883393abf19e00d2da3317def741b1",
+    "pr": 1061
+  },
+  "cpp-post-retirement-sharing": {
+    "date": "2026-12-13",
+    "commit": "29a3d0b17bbe9534aaea788ff0d5c84ce9359cc6",
+    "pr": 1057
+  },
+  "ei-self-employed-benefits": {
+    "date": "2026-12-13",
+    "commit": "0105f9c86df47c21feb8a94761d3e753e627aae6",
+    "pr": 1064
+  },
+  "ei-benefit-repayment": {
+    "date": "2026-12-14",
+    "commit": "4c8134782f6589feac608b59d89024788ed4291c",
+    "pr": 1054
+  },
+  "eta-interprovincial-imports": {
+    "date": "2026-12-14",
+    "commit": "879fbe2bdd4c0b5d7ac43720fbd3020f55a7d585",
+    "pr": 1086
+  },
+  "cpp-admin-core": {
+    "date": "2026-12-14",
+    "commit": "74b2b10b73bd55cec591a0342b3f57fb266ce743",
+    "pr": 1089
+  },
+  "cc-sexual-activity-evidence": {
+    "date": "2026-12-14",
+    "commit": "1f13d24b1233dc1a0e93c7f7fce9cbbd73f9b2cd",
+    "pr": 1100
+  },
+  "cc-sentencing-principles": {
+    "date": "2026-12-15",
+    "commit": "a5c7dd0a24ffabfe3ccdcb9978a2ece1392ea58e",
+    "pr": 1124
+  },
+  "cc-theft-robbery": {
+    "date": "2026-12-15",
+    "commit": "cf4372f2de6de6a2c7e3d74f20c9642ed9b962dc",
+    "pr": 1123
+  },
+  "cc-records-production": {
+    "date": "2026-12-15",
+    "commit": "9a55648a8e141ddaf5fff00cd0597aa8077e9296",
+    "pr": 1182
+  }
+}
