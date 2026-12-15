@@ -1,6 +1,6 @@
 "use client";
 import { ResearchLibrary } from "./ResearchLibrary";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
@@ -176,10 +176,90 @@ export function Header() {
   );
 }
 
+export function NewsletterSection() {
+  const { lang } = useLanguage();
+  const t = dict[lang].chrome;
+  const [email, setEmail] = useState("");
+  const [state, setState] = useState<"idle" | "sending" | "done" | "error">(
+    "idle"
+  );
+  async function onSubscribe(e: React.FormEvent) {
+    e.preventDefault();
+    if (state === "sending" || state === "done") return;
+    setState("sending");
+    try {
+      const res = await fetch("https://www.wireletter.com/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          publicationId: "cmxo48og3000013gbjj5yb0lw",
+          email,
+        }),
+      });
+      setState(res.ok ? "done" : "error");
+    } catch {
+      setState("error");
+    }
+  }
+  return (
+    <section className="news-section" aria-label={t.newsletterKicker}>
+      <div className="news-inner">
+        <div className="news-copy">
+          <p className="kicker news-kicker">{t.newsletterKicker}</p>
+          <h2>{t.newsletterTitle}</h2>
+          <p className="sub news-sub" style={{ margin: 0 }}>
+            {t.newsletterText}
+          </p>
+        </div>
+        <div className="news-formwrap">
+          {state === "done" ? (
+            <p className="news-done" role="status">
+              {t.newsletterDone}
+            </p>
+          ) : (
+            <form className="news-form" onSubmit={onSubscribe}>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={t.newsletterPlaceholder}
+                aria-label={t.newsletterPlaceholder}
+              />
+              <button type="submit" disabled={state === "sending"}>
+                {state === "sending"
+                  ? t.newsletterSending
+                  : t.newsletterButton}
+              </button>
+            </form>
+          )}
+          {state === "error" ? (
+            <p className="news-error" role="alert">
+              {t.newsletterError}
+            </p>
+          ) : null}
+          <p className="news-powered">
+            Powered by{" "}
+            <a
+              href="https://www.wireletter.com/?utm_source=powered-by&utm_medium=embed&utm_campaign=lean-canadian-law"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Wireletter
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Footer() {
   const { lang } = useLanguage();
   const t = dict[lang].chrome;
   return (
+    <>
+    <NewsletterSection />
     <footer className="footer">
       <div className="footer-inner">
         <p className="footer-brand">{t.siteName}</p>
@@ -249,5 +329,6 @@ export function Footer() {
         </div>
       </div>
     </footer>
+    </>
   );
 }
