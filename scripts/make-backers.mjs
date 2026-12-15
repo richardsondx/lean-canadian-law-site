@@ -55,7 +55,7 @@ try {
   const previous = JSON.parse(readFileSync(snapshotPath, "utf8"));
   const data = {
     note: previous.note,
-    source: `TokenFuel contributors feed, ${feedUrl}`,
+    source: "TokenFuel contributors feed",
     generatedAt: today,
     contributions,
   };
