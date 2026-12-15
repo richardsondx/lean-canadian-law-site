@@ -137,7 +137,8 @@ export const challenge = challengeData as { note: string; current: NamedChalleng
 export interface Supporter { name: string; website: string; link?: string; logo: string; background?: string; tier: string; amount: number; date: string; message: string; }
 export const supporters = sponsorsData.supporters as unknown as Supporter[];
 export const sponsorCount: number = supporters.length;
-export interface DayActivity { date: string; commits: number; }
+export interface CommitUpdate { sha: string; name: string; title: string; github?: string }
+export interface DayActivity { date: string; commits: number; updates?: CommitUpdate[]; }
 export const activity = activityData as { note: string; generatedOn: string; repo: string; total: number; from: string; to: string; days: DayActivity[] };
 import type { Block } from "./claims";
 import additional from "@/data/additional-blocks.json";

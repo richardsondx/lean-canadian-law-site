@@ -55,18 +55,7 @@ export function Intro({
 }
 export function Landing() {
   const { live, groups, tr, fmt, lang, built } = useCivic();
-  const [selected, set] = useState("");
-  const group =
-    groups.find((g) => g.items.some((b) => b.id === selected)) ??
-    groups.find((g) => g.code === "I-3.3") ??
-    groups[0];
-  const item =
-    group.items.find((b) => b.id === selected) ??
-    group.items.find((b) => b.id === "ita-anti-avoidance") ??
-    group.items[0];
   const total = live.rulesWritten ?? groups.reduce((n, g) => n + g.rules, 0);
-  const step = 360 / (live.blocks.length + groups.length * 1.6);
-  let start = 0;
   return (
     <>
       <div className="strap">
@@ -99,97 +88,7 @@ export function Landing() {
             </Link>
           </div>
         </div>
-        <div className="wheel">
-          <div className="spread">
-            {tr(
-              "Federal law · Select a ray",
-              "Lois fédérales · Choisir un rayon",
-            )}
-            <span>
-              {live.blocks.length} {tr("blocks", "blocs")}
-            </span>
-          </div>
-          <svg
-            viewBox="-215 -211 430 422"
-            aria-label={tr("Federal blocks by Act", "Blocs fédéraux par loi")}
-          >
-            {groups.map((g) => {
-              const from = start;
-              start += (g.items.length + 1.6) * step;
-              const a = ((from + (g.items.length * step) / 2) * Math.PI) / 180;
-              return (
-                <g key={g.act}>
-                  {g.items.map((b, i) => {
-                    const active = b.id === item.id,
-                      done = b.status === "done",
-                      lift =
-                        pictureStage(live.federalPicture, b.id) !==
-                        "prose-encoded";
-                    return (
-                      <a
-                        key={b.id}
-                        href={"/b/" + b.id}
-                        aria-label={blockTitle(b.id, b.title, lang)}
-                        onMouseEnter={() => set(b.id)}
-                        onFocus={() => set(b.id)}
-                        style={{
-                          transform:
-                            "rotate(" + (from + (i + 0.5) * step) + "deg)",
-                        }}
-                      >
-                        {[
-                          "#dcd6ca",
-                          done ? "#286856" : "#e2dcd1",
-                          lift ? "#39789c" : "#e2dcd1",
-                        ].map((color, k) => {
-                          const inner = 57 + k * 39,
-                            outer = inner + 37,
-                            w = Math.tan((step * 0.45 * Math.PI) / 180);
-                          return (
-                            <path
-                              key={k}
-                              d={`M${-inner * w} -${inner} L${-outer * w} -${outer} H${outer * w} L${inner * w} -${inner}Z`}
-                              fill={active ? "#c8421f" : color}
-                              opacity={g === group ? 1 : 0.65}
-                            />
-                          );
-                        })}
-                      </a>
-                    );
-                  })}
-                  <text
-                    x={Math.sin(a) * 192}
-                    y={-Math.cos(a) * 192 + 3}
-                    fill={g === group ? "#b83716" : "#625d54"}
-                  >
-                    {g.code}
-                  </text>
-                </g>
-              );
-            })}
-            <circle r="53" fill="none" stroke="#dbd5c9" />
-            <text y="-1" fontSize="17" fontWeight="600">
-              {fmt(total)}
-            </text>
-            <text y="16">{tr("RULES", "RÈGLES")}</text>
-          </svg>
-          <div className="legend">
-            {[
-              tr("Text", "Texte"),
-              tr("Rules", "Règles"),
-              tr("Logic", "Logique"),
-            ].map((x) => (
-              <span key={x}>{x}</span>
-            ))}
-          </div>
-          <Link className="caption" href={"/b/" + item.id}>
-            <small>
-              {group.code} · {fmt(group.rules)} {tr("rules", "règles")} ·{" "}
-              {group.done}/{group.items.length} {tr("blocks", "blocs")}
-            </small>
-            <strong>{blockTitle(item.id, item.title, lang)} →</strong>
-          </Link>
-        </div>
+        <FederalWheel />
       </section>
       <ResearchLibrary />
       <div className="metrics">
@@ -465,7 +364,12 @@ export function Activity() {
       </div>
       <div>
         {days.map((d) => (
-          <span key={d.date}>
+          <Link
+            className="dayBar"
+            href={"/activity/?date=" + d.date}
+            key={d.date}
+            title={tr("View updates", "Voir les mises à jour")}
+          >
             {d.commits}
             <i style={{ height: Math.max(1, (66 * d.commits) / peak) }} />
             {new Date(d.date + "T12:00:00Z").toLocaleDateString(lang + "-CA", {
@@ -473,9 +377,142 @@ export function Activity() {
               day: "numeric",
               timeZone: "UTC",
             })}
-          </span>
+          </Link>
         ))}
       </div>
     </section>
+  );
+}
+
+export function FederalWheel({ highlight }: { highlight?: Set<string> }) {
+  const { live, groups, tr, lang, fmt } = useCivic();
+  const [selected, set] = useState("");
+  const group =
+    groups.find((g) => g.items.some((b) => b.id === selected)) ??
+    groups.find((g) =>
+      highlight ? g.items.some((b) => highlight.has(b.id)) : g.code === "I-3.3",
+    ) ??
+    groups[0];
+  const item =
+    group.items.find((b) => b.id === selected) ??
+    group.items.find((b) =>
+      highlight ? highlight.has(b.id) : b.id === "ita-anti-avoidance",
+    ) ??
+    group.items[0];
+  const total = live.rulesWritten ?? groups.reduce((n, g) => n + g.rules, 0);
+  const step = 360 / (live.blocks.length + groups.length * 1.6);
+  let start = 0;
+  return (
+    <div className="wheel">
+      <div className="spread">
+        {tr("Federal law · Select a ray", "Lois fédérales · Choisir un rayon")}
+        <span>
+          {live.blocks.length} {tr("blocks", "blocs")}
+        </span>
+      </div>
+      <svg
+        viewBox="-215 -211 430 422"
+        aria-label={tr("Federal blocks by Act", "Blocs fédéraux par loi")}
+      >
+        {groups.map((g) => {
+          const from = start;
+          start += (g.items.length + 1.6) * step;
+          const a = ((from + (g.items.length * step) / 2) * Math.PI) / 180;
+          return (
+            <g key={g.act}>
+              {g.items.map((b, i) => {
+                const active = b.id === item.id,
+                  done = b.status === "done",
+                  lift =
+                    pictureStage(live.federalPicture, b.id) !== "prose-encoded";
+                return (
+                  <a
+                    key={b.id}
+                    href={"/b/" + b.id}
+                    aria-label={blockTitle(b.id, b.title, lang)}
+                    onMouseEnter={() => set(b.id)}
+                    onFocus={() => set(b.id)}
+                    style={{
+                      transform: "rotate(" + (from + (i + 0.5) * step) + "deg)",
+                    }}
+                  >
+                    {[
+                      "#dcd6ca",
+                      done ? "#286856" : "#e2dcd1",
+                      lift ? "#39789c" : "#e2dcd1",
+                    ].map((color, k) => {
+                      const inner = 57 + k * 39,
+                        outer = inner + 37,
+                        w = Math.tan((step * 0.45 * Math.PI) / 180);
+                      return (
+                        <path
+                          key={k}
+                          d={`M${-inner * w} -${inner} L${-outer * w} -${outer} H${outer * w} L${inner * w} -${inner}Z`}
+                          fill={
+                            (highlight ? highlight.has(b.id) : active)
+                              ? "#c8421f"
+                              : color
+                          }
+                          opacity={
+                            highlight
+                              ? highlight.has(b.id)
+                                ? 1
+                                : 0.2
+                              : g === group
+                                ? 1
+                                : 0.65
+                          }
+                        />
+                      );
+                    })}
+                  </a>
+                );
+              })}
+              <text
+                x={Math.sin(a) * 192}
+                y={-Math.cos(a) * 192 + 3}
+                fill={g === group ? "#b83716" : "#625d54"}
+              >
+                {g.code}
+              </text>
+            </g>
+          );
+        })}
+        <circle r="53" fill="none" stroke="#dbd5c9" />
+        <text y="-1" fontSize="17" fontWeight="600">
+          {fmt(highlight?.size ?? total)}
+        </text>
+        <text y="16">
+          {highlight ? tr("DONE", "FINIS") : tr("RULES", "RÈGLES")}
+        </text>
+      </svg>
+      {highlight ? (
+        <p className="dayLegend">
+          {tr(
+            "Orange rays mark blocks completed that day.",
+            "Les rayons orange indiquent les blocs terminés ce jour-là.",
+          )}
+        </p>
+      ) : (
+        <div className="legend">
+          {[
+            tr("Text", "Texte"),
+            tr("Rules", "Règles"),
+            tr("Logic", "Logique"),
+          ].map((x) => (
+            <span key={x}>{x}</span>
+          ))}
+        </div>
+      )}
+      {(!highlight || highlight.size > 0 || selected) && (
+        <Link className="caption" href={"/b/" + item.id}>
+          <small>
+            {group.code} · {fmt(group.rules)} {tr("rules", "règles")} ·{" "}
+            {group.done}/{group.items.length} {tr("blocks", "blocs")}
+          </small>
+          <strong>{blockTitle(item.id, item.title, lang)} →</strong>
+        </Link>
+      )}
+    </div>
   );
 }

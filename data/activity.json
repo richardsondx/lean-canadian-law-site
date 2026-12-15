@@ -1,14 +1,42 @@
 {
-  "note": "Commits per day in the federal repo (richardsondx/lean-canadian-law), counted from its own git history with scripts/make-activity.mjs on 2026-12-10. Author dates, full history, nothing added or smoothed.",
-  "generatedOn": "2026-12-10",
+  "note": "Commits per day in the federal repo (richardsondx/lean-canadian-law), counted from its own git history with scripts/make-activity.mjs on 2026-12-15. Author dates, full history, nothing added or smoothed.",
+  "generatedOn": "2026-12-15",
   "repo": "richardsondx/lean-canadian-law",
-  "total": 1,
-  "from": "2026-12-10",
-  "to": "2026-12-10",
+  "total": 1697,
+  "from": "2026-12-08",
+  "to": "2026-12-15",
   "days": [
     {
+      "date": "2026-12-08",
+      "commits": 19
+    },
+    {
+      "date": "2026-12-09",
+      "commits": 46
+    },
+    {
       "date": "2026-12-10",
-      "commits": 1
+      "commits": 272
+    },
+    {
+      "date": "2026-12-11",
+      "commits": 318
+    },
+    {
+      "date": "2026-12-12",
+      "commits": 240
+    },
+    {
+      "date": "2026-12-13",
+      "commits": 330
+    },
+    {
+      "date": "2026-12-14",
+      "commits": 177
+    },
+    {
+      "date": "2026-12-15",
+      "commits": 295
     }
   ]
 }

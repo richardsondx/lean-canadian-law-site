@@ -9,14 +9,44 @@ import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const repo = process.env.ACTIVITY_REPO || join(dirname(fileURLToPath(import.meta.url)), "..", "..", "lean-canadian-law");
-const out = execFileSync("git", ["-C", repo, "log", "--date=short", "--pretty=%ad"], { encoding: "utf8" });
-const counts = new Map();
-for (const line of out.split("\n")) {
-  const d = line.trim();
-  if (d) counts.set(d, (counts.get(d) ?? 0) + 1);
+const repo =
+  process.env.ACTIVITY_REPO ||
+  join(
+    dirname(fileURLToPath(import.meta.url)),
+    "..",
+    "..",
+    "lean-canadian-law",
+  );
+const out = execFileSync(
+  "git",
+  [
+    "-C",
+    repo,
+    "log",
+    process.env.ACTIVITY_REF || "HEAD",
+    "--date=short",
+    "--pretty=%ad%x00%H%x00%an%x00%s",
+  ],
+  { maxBuffer: 64 * 1024 * 1024, encoding: "utf8" },
+);
+const entries = new Map();
+for (const line of out.trimEnd().split("\n")) {
+  const [date, sha, name, ...subject] = line.split("\0");
+  if (!date) continue;
+  if (!entries.has(date)) entries.set(date, []);
+  entries.get(date).push({ sha, name, title: subject.join(" ") });
 }
-const days = [...counts.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([date, commits]) => ({ date, commits }));
+const days = [...entries.keys()]
+  .sort()
+  .map((date) => ({
+    date,
+    commits: entries.get(date).length,
+    updates: entries.get(date),
+  }));
+writeFileSync(
+  join(dirname(fileURLToPath(import.meta.url)), "..", "public", "commits.json"),
+  JSON.stringify(Object.fromEntries(entries)),
+);
 const total = days.reduce((n, d) => n + d.commits, 0);
 const today = new Date().toISOString().slice(0, 10);
 const data = {
@@ -26,7 +56,12 @@ const data = {
   total,
   from: days.length ? days[0].date : null,
   to: days.length ? days[days.length - 1].date : null,
-  days,
+  days: days.map(({ date, commits }) => ({ date, commits })),
 };
-writeFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "data", "activity.json"), JSON.stringify(data, null, 2) + "\n");
-console.log(`Wrote data/activity.json: ${total} commits over ${days.length} days.`);
+writeFileSync(
+  join(dirname(fileURLToPath(import.meta.url)), "..", "data", "activity.json"),
+  JSON.stringify(data, null, 2) + "\n",
+);
+console.log(
+  `Wrote data/activity.json: ${total} commits over ${days.length} days.`,
+);

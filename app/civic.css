@@ -698,7 +698,7 @@ summary {
   gap: 8px;
   align-items: flex-end;
 }
-.activity-strip span {
+.activity-strip .dayBar {
   flex: 1;
   text-align: center;
   font: 12px var(--mono);
@@ -709,14 +709,14 @@ summary {
   margin: 5px auto;
   border-radius: 3px 3px 0 0;
 }
-.activity-strip span:last-child i {
+.activity-strip .dayBar:last-child i {
   background: var(--red);
 }
 @media (max-width: 720px) {
   .activity-strip {
     grid-template-columns: 1fr;
   }
-  .activity-strip span {
+  .activity-strip .dayBar {
     font-size: 10px;
   }
 }
@@ -1803,3 +1803,23 @@ table.compactGrid {
 .auditCorrection > p {
   margin: .6rem 0;
 }
+.activity-strip .dayBar{min-width:0;text-decoration:none;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}
+.activity-strip .dayBar i{width:100%;transition:transform .18s;transform-origin:bottom}
+.dayBar:is(:hover,:focus-visible) i{background:var(--red);transform:scaleY(1.08)}
+.journal{padding-block:36px 90px}
+.journal nav,.dailyStats,.dailyRow{display:flex;align-items:center;gap:14px}
+.journal nav{flex-wrap:wrap;gap:5px;margin:24px 0}
+.journal nav a,.dailyRow b{background:var(--surface);font:13px var(--mono);padding:10px;text-decoration:none;border-radius:4px}
+.journal nav a:is(:hover,[aria-current]){background:var(--green);color:white}
+.dailyGrid{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:30px 0;border-block:1px solid var(--line);margin:24px 0 40px}
+.dailyGrid>*{min-width:0}
+.dailyStats{justify-content:space-between;align-items:start;font-size:14px;color:var(--green);margin-bottom:30px}
+.journal progress{display:block;width:100%;accent-color:var(--green);height:14px;margin:12px 0}
+.journal .spread{margin:30px 0 12px}
+.dailyEvents{max-height:340px;overflow:auto}
+.dailyRow{padding:15px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;text-decoration:none}
+.dailyRow small,.dayLegend{display:block;font:13px var(--mono);color:var(--red);margin-bottom:5px}
+.dayLegend{text-align:center}
+.dailyRow b{border-radius:50%;padding:5px 9px}
+.journal input{width:min(100%,340px);padding:12px;margin:18px 0;border:1px solid var(--line);background:white;color:var(--ink)}
+@media(max-width:720px){.dailyGrid{display:flex;flex-direction:column;gap:18px}.dailyStats{font-size:12px}.activity-strip>div+div{gap:4px}}
