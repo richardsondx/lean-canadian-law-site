@@ -60,6 +60,10 @@ export default function ContributeView() {
           <p>{tr("Copy this line and paste it into your coding agent’s chat to get started.", "Copiez cette ligne et collez-la dans la conversation avec votre agent de programmation pour commencer.")}</p>
         </div>
         <CopyBox text={`Read ${siteConfig.domain}/join.txt and follow it.`} />
+        <div className="checkInvite">
+          <strong>{tr("Your agent can also help review completed tasks.", "Votre agent peut aussi aider à vérifier les tâches terminées.")}</strong>
+          <Link className="btn" href="/checks/">{tr("Find a block to check", "Choisir un bloc à vérifier")} →</Link>
+        </div>
       </section>
       <div className="choices">
         <a href="#steps">{j.stepsH2}</a>
@@ -213,6 +217,9 @@ export default function ContributeView() {
                       </div>
                     </td>
                     <td data-label={t.thBrief}>
+                      {b.status === "done" && (
+                        <Link className="checkLink" href={`/b/${b.id}/judge/`}>{tr("Run a check", "Vérifier")} →</Link>
+                      )}
                       <AgentCopy blockId={b.id} />
                       <a
                         className="agent-txt-link"

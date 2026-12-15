@@ -1,4 +1,5 @@
 "use client";
+import { checksRun, checkProgress } from "@/lib/checks";
 import { useState } from "react";
 import Link from "next/link";
 
@@ -470,6 +471,11 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                             </span>
                           )}
                         </Link>
+                        {b.status === "done" && (
+                          <Link className="checkLink" href={`/b/${b.id}/judge/`}>
+                            {checkProgress(checksRun(live, b), lang)} · {lang === "fr" ? "Vérifier" : "Run a check"} →
+                          </Link>
+                        )}
                         <Credits
                           names={[
                             primary?.github,

@@ -1,4 +1,5 @@
 "use client";
+import ReviewModels from "../ReviewModels";
 import Link from "next/link";
 import BlockActivity from "@/components/BlockActivity";
 import CopyBox from "@/components/CopyBox";
@@ -22,6 +23,8 @@ import {
 
 import { blockBrief, liftBrief } from "@/lib/briefs";
 import { dict, fill, blockTitle, actLabel } from "@/lib/i18n";
+
+import { CHECK_GOAL, checksRun, checkProgress } from "@/lib/checks";
 
 // One task per page: a block's Judge page, Lift page, or Write page
 // shows only that task. Layer and task name, what the work is, claim
@@ -66,6 +69,7 @@ export default function TaskView({
   const held = lift && done && liftClaim;
   const status = displayStatus(b, live.claimsByBlock);
   const history = live.judgingHistory[id] ?? [];
+  const checks = checksRun(live, b);
   const last = history[history.length - 1];
   const layer = lift ? t.liftLayer : t.judgeLayer;
   const heading = unknown
@@ -140,6 +144,22 @@ export default function TaskView({
             {actLabel(b.act, lang)}
             {b.scope && " · " + b.scope}
           </p>
+          {judge && done && (
+            <div className="checkGoal">
+              <strong>
+                {checkProgress(checks, lang)}
+              </strong>
+              <progress
+                aria-label={tr("Suggested check goal", "Objectif de vérifications suggéré")}
+                value={Math.min(checks, CHECK_GOAL)}
+                max={CHECK_GOAL}
+              />
+              <ReviewModels block={b} count={checks} />
+              {checks >= CHECK_GOAL
+                ? tr("More reviews are still welcome.", "Vous pouvez encore participer.")
+                : tr("Help reach the goal by checking these rules with your coding agent.", "Aidez-nous à atteindre l’objectif en vérifiant ces règles avec votre agent de programmation.")}
+            </div>
+          )}
           <div className="blockActions">
             {unknown ? (
               <a
@@ -169,7 +189,9 @@ export default function TaskView({
               </Link>
             ) : (
               <a className="btn" href="#agent">
-                {tr("Connect your agent", "Connecter votre agent")} ↓
+                {judge
+                  ? tr("Run a check with your agent", "Lancer une vérification avec votre agent")
+                  : tr("Connect your agent", "Connecter votre agent")} ↓
               </a>
             )}
             {done && (
@@ -206,14 +228,12 @@ export default function TaskView({
               <b>{live.rulesByBlock[id] ?? blockRulesCount(b) ?? "—"}</b>
               {tr("Rules", "Règles")}
             </span>
-            <span>
-              <b>
-                {live.judgingHistory[id]?.length ??
-                  b.verifications?.length ??
-                  0}
-              </b>
-              {tr("Checks recorded", "Vérifications")}
-            </span>
+            {(!judge || blocked) && (
+              <span>
+                <b>{checks}</b>
+                {tr("Checks recorded", "Vérifications")}
+              </span>
+            )}
           </div>
           {b.holder && (
             <div>
@@ -294,11 +314,22 @@ export default function TaskView({
         <section className="agentStart" id="agent">
           <div>
             <h2>{tr("Start with your agent", "Démarrer avec votre agent")}</h2>
+            {judge && (
+              <div className="agentReviews">
+                <strong>{checkProgress(checks, lang)}</strong>
+                <ReviewModels block={b} count={checks} />
+              </div>
+            )}
             <p>
-              {tr(
-                "Copy this line into your coding agent.",
-                "Collez cette ligne dans votre agent de programmation.",
-              )}
+              {judge && checks > 0
+                ? tr(
+                    "Choose a different model family if you can, then paste this line into your agent.",
+                    "Si possible, choisissez une autre famille de modèles, puis collez cette ligne dans votre agent.",
+                  )
+                : tr(
+                    "Copy this line into your coding agent.",
+                    "Collez cette ligne dans votre agent de programmation.",
+                  )}
             </p>
           </div>
           {prompt}
