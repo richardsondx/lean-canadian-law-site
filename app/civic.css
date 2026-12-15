@@ -141,8 +141,7 @@ h2 {
 .spread,
 .toolbar,
 .credits > div,
-.choices,
-.wheel .legend {
+.choices {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -229,25 +228,6 @@ h2 {
 .wheel a:hover path,
 .wheel a:focus path {
   opacity: 1;
-}
-.wheel .legend {
-  justify-content: center;
-  gap: 24px;
-  margin: 0 0 16px;
-}
-.wheel .legend span:before {
-  content: "";
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  background: #dcd6ca;
-  margin-right: 6px;
-}
-.wheel .legend span:nth-child(2):before {
-  background: #286856;
-}
-.wheel .legend span:last-child:before {
-  background: #39789c;
 }
 .caption {
   border-top: 1px solid var(--line);

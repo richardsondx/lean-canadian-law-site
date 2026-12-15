@@ -1,0 +1,242 @@
+{
+  "bia-claims-priorities": [
+    "2026-12-13",
+    985
+  ],
+  "bia-discharge": [
+    "2026-12-12",
+    841
+  ],
+  "bia-property-exemptions": [
+    "2026-12-13",
+    980
+  ],
+  "bia-proposals": [
+    "2026-12-12",
+    889
+  ],
+  "bia-surplus-income": [
+    "2026-12-12",
+    819
+  ],
+  "cc-bodily-harm-threats": [
+    "2026-12-15",
+    1161
+  ],
+  "cc-conjugal-marriage": [
+    "2026-12-15",
+    1154
+  ],
+  "cc-defamatory-libel": [
+    "2026-12-14",
+    1087
+  ],
+  "cc-duties-negligence": [
+    "2026-12-13",
+    1010
+  ],
+  "cc-foundations-general": [
+    "2026-12-13",
+    1060
+  ],
+  "cc-homicide-causation": [
+    "2026-12-12",
+    892
+  ],
+  "cc-kidnapping-trafficking-abduction": [
+    "2026-12-14",
+    1078
+  ],
+  "cc-maid-suicide-organs": [
+    "2026-12-13",
+    990
+  ],
+  "cc-murder-manslaughter": [
+    "2026-12-14",
+    1031
+  ],
+  "cc-parties-defences": [
+    "2026-12-13",
+    1059
+  ],
+  "cc-sexual-commodification": [
+    "2026-12-13",
+    1056
+  ],
+  "cpp-contributions": [
+    "2026-12-12",
+    830
+  ],
+  "cpp-disability": [
+    "2026-12-12",
+    818
+  ],
+  "cpp-retirement": [
+    "2026-12-12",
+    801
+  ],
+  "cpp-survivor-death-payment": [
+    "2026-12-13",
+    1008
+  ],
+  "csfa-forgiveness-recovery": [
+    "2026-12-12",
+    810
+  ],
+  "csfa-loans-agreements": [
+    "2026-12-13",
+    991
+  ],
+  "csfa-loans-certificates-limits": [
+    "2026-12-14",
+    1032
+  ],
+  "csfa-repayment": [
+    "2026-12-12",
+    838
+  ],
+  "ei-benefit-repayment": [
+    "2026-12-15",
+    1171
+  ],
+  "ei-fishing-provincial-plans": [
+    "2026-12-15",
+    1198
+  ],
+  "ei-premiums-earnings": [
+    "2026-12-12",
+    849
+  ],
+  "ei-regular-benefits": [
+    "2026-12-12",
+    807
+  ],
+  "ei-special-benefits": [
+    "2026-12-12",
+    816
+  ],
+  "eta-charging-place-of-supply": [
+    "2026-12-12",
+    857
+  ],
+  "eta-import-goods": [
+    "2026-12-14",
+    1090
+  ],
+  "eta-input-tax-credits": [
+    "2026-12-12",
+    867
+  ],
+  "eta-interprovincial-imports": [
+    "2026-12-15",
+    1209
+  ],
+  "eta-registration-filing": [
+    "2026-12-12",
+    866
+  ],
+  "ita-administration": [
+    "2026-12-12",
+    824
+  ],
+  "ita-anti-avoidance": [
+    "2026-12-12",
+    858
+  ],
+  "ita-capital-gains-acb": [
+    "2026-12-12",
+    895
+  ],
+  "ita-capital-gains-core": [
+    "2026-12-12",
+    837
+  ],
+  "ita-capital-gains-dispositions": [
+    "2026-12-13",
+    934
+  ],
+  "ita-cca": [
+    "2026-12-12",
+    826
+  ],
+  "ita-ccb": [
+    "2026-12-12",
+    782
+  ],
+  "ita-corp-basics": [
+    "2026-12-12",
+    854
+  ],
+  "ita-cwb": [
+    "2026-12-11",
+    666
+  ],
+  "ita-dividends-integration": [
+    "2026-12-12",
+    864
+  ],
+  "ita-gst-credit": [
+    "2026-12-12",
+    687
+  ],
+  "ita-income-basics": [
+    "2026-12-12",
+    862
+  ],
+  "ita-international": [
+    "2026-12-12",
+    829
+  ],
+  "ita-losses": [
+    "2026-12-12",
+    823
+  ],
+  "ita-non-refundable-credits": [
+    "2026-12-12",
+    796
+  ],
+  "ita-partnerships-trusts": [
+    "2026-12-12",
+    860
+  ],
+  "ita-registered-plans": [
+    "2026-12-12",
+    820
+  ],
+  "ita-seniors-families": [
+    "2026-12-12",
+    803
+  ],
+  "ita-sred": [
+    "2026-12-12",
+    839
+  ],
+  "oas-allowance": [
+    "2026-12-12",
+    851
+  ],
+  "oas-general-recovery": [
+    "2026-12-12",
+    842
+  ],
+  "oas-gis": [
+    "2026-12-12",
+    853
+  ],
+  "oas-pension-eligibility-amount": [
+    "2026-12-13",
+    965
+  ],
+  "oas-pension-payment": [
+    "2026-12-13",
+    967
+  ],
+  "pilot-cc": [
+    "2026-12-12",
+    781
+  ],
+  "pilot-ita": [
+    "2026-12-12",
+    827
+  ]
+}

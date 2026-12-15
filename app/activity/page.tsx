@@ -1,5 +1,5 @@
 "use client";
-import { completion } from "@/lib/completion";
+import { completion, layerHistory } from "@/lib/completion";
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -74,11 +74,20 @@ function Daily() {
       .map((v) => ({ b, v })),
   );
   const repo = "https://github.com/richardsondx/lean-canadian-law";
+  const logic = layerHistory(live).filter(
+    (row) => date && row.dates[2] === date,
+  );
   const events = [
+    ...logic.map(({ block: b, lifter, pr }) => ({
+      b,
+      login: lifter ?? null,
+      kind: tr("Logic added", "Logique ajoutée"),
+      url: pr ? repo + "/pull/" + pr : "/b/" + b.id,
+    })),
     ...blocks.map((b) => ({
       b,
       login: holderUsername(b.holder),
-      kind: tr("Completed", "Terminé"),
+      kind: tr("Rules completed", "Règles terminées"),
       url: "/b/" + b.id,
     })),
     ...reviews.map(({ b, v }) => ({
@@ -117,7 +126,7 @@ function Daily() {
             <section>
               <div className="dailyStats">
                 {[
-                  [blocks.length, tr("Blocks completed", "Blocs terminés")],
+                  [blocks.length, tr("Rules blocks", "Blocs de règles")],
                   [reviews.length, tr("Reviews", "Examens")],
                   [day.commits, "Commits"],
                 ].map(([n, label]) => (
@@ -128,7 +137,10 @@ function Daily() {
                 ))}
               </div>
               <p className="kicker">
-                {tr("Federal coverage", "Couverture fédérale")}
+                {tr(
+                  "Federal rules coverage",
+                  "Couverture des règles fédérales",
+                )}
               </p>
               <strong>
                 {tr(
@@ -183,8 +195,8 @@ function Daily() {
                 </strong>
                 <div>
                   {tr(
-                    "The chart uses today’s block list.",
-                    "Le graphique utilise la liste actuelle des blocs.",
+                    "The chart uses today’s blocks. Text dates reflect when both language versions of each act became available.",
+                    "Le graphique utilise les blocs actuels. Le texte est compté dès que les deux versions de la loi sont disponibles.",
                   )}{" "}
                   {undated > 0 &&
                     tr(
@@ -221,11 +233,7 @@ function Daily() {
                 ))}
               </div>
             </section>
-            <FederalWheel
-              key={date}
-              prior={prior}
-              highlight={new Set(blocks.map((b) => b.id))}
-            />
+            <FederalWheel key={date} date={date} />
           </div>
           <Log
             key={date}

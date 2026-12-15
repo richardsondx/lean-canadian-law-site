@@ -68,5 +68,20 @@
     "date": "2026-12-15",
     "commit": "9a55648a8e141ddaf5fff00cd0597aa8077e9296",
     "pr": 1182
+  },
+  "ita-cwb": {
+    "date": "2026-12-10",
+    "commit": "ac31ac8f159ec6dad7db6410c2986322f362a0f0",
+    "pr": 43
+  },
+  "cpp-disability": {
+    "date": "2026-12-11",
+    "commit": "baa773bb7f52b9668dc6fc084eaf9a5300a5055f",
+    "pr": 116
+  },
+  "ita-capital-gains-acb": {
+    "date": "2026-12-12",
+    "commit": "392f781982207c332c2699e799b185652dc61872",
+    "pr": 162
   }
 }

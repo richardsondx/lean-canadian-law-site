@@ -3,7 +3,8 @@ import { ResearchLibrary } from "./ResearchLibrary";
 import Link from "next/link";
 import { useState } from "react";
 import { useLanguage } from "./LanguageProvider";
-import { displayStatus, pictureStage, useSiteData } from "@/lib/site-data";
+import { layerHistory } from "@/lib/completion";
+import { displayStatus, useSiteData } from "@/lib/site-data";
 import { blockRulesCount } from "@/lib/data";
 import { actLabel, blockTitle, jurName } from "@/lib/i18n";
 
@@ -384,14 +385,42 @@ export function Activity() {
   );
 }
 
-export function FederalWheel({
-  highlight,
-  prior,
-}: {
-  highlight?: Set<string>;
-  prior?: Set<string>;
-}) {
+export function FederalWheel({ date }: { date?: string }) {
   const { live, groups, tr, lang, fmt } = useCivic();
+  const labels = [
+    tr("Text", "Texte"),
+    tr("Rules", "Règles"),
+    tr("Logic", "Logique"),
+  ];
+  const colors = ["#dcd6ca", "#286856", "#39789c"];
+  const rays = new Map(
+    layerHistory(live).map(({ block, dates, current }) => [
+      block.id,
+      dates.map((day, i) =>
+        date
+          ? day === date
+            ? "new"
+            : day && day < date
+              ? "prior"
+              : "missing"
+          : current[i]
+            ? "prior"
+            : "missing",
+      ),
+    ]),
+  );
+  const rows = Array.from(rays.values());
+  const counts = labels.map(
+    (_, i) => rows.filter((row) => row[i] !== "missing").length,
+  );
+  const additions = labels.map(
+    (_, i) => rows.filter((row) => row[i] === "new").length,
+  );
+  const highlight = date
+    ? new Set(
+        [...rays].filter(([, row]) => row.includes("new")).map(([id]) => id),
+      )
+    : undefined;
   const [selected, set] = useState("");
   const group =
     groups.find((g) => g.items.some((b) => b.id === selected)) ??
@@ -427,24 +456,25 @@ export function FederalWheel({
           return (
             <g key={g.act}>
               {g.items.map((b, i) => {
-                const active = b.id === item.id,
-                  done = b.status === "done",
-                  lift =
-                    pictureStage(live.federalPicture, b.id) !== "prose-encoded";
+                const states = rays.get(b.id)!;
+                const description = labels
+                  .map(
+                    (label, k) =>
+                      label +
+                      " · " +
+                      (states[k] === "new"
+                        ? tr("Added", "Ajouté")
+                        : states[k] === "prior"
+                          ? tr("Available", "Disponible")
+                          : tr("Pending", "À venir")),
+                  )
+                  .join(", ");
                 return (
                   <a
                     key={b.id}
                     href={"/b/" + b.id}
                     aria-label={
-                      blockTitle(b.id, b.title, lang) +
-                      (highlight
-                        ? " · " +
-                          (highlight.has(b.id)
-                            ? tr("On this day", "Ce jour-là")
-                            : prior?.has(b.id)
-                              ? tr("Earlier", "Avant")
-                              : tr("Remaining", "Restants"))
-                        : "")
+                      blockTitle(b.id, b.title, lang) + " — " + description
                     }
                     onMouseEnter={() => set(b.id)}
                     onFocus={() => set(b.id)}
@@ -452,11 +482,10 @@ export function FederalWheel({
                       transform: "rotate(" + (from + (i + 0.5) * step) + "deg)",
                     }}
                   >
-                    {[
-                      "#dcd6ca",
-                      done ? "#286856" : "#e2dcd1",
-                      lift ? "#39789c" : "#e2dcd1",
-                    ].map((color, k) => {
+                    <title>
+                      {blockTitle(b.id, b.title, lang)} — {description}
+                    </title>
+                    {colors.map((color, k) => {
                       const inner = 57 + k * 39,
                         outer = inner + 37,
                         w = Math.tan((step * 0.45 * Math.PI) / 180);
@@ -465,17 +494,14 @@ export function FederalWheel({
                           key={k}
                           d={`M${-inner * w} -${inner} L${-outer * w} -${outer} H${outer * w} L${inner * w} -${inner}Z`}
                           fill={
-                            highlight
-                              ? highlight.has(b.id)
-                                ? "#cc491e"
-                                : prior?.has(b.id)
-                                  ? "var(--green)"
-                                  : "var(--surface-strong)"
-                              : active
-                                ? "#c8421f"
+                            states[k] === "new"
+                              ? "#cc491e"
+                              : states[k] === "missing"
+                                ? "#f0ede7"
                                 : color
                           }
-                          opacity={highlight || g === group ? 1 : 0.65}
+                          stroke={selected === b.id ? "var(--ink)" : undefined}
+                          strokeWidth={selected === b.id ? 0.7 : undefined}
                         />
                       );
                     })}
@@ -493,57 +519,49 @@ export function FederalWheel({
           );
         })}
         <circle r="53" fill="none" stroke="#dbd5c9" />
-        <text y="-1" fontSize="17" fontWeight="600">
-          {highlight ? "+" + fmt(highlight.size) : fmt(total)}
+        <text y="-1" fontSize={date ? 14 : 17} fontWeight="600">
+          {date ? fmt(counts[1]) + "/" + fmt(rows.length) : fmt(total)}
         </text>
         <text y="16">
-          {highlight ? tr("THIS DAY", "CE JOUR") : tr("RULES", "RÈGLES")}
+          {date ? tr("RULE BLOCKS", "BLOCS RÈGLES") : tr("RULES", "RÈGLES")}
         </text>
       </svg>
-      {highlight ? (
-        <div className="wheelKey">
-          <span>
-            <i style={{ background: "var(--green)" }} />
-            {tr("Earlier", "Avant")} <b>{prior?.size}</b>
+      <div className="wheelKey">
+        {labels.map((label, i) => (
+          <span key={label}>
+            <i style={{ background: colors[i] }} />
+            {label} <b>{counts[i]}</b>
+            {date && additions[i] > 0 && (
+              <strong style={{ color: "var(--red)" }}>+{additions[i]}</strong>
+            )}
           </span>
-          <span>
-            <i style={{ background: "#cc491e" }} />
-            {tr("On this day", "Ce jour-là")} <b>{highlight.size}</b>
-          </span>
-          <span>
-            <i style={{ background: "var(--surface-strong)" }} />
-            {tr("Remaining", "Restants")}
-          </span>
-        </div>
-      ) : (
-        <div className="legend">
-          {[
-            tr("Text", "Texte"),
-            tr("Rules", "Règles"),
-            tr("Logic", "Logique"),
-          ].map((x) => (
-            <span key={x}>{x}</span>
-          ))}
+        ))}
+      </div>
+      {date && (
+        <div className="dayLegend">
+          {tr(
+            "Orange marks additions on this date. Counts include them.",
+            "Les ajouts du jour sont en orange et inclus dans les totaux.",
+          )}
         </div>
       )}
-      {(!highlight || highlight.size > 0 || selected) && (
-        <Link className="caption" href={"/b/" + item.id}>
-          <small>
-            {group.code} ·{" "}
-            {highlight
-              ? tr("By this date", "À cette date")
-              : fmt(group.rules) + " " + tr("rules", "règles")}{" "}
-            ·{" "}
-            {highlight
-              ? group.items.filter(
-                  (b) => highlight.has(b.id) || prior?.has(b.id),
-                ).length
-              : group.done}
-            /{group.items.length} {tr("blocks", "blocs")}
-          </small>
-          <strong>{blockTitle(item.id, item.title, lang)} →</strong>
-        </Link>
-      )}
+      <Link className="caption" href={"/b/" + item.id}>
+        <small>
+          {group.code} ·{" "}
+          {labels
+            .map(
+              (label, i) =>
+                label +
+                " " +
+                group.items.filter((b) => rays.get(b.id)?.[i] !== "missing")
+                  .length +
+                "/" +
+                group.items.length,
+            )
+            .join(" · ")}
+        </small>
+        <strong>{blockTitle(item.id, item.title, lang)} →</strong>
+      </Link>
     </div>
   );
 }
