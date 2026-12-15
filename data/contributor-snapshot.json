@@ -1,10 +1,11 @@
 {
- "snapshotAt": "2026-12-14T22:15:02.563Z",
+ "snapshotAt": "2026-12-15T19:25:47.708Z",
  "contributors": [
   {
    "login": "aachtenberg",
    "avatar": "https://avatars.githubusercontent.com/u/840813?v=4",
    "landed": {
+    "commits": 2,
     "mergedPrs": [
      {
       "number": 24,
@@ -61,6 +62,7 @@
    "login": "angus49710",
    "avatar": "https://avatars.githubusercontent.com/u/202363821?v=4",
    "landed": {
+    "commits": 3,
     "mergedPrs": [
      {
       "number": 954,
@@ -104,43 +106,33 @@
    "login": "bitcoinbrainsweb",
    "avatar": "https://avatars.githubusercontent.com/u/254770750?v=4",
    "landed": {
-    "mergedPrs": [],
-    "blocksWritten": [],
-    "checksRun": [],
-    "rulesWritten": 0
-   },
-   "waiting": {
-    "claims": [
-     {
-      "number": 700,
-      "block": "pcmltfr-msb-vasp-reporting",
-      "author": "bitcoinbrainsweb",
-      "avatar": "https://avatars.githubusercontent.com/u/254770750?v=4",
-      "createdAt": "2026-12-11",
-      "url": "https://github.com/richardsondx/lean-canadian-law/issues/700",
-      "pr": 1113,
-      "lastProgress": "2026-12-14"
-     }
-    ],
-    "openPrs": [
+    "commits": 1,
+    "mergedPrs": [
      {
       "number": 1113,
       "title": "Rules block pcmltfr-msb-vasp-reporting-a: PCMLTFR ss. 29.1 to 35.1, MSB and VASP large cash and large virtual currency reporting (44 rules, claim #700)",
-      "block": "pcmltfr-msb-vasp-reporting",
+      "block": "pcmltfr-msb-vasp-reporting-a",
       "kind": "rules",
-      "draft": false,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1113",
-      "updatedAt": "2026-12-14"
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1113"
      }
-    ]
+    ],
+    "blocksWritten": [
+     "pcmltfr-msb-vasp-reporting-a"
+    ],
+    "checksRun": [],
+    "rulesWritten": 44
+   },
+   "waiting": {
+    "claims": [],
+    "openPrs": []
    }
   },
   {
    "login": "chorlacher",
    "avatar": "https://avatars.githubusercontent.com/u/11809158?v=4",
    "landed": {
+    "commits": 1,
     "mergedPrs": [
      {
       "number": 696,
@@ -166,6 +158,7 @@
    "login": "cnghockey",
    "avatar": "https://avatars.githubusercontent.com/u/30185813?v=4",
    "landed": {
+    "commits": 10,
     "mergedPrs": [
      {
       "number": 946,
@@ -380,10 +373,74 @@
    }
   },
   {
+   "login": "cursoragent",
+   "avatar": "https://avatars.githubusercontent.com/u/199161495?v=4",
+   "landed": {
+    "commits": 12,
+    "mergedPrs": [],
+    "blocksWritten": [],
+    "checksRun": [],
+    "rulesWritten": 0
+   },
+   "waiting": {
+    "claims": [],
+    "openPrs": []
+   }
+  },
+  {
    "login": "djennings016",
    "avatar": "https://avatars.githubusercontent.com/u/268695785?v=4",
    "landed": {
+    "commits": 61,
     "mergedPrs": [
+     {
+      "number": 1191,
+      "title": "Rules block eta-admin-objections-appeals: ETA Part IX Div. VIII Subdiv. D ss. 301-312 (Closes #1190, Ref #883)",
+      "block": "eta-admin-objections-appeals",
+      "kind": "rules",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1191"
+     },
+     {
+      "number": 1189,
+      "title": "Rules block ei-admin-enforcement: EIA Part VI ss. 126–143 (Closes #1186)",
+      "block": "ei-admin-enforcement",
+      "kind": "rules",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1189"
+     },
+     {
+      "number": 1185,
+      "title": "Rules block cpp-admin-review: CPP Part III ss. 113.1–118 (Closes #1184, Ref #1082)",
+      "block": "cpp-admin-review",
+      "kind": "rules",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1185"
+     },
+     {
+      "number": 1183,
+      "title": "Rules block cc-records-admissibility: Criminal Code Part VIII ss. 278.29–278.98 (Closes #1014)",
+      "block": "cc-records-admissibility",
+      "kind": "rules",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1183"
+     },
+     {
+      "number": 1182,
+      "title": "Rules block cc-records-production: Criminal Code Part VIII ss. 278.1–278.28 (Ref #1014)",
+      "block": "cc-records-production",
+      "kind": "rules",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1182"
+     },
+     {
+      "number": 1181,
+      "title": "Rules block cpp-admin-finance: CPP Part III ss. 108–113 (Closes #1101, Ref #1082)",
+      "block": "cpp-admin-finance",
+      "kind": "rules",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1181"
+     },
      {
       "number": 1104,
       "title": "Verification: cross-family blind bilingual judging of cpp-admin-core (google/gemini-4-neon, 2026-12-14)",
@@ -785,10 +842,16 @@
      "ita-international",
      "cc-extraterritorial-jurisdiction",
      "cc-sexual-activity-evidence",
+     "cc-records-production",
+     "cc-records-admissibility",
      "ei-regular-benefits",
      "ei-special-benefits",
+     "ei-admin-enforcement",
      "cpp-retirement",
-     "cpp-disability"
+     "cpp-disability",
+     "cpp-admin-finance",
+     "cpp-admin-review",
+     "eta-admin-objections-appeals"
     ],
     "checksRun": [
      "cpp-admin-core",
@@ -820,32 +883,29 @@
      "ita-ccb",
      "pilot-ita"
     ],
-    "rulesWritten": 416
+    "rulesWritten": 692
    },
    "waiting": {
     "claims": [
      {
-      "number": 1101,
-      "block": "cpp-admin-finance",
+      "number": 1193,
+      "block": "eta-admin-relief-penalties",
       "author": "djennings016",
       "avatar": "https://avatars.githubusercontent.com/u/268695785?v=4",
-      "createdAt": "2026-12-14",
-      "url": "https://github.com/richardsondx/lean-canadian-law/issues/1101",
+      "createdAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/issues/1193",
       "pr": null,
       "lastProgress": null
      },
      {
-      "number": 1014,
-      "block": "cc-sexual-evidence-records",
+      "number": 1192,
+      "block": "eta-admin-records-enforcement",
       "author": "djennings016",
       "avatar": "https://avatars.githubusercontent.com/u/268695785?v=4",
-      "createdAt": "2026-12-13",
-      "url": "https://github.com/richardsondx/lean-canadian-law/issues/1014",
+      "createdAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/issues/1192",
       "pr": null,
-      "lastProgress": null,
-      "landedChildren": [
-       "cc-sexual-activity-evidence"
-      ]
+      "lastProgress": null
      }
     ],
     "openPrs": []
@@ -855,6 +915,7 @@
    "login": "eddanger",
    "avatar": "https://avatars.githubusercontent.com/u/13560?v=4",
    "landed": {
+    "commits": 7,
     "mergedPrs": [
      {
       "number": 104,
@@ -895,6 +956,7 @@
    "login": "evengrey",
    "avatar": "https://avatars.githubusercontent.com/u/33238147?v=4",
    "landed": {
+    "commits": 6,
     "mergedPrs": [
      {
       "number": 1098,
@@ -966,6 +1028,7 @@
    "login": "FileBay",
    "avatar": "https://avatars.githubusercontent.com/u/20569879?v=4",
    "landed": {
+    "commits": 23,
     "mergedPrs": [
      {
       "number": 1055,
@@ -1145,7 +1208,7 @@
       "createdAt": "2026-12-13",
       "url": "https://github.com/richardsondx/lean-canadian-law/issues/1023",
       "pr": null,
-      "lastProgress": "2026-12-14",
+      "lastProgress": "2026-12-15",
       "landedChildren": [
        "ei-benefit-repayment"
       ]
@@ -1158,6 +1221,7 @@
    "login": "gdevenyi",
    "avatar": "https://avatars.githubusercontent.com/u/3001850?v=4",
    "landed": {
+    "commits": 43,
     "mergedPrs": [
      {
       "number": 874,
@@ -1174,6 +1238,54 @@
       "kind": "other",
       "mergedAt": "2026-12-13",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/685"
+     },
+     {
+      "number": 683,
+      "title": "Fix ETA-123-TELECOM-SERVICE: record non-nested EN vs FR para. (b) business-qualifier bilingual divergence in statement",
+      "block": "eta-charging-place-of-supply",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/683"
+     },
+     {
+      "number": 681,
+      "title": "Fix ETA-221-3: restore statutory carrier actor, override note, and knowledge deadline",
+      "block": "eta-charging-place-of-supply",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/681"
+     },
+     {
+      "number": 679,
+      "title": "Fix ETA-123-RELATED-CONV: restore para. (d) supply nexus, same-person linkage, para. (c) scope and 167.2(1)/252.4 exception edges, and para. (d) EN/FR note in statement",
+      "block": "eta-charging-place-of-supply",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/679"
+     },
+     {
+      "number": 677,
+      "title": "Fix ETA-123-EMISSION-ALLOWANCE: restore 'a government of a foreign country' in (a)(i)(A) and 'implemented by, or on behalf of, a regulator' in (a)(ii)(A)",
+      "block": "eta-charging-place-of-supply",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/677"
+     },
+     {
+      "number": 675,
+      "title": "Fix ETA-SCH9-P8-1: preserve Schedule IX Part VIII s. 1 mutually exclusive 'where ...; and (b) in any other case' case-split",
+      "block": "eta-charging-place-of-supply",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/675"
+     },
+     {
+      "number": 673,
+      "title": "Fix ETA-SCH9-P6-2: preserve Schedule IX Part VI s. 2 mutually exclusive 'where ...; and (b) in any other case' case-split",
+      "block": "eta-charging-place-of-supply",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/673"
      },
      {
       "number": 667,
@@ -1389,72 +1501,6 @@
     "claims": [],
     "openPrs": [
      {
-      "number": 683,
-      "title": "Fix ETA-123-TELECOM-SERVICE: record non-nested EN vs FR para. (b) business-qualifier bilingual divergence in statement",
-      "block": "eta-charging-place-of-supply",
-      "kind": "other",
-      "draft": false,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/683",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 681,
-      "title": "Fix ETA-221-3: restore statutory carrier actor, override note, and knowledge deadline",
-      "block": "eta-charging-place-of-supply",
-      "kind": "other",
-      "draft": false,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/681",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 679,
-      "title": "Fix ETA-123-RELATED-CONV: restore para. (d) supply nexus, same-person linkage, para. (c) scope and 167.2(1)/252.4 exception edges, and para. (d) EN/FR note in statement",
-      "block": "eta-charging-place-of-supply",
-      "kind": "other",
-      "draft": false,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/679",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 677,
-      "title": "Fix ETA-123-EMISSION-ALLOWANCE: restore 'a government of a foreign country' in (a)(i)(A) and 'implemented by, or on behalf of, a regulator' in (a)(ii)(A)",
-      "block": "eta-charging-place-of-supply",
-      "kind": "other",
-      "draft": false,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/677",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 675,
-      "title": "Fix ETA-SCH9-P8-1: preserve Schedule IX Part VIII s. 1 mutually exclusive 'where ...; and (b) in any other case' case-split",
-      "block": "eta-charging-place-of-supply",
-      "kind": "other",
-      "draft": false,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/675",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 673,
-      "title": "Fix ETA-SCH9-P6-2: preserve Schedule IX Part VI s. 2 mutually exclusive 'where ...; and (b) in any other case' case-split",
-      "block": "eta-charging-place-of-supply",
-      "kind": "other",
-      "draft": false,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/673",
-      "updatedAt": "2026-12-11"
-     },
-     {
       "number": 635,
       "title": "Docs: add Gate 4 error-patterns.md entries for confirmed ita-seniors-families Findings #606-#617",
       "block": "ita-seniors-families",
@@ -1472,6 +1518,7 @@
    "login": "gmann14",
    "avatar": "https://avatars.githubusercontent.com/u/28860631?v=4",
    "landed": {
+    "commits": 1,
     "mergedPrs": [
      {
       "number": 1065,
@@ -1495,6 +1542,7 @@
    "login": "hanryuken",
    "avatar": "https://avatars.githubusercontent.com/u/178836758?v=4",
    "landed": {
+    "commits": 2,
     "mergedPrs": [
      {
       "number": 27,
@@ -1520,7 +1568,176 @@
    "login": "IntoTheDerk",
    "avatar": "https://avatars.githubusercontent.com/u/129323436?v=4",
    "landed": {
+    "commits": 250,
     "mergedPrs": [
+     {
+      "number": 1187,
+      "title": "Verify PCMLTFR 24-hour reporting rules",
+      "block": "pcmltfr-msb-vasp-reporting-b",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1187"
+     },
+     {
+      "number": 1180,
+      "title": "Fix OASPAY-8-2 French age-65 timing note",
+      "block": "oas-pension-payment",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1180"
+     },
+     {
+      "number": 1178,
+      "title": "Verification: cc-theft-robbery cross-family judge",
+      "block": "cc-theft-robbery",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1178"
+     },
+     {
+      "number": 1177,
+      "title": "Record BIA CPP and EI collection qualifier error pattern",
+      "block": null,
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1177"
+     },
+     {
+      "number": 1176,
+      "title": "Verification: cpp-post-retirement-sharing — OpenAI Codex — 2026-12-15",
+      "block": "cpp-post-retirement-sharing",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1176"
+     },
+     {
+      "number": 1175,
+      "title": "Verification: ei-admin-reconsideration (OpenAI Codex)",
+      "block": "ei-admin-reconsideration",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1175"
+     },
+     {
+      "number": 1174,
+      "title": "Verification: cross-family sentencing principles (OpenAI Codex)",
+      "block": "cc-sentencing-principles",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1174"
+     },
+     {
+      "number": 1173,
+      "title": "docs: record disjunct condition scope pattern",
+      "block": null,
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1173"
+     },
+     {
+      "number": 1172,
+      "title": "Finding #392: record BIA refund-scope error pattern",
+      "block": "refund-scope",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1172"
+     },
+     {
+      "number": 1143,
+      "title": "Verification: eta-admin-assessments (OpenAI Codex)",
+      "block": "eta-admin-assessments",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1143"
+     },
+     {
+      "number": 1140,
+      "title": "Verify bia-discharge rules",
+      "block": "bia-discharge",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1140"
+     },
+     {
+      "number": 1138,
+      "title": "Verification: ei-fishing-provincial-plans second reading",
+      "block": "ei-fishing-provincial-plans",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1138"
+     },
+     {
+      "number": 1132,
+      "title": "Verify cc-sexual-activity-evidence across model families",
+      "block": "cc-sexual-activity-evidence",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1132"
+     },
+     {
+      "number": 1125,
+      "title": "Verification: eta-interprovincial-imports (OpenAI Codex)",
+      "block": "eta-interprovincial-imports",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1125"
+     },
+     {
+      "number": 1121,
+      "title": "Verify peace officer authority rules with OpenAI Codex",
+      "block": "cc-authority-peace-officers",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1121"
+     },
+     {
+      "number": 1120,
+      "title": "Verify cpp-admin-core with OpenAI Codex",
+      "block": "cpp-admin-core",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1120"
+     },
+     {
+      "number": 1119,
+      "title": "Verification: ei-self-employed-benefits (OpenAI Codex, 2026-12-14)",
+      "block": "ei-self-employed-benefits",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1119"
+     },
+     {
+      "number": 1118,
+      "title": "Verify Criminal Code foundations general block",
+      "block": "cc-foundations-general",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1118"
+     },
+     {
+      "number": 1117,
+      "title": "Verify ei-benefit-repayment with OpenAI Codex",
+      "block": "ei-benefit-repayment",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1117"
+     },
+     {
+      "number": 1116,
+      "title": "Verification: CPP survivor death payment (OpenAI Codex)",
+      "block": "cpp-survivor-death-payment",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1116"
+     },
+     {
+      "number": 1115,
+      "title": "Verification: cc-hate-conversion-therapy (OpenAI Codex)",
+      "block": "cc-hate-conversion-therapy",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1115"
+     },
      {
       "number": 1110,
       "title": "Verify ETA imported taxable supplies rules",
@@ -1954,12 +2171,28 @@
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/669"
      },
      {
+      "number": 601,
+      "title": "Fix ITA-215-6: split s. 215(6) tax-payment duty and recovery permission",
+      "block": "ita-international",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/601"
+     },
+     {
       "number": 577,
       "title": "Fix ITA-218.3-2: split s. 218.3(2) into Act deeming, investor tax, and payer withholding rules",
       "block": "ita-international",
       "kind": "other",
       "mergedAt": "2026-12-13",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/577"
+     },
+     {
+      "number": 574,
+      "title": "Fix ITA-74.1-3: restore 'derived after that time' temporal limitation on attributed income or loss",
+      "block": "ita-anti-avoidance",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/574"
      },
      {
       "number": 572,
@@ -1976,6 +2209,14 @@
       "kind": "other",
       "mergedAt": "2026-12-13",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/571"
+     },
+     {
+      "number": 560,
+      "title": "Fix RF-241-1: split s. 241(1) into RF-241-1A (power) and RF-241-1B (duty) with conditions and EtaRfCond",
+      "block": "eta-registration-filing",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/560"
      },
      {
       "number": 545,
@@ -2066,6 +2307,70 @@
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/460"
      },
      {
+      "number": 433,
+      "title": "Fix ITA-125.1-5: add subjectTo override edge targeting subsection 125.1(3)",
+      "block": "ita-corp-basics",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/433"
+     },
+     {
+      "number": 415,
+      "title": "Fix DIV-129-5A-II: restore continuous CCPC, non-89(11), and first-ERDTOH-year gates in statement and conditions",
+      "block": "ita-dividends-integration",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/415"
+     },
+     {
+      "number": 412,
+      "title": "Fix DIV-112-2.22: add subsection 112(2.21) to deeming override targets",
+      "block": "ita-dividends-integration",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/412"
+     },
+     {
+      "number": 399,
+      "title": "Fix ITA-245-5-1: clean conditions and restore statutory C extent limits",
+      "block": "ita-anti-avoidance",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/399"
+     },
+     {
+      "number": 397,
+      "title": "Fix BIA-67-1-c-i and BIA-67-1-c-ii: scope s. 67(1)(c) exclusions to ITA refund",
+      "block": "bia-property-exemptions",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/397"
+     },
+     {
+      "number": 390,
+      "title": "Fix BIA-178-1-a: scope court/offence condition to first limb and record French 'en matière pénale' qualifier",
+      "block": "bia-discharge",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/390"
+     },
+     {
+      "number": 389,
+      "title": "Fix BIA-168.1-3: replace inverted subjectTo edge with exception edge subordinating inconsistent discharge provisions",
+      "block": "bia-discharge",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/389"
+     },
+     {
+      "number": 387,
+      "title": "Fix ITA-125-3: populate agreement filing and 100% cap preconditions in conditions",
+      "block": "ita-corp-basics",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/387"
+     },
+     {
       "number": 384,
       "title": "Fix ITA-37-8: include capital expenditures under subclause 37(8)(a)(ii)(B)(III) in proxy-method statement",
       "block": "ita-sred",
@@ -2122,6 +2427,54 @@
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/363"
      },
      {
+      "number": 344,
+      "title": "Fix ITC-178.8-7C missing third deeming edge and counterfactual baseline in s. 178.8(7)(c)(iii)",
+      "block": "eta-input-tax-credits",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/344"
+     },
+     {
+      "number": 339,
+      "title": "Fix ITC-171.1-1 shared 'in the course of that business' wording and EN/FR note",
+      "block": "eta-input-tax-credits",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/339"
+     },
+     {
+      "number": 338,
+      "title": "Fix ETA-167.11-4 missing seven deeming edges in s. 167.11(4)(b) and (c)(i)-(vi)",
+      "block": "eta-charging-place-of-supply",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/338"
+     },
+     {
+      "number": 335,
+      "title": "Fix DIV-185.1-2 missing paragraph (a) deeming edge in ita-dividends-integration",
+      "block": "ita-dividends-integration",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/335"
+     },
+     {
+      "number": 291,
+      "title": "Fix BIA-69.1-1-c CPP/EI collection filter, Part VII.1, and in-respect-of nexus",
+      "block": "bia-property-exemptions",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/291"
+     },
+     {
+      "number": 290,
+      "title": "Fix BIA-86-3 paragraph (b)/(c) limits, conditions, and paired deeming",
+      "block": "bia-property-exemptions",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/290"
+     },
+     {
       "number": 266,
       "title": "Fix BIA-156.1 fee-agreement payment term in bia-claims-priorities",
       "block": "bia-claims-priorities",
@@ -2130,12 +2483,44 @@
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/266"
      },
      {
+      "number": 261,
+      "title": "Fix ITA-125.1-3-MP paragraph (l)(ii) carve-out wording in ita-corp-basics",
+      "block": "ita-corp-basics",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/261"
+     },
+     {
       "number": 243,
       "title": "Floor ETA ITC s. 125 subtraction rules with excess",
       "block": "eta-input-tax-credits",
       "kind": "other",
       "mergedAt": "2026-12-14",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/243"
+     },
+     {
+      "number": 203,
+      "title": "Fix DIV-112-2.4 actor, conditions, and s. 138(6) override edge",
+      "block": "ita-dividends-integration",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/203"
+     },
+     {
+      "number": 198,
+      "title": "Classify negated exceed phrases as caps in tools/comparators.py",
+      "block": "ita-non-refundable-credits",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/198"
+     },
+     {
+      "number": 194,
+      "title": "Fix ITA-127.1-2-3 non-common shareholder test in s. 127.1(2.3)(b)",
+      "block": "ita-sred",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/194"
      },
      {
       "number": 178,
@@ -2311,6 +2696,23 @@
      "cc-homicide-causation"
     ],
     "checksRun": [
+     "pcmltfr-msb-vasp-reporting-b",
+     "cc-theft-robbery",
+     "cpp-post-retirement-sharing",
+     "ei-admin-reconsideration",
+     "cc-sentencing-principles",
+     "eta-admin-assessments",
+     "bia-discharge",
+     "ei-fishing-provincial-plans",
+     "cc-sexual-activity-evidence",
+     "eta-interprovincial-imports",
+     "cc-authority-peace-officers",
+     "cpp-admin-core",
+     "ei-self-employed-benefits",
+     "cc-foundations-general",
+     "ei-benefit-repayment",
+     "cpp-survivor-death-payment",
+     "cc-hate-conversion-therapy",
      "eta-imported-taxable-supplies",
      "eta-admin-service",
      "eta-admin-offences",
@@ -2375,8 +2777,74 @@
     "rulesWritten": 213
    },
    "waiting": {
-    "claims": [],
+    "claims": [
+     {
+      "number": 1179,
+      "block": "fix-oaspay-8-2-bilingual",
+      "author": "IntoTheDerk",
+      "avatar": "https://avatars.githubusercontent.com/u/129323436?v=4",
+      "createdAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/issues/1179",
+      "pr": null,
+      "lastProgress": "2026-12-15"
+     }
+    ],
     "openPrs": [
+     {
+      "number": 1207,
+      "title": "Document distinct land tests in statutory definition limbs",
+      "block": null,
+      "kind": "other",
+      "draft": false,
+      "stewardReviewed": false,
+      "checks": "green",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1207",
+      "updatedAt": "2026-12-15"
+     },
+     {
+      "number": 1205,
+      "title": "Record confirmed DIV-112 5% threshold omission pattern",
+      "block": null,
+      "kind": "other",
+      "draft": false,
+      "stewardReviewed": false,
+      "checks": "green",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1205",
+      "updatedAt": "2026-12-15"
+     },
+     {
+      "number": 1203,
+      "title": "Verify cpp-survivor-death-amounts (OpenAI Codex)",
+      "block": "cpp-survivor-death-amounts",
+      "kind": "verification",
+      "draft": false,
+      "stewardReviewed": false,
+      "checks": "green",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1203",
+      "updatedAt": "2026-12-15"
+     },
+     {
+      "number": 1202,
+      "title": "Verification: cross-family judge ei-admin-enforcement (OpenAI Codex)",
+      "block": "ei-admin-enforcement",
+      "kind": "verification",
+      "draft": false,
+      "stewardReviewed": false,
+      "checks": "green",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1202",
+      "updatedAt": "2026-12-15"
+     },
+     {
+      "number": 1201,
+      "title": "Verification: eta-admin-collection-core cross-family judge",
+      "block": "eta-admin-collection-core",
+      "kind": "verification",
+      "draft": true,
+      "stewardReviewed": false,
+      "checks": "green",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1201",
+      "updatedAt": "2026-12-15"
+     },
      {
       "number": 752,
       "title": "Fix ITC-225.1-4, ETA-123-4-SCHEDULES, and BIA-172.1-1 audit findings",
@@ -2384,9 +2852,9 @@
       "kind": "other",
       "draft": false,
       "stewardReviewed": false,
-      "checks": "running",
+      "checks": "green",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/752",
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
      },
      {
       "number": 735,
@@ -2463,17 +2931,6 @@
       "stewardReviewed": false,
       "checks": "green",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/695",
-      "updatedAt": "2026-12-14"
-     },
-     {
-      "number": 601,
-      "title": "Fix ITA-215-6: split s. 215(6) tax-payment duty and recovery permission",
-      "block": "ita-international",
-      "kind": "other",
-      "draft": false,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/601",
       "updatedAt": "2026-12-14"
      },
      {
@@ -2554,17 +3011,6 @@
       "updatedAt": "2026-12-11"
      },
      {
-      "number": 574,
-      "title": "Fix ITA-74.1-3: restore 'derived after that time' temporal limitation on attributed income or loss",
-      "block": "ita-anti-avoidance",
-      "kind": "other",
-      "draft": false,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/574",
-      "updatedAt": "2026-12-13"
-     },
-     {
       "number": 573,
       "title": "Fix ITA-74.4-2: restore s. 74.4(2)(g)(i) benefit-conferral nexus on split-income dividends",
       "block": "ita-anti-avoidance",
@@ -2585,17 +3031,6 @@
       "checks": "failed",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/570",
       "updatedAt": "2026-12-14"
-     },
-     {
-      "number": 560,
-      "title": "Fix RF-241-1: split s. 241(1) into RF-241-1A (power) and RF-241-1B (duty) with conditions and EtaRfCond",
-      "block": "eta-registration-filing",
-      "kind": "other",
-      "draft": false,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/560",
-      "updatedAt": "2026-12-13"
      },
      {
       "number": 559,
@@ -2670,9 +3105,9 @@
       "kind": "other",
       "draft": false,
       "stewardReviewed": false,
-      "checks": "green",
+      "checks": "failed",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/534",
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
      },
      {
       "number": 529,
@@ -2683,7 +3118,7 @@
       "stewardReviewed": false,
       "checks": "green",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/529",
-      "updatedAt": "2026-12-13"
+      "updatedAt": "2026-12-14"
      },
      {
       "number": 527,
@@ -2848,7 +3283,7 @@
       "stewardReviewed": false,
       "checks": "green",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/488",
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
      },
      {
       "number": 486,
@@ -2890,9 +3325,9 @@
       "kind": "other",
       "draft": false,
       "stewardReviewed": false,
-      "checks": "green",
+      "checks": "failed",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/483",
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
      },
      {
       "number": 482,
@@ -2925,7 +3360,7 @@
       "stewardReviewed": false,
       "checks": "green",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/462",
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
      },
      {
       "number": 459,
@@ -2994,28 +3429,6 @@
       "updatedAt": "2026-12-11"
      },
      {
-      "number": 436,
-      "title": "Fix RF-225-3.1: populate extent limit and credit-note/recovery conditions",
-      "block": "eta-registration-filing",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/436",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 435,
-      "title": "Fix RF-225-5: populate residential-complex exempt-sale conditions",
-      "block": "eta-registration-filing",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/435",
-      "updatedAt": "2026-12-11"
-     },
-     {
       "number": 434,
       "title": "Fix ITA-125.1-5: record EN vs FR exclusion-of-B divergence in conditions",
       "block": "ita-corp-basics",
@@ -3024,50 +3437,6 @@
       "stewardReviewed": false,
       "checks": "green",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/434",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 433,
-      "title": "Fix ITA-125.1-5: add subjectTo override edge targeting subsection 125.1(3)",
-      "block": "ita-corp-basics",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/433",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 432,
-      "title": "Fix DIV-112-5.4: restore paragraph 112(5.4)(a) purpose qualifier",
-      "block": "ita-dividends-integration",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/432",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 431,
-      "title": "Fix DIV-129-5B: populate first-ERDTOH-year and fallback gates in statement and conditions",
-      "block": "ita-dividends-integration",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/431",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 430,
-      "title": "Fix DIV-129-5A-I: populate first-ERDTOH-year, CCPC, and non-89(11) gates in conditions",
-      "block": "ita-dividends-integration",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/430",
       "updatedAt": "2026-12-11"
      },
      {
@@ -3082,17 +3451,6 @@
       "updatedAt": "2026-12-12"
      },
      {
-      "number": 428,
-      "title": "Fix ITA-13-21-UCC: apply s. 257 nil floor via Expr.excess",
-      "block": "ita-cca",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/428",
-      "updatedAt": "2026-12-11"
-     },
-     {
       "number": 418,
       "title": "Fix ITA-56-4-1: restore paragraph 56(4.1)(c) original transferor test and record EN/FR fiducie créancière divergence",
       "block": "ita-anti-avoidance",
@@ -3101,138 +3459,6 @@
       "stewardReviewed": false,
       "checks": "green",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/418",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 417,
-      "title": "Fix ITA-256-8: restore second deeming branch for control status under ss. 251.1, 251.2(1)/(3), and EN 256(7)(i)",
-      "block": "ita-losses",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/417",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 416,
-      "title": "Fix DIV-129-6A: restore subparagraph 129(6)(a)(ii) reasonableness extent limit and conditions",
-      "block": "ita-dividends-integration",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/416",
-      "updatedAt": "2026-12-13"
-     },
-     {
-      "number": 415,
-      "title": "Fix DIV-129-5A-II: restore continuous CCPC, non-89(11), and first-ERDTOH-year gates in statement and conditions",
-      "block": "ita-dividends-integration",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/415",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 414,
-      "title": "Fix DIV-112-7: add second deeming edge for paragraph 112(7)(a) dividend apportionment",
-      "block": "ita-dividends-integration",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/414",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 413,
-      "title": "Fix DIV-112-7: include subsections 112(3.01), (3.11), (3.12), (3.31), and (3.32) in chapeau deeming overrides",
-      "block": "ita-dividends-integration",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/413",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 412,
-      "title": "Fix DIV-112-2.22: add subsection 112(2.21) to deeming override targets",
-      "block": "ita-dividends-integration",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/412",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 411,
-      "title": "Fix DIV-112-2.22: add second deeming edge for guarantee-agreement series deeming",
-      "block": "ita-dividends-integration",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/411",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 410,
-      "title": "Fix ITC-141.01-7: target external Part IX deemings instead of subsections 141.01(1)-(4)",
-      "block": "eta-input-tax-credits",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/410",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 400,
-      "title": "Fix ITA-163-1-1: apply s. 257 nil floor via Expr.excess",
-      "block": "ita-administration",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/400",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 399,
-      "title": "Fix ITA-245-5-1: clean conditions and restore statutory C extent limits",
-      "block": "ita-anti-avoidance",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/399",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 398,
-      "title": "Fix ITA-245-5-1: apply s. 257 nil floor via Expr.excess",
-      "block": "ita-anti-avoidance",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/398",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 397,
-      "title": "Fix BIA-67-1-c-i and BIA-67-1-c-ii: scope s. 67(1)(c) exclusions to ITA refund",
-      "block": "bia-property-exemptions",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/397",
       "updatedAt": "2026-12-11"
      },
      {
@@ -3247,28 +3473,6 @@
       "updatedAt": "2026-12-11"
      },
      {
-      "number": 390,
-      "title": "Fix BIA-178-1-a: scope court/offence condition to first limb and record French 'en matière pénale' qualifier",
-      "block": "bia-discharge",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/390",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 389,
-      "title": "Fix BIA-168.1-3: replace inverted subjectTo edge with exception edge subordinating inconsistent discharge provisions",
-      "block": "bia-discharge",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/389",
-      "updatedAt": "2026-12-11"
-     },
-     {
       "number": 388,
       "title": "Fix BIA-68-11: reflect enacted French text applying related-person condition to both branches",
       "block": "bia-surplus-income",
@@ -3280,24 +3484,13 @@
       "updatedAt": "2026-12-14"
      },
      {
-      "number": 387,
-      "title": "Fix ITA-125-3: populate agreement filing and 100% cap preconditions in conditions",
-      "block": "ita-corp-basics",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/387",
-      "updatedAt": "2026-12-11"
-     },
-     {
       "number": 386,
       "title": "Fix ITA-127-9-QE: attach paragraph (f) non-arm's-length test to payee rather than performer",
       "block": "ita-sred",
       "kind": "other",
       "draft": false,
       "stewardReviewed": false,
-      "checks": "failed",
+      "checks": "green",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/386",
       "updatedAt": "2026-12-14"
      },
@@ -3319,9 +3512,9 @@
       "kind": "other",
       "draft": false,
       "stewardReviewed": false,
-      "checks": "green",
+      "checks": "failed",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/383",
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
      },
      {
       "number": 382,
@@ -3332,7 +3525,7 @@
       "stewardReviewed": false,
       "checks": "green",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/382",
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
      },
      {
       "number": 381,
@@ -3346,59 +3539,15 @@
       "updatedAt": "2026-12-14"
      },
      {
-      "number": 345,
-      "title": "Fix RF-238-3B missing chapeau notwithstanding edges in eta-registration-filing",
-      "block": "eta-registration-filing",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/345",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 344,
-      "title": "Fix ITC-178.8-7C missing third deeming edge and counterfactual baseline in s. 178.8(7)(c)(iii)",
-      "block": "eta-input-tax-credits",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/344",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 339,
-      "title": "Fix ITC-171.1-1 shared 'in the course of that business' wording and EN/FR note",
-      "block": "eta-input-tax-credits",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/339",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 338,
-      "title": "Fix ETA-167.11-4 missing seven deeming edges in s. 167.11(4)(b) and (c)(i)-(vi)",
-      "block": "eta-charging-place-of-supply",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/338",
-      "updatedAt": "2026-12-11"
-     },
-     {
       "number": 337,
       "title": "Fix ETA-SCH9-P3-3 limb (d) modal/tie-breaker scope and limb (c) EN/FR note",
-      "block": "eta-charging-place-of-supply",
+      "block": "tie-breaker",
       "kind": "other",
-      "draft": true,
+      "draft": false,
       "stewardReviewed": false,
       "checks": "green",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/337",
-      "updatedAt": "2026-12-11"
+      "updatedAt": "2026-12-15"
      },
      {
       "number": 336,
@@ -3409,72 +3558,6 @@
       "stewardReviewed": false,
       "checks": "green",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/336",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 335,
-      "title": "Fix DIV-185.1-2 missing paragraph (a) deeming edge in ita-dividends-integration",
-      "block": "ita-dividends-integration",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/335",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 334,
-      "title": "Fix DIV-129-6B missing second deeming edge in s. 129(6)(b)(ii)",
-      "block": "ita-dividends-integration",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/334",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 332,
-      "title": "Fix DIV-89-1.1 de facto control wording in s. 89(1.1) statement",
-      "block": "ita-dividends-integration",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/332",
-      "updatedAt": "2026-12-13"
-     },
-     {
-      "number": 291,
-      "title": "Fix BIA-69.1-1-c CPP/EI collection filter, Part VII.1, and in-respect-of nexus",
-      "block": "bia-property-exemptions",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/291",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 290,
-      "title": "Fix BIA-86-3 paragraph (b)/(c) limits, conditions, and paired deeming",
-      "block": "bia-property-exemptions",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/290",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 288,
-      "title": "Fix BIA-69.5 section 69.5 extent, interest, CPP 3(1), and paired deeming",
-      "block": "bia-property-exemptions",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/288",
       "updatedAt": "2026-12-11"
      },
      {
@@ -3497,7 +3580,7 @@
       "stewardReviewed": false,
       "checks": "green",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/267",
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
      },
      {
       "number": 265,
@@ -3530,7 +3613,7 @@
       "stewardReviewed": false,
       "checks": "green",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/263",
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
      },
      {
       "number": 262,
@@ -3541,18 +3624,7 @@
       "stewardReviewed": false,
       "checks": "green",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/262",
-      "updatedAt": "2026-12-14"
-     },
-     {
-      "number": 261,
-      "title": "Fix ITA-125.1-3-MP paragraph (l)(ii) carve-out wording in ita-corp-basics",
-      "block": "ita-corp-basics",
-      "kind": "other",
-      "draft": false,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/261",
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
      },
      {
       "number": 260,
@@ -3585,7 +3657,7 @@
       "stewardReviewed": false,
       "checks": "green",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/242",
-      "updatedAt": "2026-12-13"
+      "updatedAt": "2026-12-15"
      },
      {
       "number": 241,
@@ -3625,11 +3697,11 @@
       "title": "Fix DIV-112-3.32, DIV-112-4.01, and DIV-112-4.11 5% class and non-arm's-length wording",
       "block": "ita-dividends-integration",
       "kind": "other",
-      "draft": true,
+      "draft": false,
       "stewardReviewed": false,
       "checks": "green",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/231",
-      "updatedAt": "2026-12-13"
+      "updatedAt": "2026-12-15"
      },
      {
       "number": 229,
@@ -3667,35 +3739,24 @@
      {
       "number": 219,
       "title": "Resolve Schedule VIII and Schedule IX sections in tools/accounting.py",
-      "block": "bia-property-exemptions",
+      "block": "eta-charging-place-of-supply",
       "kind": "other",
-      "draft": true,
+      "draft": false,
       "stewardReviewed": false,
       "checks": "green",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/219",
-      "updatedAt": "2026-12-11"
+      "updatedAt": "2026-12-15"
      },
      {
       "number": 218,
       "title": "Fix ETA-123-RES-COMPLEX para (a)(ii), (c)(i)-(ii), and defLink",
       "block": "eta-charging-place-of-supply",
       "kind": "other",
-      "draft": true,
+      "draft": false,
       "stewardReviewed": false,
       "checks": "green",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/218",
-      "updatedAt": "2026-12-12"
-     },
-     {
-      "number": 217,
-      "title": "Fix BIA-69.1-1-d interest, extent limit, and CPP 3(1) qualifiers",
-      "block": "bia-property-exemptions",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/217",
-      "updatedAt": "2026-12-11"
+      "updatedAt": "2026-12-15"
      },
      {
       "number": 216,
@@ -3753,17 +3814,6 @@
       "updatedAt": "2026-12-13"
      },
      {
-      "number": 203,
-      "title": "Fix DIV-112-2.4 actor, conditions, and s. 138(6) override edge",
-      "block": "ita-dividends-integration",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/203",
-      "updatedAt": "2026-12-11"
-     },
-     {
       "number": 200,
       "title": "Resolve French Definition elements in tools/comparators.py",
       "block": "ita-registered-plans",
@@ -3783,17 +3833,6 @@
       "stewardReviewed": false,
       "checks": "green",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/199",
-      "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 198,
-      "title": "Classify negated exceed phrases as caps in tools/comparators.py",
-      "block": "ita-non-refundable-credits",
-      "kind": "other",
-      "draft": true,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/198",
       "updatedAt": "2026-12-11"
      },
      {
@@ -3828,17 +3867,6 @@
       "checks": "running",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/195",
       "updatedAt": "2026-12-11"
-     },
-     {
-      "number": 194,
-      "title": "Fix ITA-127.1-2-3 non-common shareholder test in s. 127.1(2.3)(b)",
-      "block": "ita-sred",
-      "kind": "other",
-      "draft": false,
-      "stewardReviewed": false,
-      "checks": "failed",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/194",
-      "updatedAt": "2026-12-14"
      }
     ]
    }
@@ -3847,6 +3875,7 @@
    "login": "jfparent",
    "avatar": "https://avatars.githubusercontent.com/u/3265118?v=4",
    "landed": {
+    "commits": 11,
     "mergedPrs": [
      {
       "number": 51,
@@ -3953,6 +3982,7 @@
    "login": "KaladinX",
    "avatar": "https://avatars.githubusercontent.com/u/203880933?v=4",
    "landed": {
+    "commits": 7,
     "mergedPrs": [
      {
       "number": 62,
@@ -3978,6 +4008,7 @@
    "login": "lizkenyon",
    "avatar": "https://avatars.githubusercontent.com/u/23265671?v=4",
    "landed": {
+    "commits": 0,
     "mergedPrs": [
      {
       "number": 1,
@@ -3998,10 +4029,173 @@
    }
   },
   {
+   "login": "martinabeleda",
+   "avatar": "https://avatars.githubusercontent.com/u/16397201?v=4",
+   "landed": {
+    "commits": 0,
+    "mergedPrs": [],
+    "blocksWritten": [],
+    "checksRun": [],
+    "rulesWritten": 0
+   },
+   "waiting": {
+    "claims": [
+     {
+      "number": 1137,
+      "block": "cc-dangerous-offenders",
+      "author": "martinabeleda",
+      "avatar": "https://avatars.githubusercontent.com/u/16397201?v=4",
+      "createdAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/issues/1137",
+      "pr": null,
+      "lastProgress": null
+     }
+    ],
+    "openPrs": []
+   }
+  },
+  {
    "login": "muzammilrahimi",
    "avatar": "https://avatars.githubusercontent.com/u/167660817?v=4",
    "landed": {
+    "commits": 159,
     "mergedPrs": [
+     {
+      "number": 1171,
+      "title": "Lift ei-benefit-repayment: typed EiBrCond for all 12 conditional rules (Closes #1170)",
+      "block": "ei-benefit-repayment",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1171"
+     },
+     {
+      "number": 1169,
+      "title": "Rules block eta-admin-collection-core: ETA Part IX ss. 313-320 collection core (48 rules, 2 formulas, Closes #1165)",
+      "block": "eta-admin-collection-core",
+      "kind": "rules",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1169"
+     },
+     {
+      "number": 1168,
+      "title": "Rules block pcmltfr-msb-vasp-reporting-b: PCMLTFR ss. 124-132 travel rule, 24-hour rule & deadlines (21 rules, Closes #1164)",
+      "block": "pcmltfr-msb-vasp-reporting-b",
+      "kind": "rules",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1168"
+     },
+     {
+      "number": 1167,
+      "title": "Verification: eta-admin-collection-liability blind bilingual cross-family-judge (Anthropic Claude Fable 5.2, 52/52 rules)",
+      "block": "eta-admin-collection-liability",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1167"
+     },
+     {
+      "number": 1166,
+      "title": "Verification: cc-sexual-activity-evidence blind bilingual cross-family-judge (Anthropic Claude Fable 5.2, 47/47 rules)",
+      "block": "cc-sexual-activity-evidence",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1166"
+     },
+     {
+      "number": 1163,
+      "title": "Verification: eta-admin-offences blind bilingual cross-family-judge (Anthropic Claude Fable 5.2, 24/24 rules)",
+      "block": "eta-admin-offences",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1163"
+     },
+     {
+      "number": 1162,
+      "title": "Verification: cpp-admin-core blind bilingual cross-family-judge (Google Gemini 4 Neon, 47/47 rules)",
+      "block": "cpp-admin-core",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1162"
+     },
+     {
+      "number": 1161,
+      "title": "Lift cc-bodily-harm-threats: typed CcBhtCond for all 41 conditional rules (Closes #1151)",
+      "block": "cc-bodily-harm-threats",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1161"
+     },
+     {
+      "number": 1160,
+      "title": "Verification: eta-interprovincial-imports blind bilingual cross-family-judge (Google Gemini 4 Neon, 31/31 rules)",
+      "block": "eta-interprovincial-imports",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1160"
+     },
+     {
+      "number": 1159,
+      "title": "Verification: ei-fishing-provincial-plans blind bilingual cross-family-judge (Google Gemini 4 Neon, 12/12 rules)",
+      "block": "ei-fishing-provincial-plans",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1159"
+     },
+     {
+      "number": 1158,
+      "title": "Verification: pcmltfr-msb-vasp-reporting-a blind bilingual cross-family-judge (Google Gemini 4 Neon, 44/44 rules)",
+      "block": "pcmltfr-msb-vasp-reporting-a",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1158"
+     },
+     {
+      "number": 1157,
+      "title": "Verification: eta-admin-general blind bilingual cross-family-judge (Anthropic Claude Fable 5.2, 19/19 rules)",
+      "block": "eta-admin-general",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1157"
+     },
+     {
+      "number": 1156,
+      "title": "Verification: eta-admin-service blind bilingual cross-family-judge (Anthropic Claude Fable 5.2, 23/23 rules)",
+      "block": "eta-admin-service",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1156"
+     },
+     {
+      "number": 1155,
+      "title": "Verification: ita-capital-gains-definitions blind bilingual cross-family-judge (Google Gemini 4 Neon, 82/82 rules)",
+      "block": "ita-capital-gains-definitions",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1155"
+     },
+     {
+      "number": 1154,
+      "title": "Lift cc-conjugal-marriage: typed CcCmCond for all 19 conditional rules (Closes #1150)",
+      "block": "cc-conjugal-marriage",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1154"
+     },
+     {
+      "number": 1153,
+      "title": "Verification: cc-sentencing-principles blind bilingual cross-family-judge (Google Gemini 4 Neon, 46/46 rules)",
+      "block": "cc-sentencing-principles",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1153"
+     },
+     {
+      "number": 1152,
+      "title": "Verification: cc-theft-robbery blind bilingual cross-family-judge (Google Gemini 4 Neon, 43/43 rules)",
+      "block": "cc-theft-robbery",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1152"
+     },
      {
       "number": 1087,
       "title": "Lift cc-defamatory-libel: typed CcDlCond for all 33 conditional rules (Closes #1085)",
@@ -4073,6 +4267,54 @@
       "kind": "verification",
       "mergedAt": "2026-12-14",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/1072"
+     },
+     {
+      "number": 1038,
+      "title": "Verification: ita-capital-gains-dispositions blind bilingual cross-family-judge (Anthropic Claude Fable 5.2, 115/115 rules)",
+      "block": "ita-capital-gains-dispositions",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1038"
+     },
+     {
+      "number": 1037,
+      "title": "Verification: cc-foundations-general blind bilingual cross-family-judge (Anthropic Claude Fable 5.2, 43/43 rules)",
+      "block": "cc-foundations-general",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1037"
+     },
+     {
+      "number": 1036,
+      "title": "Verification: csfa-loans-certificates-limits blind bilingual cross-family-judge (Anthropic Claude Fable 5.2, 35/35 rules)",
+      "block": "csfa-loans-certificates-limits",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1036"
+     },
+     {
+      "number": 1035,
+      "title": "Verification: cc-extraterritorial-jurisdiction blind bilingual cross-family-judge (Anthropic Claude Fable 5.2, 49/49 rules)",
+      "block": "cc-extraterritorial-jurisdiction",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1035"
+     },
+     {
+      "number": 1034,
+      "title": "Verification: cpp-survivor-death-amounts blind bilingual cross-family-judge (Google Gemini 4 Neon, 38/38 rules)",
+      "block": "cpp-survivor-death-amounts",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1034"
+     },
+     {
+      "number": 1033,
+      "title": "Verification: cc-maid-suicide-organs blind bilingual cross-family-judge (Google Gemini 4 Neon, 70/70 rules)",
+      "block": "cc-maid-suicide-organs",
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1033"
      },
      {
       "number": 1032,
@@ -5053,9 +5295,23 @@
      "oas-general-recovery",
      "eta-charging-place-of-supply",
      "eta-input-tax-credits",
-     "eta-registration-filing"
+     "eta-registration-filing",
+     "eta-admin-collection-core",
+     "pcmltfr-msb-vasp-reporting-b"
     ],
     "checksRun": [
+     "eta-admin-collection-liability",
+     "cc-sexual-activity-evidence",
+     "eta-admin-offences",
+     "cpp-admin-core",
+     "eta-interprovincial-imports",
+     "ei-fishing-provincial-plans",
+     "pcmltfr-msb-vasp-reporting-a",
+     "eta-admin-general",
+     "eta-admin-service",
+     "ita-capital-gains-definitions",
+     "cc-sentencing-principles",
+     "cc-theft-robbery",
      "ei-self-employed-benefits",
      "cpp-post-retirement-sharing",
      "eta-imported-taxable-supplies",
@@ -5063,6 +5319,12 @@
      "eta-admin-return-interest",
      "cc-authority-peace-officers",
      "ei-benefit-repayment",
+     "ita-capital-gains-dispositions",
+     "cc-foundations-general",
+     "csfa-loans-certificates-limits",
+     "cc-extraterritorial-jurisdiction",
+     "cpp-survivor-death-amounts",
+     "cc-maid-suicide-organs",
      "cpp-survivor-death-entitlement",
      "cc-parties-defences",
      "cc-homicide-causation",
@@ -5104,7 +5366,7 @@
      "oas-gis",
      "csfa-forgiveness-recovery"
     ],
-    "rulesWritten": 1374,
+    "rulesWritten": 1444,
     "registryBlocks": [
      {
       "id": "ita-partnerships-trusts",
@@ -5116,72 +5378,6 @@
    "waiting": {
     "claims": [],
     "openPrs": [
-     {
-      "number": 1038,
-      "title": "Verification: ita-capital-gains-dispositions blind bilingual cross-family-judge (Anthropic Claude Fable 5.2, 115/115 rules)",
-      "block": "ita-capital-gains-dispositions",
-      "kind": "verification",
-      "draft": false,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1038",
-      "updatedAt": "2026-12-13"
-     },
-     {
-      "number": 1037,
-      "title": "Verification: cc-foundations-general blind bilingual cross-family-judge (Anthropic Claude Fable 5.2, 43/43 rules)",
-      "block": "cc-foundations-general",
-      "kind": "verification",
-      "draft": false,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1037",
-      "updatedAt": "2026-12-13"
-     },
-     {
-      "number": 1036,
-      "title": "Verification: csfa-loans-certificates-limits blind bilingual cross-family-judge (Anthropic Claude Fable 5.2, 35/35 rules)",
-      "block": "csfa-loans-certificates-limits",
-      "kind": "verification",
-      "draft": false,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1036",
-      "updatedAt": "2026-12-14"
-     },
-     {
-      "number": 1035,
-      "title": "Verification: cc-extraterritorial-jurisdiction blind bilingual cross-family-judge (Anthropic Claude Fable 5.2, 49/49 rules)",
-      "block": "cc-extraterritorial-jurisdiction",
-      "kind": "verification",
-      "draft": false,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1035",
-      "updatedAt": "2026-12-13"
-     },
-     {
-      "number": 1034,
-      "title": "Verification: cpp-survivor-death-amounts blind bilingual cross-family-judge (Google Gemini 4 Neon, 38/38 rules)",
-      "block": "cpp-survivor-death-amounts",
-      "kind": "verification",
-      "draft": false,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1034",
-      "updatedAt": "2026-12-13"
-     },
-     {
-      "number": 1033,
-      "title": "Verification: cc-maid-suicide-organs blind bilingual cross-family-judge (Google Gemini 4 Neon, 70/70 rules)",
-      "block": "cc-maid-suicide-organs",
-      "kind": "verification",
-      "draft": false,
-      "stewardReviewed": false,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1033",
-      "updatedAt": "2026-12-13"
-     },
      {
       "number": 792,
       "title": "Fix ITA-63-2: restore written medical doctor or nurse practitioner certification requirement in clause 63(2)(b)(i)(B)",
@@ -5376,7 +5572,160 @@
    "login": "richardsondx",
    "avatar": "https://avatars.githubusercontent.com/u/812376?v=4",
    "landed": {
+    "commits": 215,
     "mergedPrs": [
+     {
+      "number": 1206,
+      "title": "Verify three more semantic claims and report coverage across federal rules",
+      "block": null,
+      "kind": "verification",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1206"
+     },
+     {
+      "number": 1204,
+      "title": "Flag missing schedules in legislative source comparisons",
+      "block": null,
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1204"
+     },
+     {
+      "number": 1200,
+      "title": "Complete the three Semantica pilots and require section 222 checks",
+      "block": "cc-homicide-causation",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1200"
+     },
+     {
+      "number": 1198,
+      "title": "Lift ei-fishing-provincial-plans: type the four explicit applicability gates",
+      "block": "ei-fishing-provincial-plans",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1198"
+     },
+     {
+      "number": 1196,
+      "title": "Fix CPP insufficient-rate thresholds and restore the rules export",
+      "block": "insufficient-rate",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1196"
+     },
+     {
+      "number": 1195,
+      "title": "Restore four generated Layer 2 rule exports",
+      "block": null,
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1195"
+     },
+     {
+      "number": 1149,
+      "title": "Fix CC-7-3.73 deeming quote",
+      "block": null,
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1149"
+     },
+     {
+      "number": 1146,
+      "title": "Record five ETA charging and place-of-supply findings",
+      "block": "place-of-supply",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1146"
+     },
+     {
+      "number": 1144,
+      "title": "Record the bilingual telecom definition finding",
+      "block": null,
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1144"
+     },
+     {
+      "number": 1141,
+      "title": "Keep unclaimed sizing estimates out of board rule counts",
+      "block": null,
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1141"
+     },
+     {
+      "number": 1135,
+      "title": "Rules block eta-admin-assessments (claim #1134)",
+      "block": "eta-admin-assessments",
+      "kind": "rules",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1135"
+     },
+     {
+      "number": 1133,
+      "title": "Rules block ei-admin-reconsideration (claim #1131)",
+      "block": "ei-admin-reconsideration",
+      "kind": "rules",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1133"
+     },
+     {
+      "number": 1130,
+      "title": "Rules block cc-sexual-offences (claim #1129)",
+      "block": "cc-sexual-offences",
+      "kind": "rules",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1130"
+     },
+     {
+      "number": 1128,
+      "title": "Rules block cc-assaults (claim #974)",
+      "block": "cc-assaults",
+      "kind": "rules",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1128"
+     },
+     {
+      "number": 1126,
+      "title": "Correct reviewed CPP administration core rules",
+      "block": "cpp-admin-core",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1126"
+     },
+     {
+      "number": 1124,
+      "title": "Rules block cc-sentencing-principles (claim #975)",
+      "block": "cc-sentencing-principles",
+      "kind": "rules",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1124"
+     },
+     {
+      "number": 1123,
+      "title": "Rules block cc-theft-robbery (claim #976)",
+      "block": "cc-theft-robbery",
+      "kind": "rules",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1123"
+     },
+     {
+      "number": 1122,
+      "title": "Rules block ei-fishing-provincial-plans (claim #1081)",
+      "block": "ei-fishing-provincial-plans",
+      "kind": "rules",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1122"
+     },
+     {
+      "number": 1114,
+      "title": "Steward: reconcile metadata conflicts and gate verified draft promotion and merge",
+      "block": null,
+      "kind": "other",
+      "mergedAt": "2026-12-14",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1114"
+     },
      {
       "number": 1112,
       "title": "Track claim handoffs and separate site publishing from contribution checks",
@@ -5540,7 +5889,7 @@
      {
       "number": 978,
       "title": "Registry: add pcmltfr-msb-vasp-reporting",
-      "block": "pcmltfr-msb-vasp-reporting",
+      "block": "pcmltfr-msb-vasp-reporting-a",
       "kind": "other",
       "mergedAt": "2026-12-13",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/978"
@@ -5748,7 +6097,7 @@
      {
       "number": 91,
       "title": "Steward: block sizing and whole-scope landing rule (fixes the PR #78 scope trap)",
-      "block": "cc-procedure-sentencing",
+      "block": "ei-regular-benefits",
       "kind": "other",
       "mergedAt": "2026-12-10",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/91"
@@ -5813,18 +6162,25 @@
      "ita-sred",
      "cc-parties-defences",
      "cc-foundations-general",
+     "cc-assaults",
+     "cc-sexual-offences",
+     "cc-theft-robbery",
+     "cc-sentencing-principles",
      "ei-self-employed-benefits",
+     "ei-fishing-provincial-plans",
+     "ei-admin-reconsideration",
      "cpp-contributions",
      "cpp-post-retirement-sharing",
      "cpp-admin-core",
      "eta-import-goods",
      "eta-imported-taxable-supplies",
      "eta-interprovincial-imports",
+     "eta-admin-assessments",
      "csfa-loans-agreements",
      "csfa-loans-certificates-limits"
     ],
     "checksRun": [],
-    "rulesWritten": 1297,
+    "rulesWritten": 1549,
     "registryBlocks": [
      {
       "id": "pilot-cc",
@@ -5851,6 +6207,36 @@
    "waiting": {
     "claims": [
      {
+      "number": 1145,
+      "block": "lean-nova-scotia-law",
+      "author": "richardsondx",
+      "avatar": "https://avatars.githubusercontent.com/u/812376?v=4",
+      "createdAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/issues/1145",
+      "pr": null,
+      "lastProgress": null
+     },
+     {
+      "number": 1139,
+      "block": "cc-forgery-false-pretences",
+      "author": "richardsondx",
+      "avatar": "https://avatars.githubusercontent.com/u/812376?v=4",
+      "createdAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/issues/1139",
+      "pr": null,
+      "lastProgress": "2026-12-15"
+     },
+     {
+      "number": 1136,
+      "block": "eta-admin-relief-penalties",
+      "author": "richardsondx",
+      "avatar": "https://avatars.githubusercontent.com/u/812376?v=4",
+      "createdAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/issues/1136",
+      "pr": null,
+      "lastProgress": "2026-12-15"
+     },
+     {
       "number": 1082,
       "block": "cpp-admin-appeals",
       "author": "richardsondx",
@@ -5858,33 +6244,9 @@
       "createdAt": "2026-12-14",
       "url": "https://github.com/richardsondx/lean-canadian-law/issues/1082",
       "pr": null,
-      "lastProgress": "2026-12-14",
+      "lastProgress": "2026-12-15",
       "landedChildren": [
        "cpp-admin-core"
-      ]
-     },
-     {
-      "number": 1081,
-      "block": "ei-fishing-provincial-plans",
-      "author": "richardsondx",
-      "avatar": "https://avatars.githubusercontent.com/u/812376?v=4",
-      "createdAt": "2026-12-14",
-      "url": "https://github.com/richardsondx/lean-canadian-law/issues/1081",
-      "pr": null,
-      "lastProgress": null,
-      "branch": "rules/ei-fishing-provincial-plans"
-     },
-     {
-      "number": 1041,
-      "block": "ei-self-employed-fishing",
-      "author": "richardsondx",
-      "avatar": "https://avatars.githubusercontent.com/u/812376?v=4",
-      "createdAt": "2026-12-13",
-      "url": "https://github.com/richardsondx/lean-canadian-law/issues/1041",
-      "pr": null,
-      "lastProgress": "2026-12-13",
-      "landedChildren": [
-       "ei-self-employed-benefits"
       ]
      },
      {
@@ -5909,7 +6271,9 @@
       "url": "https://github.com/richardsondx/lean-canadian-law/issues/976",
       "pr": null,
       "lastProgress": "2026-12-14",
-      "branch": "rules/cc-theft-robbery"
+      "landedChildren": [
+       "cc-theft-robbery"
+      ]
      },
      {
       "number": 975,
@@ -5920,29 +6284,8 @@
       "url": "https://github.com/richardsondx/lean-canadian-law/issues/975",
       "pr": null,
       "lastProgress": "2026-12-14",
-      "branch": "rules/cc-sentencing-principles"
-     },
-     {
-      "number": 974,
-      "block": "cc-assaults-sexual",
-      "author": "richardsondx",
-      "avatar": "https://avatars.githubusercontent.com/u/812376?v=4",
-      "createdAt": "2026-12-13",
-      "url": "https://github.com/richardsondx/lean-canadian-law/issues/974",
-      "pr": null,
-      "lastProgress": "2026-12-13"
-     },
-     {
-      "number": 888,
-      "block": "cc-foundations",
-      "author": "richardsondx",
-      "avatar": "https://avatars.githubusercontent.com/u/812376?v=4",
-      "createdAt": "2026-12-12",
-      "url": "https://github.com/richardsondx/lean-canadian-law/issues/888",
-      "pr": null,
-      "lastProgress": "2026-12-12",
       "landedChildren": [
-       "cc-parties-defences"
+       "cc-sentencing-principles"
       ]
      },
      {
@@ -6031,13 +6374,48 @@
       "lastProgress": null
      }
     ],
-    "openPrs": []
+    "openPrs": [
+     {
+      "number": 1209,
+      "title": "Lift eta-interprovincial-imports applicability gates",
+      "block": "eta-interprovincial-imports",
+      "kind": "other",
+      "draft": false,
+      "stewardReviewed": false,
+      "checks": "running",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1209",
+      "updatedAt": "2026-12-15"
+     },
+     {
+      "number": 1206,
+      "title": "Verify three more semantic claims and report coverage across federal rules",
+      "block": null,
+      "kind": "verification",
+      "draft": false,
+      "stewardReviewed": false,
+      "checks": "running",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1206",
+      "updatedAt": "2026-12-15"
+     },
+     {
+      "number": 1199,
+      "title": "Propose four Criminal Code scopes for the forgery claim",
+      "block": null,
+      "kind": "other",
+      "draft": true,
+      "stewardReviewed": false,
+      "checks": "green",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/1199",
+      "updatedAt": "2026-12-15"
+     }
+    ]
    }
   },
   {
    "login": "Rosie2025",
    "avatar": "https://avatars.githubusercontent.com/u/188712489?v=4",
    "landed": {
+    "commits": 0,
     "mergedPrs": [
      {
       "number": 1063,
@@ -6054,6 +6432,14 @@
       "kind": "other",
       "mergedAt": "2026-12-13",
       "url": "https://github.com/richardsondx/lean-canadian-law/pull/968"
+     },
+     {
+      "number": 937,
+      "title": "Fix CPP-11-6: populate subsection 11(6) religious-sect exemption conditions (Claim #927)",
+      "block": "cpp-contributions",
+      "kind": "other",
+      "mergedAt": "2026-12-15",
+      "url": "https://github.com/richardsondx/lean-canadian-law/pull/937"
      },
      {
       "number": 889,
@@ -6157,37 +6543,16 @@
       "url": "https://github.com/richardsondx/lean-canadian-law/issues/928",
       "pr": null,
       "lastProgress": null
-     },
-     {
-      "number": 927,
-      "block": "fix-cpp-11-6-conditions",
-      "author": "Rosie2025",
-      "avatar": "https://avatars.githubusercontent.com/u/188712489?v=4",
-      "createdAt": "2026-12-12",
-      "url": "https://github.com/richardsondx/lean-canadian-law/issues/927",
-      "pr": 937,
-      "lastProgress": "2026-12-13"
      }
     ],
-    "openPrs": [
-     {
-      "number": 937,
-      "title": "Fix CPP-11-6: populate subsection 11(6) religious-sect exemption conditions (Claim #927)",
-      "block": "cpp-contributions",
-      "kind": "other",
-      "draft": false,
-      "stewardReviewed": true,
-      "checks": "green",
-      "url": "https://github.com/richardsondx/lean-canadian-law/pull/937",
-      "updatedAt": "2026-12-13"
-     }
-    ]
+    "openPrs": []
    }
   },
   {
    "login": "tdonadei",
    "avatar": "https://avatars.githubusercontent.com/u/107007586?v=4",
    "landed": {
+    "commits": 2,
     "mergedPrs": [
      {
       "number": 168,
@@ -6233,6 +6598,251 @@
  ],
  "finishedEvents": [
   {
+   "date": "2026-12-15",
+   "blockId": "ita-capital-gains-definitions",
+   "github": "richardsondx",
+   "en": "A check of the Capital gains: remaining definitions, s. 54.2 and s. 55 block was written down.",
+   "fr": "Une vérification du bloc Capital gains: remaining definitions, s. 54.2 and s. 55 a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "cc-sexual-offences",
+   "github": "richardsondx",
+   "en": "A check of the Sexual offences and consent block was written down.",
+   "fr": "Une vérification du bloc Sexual offences and consent a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "cc-sexual-activity-evidence",
+   "github": "djennings016",
+   "en": "A check of the Sexual activity evidence, hearings, publication bans, reputation and spouse charging block was written down.",
+   "fr": "Une vérification du bloc Sexual activity evidence, hearings, publication bans, reputation and spouse charging a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "cc-records-production",
+   "github": "djennings016",
+   "en": "A check of the Third-party and prosecutor records production block was written down.",
+   "fr": "Une vérification du bloc Third-party and prosecutor records production a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "cc-records-admissibility",
+   "github": "djennings016",
+   "en": "A check of the Accused-possessed records admissibility, hearings and publication bans block was written down.",
+   "fr": "Une vérification du bloc Accused-possessed records admissibility, hearings and publication bans a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "cc-theft-robbery",
+   "github": "richardsondx",
+   "en": "A check of the Theft and robbery block was written down.",
+   "fr": "Une vérification du bloc Theft and robbery a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "cc-theft-robbery",
+   "github": "richardsondx",
+   "en": "A check of the Theft and robbery block was written down.",
+   "fr": "Une vérification du bloc Theft and robbery a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "cc-sentencing-principles",
+   "github": "richardsondx",
+   "en": "A check of the Sentencing principles block was written down.",
+   "fr": "Une vérification du bloc Sentencing principles a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "cc-sentencing-principles",
+   "github": "richardsondx",
+   "en": "A check of the Sentencing principles block was written down.",
+   "fr": "Une vérification du bloc Sentencing principles a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "ei-fishing-provincial-plans",
+   "github": "richardsondx",
+   "en": "A check of the Benefits for fishers and provincial plans block was written down.",
+   "fr": "Une vérification du bloc Benefits for fishers and provincial plans a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "ei-admin-reconsideration",
+   "github": "richardsondx",
+   "en": "Took on the Administration: rescission, reconsideration and appeals block.",
+   "fr": "A pris le bloc Administration: rescission, reconsideration and appeals."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "ei-admin-reconsideration",
+   "github": "richardsondx",
+   "en": "A check of the Administration: rescission, reconsideration and appeals block was written down.",
+   "fr": "Une vérification du bloc Administration: rescission, reconsideration and appeals a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "ei-admin-reconsideration",
+   "github": "richardsondx",
+   "en": "A check of the Administration: rescission, reconsideration and appeals block was written down.",
+   "fr": "Une vérification du bloc Administration: rescission, reconsideration and appeals a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "ei-admin-enforcement",
+   "github": "djennings016",
+   "en": "Took on the Administration: certificates, evidence, offences and reports block.",
+   "fr": "A pris le bloc Administration: certificates, evidence, offences and reports."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "ei-admin-enforcement",
+   "github": "djennings016",
+   "en": "A check of the Administration: certificates, evidence, offences and reports block was written down.",
+   "fr": "Une vérification du bloc Administration: certificates, evidence, offences and reports a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "cpp-post-retirement-sharing",
+   "github": "richardsondx",
+   "en": "A check of the Post-retirement benefit, drop-outs, pension sharing and credit splitting block was written down.",
+   "fr": "Une vérification du bloc Post-retirement benefit, drop-outs, pension sharing and credit splitting a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "cpp-admin-core",
+   "github": "richardsondx",
+   "en": "A check of the Administration and records core block was written down.",
+   "fr": "Une vérification du bloc Administration and records core a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "cpp-admin-finance",
+   "github": "djennings016",
+   "en": "A check of the Administration finance block was written down.",
+   "fr": "Une vérification du bloc Administration finance a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "cpp-admin-review",
+   "github": "djennings016",
+   "en": "A check of the Review and amendments block was written down.",
+   "fr": "Une vérification du bloc Review and amendments a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "eta-interprovincial-imports",
+   "github": "richardsondx",
+   "en": "A check of the Property and services brought into a participating province block was written down.",
+   "fr": "Une vérification du bloc Property and services brought into a participating province a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "eta-admin-general",
+   "github": "evengrey",
+   "en": "A check of the Administration: general provisions block was written down.",
+   "fr": "Une vérification du bloc Administration: general provisions a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "eta-admin-assessments",
+   "github": "richardsondx",
+   "en": "Took on the Administration: assessments block.",
+   "fr": "A pris le bloc Administration: assessments."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "eta-admin-assessments",
+   "github": "richardsondx",
+   "en": "A check of the Administration: assessments block was written down.",
+   "fr": "Une vérification du bloc Administration: assessments a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "eta-admin-assessments",
+   "github": "richardsondx",
+   "en": "A check of the Administration: assessments block was written down.",
+   "fr": "Une vérification du bloc Administration: assessments a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "eta-admin-objections-appeals",
+   "github": "djennings016",
+   "en": "Took on the Administration: objections and appeals block.",
+   "fr": "A pris le bloc Administration: objections and appeals."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "eta-admin-objections-appeals",
+   "github": "djennings016",
+   "en": "A check of the Administration: objections and appeals block was written down.",
+   "fr": "Une vérification du bloc Administration: objections and appeals a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "eta-admin-collection-core",
+   "github": "muzammilrahimi",
+   "en": "Took on the Administration: collection block.",
+   "fr": "A pris le bloc Administration: collection."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "eta-admin-collection-core",
+   "github": "muzammilrahimi",
+   "en": "A check of the Administration: collection block was written down.",
+   "fr": "Une vérification du bloc Administration: collection a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "eta-admin-collection-liability",
+   "github": "evengrey",
+   "en": "A check of the Administration: collection and liability block was written down.",
+   "fr": "Une vérification du bloc Administration: collection and liability a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "eta-admin-offences",
+   "github": "evengrey",
+   "en": "A check of the Administration: offences block was written down.",
+   "fr": "Une vérification du bloc Administration: offences a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "eta-admin-service",
+   "github": "evengrey",
+   "en": "A check of the Administration: service and notices block was written down.",
+   "fr": "Une vérification du bloc Administration: service and notices a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "pcmltfr-msb-vasp-reporting-a",
+   "github": "bitcoinbrainsweb",
+   "en": "A check of the FINTRAC: money services business large cash and large virtual currency reporting and records (PCMLTFR) block was written down.",
+   "fr": "Une vérification du bloc FINTRAC: money services business large cash and large virtual currency reporting and records (PCMLTFR) a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "pcmltfr-msb-vasp-reporting-b",
+   "github": "muzammilrahimi",
+   "en": "Took on the FINTRAC: the 24-hour rule for money services businesses (PCMLTFR) block.",
+   "fr": "A pris le bloc FINTRAC: the 24-hour rule for money services businesses (PCMLTFR)."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "pcmltfr-msb-vasp-reporting-b",
+   "github": "muzammilrahimi",
+   "en": "A check of the FINTRAC: the 24-hour rule for money services businesses (PCMLTFR) block was written down.",
+   "fr": "Une vérification du bloc FINTRAC: the 24-hour rule for money services businesses (PCMLTFR) a été consignée."
+  },
+  {
+   "date": "2026-12-15",
+   "blockId": "pcmltfr-msb-vasp-reporting-b",
+   "github": "muzammilrahimi",
+   "en": "A check of the FINTRAC: the 24-hour rule for money services businesses (PCMLTFR) block was written down.",
+   "fr": "Une vérification du bloc FINTRAC: the 24-hour rule for money services businesses (PCMLTFR) a été consignée."
+  },
+  {
    "date": "2026-12-14",
    "blockId": "ita-partnerships-trusts",
    "github": "muzammilrahimi",
@@ -6241,10 +6851,87 @@
   },
   {
    "date": "2026-12-14",
+   "blockId": "cc-foundations-general",
+   "github": "richardsondx",
+   "en": "A check of the Criminal Code foundations: general provisions block was written down.",
+   "fr": "Une vérification du bloc Criminal Code foundations: general provisions a été consignée."
+  },
+  {
+   "date": "2026-12-14",
+   "blockId": "cc-authority-peace-officers",
+   "github": "FileBay",
+   "en": "A check of the Authority of peace officers and persons administering the law block was written down.",
+   "fr": "Une vérification du bloc Authority of peace officers and persons administering the law a été consignée."
+  },
+  {
+   "date": "2026-12-14",
+   "blockId": "cc-assaults",
+   "github": "richardsondx",
+   "en": "A check of the Uttering threats and assault block was written down.",
+   "fr": "Une vérification du bloc Uttering threats and assault a été consignée."
+  },
+  {
+   "date": "2026-12-14",
+   "blockId": "cc-sexual-offences",
+   "github": "richardsondx",
+   "en": "Took on the Sexual offences and consent block.",
+   "fr": "A pris le bloc Sexual offences and consent."
+  },
+  {
+   "date": "2026-12-14",
+   "blockId": "cc-sexual-activity-evidence",
+   "github": "djennings016",
+   "en": "A check of the Sexual activity evidence, hearings, publication bans, reputation and spouse charging block was written down.",
+   "fr": "Une vérification du bloc Sexual activity evidence, hearings, publication bans, reputation and spouse charging a été consignée."
+  },
+  {
+   "date": "2026-12-14",
+   "blockId": "cc-hate-conversion-therapy",
+   "github": "evengrey",
+   "en": "A check of the Hate propaganda, hate crime and conversion therapy block was written down.",
+   "fr": "Une vérification du bloc Hate propaganda, hate crime and conversion therapy a été consignée."
+  },
+  {
+   "date": "2026-12-14",
+   "blockId": "ei-self-employed-benefits",
+   "github": "richardsondx",
+   "en": "A check of the Special benefits for self-employed persons (Part VII.1) block was written down.",
+   "fr": "Une vérification du bloc Special benefits for self-employed persons (Part VII.1) a été consignée."
+  },
+  {
+   "date": "2026-12-14",
+   "blockId": "ei-fishing-provincial-plans",
+   "github": "richardsondx",
+   "en": "A check of the Benefits for fishers and provincial plans block was written down.",
+   "fr": "Une vérification du bloc Benefits for fishers and provincial plans a été consignée."
+  },
+  {
+   "date": "2026-12-14",
+   "blockId": "ei-benefit-repayment",
+   "github": "FileBay",
+   "en": "A check of the Benefit repayment block was written down.",
+   "fr": "Une vérification du bloc Benefit repayment a été consignée."
+  },
+  {
+   "date": "2026-12-14",
    "blockId": "cpp-survivor-death-amounts",
    "github": "FileBay",
    "en": "A check of the Survivor and death benefits: amounts block was written down.",
    "fr": "Une vérification du bloc Survivor and death benefits: amounts a été consignée."
+  },
+  {
+   "date": "2026-12-14",
+   "blockId": "cpp-survivor-death-payment",
+   "github": "FileBay",
+   "en": "A check of the Survivor and death benefits: payment block was written down.",
+   "fr": "Une vérification du bloc Survivor and death benefits: payment a été consignée."
+  },
+  {
+   "date": "2026-12-14",
+   "blockId": "cpp-admin-core",
+   "github": "richardsondx",
+   "en": "A check of the Administration and records core block was written down.",
+   "fr": "Une vérification du bloc Administration and records core a été consignée."
   },
   {
    "date": "2026-12-14",
@@ -6266,6 +6953,13 @@
    "github": "richardsondx",
    "en": "A check of the Tax on imported taxable supplies block was written down.",
    "fr": "Une vérification du bloc Tax on imported taxable supplies a été consignée."
+  },
+  {
+   "date": "2026-12-14",
+   "blockId": "eta-interprovincial-imports",
+   "github": "richardsondx",
+   "en": "A check of the Property and services brought into a participating province block was written down.",
+   "fr": "Une vérification du bloc Property and services brought into a participating province a été consignée."
   },
   {
    "date": "2026-12-14",
@@ -6331,6 +7025,27 @@
    "fr": "Une vérification du bloc Administration: service and notices a été consignée."
   },
   {
+   "date": "2026-12-14",
+   "blockId": "bia-discharge",
+   "github": "FileBay",
+   "en": "A check of the Discharge of the bankrupt block was written down.",
+   "fr": "Une vérification du bloc Discharge of the bankrupt a été consignée."
+  },
+  {
+   "date": "2026-12-14",
+   "blockId": "pcmltfr-msb-vasp-reporting-a",
+   "github": "bitcoinbrainsweb",
+   "en": "A check of the FINTRAC: money services business large cash and large virtual currency reporting and records (PCMLTFR) block was written down.",
+   "fr": "Une vérification du bloc FINTRAC: money services business large cash and large virtual currency reporting and records (PCMLTFR) a été consignée."
+  },
+  {
+   "date": "2026-12-13",
+   "blockId": "ita-capital-gains-dispositions",
+   "github": "richardsondx",
+   "en": "A check of the Capital gains: special dispositions block was written down.",
+   "fr": "Une vérification du bloc Capital gains: special dispositions a été consignée."
+  },
+  {
    "date": "2026-12-13",
    "blockId": "ita-capital-gains-acb",
    "github": "muzammilrahimi",
@@ -6381,6 +7096,13 @@
   },
   {
    "date": "2026-12-13",
+   "blockId": "cc-foundations-general",
+   "github": "richardsondx",
+   "en": "A check of the Criminal Code foundations: general provisions block was written down.",
+   "fr": "Une vérification du bloc Criminal Code foundations: general provisions a été consignée."
+  },
+  {
+   "date": "2026-12-13",
    "blockId": "cc-extraterritorial-jurisdiction",
    "github": "djennings016",
    "en": "Took on the Extraterritorial jurisdiction block.",
@@ -6392,6 +7114,13 @@
    "github": "djennings016",
    "en": "The Extraterritorial jurisdiction block landed and is marked done.",
    "fr": "Le bloc Extraterritorial jurisdiction est arrivé et est marqué terminé."
+  },
+  {
+   "date": "2026-12-13",
+   "blockId": "cc-extraterritorial-jurisdiction",
+   "github": "djennings016",
+   "en": "A check of the Extraterritorial jurisdiction block was written down.",
+   "fr": "Une vérification du bloc Extraterritorial jurisdiction a été consignée."
   },
   {
    "date": "2026-12-13",
@@ -6451,6 +7180,13 @@
   },
   {
    "date": "2026-12-13",
+   "blockId": "cc-maid-suicide-organs",
+   "github": "FileBay",
+   "en": "A check of the Trafficking in human organs, suicide, MAID, neglect in childbirth and dead bodies block was written down.",
+   "fr": "Une vérification du bloc Trafficking in human organs, suicide, MAID, neglect in childbirth and dead bodies a été consignée."
+  },
+  {
+   "date": "2026-12-13",
    "blockId": "cc-bodily-harm-threats",
    "github": "FileBay",
    "en": "Took on the Bodily harm, conveyances/vessels/aircraft offences and criminal harassment block.",
@@ -6479,10 +7215,31 @@
   },
   {
    "date": "2026-12-13",
+   "blockId": "cc-assaults",
+   "github": "richardsondx",
+   "en": "Took on the Uttering threats and assault block.",
+   "fr": "A pris le bloc Uttering threats and assault."
+  },
+  {
+   "date": "2026-12-13",
    "blockId": "cc-sexual-activity-evidence",
    "github": "djennings016",
    "en": "Took on the Sexual activity evidence, hearings, publication bans, reputation and spouse charging block.",
    "fr": "A pris le bloc Sexual activity evidence, hearings, publication bans, reputation and spouse charging."
+  },
+  {
+   "date": "2026-12-13",
+   "blockId": "cc-records-production",
+   "github": "djennings016",
+   "en": "Took on the Third-party and prosecutor records production block.",
+   "fr": "A pris le bloc Third-party and prosecutor records production."
+  },
+  {
+   "date": "2026-12-13",
+   "blockId": "cc-records-admissibility",
+   "github": "djennings016",
+   "en": "Took on the Accused-possessed records admissibility, hearings and publication bans block.",
+   "fr": "A pris le bloc Accused-possessed records admissibility, hearings and publication bans."
   },
   {
    "date": "2026-12-13",
@@ -6577,6 +7334,34 @@
   },
   {
    "date": "2026-12-13",
+   "blockId": "cc-theft-robbery",
+   "github": "richardsondx",
+   "en": "Took on the Theft and robbery block.",
+   "fr": "A pris le bloc Theft and robbery."
+  },
+  {
+   "date": "2026-12-13",
+   "blockId": "cc-theft-robbery",
+   "github": "richardsondx",
+   "en": "A check of the Theft and robbery block was written down.",
+   "fr": "Une vérification du bloc Theft and robbery a été consignée."
+  },
+  {
+   "date": "2026-12-13",
+   "blockId": "cc-sentencing-principles",
+   "github": "richardsondx",
+   "en": "Took on the Sentencing principles block.",
+   "fr": "A pris le bloc Sentencing principles."
+  },
+  {
+   "date": "2026-12-13",
+   "blockId": "cc-sentencing-principles",
+   "github": "richardsondx",
+   "en": "A check of the Sentencing principles block was written down.",
+   "fr": "Une vérification du bloc Sentencing principles a été consignée."
+  },
+  {
+   "date": "2026-12-13",
    "blockId": "ei-self-employed-benefits",
    "github": "richardsondx",
    "en": "Took on the Special benefits for self-employed persons (Part VII.1) block.",
@@ -6595,6 +7380,20 @@
    "github": "richardsondx",
    "en": "A check of the Special benefits for self-employed persons (Part VII.1) block was written down.",
    "fr": "Une vérification du bloc Special benefits for self-employed persons (Part VII.1) a été consignée."
+  },
+  {
+   "date": "2026-12-13",
+   "blockId": "ei-fishing-provincial-plans",
+   "github": "richardsondx",
+   "en": "Took on the Benefits for fishers and provincial plans block.",
+   "fr": "A pris le bloc Benefits for fishers and provincial plans."
+  },
+  {
+   "date": "2026-12-13",
+   "blockId": "ei-fishing-provincial-plans",
+   "github": "richardsondx",
+   "en": "A check of the Benefits for fishers and provincial plans block was written down.",
+   "fr": "Une vérification du bloc Benefits for fishers and provincial plans a été consignée."
   },
   {
    "date": "2026-12-13",
@@ -6651,6 +7450,13 @@
    "github": "FileBay",
    "en": "Took on the Survivor and death benefits: amounts block.",
    "fr": "A pris le bloc Survivor and death benefits: amounts."
+  },
+  {
+   "date": "2026-12-13",
+   "blockId": "cpp-survivor-death-amounts",
+   "github": "FileBay",
+   "en": "A check of the Survivor and death benefits: amounts block was written down.",
+   "fr": "Une vérification du bloc Survivor and death benefits: amounts a été consignée."
   },
   {
    "date": "2026-12-13",
@@ -6812,6 +7618,13 @@
    "github": "richardsondx",
    "en": "A check of the Student loans: the agreements and the assistance they fund block was written down.",
    "fr": "Une vérification du bloc Student loans: the agreements and the assistance they fund a été consignée."
+  },
+  {
+   "date": "2026-12-13",
+   "blockId": "csfa-loans-certificates-limits",
+   "github": "richardsondx",
+   "en": "A check of the Student loans: certificates of eligibility and limits block was written down.",
+   "fr": "Une vérification du bloc Student loans: certificates of eligibility and limits a été consignée."
   },
   {
    "date": "2026-12-13",
@@ -7421,6 +8234,13 @@
    "github": "FileBay",
    "en": "A check of the Surplus income block was written down.",
    "fr": "Une vérification du bloc Surplus income a été consignée."
+  },
+  {
+   "date": "2026-12-11",
+   "blockId": "pcmltfr-msb-vasp-reporting-a",
+   "github": "bitcoinbrainsweb",
+   "en": "Took on the FINTRAC: money services business large cash and large virtual currency reporting and records (PCMLTFR) block.",
+   "fr": "A pris le bloc FINTRAC: money services business large cash and large virtual currency reporting and records (PCMLTFR)."
   },
   {
    "date": "2026-12-10 (re-judgment 2026-12-10)",
@@ -8366,6 +9186,20 @@
    "github": "richardsondx",
    "en": "The Rules pilot slice, Income Tax Act block landed and is marked done.",
    "fr": "Le bloc Rules pilot slice, Income Tax Act est arrivé et est marqué terminé."
+  },
+  {
+   "date": null,
+   "blockId": "cpp-admin-finance",
+   "github": "djennings016",
+   "en": "Took on the Administration finance block.",
+   "fr": "A pris le bloc Administration finance."
+  },
+  {
+   "date": null,
+   "blockId": "cpp-admin-review",
+   "github": "djennings016",
+   "en": "Took on the Review and amendments block.",
+   "fr": "A pris le bloc Review and amendments."
   }
  ]
 }

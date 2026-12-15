@@ -35,7 +35,7 @@ export interface BlockPerson { github: string; avatar: string; role: "writer" | 
 // other place, so a face can never show on one page and miss on another.
 export type ContributorsByBlock = Record<string, BlockPerson[]>;
 export interface ContributorPr { updatedAt?: string; number: number; title: string; block: string | null; kind: string; mergedAt?: string; draft?: boolean; stewardReviewed?: boolean; checks?: string; url: string }
-export interface Contributor { login: string; avatar: string; landed: { mergedPrs: ContributorPr[]; blocksWritten: string[]; checksRun: string[]; rulesWritten: number }; waiting: { claims: ClaimIssue[]; openPrs: ContributorPr[] } }
+export interface Contributor { login: string; avatar: string; landed: { commits?: number; mergedPrs: ContributorPr[]; blocksWritten: string[]; checksRun: string[]; rulesWritten: number }; waiting: { claims: ClaimIssue[]; openPrs: ContributorPr[] } }
 export interface ChallengeSponsor { blockId: string; kind: string; sponsor: string; sponsorUrl?: string; tier?: string; namedOn: string; status: string; title: string; act: string; percentComplete: number; blockUrl: string; agentUrl: string }
 export interface ChallengeWrite { blockId: string; title: string; act: string; status: string; holder: string | null; rules: number; percentComplete: number; agentUrl: string; blockUrl: string }
 export interface ChallengeLift { blockId: string; title: string; act: string; status: string; rules: number; liftingStage: string; rulesWritten: boolean; percentComplete: number; order: number; agentUrl: string; blockUrl: string }
@@ -410,6 +410,15 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
         if (!live || !j || typeof j !== "object") return;
         // A cached feed from before the export must not erase historical checks.
         const fresh = j.generatedAt >= contributorSnapshot.snapshotAt && Array.isArray(j.contributors) && j.contributors.length > 0;
+        // Older feeds have PRs but no commit totals during the rollout.
+        if (fresh && j.contributors.every((c: Contributor) => c.landed.commits == null)) {
+          const totals = new Map(contributorSnapshot.contributors.map(c => [c.login, c.landed.commits]));
+          for (const c of j.contributors) c.landed.commits = totals.get(c.login);
+          for (const c of contributorSnapshot.contributors) {
+            if (c.landed.commits && !j.contributors.some((entry: Contributor) => entry.login === c.login))
+              j.contributors.push({ ...c, waiting: { claims: [], openPrs: [] } });
+          }
+        }
         setData(merge(fresh ? j : { ...j, ...contributorSnapshot }));
       })
       .catch(() => { /* baked values stay */ });

@@ -15,8 +15,16 @@ const expected = contributors.map(({ login, landed }) => {
 const html = readFileSync("out/contributors/index.html", "utf8");
 const [board, everyone] = [...html.matchAll(/<tbody>(.*?)<\/tbody>/gs)].map(t =>
   [...t[1].matchAll(/<tr[^>]*>(.*?)<\/tr>/gs)].map(r =>
-    [...r[1].matchAll(/<td[^>]*>(.*?)<\/td>/gs)].map(c => c[1].replace(/<[^>]+>/g, "").trim())));
-assert.deepEqual(everyone, expected.map(row => row.map(String)));
+    [...r[1].matchAll(/<td[^>]*>(.*?)<\/td>/gs)].map(c => c[1].replace(/<\/summary>.*?<\/details>/gs, "").replace(/<[^>]+>/g, "").trim())));
+const byName = new Map(contributors.map(c => ["@" + c.login, c]));
+assert.deepEqual(everyone, expected.map(row => {
+  const { landed, waiting } = byName.get(row[0]);
+  assert.ok(Number.isSafeInteger(landed.commits) && landed.commits >= 0);
+  const unmatched = waiting.claims.filter(cl => !waiting.openPrs.some(pr =>
+    pr.number === cl.pr || (pr.block && pr.block === cl.block)));
+  return [...row.slice(0, 4), landed.commits, landed.mergedPrs.length,
+    waiting.openPrs.length + unmatched.length, row[4]].map(String);
+}));
 assert.deepEqual(board.map(row => row.slice(0, 6)), expected.filter(row => row[4] > 0).slice(0, 10)
   .map((row, i) => ["#" + (i+1), ...row.slice(0, 5).map(String)]));
 console.log(`Verified ${board.length} leaderboard rows and ${everyone.length} contributors.`);

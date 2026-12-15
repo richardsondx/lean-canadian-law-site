@@ -523,3 +523,9 @@ img{max-width:100%}
 
 .release-claim{margin-top:10px}
 .release-claim .copybox{margin-top:8px}
+
+@media (min-width:761px) and (max-width:1024px) {
+  .all-contributors :is(th,td) { padding:12px 6px; }
+  .all-contributors th { font-size:11px; letter-spacing:.04em; }
+  .all-contributors td { font-size:14px; }
+}

@@ -44,11 +44,28 @@ function AllContributorsTable({ lang }: { lang: "en" | "fr" }) {
   const t = dict[lang].contributors;
   const live = useSiteData();
   const all = rankedPersons(live);
+  const people = new Map(live.contributors?.map(c => [c.login, c]));
+  const repo = "https://github.com/richardsondx/lean-canadian-law";
+  const fr = lang === "fr";
+  const labels = fr ? ["Commits", "PR intégrées", "En cours"] : ["Commits", "Merged PRs", "In progress"];
   return (
-    <table>
-      <thead><tr><th>{t.colContributor}</th><th>{t.colBlocks}</th><th>{t.colChecks}</th><th>{t.colRules}</th><th>{t.colPoints}</th></tr></thead>
+    <>
+    <p className="sub">{fr
+      ? "Les commits sur main incluent les envois directs et les modifications intégrées par demande de fusion (PR), sauf les commits de fusion. Les PR sont attribuées à leur auteur. La colonne « En cours » compte les PR ouvertes et les réservations sans PR associée. Ces trois colonnes ne changent pas les points."
+      : "Commits include direct pushes and work merged into main, excluding merge commits. Merged PRs credit whoever opened the pull request. In progress counts open PRs and claims without a matching PR. These three columns don’t affect points."}</p>
+    <div style={{ overflowX: "auto" }}>
+    <table className="all-contributors">
+      <thead><tr><th>{t.colContributor}</th><th>{t.colBlocks}</th><th>{t.colChecks}</th><th>{t.colRules}</th>{labels.map(label => <th key={label}>{label}</th>)}<th>{t.colPoints}</th></tr></thead>
       <tbody>
-        {all.map(p => (
+        {all.map(p => {
+          const c = people.get(p.github);
+          const commits = c?.landed.commits;
+          const merged = c?.landed.mergedPrs ?? [];
+          const open = c?.waiting.openPrs ?? [];
+          const claims = (c?.waiting.claims ?? []).filter(cl =>
+            !open.some(pr => pr.number === cl.pr || (pr.block && pr.block === cl.block)));
+          const pending = [...open, ...claims];
+          return (
           <tr key={p.github}>
             <td data-label={t.colContributor}>
               <span className="contributor-cell">
@@ -60,10 +77,23 @@ function AllContributorsTable({ lang }: { lang: "en" | "fr" }) {
             <td data-label={t.colBlocks}>{p.written}</td>
             <td data-label={t.colChecks}>{p.checked + p.judge}</td>
             <td data-label={t.colRules}>{p.rules}</td>
+            <td data-label={labels[0]}>{commits ? <a href={`${repo}/commits/main/?author=${p.github}`}>{commits}</a> : commits ?? "—"}</td>
+            <td data-label={labels[1]}>{merged.length ? <a href={merged.length === 1 ? merged[0].url : `${repo}/pulls?q=is%3Apr+is%3Amerged+author%3A${p.github}`}>{merged.length}</a> : 0}</td>
+            <td data-label={labels[2]}>{pending.length === 1 && pending[0].number ? <a href={pending[0].url}>1</a> : pending.length > 1 ? (
+              <details>
+                <summary style={{ cursor: "pointer" }}>{pending.length}</summary>
+                {pending.map(item => <div key={item.number ?? item.block ?? item.url}>
+                  <a href={item.url}>{item.number ? "#" + item.number : item.block}</a>
+                </div>)}
+              </details>
+            ) : pending.length}</td>
             <td data-label={t.colPoints}><strong>{p.points}</strong></td>
           </tr>
-        ))}
+          );
+        })}
       </tbody>
     </table>
+    </div>
+    </>
   );
 }
