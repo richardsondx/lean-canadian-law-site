@@ -23,6 +23,8 @@ import HolderLink from "@/components/HolderLink";
 import AgentCopy from "@/components/AgentCopy";
 import JudgeQueue from "@/components/JudgeQueue";
 import ReviewQueue from "@/components/ReviewQueue";
+import SemanticaCoverage from "@/components/SemanticaCoverage";
+
 export default function ContributeView() {
   const { lang } = useLanguage();
   const { tr } = useCivic();
@@ -67,6 +69,7 @@ export default function ContributeView() {
       </section>
       <div className="choices">
         <a href="#steps">{j.stepsH2}</a>
+        <a href="#semantica">{tr("Semantica coverage", "Couverture de Semantica")}</a>
         <a href="#federal-map">{tr("Rule blocks", "Blocs de règles")}</a>
         <Link href="/contributors">{tr("Leaderboard", "Classement")}</Link>
         <Link href="/jurisdictions">
@@ -77,6 +80,7 @@ export default function ContributeView() {
         </Link>
       </div>
       <Progress ledger />
+      <SemanticaCoverage />
       <section className="block" id="steps">
         <h2>{j.stepsH2}</h2>
         <ol className="steps">

@@ -6,6 +6,7 @@ import files from "@/data/rule-files.json";
 import stories from "@/data/stories.json";
 import acts from "@/data/acts.json";
 import { blockTitle } from "@/lib/i18n";
+import { useSemanticCoverage } from "./SemanticaCoverage";
 
 export default function Coverage({
   openBlock,
@@ -13,6 +14,7 @@ export default function Coverage({
   openBlock: (id: string) => void;
 }) {
   const { groups, tr, lang } = useCivic();
+  const { totals } = useSemanticCoverage();
   const [expanded, toggle] = useState(false),
     [catalog, scope] = useState(false),
     [filter, choose] = useState(0),
@@ -106,6 +108,7 @@ export default function Coverage({
             ready.length,
             tr("Explorer stories", "Récits dans Explorer"),
           ],
+          [totals.verified_at_declared_scope, totals.eligible_rules, tr("Semantica pilots", "Pilotes Semantica")],
         ].map(([n, total, name]) => (
           <span key={name}>
             {name}{" "}
@@ -118,6 +121,7 @@ export default function Coverage({
       </button>
       {expanded && (
         <div className="coverageBody">
+          <p><a href="/contribute/#semantica">{tr("See which interpretations Semantica checks", "Voir les interprétations vérifiées par Semantica")} →</a></p>
           <div className="choices">
             {[
               tr("Rule blocks", "Blocs de règles"),
