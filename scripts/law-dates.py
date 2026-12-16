@@ -28,3 +28,6 @@ if history["baseline"] != (core / "docs/source-commit.txt").read_text().strip():
     raise ValueError("Regenerate law history for the selected source commit")
 for name, data in (("law-dates", history), ("audit", audit)):
     (site / "data" / (name + ".json")).write_text(json.dumps(data, ensure_ascii=False, indent=1))
+
+# Keep the downloadable findings aligned with the rendered audit snapshot.
+(site / "public/divergences.csv").write_bytes((core / "results/divergences.csv").read_bytes())
