@@ -96,7 +96,7 @@ export default function ContributeView() {
       </section>
       <div className="choices">
         <a href="#steps">{j.stepsH2}</a>
-        <a href="#federal-map">{tr("Rule blocks", "Blocs de règles")}</a>
+        <Link href="/">{tr("Rule blocks", "Blocs de règles")}</Link>
         <Link href="/contributors">{tr("Leaderboard", "Classement")}</Link>
         <Link href="/jurisdictions">
           {tr("Provincial progress", "Progrès des provinces")}
