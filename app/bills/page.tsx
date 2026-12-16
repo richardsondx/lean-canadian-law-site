@@ -65,6 +65,83 @@ function Prompt({ agent, prompt }: { agent: Agent; prompt: string }) {
   );
 }
 
+function BillExample() {
+  const t = useText();
+  const [hours, setHours] = useState(23);
+  const enough = hours >= 24;
+  return (
+    <details className={s.example}>
+      <summary>
+        {t("See an example with C-22", "Voir un exemple avec C-22")}
+      </summary>
+      <div className={s.demo}>
+        <small>
+          {t(
+            "C-22 · House third reading · 45-1",
+            "C-22 · Troisième lecture aux Communes · 45-1",
+          )}
+        </small>
+        <h2>
+          {t(
+            "Is the phone company getting enough time?",
+            "La compagnie de téléphone a-t-elle assez de temps ?",
+          )}
+        </h2>
+        <p>
+          {t(
+            "Police ask Maya’s phone company to confirm whether it has ever provided service for a particular number. Would this deadline meet the proposed rule?",
+            "La police demande à la compagnie de téléphone de Maya si elle a déjà fourni un service pour un numéro précis. Ce délai respecterait-il la règle proposée ?",
+          )}
+        </p>
+        <fieldset className={s.agent}>
+          <legend>{t("Time to reply", "Délai de réponse")}</legend>
+          {[23, 24].map((h) => (
+            <button
+              key={h}
+              type="button"
+              aria-pressed={hours === h}
+              onClick={() => setHours(h)}
+            >
+              {h} {t("hours", "heures")}
+            </button>
+          ))}
+        </fieldset>
+        <div className={s.verdict} aria-live="polite" aria-atomic="true">
+          <strong>{enough ? t("Yes", "Oui") : t("No", "Non")}</strong>
+          {enough
+            ? t(
+                "Exactly 24 hours meets the proposed minimum.",
+                "Un délai de 24 heures correspond au minimum proposé.",
+              )
+            : t(
+                "That’s one hour short. The proposal would give the company at least 24 hours.",
+                "Il manque une heure. Le texte proposé accorderait au moins 24 heures à la compagnie.",
+              )}
+        </div>
+        <a
+          target="_blank"
+          rel="noreferrer"
+          href={t(
+            "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-22/third-reading#:~:text=not%20less%20than%2024%20hours",
+            "https://www.parl.ca/DocumentViewer/fr/45-1/projet-loi/C-22/troisieme-lecture#:~:text=au%20moins%20vingt-quatre%20heures",
+          )}
+        >
+          {t("Read clause 5", "Lire l’article 5")} · 487.0121(5) ↗
+        </a>
+        <details className={s.preview}>
+          <summary>{t("What was checked", "Ce qui a été vérifié")}</summary>
+          <p>
+            {t(
+              "We compared the deadline with the minimum in this version of the bill. We didn’t assess whether police could make the request.",
+              "Nous avons comparé le délai au minimum prévu dans cette version du projet de loi. Nous n’avons pas vérifié si la police pouvait faire cette demande.",
+            )}
+          </p>
+        </details>
+      </div>
+    </details>
+  );
+}
+
 export default function Bills() {
   const t = useText();
   const { lang } = useLanguage();
@@ -90,10 +167,11 @@ export default function Bills() {
       </h1>
       <p>
         {t(
-          "Choose a bill, copy the prompt and paste it into ChatGPT or Claude. Your agent will build a guide where you can change one fact and see how the answer changes.",
-          "Choisissez un projet de loi, copiez la consigne et collez-la dans ChatGPT ou Claude. Votre agent créera un guide pour voir comment un seul fait peut changer la réponse.",
+          "Choose a bill. Copy the prompt into ChatGPT or Claude to try an everyday example.",
+          "Choisissez un projet de loi. Collez la consigne dans ChatGPT ou Claude pour explorer un cas concret.",
         )}
       </p>
+      <BillExample />
       <section
         className={s.panel}
         aria-label={t("Create a prompt", "Créer une consigne")}
@@ -151,6 +229,7 @@ export default function Bills() {
         <label>
           {t("Your question (optional)", "Votre question (facultatif)")}
           <input
+            aria-describedby="question-privacy"
             maxLength={400}
             value={question}
             onChange={(e) => ask(e.target.value)}
@@ -160,6 +239,12 @@ export default function Bills() {
             )}
           />
         </label>
+        <div id="question-privacy" className={s.hint}>
+          {t(
+            "Ask about your situation, but leave out names, addresses and other details that could identify someone.",
+            "Décrivez votre situation sans donner de noms, d’adresses ni d’autres détails qui permettraient d’identifier quelqu’un.",
+          )}
+        </div>
         <fieldset className={s.agent}>
           <legend>{t("Your agent", "Votre agent")}</legend>
           {(Object.keys(agents) as Agent[]).map((a) => (
@@ -173,23 +258,17 @@ export default function Bills() {
           ))}
         </fieldset>
         <p className={s.hint}>
-          <strong>
-            {t(
-              "Coverage varies by provision.",
-              "La couverture varie selon la disposition.",
-            )}
-          </strong>{" "}
           {t(
-            "Your agent uses official sources. Lean Canadian Law models only some rules. The guide should say what Semantica checked, if anything, and what remains uncertain.",
-            "Votre agent consulte les sources officielles. Lean Canadian Law ne modélise que certaines règles. Le guide devrait préciser si Semantica a effectué des vérifications, lesquelles et ce qui reste incertain.",
+            "Each example covers one rule. Open “What was checked” to see its limits.",
+            "Chaque exemple porte sur une règle. Ouvrez « Ce qui a été vérifié » pour en connaître les limites.",
           )}
         </p>
         <Prompt key={agent + prompt} agent={agent} prompt={prompt} />
       </section>
       <p className={s.hint}>
         {t(
-          "Use fictional details. Your agent generates the guide and may make mistakes. Check the official sources. Lean Canadian Law does not review individual answers.",
-          "Utilisez des faits fictifs. Votre agent crée le guide et peut se tromper. Consultez les sources officielles. Le droit canadien en Lean ne vérifie pas les réponses individuelles.",
+          "AI can make mistakes. Check the official sources.",
+          "L’IA peut se tromper. Consultez les sources officielles.",
         )}
       </p>
       <a
