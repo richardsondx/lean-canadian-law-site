@@ -1,3 +1,4 @@
+import { meaningSince } from "./meaning";
 import { torontoDay } from "@/lib/toronto.mjs";
 import lifts from "@/data/logic-landings.json";
 import records from "@/data/recovered-landings.json";
@@ -39,7 +40,7 @@ const verifiedLogic = new Map(
   ]),
 );
 
-export function layerHistory(live: SiteData) {
+export function layerHistory(live: SiteData, date?: string) {
   const merges = new Map(
     (live.contributors ?? []).flatMap((c) =>
       c.landed.mergedPrs.map(
@@ -62,11 +63,12 @@ export function layerHistory(live: SiteData) {
         ? (verifiedLogic.get(block.id)?.date ??
           (pr ? merges.get(pr) : undefined))
         : undefined,
+      meaningSince(block.id, date),
     ];
     return {
       block,
       dates,
-      current: [!!dates[0], rules, lifted],
+      current: [!!dates[0], rules, lifted, !!dates[3]],
       pr,
       lifter: claim?.lifter,
     };

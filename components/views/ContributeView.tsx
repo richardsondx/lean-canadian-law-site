@@ -1,6 +1,7 @@
 "use client";
+import Meaning from "../Meaning";
 import { displayDate } from "@/lib/toronto.mjs";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { LawHistory } from "../LawHistory";
 import { Intro, Progress, useCivic } from "../Civic";
 import { DetailsBoard } from "./HomeView";
@@ -105,7 +106,7 @@ export default function ContributeView() {
         </Link>
         <a href="#project-corrections">{tr("Project corrections", "Corrections du projet")}</a>
       </div>
-      <Progress ledger />
+      <LayerPicker />
       <section className="block" id="steps">
         <h2>{j.stepsH2}</h2>
         <ol className="steps">
@@ -416,4 +417,39 @@ export default function ContributeView() {
       </section>
     </div>
   );
+}
+
+const layers = ["text", "rules", "logic", "meaning"] as const;
+function LayerPicker() {
+  const { tr } = useCivic();
+  const [layer, select] = useState<typeof layers[number]>("rules");
+  useEffect(() => {
+    function sync() {
+      const params = new URLSearchParams(location.search);
+      const requested = params.get("layer");
+      select(layers.find(key => key === requested) ??
+        (location.hash === "#layer4" || location.hash === "#meaning-task" || params.has("meaning") ? "meaning" : "rules"));
+    }
+    sync();
+    window.addEventListener("popstate", sync);
+    window.addEventListener("hashchange", sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener("hashchange", sync);
+    };
+  }, []);
+  const labels = [tr("Text","Texte"), tr("Rules","Règles"), tr("Logic","Logique"), tr("Meaning","Sens")];
+  return <section id="layer4" className="layerPicker" data-layer={layer}>
+    <div id="layers" className="layerButtons" role="group" aria-label={tr("Federal layers","Couches fédérales")}>
+      {layers.map((key,i)=><button type="button" key={key} aria-pressed={key===layer} onClick={()=>{
+        if (key===layer) return;
+        const url=new URL(location.href);
+        url.searchParams.set("layer",key);
+        url.hash="layers";
+        history.pushState(null,"",url);
+        select(key);
+      }}><span>0{i+1}</span> {labels[i]}</button>)}
+    </div>
+    {layer==="meaning"?<Meaning ledger/>:<Progress key={layer} layer={layer}/>}
+  </section>;
 }
