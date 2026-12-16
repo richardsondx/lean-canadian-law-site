@@ -1,6 +1,5 @@
 "use client";
 import { useEffect } from "react";
-import Link from "next/link";
 import { useCivic } from "./Civic";
 import { blockRulesCount } from "@/lib/data";
 import { meaning, meaningTaskHref, recommendedModels } from "@/lib/meaning";
@@ -125,7 +124,7 @@ export default function Meaning() {
                   const style = key === "open" ? "unclaimed" : key;
                   return (
                     <article key={b.id} className={"btile btile-" + style}>
-                      <Link
+                      <a
                         className="tile-link"
                         href={meaningTaskHref(b.id)}
                       >
@@ -157,7 +156,7 @@ export default function Meaning() {
                             @{held.claimant}
                           </span>
                         )}
-                      </Link>
+                      </a>
                     </article>
                   );
                 })}

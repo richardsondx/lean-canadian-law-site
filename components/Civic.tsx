@@ -208,6 +208,7 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
     status(b) === "unclaimed" && proofs.blocks[b.id]?.verified
   ).length : 0;
   const waiting = ledger ? count(live.blocks, "waiting") : 0;
+  const TaskLink = semantic ? "a" : Link;
   const href = (b: Block) => semantic && b.status === "done" ? meaningTaskHref(b.id) :
     "/b/" + b.id + (logic && b.status === "done" ? "/lift" : "");
   const description = (b: Block) =>
@@ -285,7 +286,7 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
               </div>
               <div className="matrix">
                 {live.blocks.map((b) => (
-                  <Link
+                  <TaskLink
                     key={b.id}
                     href={href(b)}
                     className={semantic && status(b) === "unclaimed" && proofs.blocks[b.id]?.verified ? "partial" : status(b)}
@@ -435,9 +436,9 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
                   </b>
                 </summary>
                 {g.items.map((b) => (
-                  <Link key={b.id} href={href(b)}>
+                  <TaskLink key={b.id} href={href(b)}>
                     {description(b)} →
-                  </Link>
+                  </TaskLink>
                 ))}
               </details>
             ))

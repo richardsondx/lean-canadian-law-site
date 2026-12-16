@@ -331,9 +331,9 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
           <div>
             <p className="kicker">{tr("Layer 4 · Meaning", "Couche 4 · Sens")}</p>
             <h2>
-              <Link href={meaningTaskHref(id)}>
+              <a href={meaningTaskHref(id)}>
                 {tr("Verify the meaning", "Vérifier le sens")} →
-              </Link>
+              </a>
             </h2>
             <p>{tr(
               "Your agent checks a stated interpretation against both versions of the Act.",

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import HolderLink from "@/components/HolderLink";
 import PrBadge from "@/components/PrBadge";
@@ -37,7 +36,7 @@ export default function MeaningTaskView({ id, registryBlock }: { id: string; reg
       <header className="blockHero">
         <div>
           <p className="blockCrumb">
-            <Link href={meaningQueueHref}>← {tr("Layer 4 · Meaning", "Couche 4 · Sens")}</Link>
+            <a href={meaningQueueHref}>← {tr("Layer 4 · Meaning", "Couche 4 · Sens")}</a>
           </p>
           <h1>{tr("Verify the meaning", "Vérifier le sens")}</h1>
           <h2>{title}</h2>
@@ -47,7 +46,7 @@ export default function MeaningTaskView({ id, registryBlock }: { id: string; reg
             "Semantica vérifie si une règle correspond à une interprétation donnée de la loi. Chaque preuve se limite aux conditions indiquées.",
           )}</p>
           <div className="blockActions">
-            {block && <Link href={`/b/${id}/`}>{tr("View block", "Voir le bloc")} →</Link>}
+            {block && <a href={`/b/${id}/`}>{tr("View block", "Voir le bloc")} →</a>}
             <a href={url}>{tr("Proof coverage", "Couverture des preuves")} ↗</a>
           </div>
         </div>
