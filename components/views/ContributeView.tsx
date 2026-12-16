@@ -1,5 +1,5 @@
 "use client";
-import Meaning from "../Meaning";
+import { meaningTaskHref } from "@/lib/meaning";
 import { useEffect, useState } from "react";
 import { LawHistory } from "../LawHistory";
 import { Intro, Progress, useCivic } from "../Civic";
@@ -12,6 +12,10 @@ import { dict } from "@/lib/i18n";
 
 export default function ContributeView() {
   const { lang } = useLanguage();
+  useEffect(() => {
+    const id = new URLSearchParams(location.search).get("meaning");
+    if (id && /^[a-z0-9_-]+$/i.test(id)) location.replace(meaningTaskHref(id));
+  }, []);
   useEffect(() => {
     function revealCorrection() {
       const event = auditCorrections.find(e => "#" + e.id === location.hash);
@@ -138,7 +142,7 @@ function LayerPicker() {
       const params = new URLSearchParams(location.search);
       const requested = params.get("layer");
       select(layers.find(key => key === requested) ??
-        (location.hash === "#layer4" || location.hash === "#meaning-task" || params.has("meaning") ? "meaning" : "rules"));
+        (location.hash === "#layer4" ? "meaning" : "rules"));
     }
     sync();
     window.addEventListener("popstate", sync);
@@ -154,13 +158,12 @@ function LayerPicker() {
       {layers.map((key,i)=><button type="button" key={key} aria-pressed={key===layer} onClick={()=>{
         if (key===layer) return;
         const url=new URL(location.href);
-        url.searchParams.delete("meaning");
         url.searchParams.set("layer",key);
         url.hash="layers";
         history.pushState(null,"",url);
         select(key);
       }}><span>0{i+1}</span> {labels[i]}</button>)}
     </div>
-    {layer==="meaning"?<Meaning ledger/>:<Progress key={layer} layer={layer}/>}
+    <Progress key={layer} layer={layer}/>
   </section>;
 }

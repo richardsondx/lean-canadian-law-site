@@ -25,6 +25,11 @@ export function meaningSince(id: string, date?: string) {
   return days.find((d) => (!date || d <= date) && history[d].blocks[id]);
 }
 
+export const meaningQueueHref = "/contribute/?layer=meaning#layers";
+export function meaningTaskHref(id: string) {
+  return `/b/${encodeURIComponent(id)}/meaning/`;
+}
+
 export function meaningPrompt(
   id: string,
   action: "work" | "release" | "review",
