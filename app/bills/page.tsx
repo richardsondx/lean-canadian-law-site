@@ -172,6 +172,18 @@ export default function Bills() {
             </button>
           ))}
         </fieldset>
+        <p className={s.hint}>
+          <strong>
+            {t(
+              "Coverage varies by provision.",
+              "La couverture varie selon la disposition.",
+            )}
+          </strong>{" "}
+          {t(
+            "Your agent uses official sources. Lean Canadian Law models only some rules. The guide should say what Semantica checked, if anything, and what remains uncertain.",
+            "Votre agent consulte les sources officielles. Lean Canadian Law ne modélise que certaines règles. Le guide devrait préciser si Semantica a effectué des vérifications, lesquelles et ce qui reste incertain.",
+          )}
+        </p>
         <Prompt key={agent + prompt} agent={agent} prompt={prompt} />
       </section>
       <p className={s.hint}>
