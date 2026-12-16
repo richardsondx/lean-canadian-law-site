@@ -330,7 +330,7 @@ export function Progress({ layer, onMeaning }: { layer?: "text" | "rules" | "log
             </>
           ) : (
             bars.map(([name, n, max, busy, url, gated = 0], i) => (
-              <Link className="meter" key={name} href={url}>
+              <Link id={i === 0 ? "layer1" : undefined} className="meter" key={name} href={url}>
                 <div className="spread">
                   <span className="tip">
                     {name} ⓘ
@@ -550,6 +550,8 @@ export function FederalWheel({ date }: { date?: string }) {
       )
     : undefined;
   const [selected, set] = useState("");
+  const [activeLayer, setActiveLayer] = useState<number | null>(null);
+  const targets = ["#layer1", "#federal-map", "#layer3", "#layer4"];
   const group =
     groups.find((g) => g.items.some((b) => b.id === selected)) ??
     groups.find((g) =>
@@ -637,8 +639,9 @@ export function FederalWheel({ date }: { date?: string }) {
                                   ? "#b498ce"
                                   : color
                           }
-                          stroke={selected === b.id ? "var(--ink)" : undefined}
-                          strokeWidth={selected === b.id ? 0.7 : undefined}
+                          opacity={activeLayer === null || activeLayer === k ? 1 : 0.18}
+                          stroke={activeLayer === null && selected === b.id ? "var(--ink)" : undefined}
+                          strokeWidth={0.7}
                         />
                       );
                     })}
@@ -665,13 +668,20 @@ export function FederalWheel({ date }: { date?: string }) {
       </svg>
       <div className="wheelKey">
         {labels.map((label, i) => (
-          <span key={label}>
+          <a
+            key={label}
+            href={(date ? "/" : "") + targets[i]}
+            onMouseEnter={() => setActiveLayer(i)}
+            onMouseLeave={() => setActiveLayer(null)}
+            onFocus={() => setActiveLayer(i)}
+            onBlur={() => setActiveLayer(null)}
+          >
             <i style={{ background: colors[i] }} />
             {label} <b>{counts[i]}</b>
             {date && additions[i] > 0 && (
               <strong style={{ color: "var(--red)" }}>+{additions[i]}</strong>
             )}
-          </span>
+          </a>
         ))}
       </div>
       {date && (

@@ -1829,7 +1829,9 @@ table.compactGrid {
   gap: 8px 18px;
   font-size: 13px;
 }
-.coverageKey span, .wheelKey span {
+.wheelKey a { color: inherit; text-decoration: none; }
+.wheelKey a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
+.coverageKey span, .wheelKey a {
   display: inline-flex;
   align-items: center;
   gap: 5px;
