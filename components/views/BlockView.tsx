@@ -5,6 +5,7 @@ import files from "@/data/rule-files.json";
 import { LawHistory } from "@/components/LawHistory";
 import CopyBox from "@/components/CopyBox";
 import { blockBrief, liftBrief } from "@/lib/briefs";
+import { meaningTaskHref } from "@/lib/meaning";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import {
@@ -326,6 +327,18 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
                   : t.rowLiftOpen}
               </p>
             )}
+          </div>
+          <div>
+            <p className="kicker">{tr("Layer 4 · Meaning", "Couche 4 · Sens")}</p>
+            <h2>
+              <Link href={meaningTaskHref(id)}>
+                {tr("Verify the meaning", "Vérifier le sens")} →
+              </Link>
+            </h2>
+            <p>{tr(
+              "Your agent checks a stated interpretation against both versions of the Act.",
+              "Votre agent vérifie une interprétation donnée à partir des deux versions de la loi.",
+            )}</p>
           </div>
         </div>
       )}

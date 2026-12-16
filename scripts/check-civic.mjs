@@ -5,18 +5,26 @@ import { existsSync, readFileSync } from "node:fs";
 const json = file => JSON.parse(readFileSync(file, "utf8"));
 const { blocks, blocksSummary, jurisdictions } = json("data/progress.json");
 const files = json("data/rule-files.json");
+const home = readFileSync("out/index.html", "utf8");
 const check = route => assert(existsSync("out/" + route + "index.html"), route);
 for (const page of ["", "about/", "statutes/", "explore/", "audit/", "contribute/", "library/", "sponsors/"]) check(page);
 assert(!existsSync("out/stats/index.html"));
 assert.equal(blocks.length, blocksSummary.total);
 for (const block of blocks) {
-  for (const action of ["", "write/", "judge/", "lift/"]) check("b/" + block.id + "/" + action);
+  for (const action of ["", "write/", "judge/", "lift/", "meaning/"]) check("b/" + block.id + "/" + action);
   const dir = "out/b/" + block.id + "/";
   const html = readFileSync(dir + "index.html", "utf8");
   assert(html.includes('id="agent"') && html.includes('class="copybox"'), block.id);
   assert(!html.includes("Copy PR template"), block.id);
   assert(readFileSync(dir + "write/index.html", "utf8").includes("/b/" + block.id + "/#agent"), block.id);
-  if (block.status === "done") assert(files.includes(block.id), block.id);
+  if (block.status === "done") {
+    assert(files.includes(block.id), block.id);
+    const meaningHref = `href="/b/${block.id}/meaning/"`;
+    assert(home.includes(meaningHref), block.id + " Meaning tile");
+    assert(html.includes(meaningHref), block.id + " Meaning task link");
+    const task = readFileSync(dir + "meaning/index.html", "utf8");
+    assert(task.includes('id="meaning-agent-title"') && task.includes("Layer 4 · Meaning — " + block.id), block.id + " Meaning prompt");
+  }
 }
 for (const {slug} of jurisdictions) check("jurisdictions/" + slug + "/");
 for (const id of files) {

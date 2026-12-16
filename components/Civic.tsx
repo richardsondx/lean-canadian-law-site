@@ -1,5 +1,5 @@
 "use client";
-import { meaning } from "@/lib/meaning";
+import { meaning, meaningTaskHref } from "@/lib/meaning";
 import AgentActivity from "./AgentActivity";
 import { displayDate } from "@/lib/toronto.mjs";
 import { ResearchLibrary } from "./ResearchLibrary";
@@ -163,7 +163,7 @@ export function Landing() {
     </>
   );
 }
-export function Progress({ layer, onMeaning }: { layer?: "text" | "rules" | "logic" | "meaning"; onMeaning?: (id: string) => void }) {
+export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "meaning" }) {
   const ledger = !!layer;
   const { groups, live, tr, fmt, provinces, built, lang } = useCivic();
   const done = groups.reduce((n, g) => n + g.done, 0),
@@ -208,8 +208,7 @@ export function Progress({ layer, onMeaning }: { layer?: "text" | "rules" | "log
     status(b) === "unclaimed" && proofs.blocks[b.id]?.verified
   ).length : 0;
   const waiting = ledger ? count(live.blocks, "waiting") : 0;
-  const taskLink = (b: Block) => semantic && b.status === "done";
-  const href = (b: Block) => taskLink(b) ? "/contribute/?layer=meaning&meaning=" + encodeURIComponent(b.id) + "#layers" :
+  const href = (b: Block) => semantic && b.status === "done" ? meaningTaskHref(b.id) :
     "/b/" + b.id + (logic && b.status === "done" ? "/lift" : "");
   const description = (b: Block) =>
     blockTitle(b.id, b.title, lang) +
@@ -288,7 +287,7 @@ export function Progress({ layer, onMeaning }: { layer?: "text" | "rules" | "log
                 {live.blocks.map((b) => (
                   <Link
                     key={b.id}
-                    href={href(b)} onNavigate={taskLink(b) && onMeaning ? (event) => { event.preventDefault(); onMeaning(b.id); } : undefined}
+                    href={href(b)}
                     className={semantic && status(b) === "unclaimed" && proofs.blocks[b.id]?.verified ? "partial" : status(b)}
                     title={description(b)}
                     aria-label={description(b)}
@@ -436,7 +435,7 @@ export function Progress({ layer, onMeaning }: { layer?: "text" | "rules" | "log
                   </b>
                 </summary>
                 {g.items.map((b) => (
-                  <Link key={b.id} href={href(b)} onNavigate={taskLink(b) && onMeaning ? (event) => { event.preventDefault(); onMeaning(b.id); } : undefined}>
+                  <Link key={b.id} href={href(b)}>
                     {description(b)} →
                   </Link>
                 ))}
