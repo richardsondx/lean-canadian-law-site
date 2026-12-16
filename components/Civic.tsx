@@ -1,5 +1,6 @@
 "use client";
 import AgentActivity from "./AgentActivity";
+import { displayDate } from "@/lib/toronto.mjs";
 import { ResearchLibrary } from "./ResearchLibrary";
 import Link from "next/link";
 import { useState } from "react";
@@ -375,10 +376,9 @@ export function Activity() {
           >
             {d.commits}
             <i style={{ height: Math.max(1, (66 * d.commits) / peak) }} />
-            {new Date(d.date + "T12:00:00Z").toLocaleDateString(lang + "-CA", {
+            {displayDate(d.date, lang + "-CA", {
               month: "short",
               day: "numeric",
-              timeZone: "UTC",
             })}
           </Link>
         ))}

@@ -1,4 +1,5 @@
 "use client";
+import { displayDate, torontoDay } from "@/lib/toronto.mjs";
 import type { Block } from "@/lib/claims";
 import files from "@/data/rule-files.json";
 import { LawHistory } from "@/components/LawHistory";
@@ -124,7 +125,7 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
   const taken =
     !isDone &&
     (status !== "unclaimed" ||
-      leaseState(b, live.generatedAt?.slice(0, 10) || b.updated) === "active");
+      leaseState(b, torontoDay(live.generatedAt) || b.updated) === "active");
   const briefUrl = pageUrl + (needsLift ? "/lift.txt" : "/agent.txt");
   const prompt = registryBlock
     ? (taken ? "Verify the GitHub claim first. If it is not mine, draft a waitlist request and stop.\n\n" : "") +
@@ -140,7 +141,7 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
         ? tr("Encode the logic", "Formaliser la logique")
         : tr("Review the rules", "Vérifier les règles");
   const date = (v: string) =>
-    new Date(v + "T12:00:00").toLocaleDateString(lang + "-CA", {
+    displayDate(v, lang + "-CA", {
       month: "short",
       day: "numeric",
       year: "numeric",
@@ -250,7 +251,7 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
               {t.leaseState}
               {
                 t.lease[
-                  leaseState(b, live.generatedAt?.slice(0, 10) || b.claimedOn)
+                  leaseState(b, torontoDay(live.generatedAt) || b.claimedOn)
                 ]
               }
             </div>
@@ -308,7 +309,7 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
             </h2>
             {lifted ? (
               <div className="blockActions">
-                <strong>✓ {tr("Logic lifted", "Logique formalisée")}</strong>
+                <strong className="logic-complete">✓ {tr("Logic lifted", "Logique formalisée")}</strong>
                 {liftRec?.lifter && (
                   <HolderLink holder={liftRec.lifter} avatar />
                 )}

@@ -1,4 +1,5 @@
 "use client";
+import { torontoDay, timeZone } from "@/lib/toronto.mjs";
 import { score } from "./points";
 // Live site data. The federal repo publishes one JSON file with every
 // number and status this site shows (tools/make-site-data.mjs there,
@@ -284,7 +285,7 @@ function merge(raw: Record<string, unknown>): SiteData {
   if (ls && ls.counts && Array.isArray(ls.open)) d.submissions = { ...ls, generatedAt: (raw.generatedAt as string) || bakedSubmissions.generatedAt, repo: bakedSubmissions.repo };
   const la = raw.activity as { total: number; days: { date: string; commits: number }[] } | undefined;
   if (la && Array.isArray(la.days) && la.days.length) {
-    d.activity = { ...bakedActivity, total: la.total, days: la.days, from: la.days[0].date, to: la.days[la.days.length - 1].date, generatedOn: (d.generatedAt || "").slice(0, 10) || bakedActivity.generatedOn };
+    d.activity = { ...bakedActivity, total: la.total, days: la.days, from: la.days[0].date, to: la.days[la.days.length - 1].date, generatedOn: torontoDay(d.generatedAt) || bakedActivity.generatedOn };
   }
   const bs = raw.blocksSummary as { rulesWritten?: number } | undefined;
   if (bs && typeof bs.rulesWritten === "number") d.rulesWritten = bs.rulesWritten;
@@ -386,9 +387,9 @@ export function rankedPersons(d: SiteData): RankedPerson[] {
     p.rules = c.landed.rulesWritten;
     for (const pr of c.landed.mergedPrs) bump(p, pr.mergedAt);
     for (const cl of c.waiting.claims) bump(p, cl.createdAt);
-    for (const pr of c.waiting.openPrs) bump(p, pr.updatedAt?.slice(0, 10));
+    for (const pr of c.waiting.openPrs) bump(p, torontoDay(pr.updatedAt));
   }
-  for (const pr of d.submissions.open) { const p = byName.get(pr.author); if (p) bump(p, pr.updatedAt?.slice(0, 10)); }
+  for (const pr of d.submissions.open) { const p = byName.get(pr.author); if (p) bump(p, torontoDay(pr.updatedAt)); }
 
   for (const ev of d.finishedEvents) { if (!ev.github.endsWith("[bot]")) bump(get(ev.github), ev.date); }
   for (const p of byName.values()) {
@@ -431,6 +432,6 @@ export function updatedLabel(generatedAt: string | null, lang: string): string |
   if (!generatedAt) return null;
   const t = new Date(generatedAt).getTime();
   if (!Number.isFinite(t)) return null;
-  const when = new Date(t).toLocaleString(lang === "fr" ? "fr-CA" : "en-US", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+  const when = new Date(t).toLocaleString(lang === "fr" ? "fr-CA" : "en-US", { timeZone, timeZoneName: "short", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
   return lang === "fr" ? `Mis à jour ${when}, depuis GitHub.` : `Updated ${when}, from GitHub.`;
 }

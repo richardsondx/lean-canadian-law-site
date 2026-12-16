@@ -1,4 +1,5 @@
 "use client";
+import { displayDate } from "@/lib/toronto.mjs";
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -17,7 +18,7 @@ export default function JurisdictionView({ slug }: { slug: string }) {
   const name = jurName(j.slug, j.name, lang);
   const types = lang === "fr" ? contributionTypesFr : contributionTypes;
   const statusText = j.status === "Permission needed" ? (lang === "fr" ? j.reasonFr ?? j.note : j.reasonEn ?? j.note) : j.status === "Not started" ? t.notStarted : j.status === "In progress" ? t.inProgress : t.done;
-  const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
+  const fmtDate = (d: string) => displayDate(d, lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   const b = j.builder ?? null;
   const bDates = b ? (b.started && b.finished && b.started === b.finished
     ? fill(t.builderStartedFinished, { date: fmtDate(b.started) })

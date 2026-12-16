@@ -9,6 +9,7 @@
 // Also lists open claim issues (title "Claim: <block-id>").
 // No token needed for this public repo. Set GITHUB_TOKEN to raise rate limits.
 // Run: node scripts/make-submissions.mjs
+import { torontoDay } from "../lib/toronto.mjs";
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -48,7 +49,7 @@ const merged = all.filter(p => p.merged_at);
 const issues = await get("/issues?state=open&per_page=100");
 const claims = issues.filter(i => !i.pull_request && /^Claim:/i.test(i.title)).map(i => ({
   number: i.number, block: i.title.replace(/^Claim:\s*/i, "").trim(),
-  author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url,
+  author: i.user.login, avatar: i.user.avatar_url, createdAt: torontoDay(i.created_at), url: i.html_url,
 }));
 
 async function withSteward(pr) {
@@ -57,12 +58,12 @@ async function withSteward(pr) {
   return {
     number: pr.number, title: pr.title, author: pr.user.login,
     avatar: pr.user.avatar_url, url: pr.html_url,
-    createdAt: pr.created_at.slice(0, 10), updatedAt: pr.updated_at.slice(0, 10),
-    mergedAt: pr.merged_at ? pr.merged_at.slice(0, 10) : null,
+    createdAt: torontoDay(pr.created_at), updatedAt: torontoDay(pr.updated_at),
+    mergedAt: pr.merged_at ? torontoDay(pr.merged_at) : null,
     draft: !!pr.draft, kind: kindOf(pr), block: blockOf(pr), claimIssue: claimOf(pr),
     awaitingDetermination: /Awaiting determination/i.test(pr.title),
     stewardReviewed: !!steward,
-    stewardReviewedAt: steward ? steward.created_at.slice(0, 10) : null,
+    stewardReviewedAt: steward ? torontoDay(steward.created_at) : null,
     stewardUrl: steward ? steward.html_url : null,
     state: pr.merged_at ? "merged" : "open",
   };

@@ -1,4 +1,5 @@
 "use client";
+import { displayDate, torontoDay } from "@/lib/toronto.mjs";
 import { checksRun, checkProgress } from "@/lib/checks";
 import { useState } from "react";
 import Link from "next/link";
@@ -381,11 +382,11 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                               claim?.lastProgress,
                             );
                       if (base) {
-                        const exp = new Date(base + "T12:00:00");
-                        exp.setDate(exp.getDate() + 2);
+                        const exp = new Date(base + "T12:00Z");
+                        exp.setUTCDate(exp.getUTCDate() + 2);
                         const expStr = exp.toISOString().slice(0, 10);
-                        const todayStr = new Date().toISOString().slice(0, 10);
-                        const dateTxt = exp.toLocaleDateString(loc, {
+                        const todayStr = torontoDay(new Date());
+                        const dateTxt = displayDate(expStr, loc, {
                           month: "short",
                           day: "numeric",
                         });
@@ -502,7 +503,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
           <span>{d.layer3}</span>
           <LayerTip layer={3} />
         </p>
-        <div className="card map-panel">
+        <div className="card map-panel logic-panel">
           <p style={{ margin: 0 }}>
             {fill(d.liftingLine, {
               done: picture.layers.coverage.blocksDone,

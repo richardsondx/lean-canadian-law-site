@@ -1,4 +1,5 @@
 "use client";
+import { displayDate } from "@/lib/toronto.mjs";
 import { useLanguage } from "@/components/LanguageProvider";
 import { auditCorrections, changelogEntries } from "@/lib/data";
 import { dict } from "@/lib/i18n";
@@ -12,7 +13,7 @@ export default function ChangelogView() {
   const { lang } = useLanguage();
   const t = dict[lang].changelog;
   const corrections = new Set(auditCorrections.map(event => event.id));
-  const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
+  const fmtDate = (d: string) => displayDate(d, lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   return (<div className="wrap">
     <div className="hero hero-compact"><p className="eyebrow">{t.eyebrow}</p><h1>{t.h1}</h1>
     <p className="lead">{t.lead}</p></div>

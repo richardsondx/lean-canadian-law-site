@@ -1,4 +1,5 @@
 "use client";
+import { displayDate } from "@/lib/toronto.mjs";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import { reviewQueue as bakedQueue, type ReviewQueueItem } from "@/lib/data";
@@ -29,7 +30,7 @@ export default function ReviewQueue() {
       sinceDate: p.createdAt, pr: p.number, reply: p.authorReplied });
   }
   const reviewQueue: ReviewQueueItem[] = live.generatedAt ? [...byBlock.values()] : bakedQueue;
-  const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
+  const fmtDate = (d: string) => displayDate(d, lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   return (
     <section className="block discreet">
       <p className="kicker">{t.kicker}</p>

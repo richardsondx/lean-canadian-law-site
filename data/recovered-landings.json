@@ -35,7 +35,7 @@
     "pr": 1064
   },
   "ei-benefit-repayment": {
-    "date": "2026-12-14",
+    "date": "2026-12-13",
     "commit": "4c8134782f6589feac608b59d89024788ed4291c",
     "pr": 1054
   },
@@ -55,12 +55,12 @@
     "pr": 1100
   },
   "cc-sentencing-principles": {
-    "date": "2026-12-15",
+    "date": "2026-12-14",
     "commit": "a5c7dd0a24ffabfe3ccdcb9978a2ece1392ea58e",
     "pr": 1124
   },
   "cc-theft-robbery": {
-    "date": "2026-12-15",
+    "date": "2026-12-14",
     "commit": "cf4372f2de6de6a2c7e3d74f20c9642ed9b962dc",
     "pr": 1123
   },
@@ -75,12 +75,12 @@
     "pr": 43
   },
   "cpp-disability": {
-    "date": "2026-12-11",
+    "date": "2026-12-10",
     "commit": "baa773bb7f52b9668dc6fc084eaf9a5300a5055f",
     "pr": 116
   },
   "ita-capital-gains-acb": {
-    "date": "2026-12-12",
+    "date": "2026-12-11",
     "commit": "392f781982207c332c2699e799b185652dc61872",
     "pr": 162
   }

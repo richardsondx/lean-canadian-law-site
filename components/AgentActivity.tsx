@@ -1,4 +1,5 @@
 "use client";
+import { timeZone } from "@/lib/toronto.mjs";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -112,6 +113,8 @@ export default function AgentActivity() {
         <small>
           {fr ? "Vérifié à " : "Checked at "}
           {new Date(snapshot.at).toLocaleTimeString(lang + "-CA", {
+            timeZone,
+            timeZoneName: "short",
             hour: "numeric",
             minute: "2-digit",
           })}

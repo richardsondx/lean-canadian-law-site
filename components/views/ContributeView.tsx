@@ -1,4 +1,5 @@
 "use client";
+import { displayDate } from "@/lib/toronto.mjs";
 import { useEffect } from "react";
 import { LawHistory } from "../LawHistory";
 import { Intro, Progress, useCivic } from "../Civic";
@@ -48,7 +49,7 @@ export default function ContributeView() {
   const j = dict[lang].join;
   const c = dict[lang].common;
   const fmtDate = (d: string) =>
-    new Date(d + "T12:00:00").toLocaleDateString(
+    displayDate(d,
       lang === "fr" ? "fr-CA" : "en-US",
       { year: "numeric", month: "short", day: "numeric" },
     );

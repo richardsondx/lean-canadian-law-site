@@ -1,4 +1,5 @@
 "use client";
+import { displayDate } from "@/lib/toronto.mjs";
 import { useLanguage } from "@/components/LanguageProvider";
 import { backerRows, backerTotals, siteConfig, tokenfuelBackers } from "@/lib/data";
 import { dict, fill } from "@/lib/i18n";
@@ -12,7 +13,7 @@ export default function BackersView() {
   const { lang } = useLanguage();
   const t = dict[lang].backers;
   const loc = lang === "fr" ? "fr-CA" : "en-US";
-  const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(loc, { year: "numeric", month: "short", day: "numeric" });
+  const fmtDate = (d: string) => displayDate(d, loc, { year: "numeric", month: "short", day: "numeric" });
   const fmtAmount = (n: number) => {
     const s = n.toLocaleString(loc, { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
     return lang === "fr" ? `${s} $` : `$${s}`;

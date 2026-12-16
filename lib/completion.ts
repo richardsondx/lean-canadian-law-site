@@ -1,9 +1,10 @@
+import { torontoDay } from "@/lib/toronto.mjs";
 import lifts from "@/data/logic-landings.json";
 import records from "@/data/recovered-landings.json";
 import type { SiteData } from "./site-data";
 
 // First-parent registry transitions to done, verified against GitHub's
-// merged_at (UTC) and merge_commit_sha for the listed pull requests.
+// merged_at (Toronto calendar day) and merge_commit_sha for the listed pull requests.
 const recovered: Record<string, { date: string; commit: string; pr: number }> =
   records;
 export function completion(block: SiteData["blocks"][number], live: SiteData) {
@@ -14,7 +15,7 @@ export function completion(block: SiteData["blocks"][number], live: SiteData) {
     live.claimHistory[block.id]?.find(
       (c) => c.state === "completed" && c.closed,
     )?.closed;
-  if (recorded) return { date: recorded.slice(0, 10), pr: null };
+  if (recorded) return { date: torontoDay(recorded), pr: null };
   return undefined;
 }
 
@@ -42,7 +43,7 @@ export function layerHistory(live: SiteData) {
   const merges = new Map(
     (live.contributors ?? []).flatMap((c) =>
       c.landed.mergedPrs.map(
-        (p) => [p.number, p.mergedAt?.slice(0, 10)] as const,
+        (p) => [p.number, torontoDay(p.mergedAt)] as const,
       ),
     ),
   );

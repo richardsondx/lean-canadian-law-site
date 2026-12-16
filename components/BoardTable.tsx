@@ -1,4 +1,5 @@
 "use client";
+import { displayDate } from "@/lib/toronto.mjs";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import { holderUsername } from "@/lib/data";
@@ -25,7 +26,7 @@ export default function BoardTable({ limit, showHolding = true }: { limit?: numb
   const t = dict[lang].leaderboard;
   const live = useSiteData();
   const loc = lang === "fr" ? "fr-CA" : "en-US";
-  const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(loc, { year: "numeric", month: "short", day: "numeric" });
+  const fmtDate = (d: string) => displayDate(d, loc, { year: "numeric", month: "short", day: "numeric" });
 
   const allRanked = rankedPersons(live).filter(p => p.landed);
   const ranked = limit ? allRanked.slice(0, limit) : allRanked;

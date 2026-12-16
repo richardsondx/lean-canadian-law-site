@@ -1,4 +1,5 @@
 "use client";
+import { displayDate } from "@/lib/toronto.mjs";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -24,7 +25,7 @@ export default function DynamicProfileView() {
     const fromPath = m && m[1] !== "live" ? decodeURIComponent(m[1]) : null;
     setUsername(fromPath ?? new URLSearchParams(window.location.search).get("u"));
   }, []);
-  const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(fr ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
+  const fmtDate = (d: string) => displayDate(d, fr ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   if (!username) return (<div className="wrap"><section className="block"><p className="sub">{fr ? "Chargement…" : "Loading…"}</p></section></div>);
 
   const board = boardEntries.find(x => x.github === username) ?? null;

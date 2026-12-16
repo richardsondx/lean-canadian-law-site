@@ -1,4 +1,5 @@
 "use client";
+import { displayDate, torontoDay } from "@/lib/toronto.mjs";
 import { completion, layerHistory } from "@/lib/completion";
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -29,8 +30,7 @@ function Daily() {
         .catch(() => save({}));
   }, [day, archive]);
   const format = (d: string, long = false) =>
-    new Date(d + "T12:00Z").toLocaleDateString(lang + "-CA", {
-      timeZone: "UTC",
+    displayDate(d, lang + "-CA", {
       day: "numeric",
       month: long ? "long" : "short",
       ...(long ? { weekday: "long", year: "numeric" } : {}),
@@ -70,7 +70,7 @@ function Daily() {
   ];
   const reviews = live.blocks.flatMap((b) =>
     (live.judgingHistory[b.id] ?? [])
-      .filter((v) => v.date?.slice(0, 10) === date)
+      .filter((v) => torontoDay(v.date) === date)
       .map((v) => ({ b, v })),
   );
   const repo = "https://github.com/richardsondx/lean-canadian-law";
@@ -283,8 +283,8 @@ function Log({
       <h2>{tr("Commit history", "Historique des commits")}</h2>
       <p>
         {tr(
-          "Grouped by author date, including merges. A block can take several commits to complete.",
-          "Par date de rédaction, fusions comprises. Un bloc peut nécessiter plusieurs commits.",
+          "Grouped by author date in Toronto time, including merges. A block can take several commits to complete.",
+          "Par date de rédaction (heure de Toronto), fusions comprises. Un bloc peut nécessiter plusieurs commits.",
         )}
       </p>
       {pending

@@ -4,6 +4,7 @@
 //   node scripts/make-activity.mjs
 // Nothing is smoothed or filled in: days with no commits do not appear,
 // and the counts are exactly what git log reports.
+import { torontoDay } from "../lib/toronto.mjs";
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -24,15 +25,15 @@ const out = execFileSync(
     repo,
     "log",
     process.env.ACTIVITY_REF || "HEAD",
-    "--date=short",
-    "--pretty=%ad%x00%H%x00%an%x00%s",
+    "--pretty=%aI%x00%H%x00%an%x00%s",
   ],
   { maxBuffer: 64 * 1024 * 1024, encoding: "utf8" },
 );
 const entries = new Map();
 for (const line of out.trimEnd().split("\n")) {
-  const [date, sha, name, ...subject] = line.split("\0");
-  if (!date) continue;
+  const [authoredAt, sha, name, ...subject] = line.split("\0");
+  if (!authoredAt) continue;
+  const date = torontoDay(authoredAt);
   if (!entries.has(date)) entries.set(date, []);
   entries.get(date).push({ sha, name, title: subject.join(" ") });
 }
@@ -48,9 +49,9 @@ writeFileSync(
   JSON.stringify(Object.fromEntries(entries)),
 );
 const total = days.reduce((n, d) => n + d.commits, 0);
-const today = new Date().toISOString().slice(0, 10);
+const today = torontoDay(new Date());
 const data = {
-  note: `Commits per day in the federal repo (richardsondx/lean-canadian-law), counted from its own git history with scripts/make-activity.mjs on ${today}. Author dates, full history, nothing added or smoothed.`,
+  note: `Commits per day in the federal repo (richardsondx/lean-canadian-law), counted from its own git history with scripts/make-activity.mjs on ${today}. Author dates in America/Toronto, full history, nothing added or smoothed.`,
   generatedOn: today,
   repo: "richardsondx/lean-canadian-law",
   total,

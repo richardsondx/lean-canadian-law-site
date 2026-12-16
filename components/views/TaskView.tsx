@@ -212,7 +212,7 @@ export default function TaskView({
                 {c.blockStatus[status] ?? status}
               </span>
             ) : (
-              <strong className={held ? "status progress" : "taskState"}>
+              <strong className={held ? "status progress" : lifted ? "taskState logic-complete" : "taskState"}>
                 {unknown
                   ? tr("Awaiting live status", "En attente du statut")
                   : held

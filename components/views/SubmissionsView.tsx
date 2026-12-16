@@ -1,4 +1,5 @@
 "use client";
+import { displayDate, timeZone } from "@/lib/toronto.mjs";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useSiteData } from "@/lib/site-data";
 
@@ -22,7 +23,7 @@ export default function SubmissionsView() {
   const fr = lang === "fr";
   const submissions = useSiteData().submissions;
   const c = submissions.counts;
-  const fmt = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(fr ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
+  const fmt = (d: string) => displayDate(d, fr ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   return (<div className="wrap">
     <div className="hero hero-compact">
       <p className="eyebrow">{fr ? "Soumissions" : "Submissions"}</p>
@@ -39,7 +40,7 @@ export default function SubmissionsView() {
           <strong>{c.reviewed}</strong> {fr ? "avec avis Steward" : "Steward reviewed"} ·{" "}
           <strong>{c.openClaims}</strong> {fr ? "revendications ouvertes" : "open claims"}
         </p>
-        <p className="sub" style={{ marginBottom: 0 }}>{fr ? "Dernière mise à jour" : "Last updated"}: {new Date(submissions.generatedAt).toLocaleString(fr ? "fr-CA" : "en-US")}</p>
+        <p className="sub" style={{ marginBottom: 0 }}>{fr ? "Dernière mise à jour" : "Last updated"}: {new Date(submissions.generatedAt).toLocaleString(fr ? "fr-CA" : "en-US", { timeZone, timeZoneName: "short" })}</p>
       </div>
       <div className="finding-list">
         {submissions.open.map(p => (

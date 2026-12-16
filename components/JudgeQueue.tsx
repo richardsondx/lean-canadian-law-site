@@ -1,4 +1,5 @@
 "use client";
+import { displayDate } from "@/lib/toronto.mjs";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import { profileExists } from "@/lib/data";
@@ -15,7 +16,7 @@ export default function JudgeQueue() {
   const { lang } = useLanguage();
   const t = dict[lang].judgeQueue;
   const judgeQueue = useSiteData().judgeQueue;
-  const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
+  const fmtDate = (d: string) => displayDate(d, lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   return (
     <section className="block discreet">
       <p className="kicker">{t.kicker}</p>

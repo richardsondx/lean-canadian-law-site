@@ -1902,3 +1902,19 @@ table.compactGrid {
 .agent-dialog li a:first-child { color: var(--green); font-weight: 600; }
 .agent-dialog li a:last-child { display: block; margin-top: 5px; }
 .agent-dialog strong { margin-left: 12px; color: #1849a9; font-size: 13px; }
+/* Match the Logic ring while keeping completed rules green. */
+.logic-panel .seg-done,
+.logic-panel .sw-done {
+  background: #39789c;
+}
+.logic-panel .btile-done,
+.logic-panel .btile-done .status.done,
+.logic-panel .act-bar,
+.logic-panel .act-bar .status.done {
+  background: #e6eff5;
+  color: #205675;
+}
+.blockTasks .logic-complete,
+.taskState.logic-complete {
+  color: #205675;
+}

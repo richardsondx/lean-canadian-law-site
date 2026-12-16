@@ -1,4 +1,5 @@
 "use client";
+import { displayDate, timeZone } from "@/lib/toronto.mjs";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useSiteData, type ChallengeWrite, type ChallengeLift, type ChallengeCompleted } from "@/lib/site-data";
@@ -24,8 +25,8 @@ export default function ChallengesView() {
   const live = useSiteData();
   const ch = live.challenges;
   const fr = lang === "fr";
-  const fmtWhen = (iso: string) => new Date(iso).toLocaleString(fr ? "fr-CA" : "en-CA", { timeZone: "America/Toronto", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) + (fr ? " HE" : " ET");
-  const fmtDay = (iso: string) => new Date(iso + "T12:00:00").toLocaleDateString(fr ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
+  const fmtWhen = (iso: string) => new Date(iso).toLocaleString(fr ? "fr-CA" : "en-CA", { timeZone, month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) + (fr ? " HE" : " ET");
+  const fmtDay = (iso: string) => displayDate(iso, fr ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   const liftIds = new Set(ch.lift.map(e => e.blockId));
   const activeNamed = ch.sponsorNamed.filter(e => e.status === "active");
 

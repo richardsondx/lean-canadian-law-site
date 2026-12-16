@@ -1,4 +1,5 @@
 "use client";
+import { displayDate } from "@/lib/toronto.mjs";
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useCivic, Intro } from "../Civic";
@@ -47,7 +48,7 @@ export default function ReportView() {
   };
   const corrections = fixedFindings(findings);
   const fmtDate = (d: string) =>
-    new Date(d + "T12:00:00").toLocaleDateString(
+    displayDate(d,
       lang === "fr" ? "fr-CA" : "en-US",
       { year: "numeric", month: "long", day: "numeric" },
     );

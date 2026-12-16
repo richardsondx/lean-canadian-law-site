@@ -1,4 +1,5 @@
 "use client";
+import { displayDate, torontoDay } from "@/lib/toronto.mjs";
 import {completion} from "@/lib/completion";
 import { useState } from "react";
 import Link from "next/link";
@@ -58,7 +59,7 @@ export default function About() {
       if (v.date && v.judge)
         events.push({
           title,
-          date: v.date,
+          date: torontoDay(v.date),
           person: v.judge,
           url: v.pr ? repo + "lean-canadian-law/pull/" + v.pr : url,
           kind: tr("Review", "Examen"),
@@ -71,16 +72,15 @@ export default function About() {
       .includes(query.toLowerCase().replace(/^@/, "")),
   );
   const key = (e: (typeof events)[number]) =>
-    byPerson ? e.person || tr("Project", "Projet") : e.date.slice(0, 10);
+    byPerson ? e.person || tr("Project", "Projet") : e.date;
   const keys = Array.from(new Set(filtered.map(key))).sort();
   const date = (v: string) =>
     v === undated
       ? v
-      : new Date(v + "T12:00Z").toLocaleDateString(lang + "-CA", {
+      : displayDate(v, lang + "-CA", {
           month: "short",
           day: "numeric",
           year: "numeric",
-          timeZone: "UTC",
         });
   return (
     <div className="wrap about">
@@ -169,7 +169,7 @@ export default function About() {
             avatar: "https://github.com/" + github + ".png?size=72",
           }));
           const total = live.blocks.filter(
-            (b) => b.status === "done" && finish(b).slice(0, 10) <= k,
+            (b) => b.status === "done" && finish(b) <= k,
           ).length;
           return (
             <details key={k} open={query !== "" || undefined}>

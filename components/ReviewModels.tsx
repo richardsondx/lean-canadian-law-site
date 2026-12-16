@@ -1,3 +1,4 @@
+import { torontoDay } from "@/lib/toronto.mjs";
 import { reviewRecords } from "@/lib/checks";
 import type { Block } from "@/lib/claims";
 import { useLanguage } from "./LanguageProvider";
@@ -15,7 +16,7 @@ function reviewer(value: unknown) {
   return {
     family: family && (family.toLowerCase() === "gpt" ? "GPT" : family[0].toUpperCase() + family.slice(1).toLowerCase()),
     text: [model, who].filter(Boolean).join(" · "),
-    date: field("date").slice(0, 10),
+    date: torontoDay(field("date")),
   };
 }
 
