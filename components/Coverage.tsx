@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useCivic } from "./Civic";
 import { labs } from "./Scenarios";
 import files from "@/data/rule-files.json";
@@ -61,29 +61,11 @@ export default function Coverage({
         ?.scrollIntoView({ block: "start" }),
     );
   }
-  function gap(kind: "example" | "story", row: (typeof rows)[number]) {
-    const subject = row.id
-      ? `${row.name} (${row.id}) — ${row.act}`
-      : `${row.name} (${row.code})`;
-    const task = kind === "example"
-      ? tr("interactive example", "exemple interactif")
-      : tr("Explorer story", "récit pour Explorer");
-    const details = kind === "example"
-      ? tr(
-          "Describe the inputs, a fictional test case, the expected result and one boundary case.",
-          "Décris les données à saisir, un cas fictif, le résultat attendu et un cas limite.",
-        )
-      : tr(
-          "Outline a short narrative with a fictional character, a decision and its consequences under the cited provisions.",
-          "Propose un court récit avec un personnage fictif, une décision et ses conséquences selon les dispositions citées.",
-        );
-    const repo = "https://github.com/richardsondx/lean-canadian-law-site";
-    const prompt = tr(
-      `Propose an ${task} for ${subject} on https://law.nshipyard.com/library/. Check ${repo} and its open issues for existing work first. If covered, return the link. Otherwise identify the audience and the question to answer. Verify the relevant section against the official Justice Laws website and cite its URL. ${details} Provide English and French copy. Flag missing rules or uncertain results. If authorized, file one suggestion issue in ${repo} and return its link. Otherwise return the complete draft.`,
-      `Propose un ${task} pour ${subject} sur https://law.nshipyard.com/library/. Vérifie d’abord le dépôt ${repo} et ses tickets ouverts. Si le sujet est déjà traité, renvoie le lien. Sinon, précise le public visé et la question à résoudre. Vérifie l’article pertinent sur le site officiel des lois de la Justice et cite son URL. ${details} Fournis les textes en français et en anglais. Signale les règles manquantes ou les résultats incertains. Si tu y es autorisé, ouvre un seul ticket dans ${repo} et renvoie son lien. Sinon, fournis le brouillon complet.`,
-    );
-    return <PromptButton key={lang} prompt={prompt} label={`${task} · ${subject}`} />;
-  }
+  const missing = (
+    <span className="coverageMissing">
+      {tr("Not yet available", "Pas encore disponible")}
+    </span>
+  );
   return (
     <section className="coverage">
       <button
@@ -151,12 +133,6 @@ export default function Coverage({
                   "Repérez les blocs lisibles sans exemple ou récit dédié. Les cartes et graphiques généraux sont exclus.",
                 )}
           </p>
-          <p>
-            {tr(
-              "Copy a prompt from an empty slot and paste it into your agent to suggest an example or story.",
-              "Copiez la consigne dans la colonne voulue et collez-la dans votre agent pour proposer un exemple ou un récit.",
-            )}
-          </p>
           <input
             type="search"
             value={q}
@@ -214,7 +190,7 @@ export default function Coverage({
                           ✓ {tr("Try", "Essayer")}
                         </button>
                       ) : (
-                        gap("example", r)
+                        missing
                       )}
                     </td>
                     <td>
@@ -223,7 +199,7 @@ export default function Coverage({
                           ✓ {tr("View", "Voir")}
                         </a>
                       ) : (
-                        gap("story", r)
+                        missing
                       )}
                     </td>
                   </tr>
@@ -234,48 +210,5 @@ export default function Coverage({
         </div>
       )}
     </section>
-  );
-}
-
-function PromptButton({ prompt, label }: { prompt: string; label: string }) {
-  const { tr } = useCivic();
-  const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
-  useEffect(() => {
-    if (status === "idle") return;
-    const timer = setTimeout(() => setStatus("idle"), 2500);
-    return () => clearTimeout(timer);
-  }, [status]);
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(prompt);
-      setStatus("copied");
-    } catch {
-      const field = document.createElement("textarea");
-      field.value = prompt;
-      field.style.position = "fixed";
-      field.style.opacity = "0";
-      const previous = document.activeElement;
-      document.body.appendChild(field);
-      try {
-        field.select();
-        setStatus(document.execCommand("copy") ? "copied" : "error");
-      } catch {
-        setStatus("error");
-      } finally {
-        field.remove();
-        if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
-      }
-    }
-  }
-
-  const text = status === "copied" ? tr("✓ Copied", "✓ Copié")
-    : status === "error" ? tr("Copy failed · Retry", "Échec · Réessayer")
-    : tr("Copy prompt", "Copier la consigne");
-  return (
-    <button type="button" className="gap" onClick={copy}
-      aria-label={`${text} · ${label}`} aria-live="polite">
-      {text}
-    </button>
   );
 }

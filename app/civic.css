@@ -1409,7 +1409,7 @@ table.compactGrid {
   color: var(--green);
   font-weight: 600;
 }
-.compactGrid td:not(:first-child) button.gap {
+.compactGrid .coverageMissing {
   color: var(--ink-soft);
   font-weight: 400;
 }
