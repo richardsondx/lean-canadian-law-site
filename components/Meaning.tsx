@@ -147,9 +147,9 @@ export default function Meaning({ ledger = false }: { ledger?: boolean }) {
                     const style = key === "open" ? "unclaimed" : key;
                     return (
                       <article key={b.id} className={"btile btile-" + style}>
-                        <Link
+                        <a
                           className="tile-link"
-                          href={"/contribute?meaning=" + b.id + "#meaning-task"}
+                          href={"/contribute/?meaning=" + encodeURIComponent(b.id) + "#meaning-task"}
                         >
                           <span className="btile-name">
                             {blockTitle(b.id, b.title, lang)}
@@ -179,7 +179,7 @@ export default function Meaning({ ledger = false }: { ledger?: boolean }) {
                               @{held.claimant}
                             </span>
                           )}
-                        </Link>
+                        </a>
                       </article>
                     );
                   })}
