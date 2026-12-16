@@ -56,7 +56,7 @@ export function Header() {
     ["/", t.navHome],
     ["/explore", fr ? "Explorer" : "Explore"],
     ["/audit", fr ? "Audit des lois" : "Law Audit"],
-    ["/statutes", fr ? "Lois" : "Statutes"],
+    ["/bills", fr ? "Projets de loi" : "Bills"],
     ["/contribute", t.navContribute],
     ["/contributors", t.navLeaderboard],
     ["/about", fr ? "À propos" : "About"],
@@ -86,7 +86,7 @@ export function Header() {
               <Link
                 key={url}
                 href={url}
-                aria-current={path === url ? "page" : undefined}
+                aria-current={path === url || (url === "/bills" && path.startsWith("/bills/")) ? "page" : undefined}
               >
                 {label}
               </Link>

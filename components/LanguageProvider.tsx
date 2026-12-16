@@ -14,6 +14,10 @@ export const useLanguage = () => useContext(Ctx);
 function metaFor(pathname: string, lang: Lang): { title: string; desc: string } {
   const m = dict[lang].meta;
   const key=pathname.replace(/^\/|\/$/g,"")||"home";
+  if (key === "bills" || key.startsWith("bills/")) {
+    const name = lang === "fr" ? "Projets de loi · Expérience" : "Bills · Experiment";
+    return {title: (key.endsWith("c-22") ? "C-22 · " : "") + name, desc: lang === "fr" ? "Comparer des amendements et tester un projet avec votre agent." : "Compare amendments and test a bill with your own agent."};
+  }
   if(Object.hasOwn(pages,key))return pageCopy(key as keyof typeof pages,lang);
   if(key==="leaderboard")return pageCopy("contributors",lang);
   if (pathname.startsWith("/a/")) {
@@ -41,7 +45,7 @@ export default function LanguageProvider({ children }: { children: React.ReactNo
   const pathname = usePathname() ?? "/";
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem(KEY);
+      const saved = (pathname.startsWith("/bills/") && new URLSearchParams(location.search).get("lang")) || window.localStorage.getItem(KEY);
       if (saved === "fr" || saved === "en") setLangState(saved);
     } catch { /* storage unavailable: stay on English */ }
   }, []);

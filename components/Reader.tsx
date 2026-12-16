@@ -955,6 +955,15 @@ export function Library({ explore = false }: { explore?: boolean }) {
           "Modifiez les faits pour comparer les résultats. Ces exemples ne constituent pas un avis juridique ou fiscal.",
         )}
       />
+      {!explore && (
+        <p style={{ margin: "0 0 24px", padding: "16px 20px", background: "var(--surface)" }}>
+          <strong>{tr("Federal bills", "Projets de loi fédéraux")} · </strong>
+          <Link style={{ textDecoration: "underline" }} href="/bills/">
+            {tr("Explore a bill with ChatGPT or Claude", "Explorer un projet de loi avec ChatGPT ou Claude")} →
+          </Link>
+        </p>
+      )}
+      {!explore && <p style={{marginBottom:24}}><Link style={{textDecoration:"underline"}} href="/statutes/">{tr("Find a statute by title or chapter", "Trouver une loi par titre ou chapitre")} →</Link></p>}
       {!explore && <ResearchLibrary />}
       {!explore && (
         <Coverage
