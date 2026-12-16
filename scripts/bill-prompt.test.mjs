@@ -29,18 +29,25 @@ for (const agent of Object.keys(agents))
         b.url,
         "Question?",
         "CaLaw.Basic",
+        "375 × 667",
+        fr ? "<details> fermées par défaut" : "<details> closed by default",
+        fr ? "<strong>Oui</strong>" : "<strong>Yes</strong>",
+        fr ? "<strong>Non</strong>" : "<strong>No</strong>",
+        fr ? "Aucun bouton de copie" : "No copy or share controls",
+        fr ? "Deux courtes phrases" : "Two short sentences",
         fr ? "Ce qui a été vérifié" : "What was checked",
-        fr ? "Couverture inconnue" : "Coverage unknown",
         fr ? "modèle créé pour ce guide" : "model created for this guide",
         fr ? "avec Lean et avec Semantica" : "Lean and Semantica actually ran",
-        fr ? "règles modélisées" : "encoded rules",
         '<main id="bill-guide">',
         "color-scheme:only light;background:#fff;color:#202124",
         "color:inherit;-webkit-text-fill-color:currentColor",
         "svg text{fill:currentColor}",
         fr ? "4,5:1" : "4.5:1",
-        fr ? "Vérification formelle non exécutée" : "Formal checks not run",
+        fr ? "Exemple généré par IA" : "AI-generated example",
       ])
         assert.ok(text.includes(phrase));
-      assert.doesNotMatch(text, /JSON|reviewId|paste the reply/i);
+      assert.doesNotMatch(
+        text,
+        /JSON|reviewId|paste the reply|Copy example|Copier l’exemple|Formal checks not run|Vérification formelle non exécutée/i,
+      );
     });
