@@ -260,13 +260,7 @@ export function Statutes() {
     </div>
   );
 }
-const postalNote = {
-  en: "The two files name the Post Office Savings Bank Regulations. The English citation uses page 2561 and the French citation uses page 2802.",
-  fr: "Les deux fichiers désignent le Règlement de la Caisse d’épargne postale. Le texte anglais cite la page 2561 et le français la page 2802.",
-};
 const structuralNotes: Record<string, { en: string; fr: string }> = {
-  "C.R.C. 1955, p. 2561": postalNote,
-  "C.R.C. 1955, p. 2802": postalNote,
   "C.R.C., c. 1171": {
     en: "The English label reads “260. 1” immediately before a pipe measurement. The French label reads “260”.",
     fr: "Le numéro anglais « 260. 1 » précède une mesure de tuyau. Le numéro français est « 260 ».",
@@ -352,6 +346,20 @@ export function Audit() {
             `${audit[1].length} English–French comparisons need review. Differences in numbering, citations or layout can trigger a flag.`,
             `${audit[1].length} comparaisons entre les versions anglaise et française restent à vérifier. La numérotation, les références ou la présentation peuvent expliquer un signalement.`,
           )}</p>}
+          {index === 1 && (
+            <details>
+              <summary>{tr("Why the 1955 page numbers differ", "Pourquoi les pages de 1955 diffèrent")}</summary>
+              <p>
+                {tr(
+                  "Justice Canada links both versions of the Post Office Savings Bank Regulations. The English citation is C.R.C. 1955, p. 2561 and the French citation is C.R.C. 1955, p. 2802. Both versions contain sections 1–27.",
+                  "Justice Canada relie les deux versions du Règlement de la Caisse d’épargne postale. La référence française est C.R.C. 1955, p. 2802 et la référence anglaise est C.R.C. 1955, p. 2561. Les deux versions contiennent les articles 1 à 27.",
+                )}{" "}
+                <a href="https://laws-lois.justice.gc.ca/PDF/C.R.C.%2C_c._19552561.pdf">
+                  {tr("Bilingual PDF", "PDF bilingue")} ↗
+                </a>
+              </p>
+            </details>
+          )}
           <div className="columns">
             {[
               ...audit.map((r) => r.length),
@@ -428,6 +436,7 @@ export function Audit() {
               <>
                 <a
                   href={
+                    index === 1 ? "/divergences.csv" :
                     "https://github.com/richardsondx/lean-canadian-law/blob/main/results/" +
                     names[index]
                   }
@@ -485,7 +494,8 @@ export function Audit() {
                         ...rows
                           .filter((r) => r[1] === id)
                           .map((r) => r.join(" | ")),
-                        "https://github.com/richardsondx/lean-canadian-law/blob/main/results/" +
+                        index === 1 ? "/divergences.csv" :
+                    "https://github.com/richardsondx/lean-canadian-law/blob/main/results/" +
                           names[index],
                       ].join("\n")}
                     />

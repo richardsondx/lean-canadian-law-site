@@ -31,6 +31,14 @@ for f in sorted((law/'results').glob('*.csv')):
   historical = json.loads(Path('../../data/law-dates.json').read_text())['historical']
   archived = [row for row in rows if row in historical]
   rows = [row for row in rows if row not in historical]
+  # This frozen release also split the two citations of the postal regulation.
+  # Only remove the original missing-instrument rows, never section findings.
+  postal = [
+   ['regs', 'C.R.C. 1955, p. 2561', 'instrument only in English', '', ''],
+   ['regs', 'C.R.C. 1955, p. 2802', 'instrument only in French', '', ''],
+  ]
+  assert all(row in rows for row in postal)
+  rows = [row for row in rows if row not in postal]
   tables['historical-differences'] = len(archived)
   put('historical-differences', [cols, archived])
  tables[f.stem]=len(rows)

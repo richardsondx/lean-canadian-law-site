@@ -51,6 +51,12 @@ console.log("Checked", thumbnails.size, "unique social thumbnails.");
 
 const history = json("data/law-dates.json");
 const candidates = json("data/audit.json")[1];
+assert.equal(jurisdictions.find(j => j.slug === "federal").counts.divergences, candidates.length);
+for (const page of ["2561", "2802"]) {
+  const citation = "C.R.C. 1955, p. " + page;
+  assert(!candidates.some(row => row[1] === citation));
+  assert(readFileSync("out/audit/index.html", "utf8").includes(citation));
+}
 assert(!candidates.some(row => row[1] === "H-5.8"));
 assert.equal(history.historical.filter(row => row[1] === "H-5.8").length, 6);
 assert.equal(history.laws["H-5.8"].baseline.fr.status, "repealed");
