@@ -11,7 +11,7 @@ export default function JurPeople({ people }: { people?: { login: string; avatar
   return (
     <span className="avatar-stack" style={{ marginLeft: 10, verticalAlign: "middle" }}>
       {shown.map((person, i) => (
-        <Link key={person.login} className="avatar-stack-item" style={{ zIndex: shown.length - i }} href={`/a/${person.login}`} aria-label={`@${person.login}`} onClick={e => e.stopPropagation()}>
+        <Link key={person.login} className="avatar-stack-item" style={{ zIndex: shown.length - i }} href={`/a/${person.login}`} aria-label={`@${person.login}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="avatar-stack-img" src={person.avatar} alt={`@${person.login}`} width={40} height={40} loading="lazy" />
         </Link>

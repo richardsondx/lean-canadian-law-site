@@ -341,18 +341,29 @@ a.panel:hover,
   margin: 8px 0 3px;
 }
 .meter i,
-.places i.built,
+.places i.done,
 .matrix .done,
 .segbar .seg-done,
 .sw-done {
   background: var(--green);
 }
 .meter i + i,
-.places i.busy,
 .matrix a,
 .segbar .seg-claimed,
 .sw-claimed {
   background: #d4915d;
+}
+.meter i.jur-active,
+.places i.progress {
+  background: #3875a5;
+}
+.meter i.jur-gated,
+.places i.gated {
+  background: #d86919;
+}
+.places i.gated ~ small,
+.meter .jur-waiting {
+  color: #994200;
 }
 .meter small {
   color: var(--ink-soft);
@@ -1926,4 +1937,69 @@ table.compactGrid {
 .blockTasks .logic-complete,
 .taskState.logic-complete {
   color: #205675;
+}
+
+.meaningSection {margin:32px 0;scroll-margin-top:80px}
+.meaningSection .layer-label, .meaningSection strong {color:#68418a}
+.meaning-panel .segbar .seg-done, .meaning-panel .sw-done {background:#734998}
+.meaning-panel .seg-partial, .meaning-panel .sw-partial {background:#b498ce}
+.meaning-panel .btile-done, .meaning-panel .btile-done .status.done {
+  background:#eee4f7;
+  color:#572f79;
+}
+.meaning-panel .status.partial {background:#f3ebfa;color:#68418a;border-color:#b498ce}
+.meaning-panel .btile-name {overflow-wrap:anywhere}
+.meaningSection .panel {min-width:0;overflow-wrap:anywhere}
+.meaningSection select {display:block;width:100%;padding:10px;margin:8px 0 20px;background:var(--paper);color:inherit;border:1px solid #cbc3b7;font:inherit}
+.meaningSection details {margin-top:20px}
+.meaningSection summary {cursor:pointer}
+
+.meaningSection .copybox.compact .copybox-row {flex-wrap:wrap}
+.meaningSection .copybox.compact code {display:block;flex:1 1 100%;min-width:0;max-height:92px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.meaningSection .copybox button {background:#68418a}
+
+.layerPicker, .layerButtons {scroll-margin-top:85px}
+.layerPicker {padding:30px 0;border-top:1px solid var(--line);--layer:#184f42}
+.layerPicker[data-layer=text] {--layer:#625b50}
+.layerPicker[data-layer=logic] {--layer:#306c91}
+.layerPicker[data-layer=meaning] {--layer:#68418a}
+.layerButtons {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.layerButtons button {font:inherit;font-weight:600;padding:13px 4px;border:1px solid var(--line);background:var(--surface);border-radius:6px;color:var(--ink);cursor:pointer}
+.layerButtons span {font:13px var(--mono,monospace);margin-right:5px;opacity:.8}
+.layerButtons button:hover {border-color:currentColor}
+.layerButtons [aria-pressed=true] {background:var(--layer);color:white;border-color:var(--layer)}
+.layerPicker .progress-section,.layerPicker .meaningSection {padding:18px 0 0;border:0;margin:0}
+.layerPicker .matrix a.done {background:var(--layer)}
+.layerPicker .matrix a.waiting {background:#e4ded5}
+.layerPicker .spread b,.layerPicker .ledger summary b {color:var(--layer)}
+@media(max-width:600px){
+ .layerButtons button {font-size:13px;padding:9px 1px}
+ .layerButtons span {display:block;margin:0 0 3px;font-size:11px}
+}
+
+.layerPicker .matrix a.partial,
+.meaningPartial { background: #b498ce; }
+.meaningPartial {
+  display: inline-block;
+  width: 12px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 5px;
+}
+.meaning-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.meaning-models {
+  display: grid;
+  gap: 2px;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #eee4f7;
+  color: #572f79;
+  font-size: 12px;
+  line-height: 1.5;
 }

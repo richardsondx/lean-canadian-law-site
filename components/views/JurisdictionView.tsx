@@ -69,7 +69,7 @@ export default function JurisdictionView({ slug }: { slug: string }) {
       <div className="grid c2">{types.map(x => (<div className="card" key={x.name}><h3>{x.name}</h3><p>{x.detail}</p></div>))}</div>
     </section>)}
     <section className="block"><h2>{t.allH2}</h2>
-      <div className="grid c3">{jurisdictions.map(x => (<Link className="card jur-card" key={x.slug} href={`/jurisdictions/${x.slug}`}><div className="jur-head">{/* eslint-disable-next-line @next/next/no-img-element */}<img className="flag" src={flagSrc(x)} alt={flagAlt(x.slug, x.name, lang)} /><h3>{jurName(x.slug, x.name, lang)}</h3></div><p>{x.repoName}</p><p style={{marginTop:10}}><JurStatusPill status={x.status} /><JurPeople people={x.people} /></p></Link>))}</div>
+      <div className="grid c3">{jurisdictions.map(x => (<div className="card jur-card" key={x.slug}><div className="jur-head">{/* eslint-disable-next-line @next/next/no-img-element */}<img className="flag" src={flagSrc(x)} alt={flagAlt(x.slug, x.name, lang)} /><h3><Link className="jur-card-link" href={`/jurisdictions/${x.slug}`}>{jurName(x.slug, x.name, lang)}</Link></h3></div><p>{x.repoName}</p><p style={{marginTop:10}}><JurStatusPill status={x.status} /><JurPeople people={x.people} /></p></div>))}</div>
     </section>
   </div>);
 }

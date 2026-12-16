@@ -1,4 +1,5 @@
 "use client";
+import Meaning from "../Meaning";
 import { displayDate, torontoDay } from "@/lib/toronto.mjs";
 import { checksRun, checkProgress } from "@/lib/checks";
 import { useState } from "react";
@@ -753,6 +754,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
           </p>
         </div>
       </section>
+      {showContribute && <Meaning />}
     </>
   );
 }

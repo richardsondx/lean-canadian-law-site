@@ -1,5 +1,6 @@
 "use client";
 import { displayDate, torontoDay } from "@/lib/toronto.mjs";
+import { meaning } from "@/lib/meaning";
 import { completion, layerHistory } from "@/lib/completion";
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -77,7 +78,21 @@ function Daily() {
   const logic = layerHistory(live).filter(
     (row) => date && row.dates[2] === date,
   );
+  const proofs = meaning(date);
   const events = [
+    ...layerHistory(live, date)
+      .filter((row) => date && row.dates[3] === date)
+      .map(({ block: b }) => ({
+        b,
+        login: null,
+        kind:
+          tr("Meaning first reported", "Première preuve de sens") +
+          " · " +
+          proofs.blocks[b.id].verified +
+          "/" +
+          proofs.blocks[b.id].encoded,
+        url: proofs.url,
+      })),
     ...logic.map(({ block: b, lifter, pr }) => ({
       b,
       login: lifter ?? null,

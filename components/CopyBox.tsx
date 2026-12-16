@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useLanguage } from "./LanguageProvider";
 import { dict } from "@/lib/i18n";
-export default function CopyBox({ text, label, compact }: { text: string; label?: string; compact?: boolean }) {
+export default function CopyBox({ text, label, compact, buttonLabel }: { text: string; buttonLabel?: string; label?: string; compact?: boolean }) {
   const [done, setDone] = useState(false);
   const { lang } = useLanguage();
   const t = dict[lang].common;
@@ -17,7 +17,7 @@ export default function CopyBox({ text, label, compact }: { text: string; label?
       {label ? <p className="copybox-label">{label}</p> : null}
       <div className="copybox-row">
         <code>{text}</code>
-        <button type="button" onClick={copy} aria-live="polite">{done ? t.copied : t.copy}</button>
+        <button type="button" onClick={copy} aria-live="polite">{done ? t.copied : buttonLabel ?? t.copy}</button>
       </div>
     </div>
   );

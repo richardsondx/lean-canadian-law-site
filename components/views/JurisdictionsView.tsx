@@ -21,17 +21,17 @@ export default function JurisdictionsView() {
     <section className="block">
       <div className="grid c3">
         {jurisdictions.map(j => (
-          <Link className="card jur-card" key={j.slug} href={`/jurisdictions/${j.slug}`}>
+          <div className="card jur-card" key={j.slug}>
             <div className="jur-head">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="flag" src={flagSrc(j)} alt={flagAlt(j.slug, j.name, lang)} />
-              <h3>{jurName(j.slug, j.name, lang)}</h3>
+              <h3><Link className="jur-card-link" href={`/jurisdictions/${j.slug}`}>{jurName(j.slug, j.name, lang)}</Link></h3>
             </div>
             <p style={{marginBottom:10}}>{j.repoName}</p>
             <p style={{marginBottom:14}}>{j.status === "Claimed" ? t.claimedNote : j.status === "Permission needed" && (lang === "fr" ? j.reasonFr : j.reasonEn) ? (lang === "fr" ? j.reasonFr : j.reasonEn) : jurNote(j.slug, j.note, lang)}</p>
             <JurStatusPill status={j.status} />
             <JurPeople people={j.people} />
-          </Link>
+          </div>
         ))}
       </div>
     </section>

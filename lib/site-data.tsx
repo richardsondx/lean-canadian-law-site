@@ -57,6 +57,7 @@ export interface SiteData {
   learned: typeof bakedLearned;
   albertaExternal: number;
   judgeQueue: typeof bakedQueue;
+  meaningClaims?: Record<string,{claimant:string;issue:number|null;pr:number|null}>;
   rulesByBlock: Record<string, number>;
   contributorsByBlock: ContributorsByBlock;
   contributors: Contributor[] | null;
@@ -138,6 +139,10 @@ function merge(raw: Record<string, unknown>): SiteData {
     for (const k of ["instruments", "acts", "regs", "liveSections", "repealedSections", "dangling", "defFaultsLocal", "defFaultsFamily", "shards"] as const) {
       if (typeof lc[k] === "number") (d.counts as Record<string, unknown>)[k] = lc[k];
     }
+  }
+  if (raw.meaningClaims && typeof raw.meaningClaims === "object" && !Array.isArray(raw.meaningClaims)) {
+    d.meaningClaims = Object.fromEntries(Object.entries(raw.meaningClaims).filter(([,c]) =>
+      c && typeof c.claimant === "string" && (Number.isSafeInteger(c.issue) || Number.isSafeInteger(c.pr))));
   }
   const lbx = raw.blocks as (LiveBlock & { rules?: number | null })[] | undefined;
   if (Array.isArray(lbx)) for (const b of lbx) if (typeof b.rules === "number") d.rulesByBlock[b.id] = b.rules;

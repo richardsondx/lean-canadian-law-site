@@ -1,4 +1,5 @@
 "use client";
+import { meaning } from "@/lib/meaning";
 import AgentActivity from "./AgentActivity";
 import { displayDate } from "@/lib/toronto.mjs";
 import { ResearchLibrary } from "./ResearchLibrary";
@@ -7,7 +8,7 @@ import { useState } from "react";
 import { useLanguage } from "./LanguageProvider";
 import { layerHistory } from "@/lib/completion";
 import { displayStatus, useSiteData } from "@/lib/site-data";
-import { blockRulesCount } from "@/lib/data";
+import { blockRulesCount, statusClass } from "@/lib/data";
 import { actLabel, blockTitle, jurName } from "@/lib/i18n";
 
 export function useCivic() {
@@ -162,13 +163,61 @@ export function Landing() {
     </>
   );
 }
-export function Progress({ ledger = false }: { ledger?: boolean }) {
+export function Progress({ layer, onMeaning }: { layer?: "text" | "rules" | "logic" | "meaning"; onMeaning?: (id: string) => void }) {
+  const ledger = !!layer;
   const { groups, live, tr, fmt, provinces, built, lang } = useCivic();
   const done = groups.reduce((n, g) => n + g.done, 0),
     open = groups.reduce((n, g) => n + g.open, 0),
     total = live.blocks.length;
+  const text = layer === "text",
+    logic = layer === "logic";
+  const proofs = meaning();
+  const semantic = layer === "meaning";
+  const name = semantic ? tr("Meaning", "Sens") : text
+    ? tr("Federal text", "Texte fédéral")
+    : logic
+      ? tr("Logic", "Logique")
+      : tr("Rule blocks", "Blocs de règles");
+  type Block = (typeof live.blocks)[number];
+  const history = new Map(
+    ledger ? layerHistory(live).map((row) => [row.block.id, row.current]) : [],
+  );
+  const status = (b: Block) => {
+    if (semantic) {
+      if (b.status !== "done") return "waiting";
+      const proof = proofs.blocks[b.id];
+      if (proof?.encoded && proof.verified === proof.encoded) return "done";
+      return live.meaningClaims?.[b.id] ? "claimed" : "unclaimed";
+    }
+    if (text) return history.get(b.id)?.[0] ? "done" : "waiting";
+    if (!logic) return displayStatus(b, live.claimsByBlock);
+    if (history.get(b.id)?.[2]) return "done";
+    if (b.status !== "done") return "waiting";
+    return live.federalPicture.blockLiftClaims?.[b.id]?.state === "claimed"
+      ? "claimed"
+      : "unclaimed";
+  };
+  const count = (items: Block[], state: string) =>
+    items.filter((b) => status(b) === state).length;
+  const completed = ledger ? count(live.blocks, "done") : done;
+  const available = ledger ? count(live.blocks, "unclaimed") : open;
+  const waiting = ledger ? count(live.blocks, "waiting") : 0;
+  const taskLink = (b: Block) => semantic && b.status === "done";
+  const href = (b: Block) => taskLink(b) ? "#meaning-task" :
+    "/b/" + b.id + (logic && b.status === "done" ? "/lift" : "");
+  const description = (b: Block) =>
+    blockTitle(b.id, b.title, lang) +
+    (semantic && proofs.blocks[b.id] ? " · " + proofs.blocks[b.id].verified + "/" + proofs.blocks[b.id].encoded + tr(" rules verified", " règles vérifiées") : "") +
+    " · " +
+    (status(b) === "done"
+      ? tr("Complete", "Terminé")
+      : status(b) === "waiting"
+        ? semantic ? tr("Awaiting rules", "En attente de règles") : tr("Pending", "En attente")
+        : status(b) === "unclaimed"
+          ? tr("Open", "Libre")
+          : tr("Active", "En cours"));
   const lift = live.federalPicture.layers.lifting;
-  const bars: [string, number, number, number, string][] = [
+  const bars: [string, number, number, number, string, number?][] = [
     [
       tr("01 · Federal text", "01 · Texte fédéral"),
       live.counts.sections,
@@ -191,15 +240,26 @@ export function Progress({ ledger = false }: { ledger?: boolean }) {
       "#layer3",
     ],
     [
+      tr("04 · Meaning", "04 · Sens"),
+      proofs.verified,
+      live.rulesWritten ?? groups.reduce((n, g) => n + g.rules, 0),
+      0,
+      "#layer4",
+    ],
+    [
       tr("Provinces & territories", "Provinces et territoires"),
       built,
       provinces.length,
-      provinces.filter((j) => j.status === "In progress").length,
+      provinces.filter((j) => statusClass(j.status) === "progress").length,
       "/jurisdictions",
+      provinces.filter((j) => j.status === "Permission needed").length,
     ],
   ];
   return (
-    <section className="progress-section">
+    <section
+      className="progress-section"
+      id={!ledger ? "project-progress" : undefined}
+    >
       {!ledger && (
         <>
           <p className="kicker">{tr("Project progress", "Avancement")}</p>
@@ -213,32 +273,63 @@ export function Progress({ ledger = false }: { ledger?: boolean }) {
           {ledger ? (
             <>
               <div className="spread">
-                {tr("Rule blocks", "Blocs de règles")}
+                {name}
                 <b>
-                  {done}/{total}
+                  {completed}/{total}
                 </b>
               </div>
               <div className="matrix">
                 {live.blocks.map((b) => (
                   <Link
                     key={b.id}
-                    href={"/b/" + b.id}
-                    className={displayStatus(b, live.claimsByBlock)}
-                    title={blockTitle(b.id, b.title, lang)}
-                    aria-label={blockTitle(b.id, b.title, lang)}
+                    href={href(b)} onClick={taskLink(b) ? () => onMeaning?.(b.id) : undefined}
+                    className={semantic && status(b) === "unclaimed" && proofs.blocks[b.id]?.verified ? "partial" : status(b)}
+                    title={description(b)}
+                    aria-label={description(b)}
                   />
                 ))}
               </div>
               <p>
-                {done} {tr("done", "terminés")} · {total - done - open}{" "}
-                {tr("active", "en cours")} · {open} {tr("open", "libres")}
+                {completed} {tr("done", "terminés")} ·{" "}
+                {text ? (
+                  <>
+                    {waiting} {tr("pending", "en attente")}
+                  </>
+                ) : (
+                  <>
+                    {total - completed - available - waiting}{" "}
+                    {tr("active", "en cours")} · {available}{" "}
+                    {tr("open", "libres")}
+                    {(logic || semantic) && (
+                      <>
+                        {" "}
+                        · {waiting}{" "}
+                        {tr("awaiting rules", "en attente de règles")}
+                      </>
+                    )}
+                  </>
+                )}
               </p>
-              <Link href="#steps" className="btn">
-                {tr("How to contribute", "Comment contribuer")} →
+              {semantic && (
+                <p>
+                  <span className="meaningPartial" aria-hidden="true" />
+                  {tr("Partial proof coverage", "Couverture partielle")} ·{" "}
+                  <a href={proofs.url}>{fmt(proofs.verified)} / {fmt(live.rulesWritten ?? groups.reduce((n, g) => n + g.rules, 0))} {tr("rules verified", "règles vérifiées")} ↗</a></p>
+              )}
+              <Link
+                href={semantic ? "#meaning-task" : text ? "/statutes" : logic ? "#layer3" : "#steps"}
+                className="btn"
+              >
+                {semantic ? tr("Explore Meaning tasks", "Voir les tâches de sens") : text
+                  ? tr("Browse statutes", "Parcourir les lois")
+                  : logic
+                    ? tr("Explore logic tasks", "Voir les tâches de logique")
+                    : tr("How to contribute", "Comment contribuer")}{" "}
+                →
               </Link>
             </>
           ) : (
-            bars.map(([name, n, max, busy, url], i) => (
+            bars.map(([name, n, max, busy, url, gated = 0], i) => (
               <Link className="meter" key={name} href={url}>
                 <div className="spread">
                   <span className="tip">
@@ -259,6 +350,10 @@ export function Progress({ ledger = false }: { ledger?: boolean }) {
                             "Ces règles sont exprimées en logique vérifiable par Lean.",
                           ),
                           tr(
+                            "Rules with a proof for a stated interpretation of the text.",
+                            "Règles prouvées pour une interprétation donnée du texte.",
+                          ),
+                          tr(
                             "Counts provinces and territories with a published build.",
                             "Compte les provinces et territoires ayant publié leurs données.",
                           ),
@@ -266,18 +361,53 @@ export function Progress({ ledger = false }: { ledger?: boolean }) {
                       }
                     </span>
                   </span>
-                  <b>{max ? Math.round((n / max) * 100) : 0}%</b>
+                  <b>
+                    {max
+                      ? ((n / max) * 100).toLocaleString(lang + "-CA", {
+                          maximumFractionDigits: i === 3 ? 2 : 0,
+                        })
+                      : 0}
+                    %
+                  </b>
                 </div>
                 <div>
-                  <i style={{ width: (n / (max || 1)) * 100 + "%" }} />
-                  <i style={{ width: (busy / (max || 1)) * 100 + "%" }} />
+                  <i
+                    style={{
+                      background: i === 3 ? "#734998" : undefined,
+                      width: (n / (max || 1)) * 100 + "%",
+                    }}
+                  />
+                  <i
+                    className={
+                      url === "/jurisdictions" ? "jur-active" : undefined
+                    }
+                    style={{ width: (busy / (max || 1)) * 100 + "%" }}
+                  />
+                  {gated > 0 && (
+                    <i
+                      className="jur-gated"
+                      style={{ width: (gated / max) * 100 + "%" }}
+                    />
+                  )}
                 </div>
                 <small>
                   {fmt(n)} / {fmt(max)}
+                  {i === 3 && tr(" rules", " règles")}
                   {busy > 0 &&
                     " · " + busy + " " + tr("in progress", "en cours")}
-                  {max > n + busy &&
-                    " · " + (max - n - busy) + " " + tr("remaining", "à faire")}
+                  {gated > 0 && (
+                    <span className="jur-waiting">
+                      {" · " +
+                        fmt(gated) +
+                        " " +
+                        tr("awaiting permission", "en attente d’autorisation")}
+                    </span>
+                  )}
+                  {max > n + busy + gated &&
+                    " · " +
+                      fmt(max - n - busy - gated) +
+                      " " +
+                      tr("remaining", "à faire")}
                 </small>
               </Link>
             ))
@@ -286,7 +416,7 @@ export function Progress({ ledger = false }: { ledger?: boolean }) {
         <div className="panel ledger">
           <h3>
             {ledger
-              ? tr("Rule blocks by Act", "Blocs par loi")
+              ? name + tr(" by Act", " par loi")
               : tr(
                   "Provincial and territorial coverage",
                   "Couverture provinciale et territoriale",
@@ -298,15 +428,18 @@ export function Progress({ ledger = false }: { ledger?: boolean }) {
                 <summary>
                   {g.title}{" "}
                   <b>
-                    {g.done}/{g.items.length} · {g.open} {tr("open", "libres")}
+                    {count(g.items, "done")}/{g.items.length}
+                    {!text && (
+                      <>
+                        {" "}
+                        · {count(g.items, "unclaimed")} {tr("open", "libres")}
+                      </>
+                    )}
                   </b>
                 </summary>
                 {g.items.map((b) => (
-                  <Link key={b.id} href={"/b/" + b.id}>
-                    {blockTitle(b.id, b.title, lang)}{" "}
-                    {displayStatus(b, live.claimsByBlock) === "unclaimed"
-                      ? "→"
-                      : "·"}
+                  <Link key={b.id} href={href(b)} onClick={taskLink(b) ? () => onMeaning?.(b.id) : undefined}>
+                    {description(b)} →
                   </Link>
                 ))}
               </details>
@@ -315,21 +448,12 @@ export function Progress({ ledger = false }: { ledger?: boolean }) {
             <div className="places">
               {provinces.map((j) => (
                 <Link key={j.slug} href={"/jurisdictions/" + j.slug}>
-                  <i
-                    title={j.status}
-                    className={
-                      j.status === "Done"
-                        ? "built"
-                        : j.status === "In progress"
-                          ? "busy"
-                          : ""
-                    }
-                  />
+                  <i title={j.status} className={statusClass(j.status)} />
                   {jurName(j.slug, j.name, lang)}
                   <small>
                     {j.status === "Done"
                       ? tr("Done", "Terminé")
-                      : j.status === "In progress"
+                      : statusClass(j.status) === "progress"
                         ? tr("Active", "En cours")
                         : j.status === "Permission needed"
                           ? tr("Permission needed", "Autorisation requise")
@@ -393,10 +517,12 @@ export function FederalWheel({ date }: { date?: string }) {
     tr("Text", "Texte"),
     tr("Rules", "Règles"),
     tr("Logic", "Logique"),
+    tr("Meaning", "Sens"),
   ];
-  const colors = ["#dcd6ca", "#286856", "#39789c"];
+  const proofs = meaning(date);
+  const colors = ["#dcd6ca", "#286856", "#39789c", "#734998"];
   const rays = new Map(
-    layerHistory(live).map(({ block, dates, current }) => [
+    layerHistory(live, date).map(({ block, dates, current }) => [
       block.id,
       dates.map((day, i) =>
         date
@@ -460,15 +586,20 @@ export function FederalWheel({ date }: { date?: string }) {
               {g.items.map((b, i) => {
                 const states = rays.get(b.id)!;
                 const description = labels
-                  .map(
-                    (label, k) =>
-                      label +
-                      " · " +
-                      (states[k] === "new"
-                        ? tr("Added", "Ajouté")
-                        : states[k] === "prior"
-                          ? tr("Available", "Disponible")
-                          : tr("Pending", "À venir")),
+                  .map((label, k) =>
+                    k === 3 && proofs.blocks[b.id]
+                      ? label +
+                        " · " +
+                        proofs.blocks[b.id].verified +
+                        "/" +
+                        proofs.blocks[b.id].encoded
+                      : label +
+                        " · " +
+                        (states[k] === "new"
+                          ? tr("Added", "Ajouté")
+                          : states[k] === "prior"
+                            ? tr("Available", "Disponible")
+                            : tr("Pending", "À venir")),
                   )
                   .join(", ");
                 return (
@@ -488,8 +619,8 @@ export function FederalWheel({ date }: { date?: string }) {
                       {`${blockTitle(b.id, b.title, lang)} — ${description}`}
                     </title>
                     {colors.map((color, k) => {
-                      const inner = 57 + k * 39,
-                        outer = inner + 37,
+                      const inner = 57 + k * 29,
+                        outer = inner + 27,
                         w = Math.tan((step * 0.45 * Math.PI) / 180);
                       return (
                         <path
@@ -500,7 +631,11 @@ export function FederalWheel({ date }: { date?: string }) {
                               ? "#cc491e"
                               : states[k] === "missing"
                                 ? "#f0ede7"
-                                : color
+                                : k === 3 &&
+                                    proofs.blocks[b.id]?.verified <
+                                      proofs.blocks[b.id]?.encoded
+                                  ? "#b498ce"
+                                  : color
                           }
                           stroke={selected === b.id ? "var(--ink)" : undefined}
                           strokeWidth={selected === b.id ? 0.7 : undefined}
@@ -511,8 +646,8 @@ export function FederalWheel({ date }: { date?: string }) {
                 );
               })}
               <text
-                x={Math.sin(a) * 192}
-                y={-Math.cos(a) * 192 + 3}
+                x={Math.sin(a) * (g.code === "L-2" ? 206 : 190)}
+                y={-Math.cos(a) * (g.code === "L-2" ? 206 : 190) + 3}
                 fill={g === group ? "#b83716" : "#625d54"}
               >
                 {g.code}
@@ -562,6 +697,12 @@ export function FederalWheel({ date }: { date?: string }) {
             )
             .join(" · ")}
         </small>
+        {proofs.blocks[item.id] && (
+          <small>
+            {tr("Meaning", "Sens")} · {proofs.blocks[item.id].verified}/
+            {proofs.blocks[item.id].encoded} {tr("rules", "règles")}
+          </small>
+        )}
         <strong>{blockTitle(item.id, item.title, lang)} →</strong>
       </Link>
     </div>
