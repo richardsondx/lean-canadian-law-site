@@ -182,11 +182,14 @@ export function Progress({ layer, onMeaning }: { layer?: "text" | "rules" | "log
   const history = new Map(
     ledger ? layerHistory(live).map((row) => [row.block.id, row.current]) : [],
   );
+  const fullyVerified = (b: Block) => {
+    const proof = proofs.blocks[b.id];
+    return b.status === "done" && proof?.encoded > 0 && proof.verified === proof.encoded;
+  };
   const status = (b: Block) => {
     if (semantic) {
       if (b.status !== "done") return "waiting";
-      const proof = proofs.blocks[b.id];
-      if (proof?.encoded && proof.verified === proof.encoded) return "done";
+      if (fullyVerified(b)) return "done";
       return live.meaningClaims?.[b.id] ? "claimed" : "unclaimed";
     }
     if (text) return history.get(b.id)?.[0] ? "done" : "waiting";
@@ -201,6 +204,9 @@ export function Progress({ layer, onMeaning }: { layer?: "text" | "rules" | "log
     items.filter((b) => status(b) === state).length;
   const completed = ledger ? count(live.blocks, "done") : done;
   const available = ledger ? count(live.blocks, "unclaimed") : open;
+  const partial = semantic ? live.blocks.filter((b) =>
+    status(b) === "unclaimed" && proofs.blocks[b.id]?.verified
+  ).length : 0;
   const waiting = ledger ? count(live.blocks, "waiting") : 0;
   const taskLink = (b: Block) => semantic && b.status === "done";
   const href = (b: Block) => taskLink(b) ? "/contribute/?layer=meaning&meaning=" + encodeURIComponent(b.id) + "#layers" :
@@ -241,8 +247,8 @@ export function Progress({ layer, onMeaning }: { layer?: "text" | "rules" | "log
     ],
     [
       tr("04 · Meaning", "04 · Sens"),
-      proofs.verified,
-      live.rulesWritten ?? groups.reduce((n, g) => n + g.rules, 0),
+      live.blocks.filter(fullyVerified).length,
+      total,
       0,
       "#layer4",
     ],
@@ -275,7 +281,7 @@ export function Progress({ layer, onMeaning }: { layer?: "text" | "rules" | "log
               <div className="spread">
                 {name}
                 <b>
-                  {completed}/{total}
+                  {completed}/{total} {tr("blocks", "blocs")}
                 </b>
               </div>
               <div className="matrix">
@@ -298,7 +304,7 @@ export function Progress({ layer, onMeaning }: { layer?: "text" | "rules" | "log
                 ) : (
                   <>
                     {total - completed - available - waiting}{" "}
-                    {tr("active", "en cours")} · {available}{" "}
+                    {tr("active", "en cours")} · {available - partial}{" "}
                     {tr("open", "libres")}
                     {(logic || semantic) && (
                       <>
@@ -313,8 +319,8 @@ export function Progress({ layer, onMeaning }: { layer?: "text" | "rules" | "log
               {semantic && (
                 <p>
                   <span className="meaningPartial" aria-hidden="true" />
-                  {tr("Partial proof coverage", "Couverture partielle")} ·{" "}
-                  <a href={proofs.url}>{fmt(proofs.verified)} / {fmt(live.rulesWritten ?? groups.reduce((n, g) => n + g.rules, 0))} {tr("rules verified", "règles vérifiées")} ↗</a></p>
+                  {partial} {tr("partial", "partiels")} ·{" "}
+                  <a href={proofs.url}>{tr("Proof report", "Rapport de vérification")} ↗</a></p>
               )}
               <Link href="#steps" className="btn">
                 {tr("How to contribute", "Comment contribuer")} →
@@ -342,8 +348,8 @@ export function Progress({ layer, onMeaning }: { layer?: "text" | "rules" | "log
                             "Ces règles sont exprimées en logique vérifiable par Lean.",
                           ),
                           tr(
-                            "Rules with a proof for a stated interpretation of the text.",
-                            "Règles prouvées pour une interprétation donnée du texte.",
+                            "A block counts as verified when every rule in it has a proof.",
+                            "Un bloc est vérifié lorsque chacune de ses règles a une preuve.",
                           ),
                           tr(
                             "Counts provinces and territories with a published build.",
@@ -384,7 +390,7 @@ export function Progress({ layer, onMeaning }: { layer?: "text" | "rules" | "log
                 </div>
                 <small>
                   {fmt(n)} / {fmt(max)}
-                  {i === 3 && tr(" rules", " règles")}
+                  {i === 3 && tr(" blocks verified", " blocs vérifiés")}
                   {busy > 0 &&
                     " · " + busy + " " + tr("in progress", "en cours")}
                   {gated > 0 && (

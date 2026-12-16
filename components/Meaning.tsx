@@ -9,7 +9,7 @@ import { blockTitle } from "@/lib/i18n";
 
 export default function Meaning({ ledger = false }: { ledger?: boolean }) {
   const { live, groups, tr, lang, fmt } = useCivic();
-  const { blocks, verified, url } = meaning();
+  const { blocks, url } = meaning();
   const [selected, set] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   const eligible = live.blocks.filter((b) => b.status === "done");
@@ -66,7 +66,7 @@ export default function Meaning({ ledger = false }: { ledger?: boolean }) {
         " " +
         tr("rules", "règles")
       : tr("No proof recorded", "Aucune preuve enregistrée");
-  const total = live.rulesWritten ?? groups.reduce((n, g) => n + g.rules, 0);
+
   if (!ledger) {
     type Block = (typeof eligible)[number];
     const state = (b: Block) => {
@@ -96,13 +96,13 @@ export default function Meaning({ ledger = false }: { ledger?: boolean }) {
           <div className="meaning-heading">
             <p style={{ margin: 0 }}>
               <a href={url}>
-                {fmt(verified)} / {fmt(total)}{" "}
-                {tr("rules verified", "règles vérifiées")} ↗
+                {fmt(eligible.filter((b) => full(b.id)).length)} / {fmt(live.blocks.length)}{" "}
+                {tr("blocks verified", "blocs vérifiés")} ↗
               </a>
               {" · "}
               {tr(
-                "Each proof checks a stated interpretation of a rule.",
-                "Chaque preuve vérifie une interprétation donnée d’une règle.",
+                "Each square represents one block.",
+                "Chaque case représente un bloc.",
               )}
             </p>
             <div className="meaning-models">
