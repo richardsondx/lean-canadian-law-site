@@ -1236,6 +1236,15 @@ summary {
   font-size: 14px;
   opacity: 0.85;
 }
+.story-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.story-picker select {
+  min-width: 0;
+  max-width: 100%;
+}
 .discoveries .split {
   margin: 48px 0;
   grid-template-columns: 1fr 1fr;

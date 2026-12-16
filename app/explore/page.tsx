@@ -5,6 +5,9 @@ import Link from "next/link";
 import { useCivic } from "@/components/Civic";
 import catalog from "@/data/acts.json";
 import edges from "@/data/connections.json";
+import { blockTitle } from "@/lib/i18n";
+import { coverageContent, provisionUrl, storyRegistry } from "@/lib/coverage-content";
+import registry from "@/data/stories.json";
 
 const network: Record<string, Record<string, number>> = edges;
 const laws = catalog.map((a) => ({
@@ -12,8 +15,11 @@ const laws = catalog.map((a) => ({
   incoming: catalog.filter((x) => network[x.code]?.[a.code]).map((x) => x.code),
   outgoing: Object.keys(network[a.code] || {}),
 }));
-import registry from "@/data/stories.json";
-const storyKeys=registry.map(s=>s.key);
+const storyKeys = registry.map((s) => s.key);
+const storiesByBlock = new Map(
+  storyRegistry.filter(({ block }) => block).map(({ block, key }) => [block, key]),
+);
+const blockStoryKeys = new Set(storiesByBlock.values());
 const evidence =
   "https://github.com/richardsondx/lean-canadian-law/blob/main/results/";
 export default function Explore() {
@@ -22,14 +28,14 @@ export default function Explore() {
     [direction, change] = useState<"incoming" | "outgoing">("incoming"),
     [q, search] = useState(""),
     [hover, point] = useState(""),
-    [story, show] = useState(0);
+    [story, show] = useState(storyKeys[0]);
   useEffect(() => {
     const p = new URLSearchParams(location.search);
     const requested = p.get("act");
     if (laws.some((x) => x.code === requested)) pick(requested!);
-    const index = storyKeys.indexOf(p.get("story") || "");
-    if (index >= 0) {
-      show(index);
+    const key = p.get("story");
+    if (key && storyRegistry.some((entry) => entry.key === key)) {
+      show(key);
       document.getElementById("stories")?.scrollIntoView();
     }
     if (p.get("view") === "outgoing") change("outgoing");
@@ -192,7 +198,13 @@ export default function Explore() {
       link: "/audit/?region=ontario",
     },
   ];
-  const current = stories[story],
+  function chooseStory(key: string) {
+    show(key);
+    history.replaceState(null, "", "?story=" + encodeURIComponent(key) + "#stories");
+  }
+  const study = coverageContent[story];
+  const storyIndex = storyKeys.indexOf(story);
+  const current = stories[Math.max(storyIndex, 0)],
     max = Math.max(1, ...current.rows.map((r) => r[1]));
   const matches = laws.filter((a) =>
     [a.en, a.fr, a.code].join(" ").toLowerCase().includes(q.toLowerCase()),
@@ -377,50 +389,83 @@ export default function Explore() {
       <div className="choices">
         {stories.map((s, i) => (
           <button
-            key={i}
-            aria-pressed={story === i}
-            onClick={() => {
-              show(i);
-              history.replaceState(
-                null,
-                "",
-                "?story=" + storyKeys[i] + "#stories",
-              );
-            }}
+            key={storyKeys[i]}
+            aria-pressed={story === storyKeys[i]}
+            onClick={() => chooseStory(storyKeys[i])}
           >
             {s.tab}
           </button>
         ))}
       </div>
-      <section className="printcard light">
-        <div className="imprint">
-          <img src="/maple-leaf.svg" width="20" alt="" />
-          Lean Canadian Law
-          <span>
-            0{story + 2} / {current.tab}
-          </span>
-        </div>
-        <h2>{current.headline}</h2>
-        {current.rows.map(([l, v]) => (
-          <div key={l} className="rankbar">
-            {l}
-            <b>{fmt(v)}</b>
-            <i style={{ width: (v / max) * 100 + "%" }} />
+      <div className="choices story-picker">
+        <label htmlFor="block-story">{t("Stories by rule block", "Récits par bloc de règles")}</label>
+        <select
+          id="block-story"
+          value={blockStoryKeys.has(story) ? story : ""}
+          onChange={(event) => chooseStory(event.target.value || storyKeys[0])}
+        >
+          <option value="">{t("Choose a block", "Choisir un bloc")}</option>
+          {groups.map((group) => {
+            const items = group.items.filter((block) =>
+              storiesByBlock.has(block.id),
+            );
+            return items.length > 0 && (
+              <optgroup label={group.title} key={group.code}>
+                {items.map((block) => (
+                  <option key={block.id} value={storiesByBlock.get(block.id)}>
+                    {blockTitle(block.id, block.title, lang)}
+                  </option>
+                ))}
+              </optgroup>
+            );
+          })}
+        </select>
+      </div>
+      {study?.story ? (
+        <section className="printcard light">
+          <small>{t("Fictional case", "Cas fictif")} · § {study.provision}</small>
+          <h2>{study.story.title[lang]}</h2>
+          <p>{study.story.text[lang]}</p>
+          <div className="choices">
+            <Link href={"/library/?block=" + story + "&rule=" + encodeURIComponent(study.rule)}>
+              {t("Read the rule and try the example", "Lire la règle et essayer l’exemple")} →
+            </Link>
+            <a href={provisionUrl(study.act, study.provision, lang)}>Justice Canada ↗</a>
           </div>
-        ))}
-        <b>{current.unit}</b>
-        <p>{current.text}</p>
-        <Link href={current.link}>
-          {t("Explore the evidence", "Explorer les données")} →
-        </Link>
-      </section>
-      <Share
-        path={"?story=" + storyKeys[story] + "#stories"}
-        title={current.headline}
-        caption={current.unit}
-        bars={current.rows}
-        file={current.file}
-      />
+        </section>
+      ) : (
+        <>
+          <section className="printcard light">
+            <div className="imprint">
+              <img src="/maple-leaf.svg" width="20" alt="" />
+              Lean Canadian Law
+              <span>
+                0{storyIndex + 2} / {current.tab}
+              </span>
+            </div>
+            <h2>{current.headline}</h2>
+            {current.rows.map(([l, v]) => (
+              <div key={l} className="rankbar">
+                {l}
+                <b>{fmt(v)}</b>
+                <i style={{ width: (v / max) * 100 + "%" }} />
+              </div>
+            ))}
+            <b>{current.unit}</b>
+            <p>{current.text}</p>
+            <Link href={current.link}>
+              {t("Explore the evidence", "Explorer les données")} →
+            </Link>
+          </section>
+          <Share
+            path={"?story=" + story + "#stories"}
+            title={current.headline}
+            caption={current.unit}
+            bars={current.rows}
+            file={current.file}
+          />
+        </>
+      )}
     </div>
   );
 }

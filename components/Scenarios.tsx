@@ -1,8 +1,10 @@
 "use client";
 import { useState } from "react";
 import { useLanguage } from "./LanguageProvider";
+import CoverageExample from "./CoverageExample";
+import { coverageExamples } from "@/lib/coverage-content";
 
-export const labs: Record<string, string[]> = {
+export const featuredLabs: Record<string, string[]> = {
   "ita-cwb": [
     "Canada Workers Benefit",
     "Allocation canadienne pour les travailleurs",
@@ -70,6 +72,7 @@ export const labs: Record<string, string[]> = {
     "245(4)",
   ],
 };
+export const labs = { ...featuredLabs, ...coverageExamples };
 export default function Scenarios({ id }: { id: string }) {
   const { lang } = useLanguage(),
     t = (a: string, b: string) => (lang === "fr" ? b : a);
@@ -612,7 +615,7 @@ export default function Scenarios({ id }: { id: string }) {
       break;
     }
     default:
-      return null;
+      return <CoverageExample id={id} />;
   }
   return (
     <section className="lab">

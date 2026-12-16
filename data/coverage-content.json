@@ -1,0 +1,1403 @@
+{
+  "bia-claims-priorities": {
+    "act": "B-3",
+    "rule": "BIA-124-1",
+    "provision": "124(1)",
+    "question": {"en": "Can a creditor share in the distribution?", "fr": "Un créancier peut-il participer à la distribution?"},
+    "cases": [
+      {
+        "facts": {"en": "A claim proved and admitted by the trustee", "fr": "Créance prouvée et admise par le syndic"},
+        "outcome": {"en": "The proof requirement is met. Priority and available funds determine any payment.", "fr": "L’exigence de preuve est satisfaite. Le rang et les fonds disponibles déterminent tout paiement."}
+      },
+      {
+        "facts": {"en": "An invoice exists but the claim was not proved", "fr": "Facture existante, mais créance non prouvée"},
+        "outcome": {"en": "The creditor is not entitled to share under subsection 124(1).", "fr": "Le créancier ne peut participer à la distribution selon le paragraphe 124(1)."}
+      }
+    ],
+    "story": {
+      "title": {"en": "An invoice and a proof of claim", "fr": "Une facture et une preuve de réclamation"},
+      "text": {"en": "A print shop sees an unpaid invoice in its ledger. Alix files a proof of claim with the trustee so the shop can participate in a distribution if its claim is admitted and funds are available.", "fr": "Une imprimerie constate une facture impayée. Alix dépose une preuve de réclamation auprès du syndic pour que l’entreprise puisse participer à une distribution si sa créance est admise et que des fonds sont disponibles."}
+    }
+  },
+  "bia-discharge": {
+    "act": "B-3",
+    "rule": "BIA-178-1-c",
+    "provision": "178(1)(c)",
+    "question": {"en": "Does personal bankruptcy discharge court-ordered child support?", "fr": "La faillite personnelle libère-t-elle d’une dette alimentaire pour enfant ordonnée par un tribunal?"},
+    "cases": [
+      {
+        "facts": {"en": "Child support arrears under a court order", "fr": "Arrérages de pension alimentaire pour enfant ordonnée par un tribunal"},
+        "outcome": {"en": "The discharge does not release the debtor from this debt.", "fr": "La libération ne dégage pas le débiteur de cette dette."}
+      },
+      {
+        "facts": {"en": "Ordinary provable credit card debt with no exception", "fr": "Dette de carte de crédit ordinaire et prouvable, sans exception"},
+        "outcome": {"en": "The general discharge rule can release this debt.", "fr": "La règle générale de libération peut éteindre cette dette."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Two balances after discharge", "fr": "Deux soldes après la libération"},
+      "text": {"en": "Morgan lists a credit card balance and arrears under a child support order. The credit card debt is released in the example, while the court-ordered child support remains payable.", "fr": "Morgan dresse la liste du solde d’une carte de crédit et des arrérages d’une ordonnance alimentaire pour enfant. La libération vise la dette de carte de crédit dans cet exemple, tandis que la pension ordonnée demeure payable."}
+    }
+  },
+  "bia-property-exemptions": {
+    "act": "B-3",
+    "rule": "BIA-67-1-a",
+    "provision": "67(1)(a)",
+    "question": {"en": "Does property held in trust go to creditors?", "fr": "Un bien détenu en fiducie est-il attribué aux créanciers?"},
+    "cases": [
+      {
+        "facts": {"en": "The person holds the property in trust for someone else", "fr": "La personne détient le bien en fiducie pour autrui"},
+        "outcome": {"en": "Paragraph 67(1)(a) excludes it from property divisible among creditors.", "fr": "L’alinéa 67(1)a) exclut ce bien des biens partageables entre les créanciers."}
+      },
+      {
+        "facts": {"en": "The person owns it outright", "fr": "La personne en est pleinement propriétaire"},
+        "outcome": {"en": "The trust exclusion does not apply. Other exclusions and exemptions need separate review.", "fr": "L’exclusion des biens en fiducie ne s’applique pas. Les autres exclusions et exemptions doivent être examinées séparément."}
+      }
+    ],
+    "story": {
+      "title": {"en": "A separate account for trust funds", "fr": "Un compte distinct pour des fonds en fiducie"},
+      "text": {"en": "When reviewing a bankruptcy inventory, Eva asks for the trust records for funds held on behalf of a client. The legal trust status determines whether the trustee sets those funds aside.", "fr": "En examinant l’inventaire de faillite, Éva demande les documents de fiducie relatifs aux fonds détenus pour un client. Leur statut juridique détermine si le syndic les met à part."}
+    }
+  },
+  "bia-proposals": {
+    "act": "B-3",
+    "rule": "BIA-66.12-5",
+    "provision": "66.12(5)",
+    "question": {"en": "How long can a consumer proposal run?", "fr": "Combien de temps une proposition de consommateur peut-elle durer?"},
+    "cases": [
+      {
+        "facts": {"en": "Full performance in exactly five years", "fr": "Exécution complète en cinq ans exactement"},
+        "outcome": {"en": "This meets the five-year limit. Other requirements still apply.", "fr": "Le délai de cinq ans est respecté. Les autres exigences demeurent applicables."}
+      },
+      {
+        "facts": {"en": "Full performance in six years", "fr": "Exécution complète en six ans"},
+        "outcome": {"en": "The proposal exceeds the statutory limit and needs a shorter schedule.", "fr": "La proposition dépasse le délai légal et exige un échéancier plus court."}
+      }
+    ],
+    "story": {
+      "title": {"en": "A payment schedule with one year too many", "fr": "Un échéancier trop long d’un an"},
+      "text": {"en": "Luis drafts a six-year schedule to reduce each instalment. The administrator sends it back because a consumer proposal must provide for completion within five years.", "fr": "Luis établit un échéancier de six ans pour réduire chaque versement. L’administrateur le lui retourne, car la proposition doit prévoir une exécution complète dans un délai de cinq ans."}
+    }
+  },
+  "bia-surplus-income": {
+    "act": "B-3",
+    "rule": "BIA-68-2-SI",
+    "provision": "68(2)",
+    "story": {
+      "title": {"en": "The month a pay increase changes the calculation", "fr": "Le mois où une hausse de salaire change le calcul"},
+      "text": {"en": "After a raise, Robin sends new pay records to the trustee. The trustee rechecks total income against the applicable standards and family circumstances to determine whether there is surplus income.", "fr": "Après une augmentation, Robin transmet ses nouvelles fiches de paie au syndic. Le syndic compare de nouveau le revenu total aux normes applicables et à la situation familiale pour déterminer s’il y a un revenu excédentaire."}
+    }
+  },
+  "cc-authority-peace-officers": {
+    "act": "C-46",
+    "rule": "CC-25-2",
+    "provision": "25(2)",
+    "question": {"en": "When can good faith matter for a defective process?", "fr": "Quand la bonne foi importe-t-elle en cas d’acte de procédure défectueux?"},
+    "cases": [
+      {
+        "facts": {"en": "Authorized to execute the process and acting in good faith", "fr": "Personne autorisée à exécuter l’acte de procédure et de bonne foi"},
+        "outcome": {"en": "Subsection 25(2) can justify execution despite a defect in the process.", "fr": "Le paragraphe 25(2) peut justifier l’exécution malgré un vice dans l’acte de procédure."}
+      },
+      {
+        "facts": {"en": "Authorized, but acting in bad faith", "fr": "Personne autorisée, mais de mauvaise foi"},
+        "outcome": {"en": "The subsection’s good-faith requirement is unmet.", "fr": "L’exigence de bonne foi prévue au paragraphe n’est pas remplie."}
+      }
+    ],
+    "story": {
+      "title": {"en": "The defect found the next morning", "fr": "Le vice découvert le lendemain"},
+      "text": {"en": "Tara reviews a fictional court file after an order has already been carried out. She checks the executing officer’s authority and good faith before assessing the effect of the defect.", "fr": "Tara examine un dossier judiciaire fictif après l’exécution d’une ordonnance. Elle vérifie l’autorité et la bonne foi de l’agent avant d’apprécier l’effet du vice."}
+    }
+  },
+  "cc-bodily-harm-threats": {
+    "act": "C-46",
+    "rule": "CC-264-2",
+    "provision": "264(2)",
+    "question": {"en": "Is the alleged conduct on the criminal harassment list?", "fr": "Le comportement allégué figure-t-il dans la liste du harcèlement criminel?"},
+    "cases": [
+      {
+        "facts": {"en": "Repeated unwanted messages sent directly", "fr": "Messages directs répétés et non désirés"},
+        "outcome": {"en": "Repeated direct communication is listed. The mental state and reasonable fear requirements in subsection 264(1) remain to be proved.", "fr": "Les communications directes répétées figurent dans la liste. L’état d’esprit et la crainte raisonnable exigés au paragraphe 264(1) doivent encore être prouvés."}
+      },
+      {
+        "facts": {"en": "A single ordinary, non-threatening message", "fr": "Un seul message ordinaire et sans menace"},
+        "outcome": {"en": "On these facts the repeated-communication branch is absent.", "fr": "Selon ces faits, la branche relative aux communications répétées ne s’applique pas."}
+      }
+    ],
+    "story": {
+      "title": {"en": "How Dana reads the incident timeline", "fr": "Comment Dana lit la chronologie des incidents"},
+      "text": {"en": "Dana puts each communication on a timeline before reviewing a fictional harassment complaint. Repetition can satisfy the listed-conduct step, and the court still considers the remaining elements.", "fr": "Dana place chaque communication sur une ligne du temps avant d’examiner une plainte de harcèlement fictive. La répétition peut répondre au critère de conduite, et le tribunal examine encore les autres éléments."}
+    }
+  },
+  "cc-conjugal-marriage": {
+    "act": "C-46",
+    "rule": "CC-290-2-c",
+    "provision": "290(2)(c)",
+    "question": {"en": "Does a divorce change the bigamy analysis?", "fr": "Le divorce change-t-il l’analyse de la bigamie?"},
+    "cases": [
+      {
+        "facts": {"en": "A valid divorce before the next ceremony", "fr": "Divorce valide avant la cérémonie suivante"},
+        "outcome": {"en": "The divorce exception can apply to the person’s first marriage.", "fr": "L’exception liée au divorce peut s’appliquer au premier mariage de la personne."}
+      },
+      {
+        "facts": {"en": "Separation alone before the next ceremony", "fr": "Simple séparation avant la cérémonie suivante"},
+        "outcome": {"en": "Separation alone does not meet the divorce exception.", "fr": "La séparation seule ne répond pas aux conditions de l’exception liée au divorce."}
+      }
+    ],
+    "story": {
+      "title": {"en": "A decree in the registration file", "fr": "Un jugement dans le dossier d’inscription"},
+      "text": {"en": "Monique checks whether the document in a fictional marriage file is a final divorce decree or a separation agreement. A valid divorce before the ceremony changes how section 290 treats the prior marriage.", "fr": "Monique vérifie si le dossier de mariage fictif contient un jugement définitif de divorce ou une convention de séparation. Un divorce valide avant la cérémonie change le traitement du mariage antérieur à l’article 290."}
+    }
+  },
+  "cc-defamatory-libel": {
+    "act": "C-46",
+    "rule": "CC-299",
+    "provision": "299",
+    "question": {"en": "What can amount to publication for this provision?", "fr": "Qu’est-ce qui peut constituer une publication selon cette disposition?"},
+    "cases": [
+      {
+        "facts": {"en": "An alleged libel shown to a third person", "fr": "Libelle allégué montré à une autre personne"},
+        "outcome": {"en": "Showing it to someone counts as publication under section 299. The other elements and defences still matter.", "fr": "Le fait de le montrer à une personne constitue une publication selon l’article 299. Les autres éléments et les moyens de défense demeurent pertinents."}
+      },
+      {
+        "facts": {"en": "A draft that stayed private and was never displayed", "fr": "Brouillon resté privé et jamais exposé"},
+        "outcome": {"en": "On these facts none of the listed acts of publication occurred.", "fr": "Selon ces faits, aucun des actes de publication énumérés n’a eu lieu."}
+      }
+    ],
+    "story": {
+      "title": {"en": "The draft in the drawer", "fr": "Le brouillon dans le tiroir"},
+      "text": {"en": "At a fictional newspaper, Malik reconstructs who saw a contested draft. The answer helps determine whether anyone published it for purposes of section 299.", "fr": "Dans un journal fictif, Malik reconstitue qui a vu un brouillon contesté. La réponse aide à déterminer s’il a été publié au sens de l’article 299."}
+    }
+  },
+  "cc-duties-negligence": {
+    "act": "C-46",
+    "rule": "CC-217",
+    "provision": "217",
+    "question": {"en": "When does an undertaking create a legal duty?", "fr": "Quand un engagement crée-t-il une obligation légale?"},
+    "cases": [
+      {
+        "facts": {"en": "An undertaking whose omission may endanger life", "fr": "Un engagement dont l’omission peut mettre la vie en danger"},
+        "outcome": {"en": "Section 217 imposes a legal duty to perform the undertaking.", "fr": "L’article 217 impose l’obligation légale de respecter l’engagement."}
+      },
+      {
+        "facts": {"en": "No undertaking on these facts", "fr": "Aucun engagement selon les faits"},
+        "outcome": {"en": "Section 217 supplies no duty on this basis. An independent legal duty may exist.", "fr": "L’article 217 ne crée aucune obligation sur ce fondement. Une autre obligation légale peut exister."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Who agreed to make the welfare check?", "fr": "Qui s’était engagé à vérifier que tout allait bien?"},
+      "text": {"en": "Sana reviews an emergency response exercise. Before discussing duty, she identifies who actually undertook the welfare check and whether failing to carry it out could endanger a life.", "fr": "Sana examine un exercice d’intervention d’urgence. Avant de parler d’obligation, elle détermine qui s’était engagé à faire la visite de vérification et si l’omission pouvait mettre une vie en danger."}
+    }
+  },
+  "cc-extraterritorial-jurisdiction": {
+    "act": "C-46",
+    "rule": "CC-7-1",
+    "provision": "7(1)",
+    "question": {"en": "When can conduct aboard a plane be deemed to occur in Canada?", "fr": "Quand un acte à bord d’un avion est-il réputé commis au Canada?"},
+    "cases": [
+      {
+        "facts": {"en": "In flight aboard a Canadian-registered aircraft", "fr": "En vol à bord d’un aéronef immatriculé au Canada"},
+        "outcome": {"en": "If the conduct would be an indictable offence in Canada, paragraph 7(1)(a) deems it to have occurred in Canada.", "fr": "Si l’acte constituerait un acte criminel au Canada, l’alinéa 7(1)a) le répute commis au Canada."}
+      },
+      {
+        "facts": {"en": "Aboard that aircraft before the statutory flight period begins", "fr": "À bord avant le début de la période de vol prévue par la loi"},
+        "outcome": {"en": "The in-flight requirement of this branch is absent. Other jurisdictional rules may apply.", "fr": "La condition relative au vol fait défaut pour cette branche. D’autres règles de compétence peuvent s’appliquer."}
+      }
+    ],
+    "story": {
+      "title": {"en": "An incident report over the Atlantic", "fr": "Un rapport d’incident au-dessus de l’Atlantique"},
+      "text": {"en": "Noor checks the aircraft’s registration and the incident time before sending a hypothetical file for jurisdictional review. The aircraft’s position abroad does not end the inquiry.", "fr": "Noor vérifie l’immatriculation de l’aéronef et l’heure de l’incident avant de soumettre un dossier fictif à une analyse de compétence. La position de l’aéronef à l’étranger ne clôt pas l’analyse."}
+    }
+  },
+  "cc-foundations-general": {
+    "act": "C-46",
+    "rule": "CC-13",
+    "provision": "13",
+    "question": {"en": "Does the person’s age bar conviction?", "fr": "L’âge de la personne empêche-t-il une déclaration de culpabilité?"},
+    "cases": [
+      {
+        "facts": {"en": "Eleven at the time of the act", "fr": "Onze ans au moment de l’acte"},
+        "outcome": {"en": "Section 13 bars conviction for the act, even if the person has turned twelve by the hearing.", "fr": "L’article 13 empêche de déclarer la personne coupable de l’acte, même si elle a douze ans à l’audience."}
+      },
+      {
+        "facts": {"en": "Twelve at the time of the act", "fr": "Douze ans au moment de l’acte"},
+        "outcome": {"en": "Section 13 does not bar conviction by age alone. Youth justice rules and the merits still matter.", "fr": "L’article 13 ne fait plus obstacle à une déclaration de culpabilité en raison de l’âge. Les règles de justice pour adolescents et le fond demeurent pertinents."}
+      }
+    ],
+    "story": {
+      "title": {"en": "The birthday before the hearing", "fr": "L’anniversaire avant l’audience"},
+      "text": {"en": "Camille turns twelve between the alleged incident and the hearing. The clerk checks the incident date because age at the time of the act governs the Criminal Code bar.", "fr": "Camille fête ses douze ans entre l’incident allégué et l’audience. Le greffier vérifie la date de l’incident, car l’article 13 du Code criminel vise l’âge au moment de l’acte."}
+    }
+  },
+  "cc-hate-conversion-therapy": {
+    "act": "C-46",
+    "rule": "CC-320.101",
+    "provision": "320.101",
+    "question": {"en": "Does the purpose of the service meet the definition?", "fr": "Le but du service répond-il à la définition?"},
+    "cases": [
+      {
+        "facts": {"en": "Open-ended identity exploration without a preferred outcome", "fr": "Exploration ouverte de l’identité sans résultat privilégié"},
+        "outcome": {"en": "The clarification in section 320.101 excludes services meeting those conditions.", "fr": "La précision à l’article 320.101 exclut les services qui répondent à ces conditions."}
+      },
+      {
+        "facts": {"en": "A service designed to change sexual orientation to heterosexual", "fr": "Service visant à rendre l’orientation sexuelle hétérosexuelle"},
+        "outcome": {"en": "That purpose is expressly listed in the definition. An offence has its own elements.", "fr": "Ce but figure expressément dans la définition. Les éléments d’une infraction s’examinent séparément."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Reading the stated goal of a program", "fr": "Lire l’objectif déclaré d’un programme"},
+      "text": {"en": "Riley compares two fictional program descriptions. A service that supports open-ended exploration differs under the definition from one designed to produce a heterosexual orientation.", "fr": "Riley compare la description de deux programmes fictifs. Aux termes de la définition, un service d’exploration ouverte se distingue d’un service visant à rendre l’orientation sexuelle hétérosexuelle."}
+    }
+  },
+  "cc-homicide-causation": {
+    "act": "C-46",
+    "rule": "CC-224",
+    "provision": "224",
+    "question": {"en": "Does possible prevention settle causation?", "fr": "La possibilité de prévenir le décès règle-t-elle la causalité?"},
+    "cases": [
+      {
+        "facts": {"en": "The act caused death, though prompt treatment might have prevented it", "fr": "L’acte a causé le décès, même si des soins rapides auraient pu le prévenir"},
+        "outcome": {"en": "Possible prevention does not displace causation under section 224.", "fr": "La possibilité de prévenir le décès n’écarte pas la causalité selon l’article 224."}
+      },
+      {
+        "facts": {"en": "The act did not result in death", "fr": "L’acte n’a pas entraîné le décès"},
+        "outcome": {"en": "Section 224 does not supply the missing causal link.", "fr": "L’article 224 ne supplée pas à l’absence de lien de causalité."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Two separate questions in the medical record", "fr": "Deux questions distinctes dans le dossier médical"},
+      "text": {"en": "During a mock hearing, Imani separates evidence of what caused death from evidence that earlier care might have prevented it. The latter does not by itself resolve the first question.", "fr": "Dans une audience simulée, Imani distingue la preuve de la cause du décès de la preuve que des soins plus précoces auraient pu le prévenir. La seconde ne tranche pas à elle seule la première question."}
+    }
+  },
+  "cc-kidnapping-trafficking-abduction": {
+    "act": "C-46",
+    "rule": "CC-279.04-4",
+    "provision": "279.04(4)",
+    "question": {"en": "Does safety include psychological safety?", "fr": "La sécurité comprend-elle la sécurité psychologique?"},
+    "cases": [
+      {
+        "facts": {"en": "The evidence concerns psychological safety", "fr": "La preuve porte sur la sécurité psychologique"},
+        "outcome": {"en": "It can be considered under the exploitation definition. The court still assesses the full facts.", "fr": "Elle peut être prise en compte dans la définition de l’exploitation. Le tribunal examine l’ensemble des faits."}
+      },
+      {
+        "facts": {"en": "The evidence concerns physical safety", "fr": "La preuve porte sur la sécurité physique"},
+        "outcome": {"en": "Physical safety also falls within the inquiry. Evidence of a threat alone does not decide every element.", "fr": "La sécurité physique entre aussi dans l’analyse. La preuve d’une menace ne tranche pas à elle seule tous les éléments."}
+      }
+    ],
+    "story": {
+      "title": {"en": "An intake note about safety", "fr": "Une note d’accueil sur la sécurité"},
+      "text": {"en": "In a training exercise, Amélie records a worker’s fear for their psychological safety. The legal reviewer includes it in the exploitation analysis instead of treating safety as a question of physical injury alone.", "fr": "Dans un exercice de formation, Amélie consigne la crainte d’un travailleur pour sa sécurité psychologique. L’analyste juridique en tient compte dans l’analyse de l’exploitation sans limiter la sécurité aux blessures physiques."}
+    }
+  },
+  "cc-maid-suicide-organs": {
+    "act": "C-46",
+    "rule": "CC-241.2-1",
+    "provision": "241.2(1)",
+    "question": {"en": "Does the applicant meet the adult age condition?", "fr": "Le demandeur remplit-il la condition d’âge?"},
+    "cases": [
+      {
+        "facts": {"en": "Applicant is seventeen", "fr": "Demandeur âgé de dix-sept ans"},
+        "outcome": {"en": "The minimum age condition for medical assistance in dying is unmet.", "fr": "L’âge minimal exigé pour l’aide médicale à mourir n’est pas atteint."}
+      },
+      {
+        "facts": {"en": "Applicant is eighteen", "fr": "Demandeur âgé de dix-huit ans"},
+        "outcome": {"en": "The age condition is met. Capacity and the other statutory conditions require separate assessment.", "fr": "La condition d’âge est remplie. La capacité et les autres conditions légales doivent être évaluées séparément."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Age and capacity on separate lines", "fr": "L’âge et la capacité sur deux lignes"},
+      "text": {"en": "For a policy training exercise, Ana prepares a checklist for eligibility reviewers. Turning eighteen meets the age condition, while capacity remains a distinct part of the assessment.", "fr": "Pour un exercice de formation, Ana prépare une liste de vérification de l’admissibilité. Avoir dix-huit ans satisfait à la condition d’âge, tandis que la capacité demeure un critère distinct."}
+    }
+  },
+  "cc-murder-manslaughter": {
+    "act": "C-46",
+    "rule": "CC-231-2",
+    "provision": "231(2)",
+    "question": {"en": "What does planning and deliberation establish?", "fr": "Qu’établissent la préméditation et le propos délibéré?"},
+    "cases": [
+      {
+        "facts": {"en": "Murder is established and both elements are proved", "fr": "Le meurtre, la préméditation et le propos délibéré sont établis"},
+        "outcome": {"en": "Subsection 231(2) classifies the murder as first degree.", "fr": "Le paragraphe 231(2) qualifie le meurtre de meurtre au premier degré."}
+      },
+      {
+        "facts": {"en": "Murder is established but planning is unproved", "fr": "Le meurtre est établi, mais la préméditation ne l’est pas"},
+        "outcome": {"en": "This basis for first degree murder is unavailable. Other parts of section 231 may apply.", "fr": "Ce fondement du meurtre au premier degré ne s’applique pas. D’autres dispositions de l’article 231 peuvent s’appliquer."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Classifying a verdict in a mock trial", "fr": "La qualification d’un verdict dans un procès simulé"},
+      "text": {"en": "The class assumes murder is established. Emil looks separately for findings on planning and deliberation before assigning a degree under subsection 231(2).", "fr": "La classe tient le meurtre pour établi. Émile cherche des conclusions distinctes sur la préméditation et le propos délibéré avant de qualifier le meurtre selon le paragraphe 231(2)."}
+    }
+  },
+  "cc-parties-defences": {
+    "act": "C-46",
+    "rule": "CC-24-2",
+    "provision": "24(2)",
+    "question": {"en": "Has preparation become an attempt?", "fr": "Les préparatifs sont-ils devenus une tentative?"},
+    "cases": [
+      {
+        "facts": {"en": "Only a plan on paper", "fr": "Un simple plan sur papier"},
+        "outcome": {"en": "Mere preparation is insufficient. Whether conduct goes further is a question of law.", "fr": "De simples préparatifs sont insuffisants. Déterminer si la conduite va plus loin est une question de droit."}
+      },
+      {
+        "facts": {"en": "Conduct beyond preparation, with intent", "fr": "Acte dépassant les préparatifs, avec intention"},
+        "outcome": {"en": "The court can find an attempt under subsection 24(1), even if completing the offence was impossible.", "fr": "Le tribunal peut conclure à une tentative au sens du paragraphe 24(1), même si l’infraction était impossible à réaliser."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Where the plan stops", "fr": "Là où le plan s’arrête"},
+      "text": {"en": "In a mock trial, Jules separates the planning notes from what the accused actually did. The judge must decide whether the proved conduct went beyond mere preparation.", "fr": "Dans un procès simulé, Jules distingue les notes de planification des actes accomplis par l’accusé. Le juge doit décider si les actes prouvés dépassent les simples préparatifs."}
+    }
+  },
+  "cc-sexual-activity-evidence": {
+    "act": "C-46",
+    "rule": "CC-276-1",
+    "provision": "276(1)",
+    "question": {"en": "Can past sexual activity support the proposed inference?", "fr": "L’activité sexuelle antérieure peut-elle appuyer l’inférence proposée?"},
+    "cases": [
+      {
+        "facts": {"en": "Used to infer the complainant was more likely to consent", "fr": "Servir à inférer que le plaignant était plus susceptible de consentir"},
+        "outcome": {"en": "Subsection 276(1) prohibits that inference in the proceedings it covers.", "fr": "Le paragraphe 276(1) interdit cette inférence dans les procédures qu’il vise."}
+      },
+      {
+        "facts": {"en": "Offered for another evidentiary purpose", "fr": "Preuve présentée à une autre fin"},
+        "outcome": {"en": "This inference bar does not decide the request. The admissibility criteria and procedures still apply.", "fr": "Cette interdiction ne tranche pas la demande. Les critères et la procédure d’admissibilité demeurent applicables."}
+      }
+    ],
+    "story": {
+      "title": {"en": "The reason for offering the evidence", "fr": "La raison de présenter la preuve"},
+      "text": {"en": "In a mock hearing, Jo asks counsel to state the inference they want the court to draw. The judge applies the statutory prohibition before considering any distinct, permitted evidentiary purpose.", "fr": "Dans une audience simulée, Jo demande à l’avocat de préciser l’inférence recherchée. Le juge applique l’interdiction légale avant d’examiner toute autre fin probatoire permise."}
+    }
+  },
+  "cc-sexual-commodification": {
+    "act": "C-46",
+    "rule": "CC-286.5-1-a",
+    "provision": "286.5(1)(a)",
+    "question": {"en": "Whose services generated the benefit?", "fr": "De quels services provient l’avantage?"},
+    "cases": [
+      {
+        "facts": {"en": "Benefit from the person’s own sexual services", "fr": "Avantage provenant des propres services sexuels de la personne"},
+        "outcome": {"en": "Paragraph 286.5(1)(a) bars prosecuting that person under section 286.2 for that benefit.", "fr": "L’alinéa 286.5(1)a) empêche de poursuivre cette personne sous le régime de l’article 286.2 pour cet avantage."}
+      },
+      {
+        "facts": {"en": "Benefit from services provided by someone else", "fr": "Avantage provenant des services d’une autre personne"},
+        "outcome": {"en": "This own-services immunity does not apply. Liability depends on the offence and any other applicable provisions.", "fr": "Cette immunité liée à ses propres services ne s’applique pas. La responsabilité dépend de l’infraction et des autres dispositions applicables."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Whose income appears in the ledger?", "fr": "À qui se rapporte le revenu inscrit au registre?"},
+      "text": {"en": "In a fictional legal clinic file, Léa identifies the person who provided the services before applying the statutory prosecution immunity to the benefit at issue.", "fr": "Dans un dossier fictif de clinique juridique, Léa identifie la personne qui a fourni les services avant d’appliquer à l’avantage en cause l’immunité de poursuite prévue par la loi."}
+    }
+  },
+  "cpp-admin-core": {
+    "act": "C-8",
+    "rule": "CPP-96-1",
+    "provision": "96(1)",
+    "question": {"en": "Who can request a CPP earnings statement?", "fr": "Qui peut demander un état des gains ouvrant droit à pension?"},
+    "cases": [
+      {
+        "facts": {"en": "A contributor applies in the prescribed manner", "fr": "Un cotisant présente une demande selon les modalités prescrites"},
+        "outcome": {"en": "The contributor can require the Minister to furnish or make available the statement.", "fr": "Le cotisant peut exiger que le ministre lui fournisse l’état ou le mette à sa disposition."}
+      },
+      {
+        "facts": {"en": "An unrelated person asks for the contributor’s statement", "fr": "Une personne sans lien demande l’état du cotisant"},
+        "outcome": {"en": "Subsection 96(1) gives the right to the contributor.", "fr": "Le paragraphe 96(1) confère ce droit au cotisant."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Before reviewing her contribution history", "fr": "Avant d’examiner son historique de cotisations"},
+      "text": {"en": "Priya suspects a year is missing. She requests her own statement under section 96 to compare the recorded unadjusted pensionable earnings with her employment records.", "fr": "Priya soupçonne qu’une année manque. Elle demande son état selon l’article 96 pour comparer les gains non ajustés ouvrant droit à pension à ses documents d’emploi."}
+    }
+  },
+  "cpp-admin-review": {
+    "act": "C-8",
+    "rule": "CPP-113.1-1",
+    "provision": "113.1(1)",
+    "question": {"en": "How often do finance ministers review the CPP?", "fr": "À quelle fréquence les ministres des Finances examinent-ils le RPC?"},
+    "cases": [
+      {
+        "facts": {"en": "Three years have passed since the preceding review year", "fr": "Trois ans se sont écoulés depuis l’année du dernier examen"},
+        "outcome": {"en": "The statutory triennial review cycle calls for a review in that year.", "fr": "Le cycle triennal prévu par la loi appelle un examen cette année-là."}
+      },
+      {
+        "facts": {"en": "Only one year has passed", "fr": "Une seule année s’est écoulée"},
+        "outcome": {"en": "The ordinary cycle does not call for another review that year.", "fr": "Le cycle ordinaire ne prévoit pas d’autre examen cette année-là."}
+      }
+    ],
+    "story": {
+      "title": {"en": "The next review belongs in a different budget year", "fr": "Le prochain examen tombe dans un autre exercice budgétaire"},
+      "text": {"en": "A policy analyst, Isaac, builds a calendar for the federal and participating provincial ministers. He marks a three-year review cycle and records recommendations as possible outcomes of the review.", "fr": "Isaac, analyste des politiques, prépare un calendrier pour les ministres fédéral et provinciaux concernés. Il inscrit un cycle d’examen de trois ans et indique que l’examen peut déboucher sur des recommandations."}
+    }
+  },
+  "cpp-contributions": {
+    "act": "C-8",
+    "rule": "CPP-6-1",
+    "provision": "6(1)",
+    "question": {"en": "Is the job pensionable employment under the ordinary rule?", "fr": "L’emploi ouvre-t-il droit à pension selon la règle générale?"},
+    "cases": [
+      {
+        "facts": {"en": "Ordinary employment in Canada with no exception", "fr": "Emploi ordinaire au Canada, sans exception"},
+        "outcome": {"en": "Paragraph 6(1)(a) includes the job in pensionable employment.", "fr": "L’alinéa 6(1)a) inclut cet emploi dans les emplois ouvrant droit à pension."}
+      },
+      {
+        "facts": {"en": "Employment expressly excepted and not included by regulation", "fr": "Emploi expressément excepté et non inclus par règlement"},
+        "outcome": {"en": "The ordinary inclusion does not apply to this job.", "fr": "L’inclusion générale ne s’applique pas à cet emploi."}
+      }
+    ],
+    "story": {
+      "title": {"en": "A new hire in the payroll file", "fr": "Une nouvelle recrue dans le dossier de paie"},
+      "text": {"en": "A payroll clerk, Max, first checks the location and whether an exception applies. The ordinary employment is pensionable, so he moves on to calculate contributions under the applicable rules.", "fr": "Max, préposé à la paie, commence par vérifier le lieu de travail et l’existence d’une exception. L’emploi ordinaire ouvre droit à pension, et il passe au calcul des cotisations selon les règles applicables."}
+    }
+  },
+  "cpp-disability": {
+    "act": "C-8",
+    "rule": "CPP-42-2",
+    "provision": "42(2)",
+    "question": {"en": "Does the condition meet both parts of the CPP disability definition?", "fr": "L’état remplit-il les deux volets de la définition de l’invalidité du RPC?"},
+    "cases": [
+      {
+        "facts": {"en": "Substantially gainful work is regularly impossible and the condition is likely indefinite", "fr": "Occupation véritablement rémunératrice régulièrement impossible et état probablement de durée indéfinie"},
+        "outcome": {"en": "The assumed facts meet the severe and prolonged tests if determined as prescribed. Other benefit conditions apply.", "fr": "Sous réserve d’une décision conforme aux modalités prescrites, les faits répondent aux critères de gravité et de durée. D’autres conditions de prestation s’appliquent."}
+      },
+      {
+        "facts": {"en": "Work is impossible for now, with full recovery expected soon", "fr": "Travail impossible pour l’instant, avec rétablissement complet attendu bientôt"},
+        "outcome": {"en": "Even if severe, the condition on these facts does not meet the prolonged test.", "fr": "Même s’il est grave, l’état décrit ne satisfait pas au critère de durée."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Two questions in Pat’s disability file", "fr": "Deux questions dans le dossier d’invalidité de Pat"},
+      "text": {"en": "Pat’s caseworker gathers evidence about both regular work capacity and prognosis. A serious short-term limitation and an indefinite one can lead to different results under the CPP definition.", "fr": "L’intervenante de Pat rassemble des preuves sur la capacité de travailler régulièrement et sur le pronostic. Une limitation grave de courte durée et une limitation indéfinie peuvent mener à des résultats différents selon la définition du RPC."}
+    }
+  },
+  "cpp-post-retirement-sharing": {
+    "act": "C-8",
+    "rule": "CPP-65p1-5",
+    "provision": "65.1(5)",
+    "question": {"en": "When must the Minister notify the other partner?", "fr": "Quand le ministre doit-il aviser l’autre partenaire?"},
+    "cases": [
+      {
+        "facts": {"en": "One partner submits an assignment application", "fr": "L’un des partenaires présente une demande de cession"},
+        "outcome": {"en": "The Minister must notify the other spouse or common-law partner without delay.", "fr": "Le ministre doit aviser sans délai l’autre époux ou conjoint de fait."}
+      },
+      {
+        "facts": {"en": "One partner asks about sharing but has not applied", "fr": "L’un des partenaires se renseigne sans présenter de demande"},
+        "outcome": {"en": "The notification duty in this subsection has not been triggered.", "fr": "L’obligation d’aviser prévue par ce paragraphe n’est pas déclenchée."}
+      }
+    ],
+    "story": {
+      "title": {"en": "An application starts a notification step", "fr": "Une demande déclenche l’envoi d’un avis"},
+      "text": {"en": "When Sasha submits a CPP pension-sharing application, the Minister promptly advises Sasha’s partner. The notice tells the partner about the application before an approval decision is made.", "fr": "Lorsque Sasha présente une demande de partage de pension du RPC, le ministre en avise rapidement son partenaire. L’avis l’informe de la demande avant la décision d’approbation."}
+    }
+  },
+  "cpp-retirement": {
+    "act": "C-8",
+    "rule": "CPP-44-1",
+    "provision": "44(1)",
+    "story": {
+      "title": {"en": "The birthday that opens the retirement pension window", "fr": "L’anniversaire qui ouvre l’accès à la pension de retraite"},
+      "text": {"en": "Gabriel plans to apply for a CPP retirement pension as he approaches age sixty. At sixty he meets the minimum age condition for contributors, while the timing and amount of a payment depend on separate rules.", "fr": "Gabriel prévoit demander une pension de retraite du RPC à l’approche de ses soixante ans. À cet âge, il satisfait à la condition d’âge minimal applicable aux cotisants. Le début et le montant du versement relèvent de règles distinctes."}
+    }
+  },
+  "cpp-survivor-death-amounts": {
+    "act": "C-8",
+    "rule": "CPP-57-1.2",
+    "provision": "57(1.2)",
+    "question": {"en": "Do the estate’s facts meet the $5,000 rule?", "fr": "La succession remplit-elle les conditions du montant de 5 000 $?"},
+    "cases": [
+      {
+        "facts": {"en": "Death in 2025, estate qualifies, no prior pension and no survivor’s pension payable", "fr": "Décès en 2025, succession admissible, aucune pension antérieure ni pension de survivant payable"},
+        "outcome": {"en": "On these assumptions the estate’s lump sum is $5,000 under subsection 57(1.2).", "fr": "Selon ces hypothèses, la somme forfaitaire de la succession est de 5 000 $ au titre du paragraphe 57(1.2)."}
+      },
+      {
+        "facts": {"en": "Same facts, but the contributor had received a CPP retirement pension", "fr": "Mêmes faits, mais le cotisant avait reçu une pension de retraite du RPC"},
+        "outcome": {"en": "The $5,000 rule does not apply. The ordinary death benefit rules must be checked.", "fr": "La règle des 5 000 $ ne s’applique pas. Il faut vérifier les règles ordinaires de la prestation de décès."}
+      }
+    ],
+    "story": {
+      "title": {"en": "The pension history in an estate file", "fr": "L’historique des pensions dans un dossier de succession"},
+      "text": {"en": "An estate representative, Sienna, checks for past pension payments and any survivor’s pension. Both facts matter before the estate can use the special $5,000 amount.", "fr": "Sienna, représentante de la succession, vérifie les pensions versées par le passé et l’existence d’une pension de survivant. Ces deux faits importent avant d’appliquer le montant spécial de 5 000 $."}
+    }
+  },
+  "cpp-survivor-death-entitlement": {
+    "act": "C-8",
+    "rule": "CPP-44-1-F",
+    "provision": "44(1)(f)",
+    "question": {"en": "Does the basic contribution record meet the orphan’s benefit test?", "fr": "Le dossier des cotisations de base satisfait-il au critère de la prestation d’orphelin?"},
+    "cases": [
+      {
+        "facts": {"en": "The deceased contributor met the minimum qualifying period", "fr": "Le cotisant décédé a satisfait à la période minimale d’admissibilité"},
+        "outcome": {"en": "The contribution element is met for a child who qualifies as an orphan under the Plan.", "fr": "Le critère de cotisation est rempli pour l’enfant qui répond à la définition d’orphelin du Régime."}
+      },
+      {
+        "facts": {"en": "The record does not meet the minimum qualifying period", "fr": "Le dossier ne satisfait pas à la période minimale d’admissibilité"},
+        "outcome": {"en": "The ordinary contribution test in paragraph 44(1)(f) is unmet.", "fr": "Le critère ordinaire de cotisation prévu à l’alinéa 44(1)f) n’est pas rempli."}
+      }
+    ],
+    "story": {
+      "title": {"en": "A guardian asks about a child’s benefit", "fr": "Une tutrice s’informe sur une prestation pour enfant"},
+      "text": {"en": "After a contributor dies, Nadine helps a guardian identify the orphan’s benefit. The reviewer checks the deceased contributor’s record as well as the child’s status.", "fr": "Après le décès d’un cotisant, Nadine aide une tutrice à repérer la prestation d’orphelin. L’agent examine le dossier du cotisant décédé ainsi que le statut de l’enfant."}
+    }
+  },
+  "cpp-survivor-death-payment": {
+    "act": "C-8",
+    "rule": "CPP-71-1",
+    "provision": "71(1)",
+    "question": {"en": "Who normally receives an approved CPP death benefit?", "fr": "Qui reçoit normalement une prestation de décès du RPC approuvée?"},
+    "cases": [
+      {
+        "facts": {"en": "An estate exists and applies within the prescribed time", "fr": "Une succession existe et fait la demande dans le délai prévu"},
+        "outcome": {"en": "The estate is the ordinary recipient under subsection 71(1).", "fr": "La succession est la bénéficiaire habituelle selon le paragraphe 71(1)."}
+      },
+      {
+        "facts": {"en": "Reasonable inquiries establish that there is no estate", "fr": "Des recherches raisonnables établissent l’absence de succession"},
+        "outcome": {"en": "The Minister can direct payment to a prescribed person or body under subsection 71(2).", "fr": "Le ministre peut ordonner le versement à une personne ou à un organisme prévu par règlement selon le paragraphe 71(2)."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Who should receive the approved payment?", "fr": "Qui devrait recevoir le versement approuvé?"},
+      "text": {"en": "After approval of a death benefit, Xavier sends the estate documents to the administrator. They identify the ordinary recipient and help prevent payment being directed to the wrong applicant.", "fr": "Après l’approbation d’une prestation de décès, Xavier transmet les documents de succession à l’administrateur. Ils permettent d’identifier le destinataire habituel et d’éviter un versement au mauvais demandeur."}
+    }
+  },
+  "csfa-forgiveness-recovery": {
+    "act": "S-22.7",
+    "rule": "CSFA-10-1A",
+    "provision": "10(1)",
+    "question": {"en": "Does a prescribed student loan obligation end at death?", "fr": "L’obligation liée à un prêt d’études prescrit prend-elle fin au décès?"},
+    "cases": [
+      {
+        "facts": {"en": "The borrower dies while owing a prescribed student loan", "fr": "Décès d’une personne qui doit rembourser un prêt d’études prescrit"},
+        "outcome": {"en": "The borrower’s obligations on that loan terminate under subsection 10(1).", "fr": "Les obligations de l’emprunteur à l’égard du prêt prennent fin selon le paragraphe 10(1)."}
+      },
+      {
+        "facts": {"en": "The balance is on an ordinary private line of credit", "fr": "Le solde relève d’une marge de crédit privée ordinaire"},
+        "outcome": {"en": "This student loan provision does not determine the private balance.", "fr": "Cette disposition sur les prêts d’études ne règle pas le sort du solde privé."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Which balance belongs on the estate list?", "fr": "Quel solde inscrire au dossier de succession?"},
+      "text": {"en": "Marianne checks the governing program for each debt in an estate. She distinguishes the prescribed student loan, whose obligations terminate at death, from a private balance that needs separate review.", "fr": "Marianne vérifie le régime applicable à chaque dette de la succession. Elle distingue le prêt d’études prescrit, dont les obligations prennent fin au décès, du solde privé à examiner séparément."}
+    }
+  },
+  "csfa-loans-agreements": {
+    "act": "S-22.7",
+    "rule": "CSFA-6.1-1",
+    "provision": "6.1(1)",
+    "question": {"en": "Who can sign a federal student loan agreement on behalf of the Minister?", "fr": "Qui peut conclure une entente de prêt d’études fédéral au nom du ministre?"},
+    "cases": [
+      {
+        "facts": {"en": "A person authorized by ministerial order", "fr": "Une personne autorisée par arrêté du ministre"},
+        "outcome": {"en": "The person may enter into an agreement with a qualifying student, subject to subsection 6.1(2).", "fr": "Cette personne peut conclure une entente avec un étudiant admissible, sous réserve du paragraphe 6.1(2)."}
+      },
+      {
+        "facts": {"en": "A campus adviser without a ministerial authorization", "fr": "Un conseiller du campus sans autorisation ministérielle"},
+        "outcome": {"en": "The adviser has no authority from this subsection to sign for the Minister.", "fr": "Ce paragraphe ne donne pas au conseiller le pouvoir de signer au nom du ministre."}
+      }
+    ],
+    "story": {
+      "title": {"en": "A referral from the campus aid office", "fr": "Une orientation du bureau d’aide financière"},
+      "text": {"en": "Elsie helps a student complete a loan agreement and refers the signature to an authorized representative. The adviser’s student support role alone does not confer signing authority.", "fr": "Elsie aide un étudiant à préparer son entente de prêt et transmet le dossier à un représentant autorisé pour la signature. Le rôle de conseil ne confère pas à lui seul le pouvoir de signer."}
+    }
+  },
+  "csfa-loans-certificates-limits": {
+    "act": "S-22.7",
+    "rule": "CSFA-12-4",
+    "provision": "12(4)",
+    "question": {"en": "Which limit controls the full-time loan?", "fr": "Quel plafond régit le prêt à temps plein?"},
+    "cases": [
+      {
+        "facts": {"en": "Prescribed cap $4,000, prescribed share of need $3,500", "fr": "Plafond prescrit de 4 000 $, part prescrite du besoin de 3 500 $"},
+        "outcome": {"en": "The maximum in this example is $3,500, the lesser amount.", "fr": "Le maximum dans cet exemple est de 3 500 $, soit le moindre montant."}
+      },
+      {
+        "facts": {"en": "Prescribed cap $4,000, prescribed share of need $5,000", "fr": "Plafond prescrit de 4 000 $, part prescrite du besoin de 5 000 $"},
+        "outcome": {"en": "The same rule limits the loan to $4,000.", "fr": "La même règle plafonne le prêt à 4 000 $."}
+      }
+    ],
+    "story": {
+      "title": {"en": "A cap below the assessed share of need", "fr": "Un plafond inférieur à la part du besoin évalué"},
+      "text": {"en": "For a classroom exercise, Noor sets a fictional full-time loan cap of $4,000 and a prescribed share of need of $5,000. The lower cap controls. The figures illustrate the comparison and are hypothetical.", "fr": "Dans un exercice, Noor pose un plafond fictif de 4 000 $ et une part prescrite du besoin de 5 000 $. Le plafond inférieur s’applique. Les chiffres hypothétiques illustrent la comparaison."}
+    }
+  },
+  "csfa-repayment": {
+    "act": "S-22.7",
+    "rule": "CSFA-7-1.1",
+    "provision": "7(1.1)",
+    "story": {
+      "title": {"en": "Interest on either side of April 1", "fr": "Les intérêts avant et après le 1er avril"},
+      "text": {"en": "Jade checks a federal student loan statement with an interest balance accrued before April 1, 2023. The new no-interest rule applies beginning that day, while subsection 7(1.1) preserves liability for interest accrued earlier.", "fr": "Jade vérifie un relevé de prêt d’études fédéral dont le solde comprend des intérêts courus avant le 1er avril 2023. La nouvelle règle s’applique à compter de ce jour, tandis que le paragraphe 7(1.1) maintient l’obligation de payer les intérêts antérieurs."}
+    }
+  },
+  "ei-benefit-repayment": {
+    "act": "E-5.6",
+    "rule": "EIA-145-1",
+    "provision": "145(1)",
+    "question": {"en": "Which amount sets the EI repayment base?", "fr": "Quel montant fixe la base du remboursement de prestations d’AE?"},
+    "cases": [
+      {
+        "facts": {"en": "$2,000 of covered benefits and $500 above the income threshold", "fr": "2 000 $ de prestations visées et revenu de 500 $ au-dessus du seuil"},
+        "outcome": {"en": "If no exception applies, the repayment is 30% of $500, or $150.", "fr": "En l’absence d’exception, le remboursement est de 30 % de 500 $, soit 150 $."}
+      },
+      {
+        "facts": {"en": "$500 of covered benefits and $2,000 above the threshold", "fr": "500 $ de prestations visées et revenu de 2 000 $ au-dessus du seuil"},
+        "outcome": {"en": "The repayment is still $150, now limited by the amount of covered benefits.", "fr": "Le remboursement demeure de 150 $, cette fois parce que le montant des prestations visées est le moindre."}
+      }
+    ],
+    "story": {
+      "title": {"en": "A small amount above the income threshold", "fr": "Un faible dépassement du seuil de revenu"},
+      "text": {"en": "Alma compares her regular EI benefits with the amount by which her income exceeds the statutory threshold. Assuming no exception, the smaller figure is the base for the 30% repayment.", "fr": "Alma compare ses prestations régulières d’assurance-emploi à la partie de son revenu qui dépasse le seuil légal. En l’absence d’exception, le plus petit montant sert de base au remboursement de 30 %."}
+    }
+  },
+  "ei-premiums-earnings": {
+    "act": "E-5.6",
+    "rule": "EI-68",
+    "provision": "68",
+    "question": {"en": "How does the ordinary employer EI premium change?", "fr": "Comment la cotisation patronale ordinaire d’AE varie-t-elle?"},
+    "cases": [
+      {
+        "facts": {"en": "$100 in employee premiums required to be deducted", "fr": "100 $ à retenir sur la rémunération des employés"},
+        "outcome": {"en": "With no special rate, the employer premium is 1.4 × $100 = $140.", "fr": "Sans taux spécial, la cotisation patronale est de 1,4 × 100 $ = 140 $."}
+      },
+      {
+        "facts": {"en": "$250 in employee premiums required to be deducted", "fr": "250 $ à retenir sur la rémunération des employés"},
+        "outcome": {"en": "With the same assumptions, the employer premium is $350.", "fr": "Selon les mêmes hypothèses, la cotisation patronale s’élève à 350 $."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Two payroll totals for one pay run", "fr": "Deux totaux pour une même période de paie"},
+      "text": {"en": "Lina totals the required employee EI deductions at $100. She records a separate $140 employer premium using the ordinary statutory multiplier.", "fr": "Lina calcule des retenues d’assurance-emploi de 100 $ pour les employés. Elle inscrit séparément une cotisation patronale de 140 $ en appliquant le multiplicateur légal ordinaire."}
+    }
+  },
+  "ei-self-employed-benefits": {
+    "act": "E-5.6",
+    "rule": "EIA-152.02-1",
+    "provision": "152.02(1)",
+    "question": {"en": "Has the self-employed worker opted into the program?", "fr": "Le travailleur autonome a-t-il adhéré au régime?"},
+    "cases": [
+      {
+        "facts": {"en": "Permanent resident with an agreement with the Commission", "fr": "Résident permanent qui a conclu un accord avec la Commission"},
+        "outcome": {"en": "The agreement and residence-status condition in subsection 152.02(1) are met. A claim still has separate eligibility criteria.", "fr": "Les conditions d’accord et de statut prévues au paragraphe 152.02(1) sont remplies. Une demande de prestations comporte d’autres critères."}
+      },
+      {
+        "facts": {"en": "Permanent resident without an agreement", "fr": "Résident permanent sans accord"},
+        "outcome": {"en": "The agreement requirement is unmet.", "fr": "L’exigence relative à l’accord n’est pas remplie."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Registering before submitting a claim", "fr": "Adhérer avant de présenter une demande de prestations"},
+      "text": {"en": "A freelance designer, Samira, enters into an agreement with the Commission and records its date. When she later needs benefits, the agreement is one of the facts checked against the program’s conditions.", "fr": "Samira, graphiste autonome, conclut un accord avec la Commission et en note la date. Lorsqu’elle aura besoin de prestations, l’accord fera partie des faits examinés au regard des conditions du régime."}
+    }
+  },
+  "ei-special-benefits": {
+    "act": "E-5.6",
+    "rule": "EIA-23-IRREV",
+    "provision": "23(1.2)",
+    "question": {"en": "When does the parental benefit election become irrevocable?", "fr": "Quand le choix de prestations parentales devient-il irrévocable?"},
+    "cases": [
+      {
+        "facts": {"en": "A parental benefit has been paid for the same child", "fr": "Une prestation parentale a été versée pour le même enfant"},
+        "outcome": {"en": "The statutory election is irrevocable under subsection 23(1.2).", "fr": "Le choix est irrévocable au titre du paragraphe 23(1.2)."}
+      },
+      {
+        "facts": {"en": "No covered parental benefit has been paid for the child", "fr": "Aucune prestation parentale visée n’a été versée pour l’enfant"},
+        "outcome": {"en": "The payment trigger in this subsection has not yet occurred.", "fr": "Le fait générateur prévu par ce paragraphe, soit le versement, ne s’est pas encore produit."}
+      }
+    ],
+    "story": {
+      "title": {"en": "A decision before the first parental payment", "fr": "Un choix avant le premier versement parental"},
+      "text": {"en": "Emmy revisits the family’s election before the first parental payment for their child. She checks payment status because a covered payment for that child makes the election irrevocable.", "fr": "Emmy revoit le choix familial avant le premier versement de prestations parentales pour l’enfant. Elle vérifie l’état des versements, car un versement visé pour cet enfant rend le choix irrévocable."}
+    }
+  },
+  "eta-admin-collection-liability": {
+    "act": "E-15",
+    "rule": "ETA-325-3",
+    "provision": "325(3)",
+    "question": {"en": "How does a payment affect shared GST/HST liability?", "fr": "Quel effet un paiement a-t-il sur la responsabilité solidaire liée à la TPS/TVH?"},
+    "cases": [
+      {
+        "facts": {"en": "The recipient pays $100 towards their shared liability", "fr": "Le bénéficiaire verse 100 $ au titre de sa dette solidaire"},
+        "outcome": {"en": "The payment discharges both parties’ liability to the extent of the $100.", "fr": "Le paiement libère les deux parties à concurrence de 100 $."}
+      },
+      {
+        "facts": {"en": "The transferor pays $100 and still owes more than the shared liability", "fr": "L’auteur du transfert verse 100 $ et doit encore plus que le montant de la dette solidaire"},
+        "outcome": {"en": "The recipient’s shared liability does not fall on these facts.", "fr": "Selon ces faits, la responsabilité solidaire du bénéficiaire ne diminue pas."}
+      }
+    ],
+    "story": {
+      "title": {"en": "A payment credited to the right account", "fr": "Un paiement porté au bon compte"},
+      "text": {"en": "Two fictitious taxpayers share liability for part of a GST/HST debt after a property transfer. Jules records who made the latest payment before deciding which balances decrease under subsection 325(3).", "fr": "Deux contribuables fictifs sont solidairement responsables d’une partie d’une dette de TPS/TVH après un transfert de bien. Jules note qui a fait le dernier paiement avant de déterminer quels soldes diminuent selon le paragraphe 325(3)."}
+    }
+  },
+  "eta-admin-general": {
+    "act": "E-15",
+    "rule": "ETA-276-5",
+    "provision": "276(5)",
+    "question": {"en": "What rights does a witness have in a GST/HST inquiry?", "fr": "Quels droits a un témoin dans une enquête sur la TPS/TVH?"},
+    "cases": [
+      {
+        "facts": {"en": "Witness requests a transcript of their own evidence from the Minister", "fr": "Le témoin demande au ministre une transcription de sa propre déposition"},
+        "outcome": {"en": "The witness is entitled to receive it and may also be represented by counsel.", "fr": "Le témoin a droit à la transcription et peut aussi se faire représenter par un avocat."}
+      },
+      {
+        "facts": {"en": "Witness makes no transcript request", "fr": "Le témoin ne demande aucune transcription"},
+        "outcome": {"en": "This subsection does not require automatic delivery of a transcript.", "fr": "Ce paragraphe ne prévoit pas l’envoi automatique de la transcription."}
+      }
+    ],
+    "story": {
+      "title": {"en": "A witness asks for her testimony", "fr": "Une témoin demande sa déposition"},
+      "text": {"en": "After testifying in a fictional inquiry, Lou asks the Minister for a transcript of her evidence. Subsection 276(5) gives her a right to that record on request.", "fr": "Après avoir témoigné dans une enquête fictive, Lou demande au ministre la transcription de sa déposition. Le paragraphe 276(5) lui donne accès à ce document sur demande."}
+    }
+  },
+  "eta-admin-offences": {
+    "act": "E-15",
+    "rule": "ETA-326-2",
+    "provision": "326(2)",
+    "question": {"en": "When can a court order compliance under this subsection?", "fr": "Quand le tribunal peut-il ordonner l’observation de la disposition?"},
+    "cases": [
+      {
+        "facts": {"en": "A conviction under subsection 326(1) for failure to comply", "fr": "Une déclaration de culpabilité pour défaut d’observation selon le paragraphe 326(1)"},
+        "outcome": {"en": "The court may make an order to enforce compliance.", "fr": "Le tribunal peut rendre une ordonnance pour faire observer la disposition."}
+      },
+      {
+        "facts": {"en": "A notice of concern has arrived, with no conviction", "fr": "Un avis signalant un problème a été reçu, sans déclaration de culpabilité"},
+        "outcome": {"en": "The conviction trigger for this court power is absent.", "fr": "La déclaration de culpabilité requise pour ce pouvoir judiciaire fait défaut."}
+      }
+    ],
+    "story": {
+      "title": {"en": "A compliance order following conviction", "fr": "Une ordonnance après la déclaration de culpabilité"},
+      "text": {"en": "Clara compares the judgment and the compliance order in a fictional GST/HST case. The conviction permits the judge to order steps to secure compliance with the provision.", "fr": "Clara compare le jugement et l’ordonnance dans un dossier fictif de TPS/TVH. La déclaration de culpabilité permet au juge d’ordonner des mesures pour faire observer la disposition."}
+    }
+  },
+  "eta-admin-return-interest": {
+    "act": "E-15",
+    "rule": "ETA-280-1",
+    "provision": "280(1)",
+    "question": {"en": "Which days count for ordinary late-payment interest?", "fr": "Quels jours comptent pour les intérêts ordinaires de retard?"},
+    "cases": [
+      {
+        "facts": {"en": "Payment on the due date", "fr": "Paiement à la date d’échéance"},
+        "outcome": {"en": "The ordinary late-payment interest period does not begin.", "fr": "La période ordinaire de calcul des intérêts de retard ne commence pas."}
+      },
+      {
+        "facts": {"en": "Balance due May 8 and paid May 11", "fr": "Solde exigible le 8 mai et payé le 11 mai"},
+        "outcome": {"en": "The period starts May 9 and ends on the payment date, May 11.", "fr": "La période commence le 9 mai et prend fin à la date du paiement, le 11 mai."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Counting from the day after the deadline", "fr": "Compter à partir du lendemain de l’échéance"},
+      "text": {"en": "Dara’s shop pays an ordinary GST/HST balance three days late. She marks the day after the due date through the payment date and then looks up the prescribed rate.", "fr": "Le commerce de Dara paie un solde ordinaire de TPS/TVH avec trois jours de retard. Elle relève les jours du lendemain de l’échéance jusqu’à la date du paiement, puis vérifie le taux prescrit."}
+    }
+  },
+  "eta-admin-service": {
+    "act": "E-15",
+    "rule": "ETA-335-2.1",
+    "provision": "335(2.1)",
+    "question": {"en": "What establishes the statutory evidence of electronic sending?", "fr": "Qu’est-ce qui constitue la preuve légale de l’envoi électronique?"},
+    "cases": [
+      {
+        "facts": {"en": "A qualifying affidavit with the notice and sending confirmation", "fr": "Affidavit conforme avec l’avis et la confirmation d’envoi"},
+        "outcome": {"en": "When electronic sending is authorized and the affidavit gives the required facts, it is evidence of sending and of the notice.", "fr": "Quand l’envoi électronique est autorisé et que l’affidavit présente les faits exigés, il fait preuve de l’envoi et de l’avis."}
+      },
+      {
+        "facts": {"en": "A copy of the notice alone", "fr": "Une copie de l’avis seulement"},
+        "outcome": {"en": "This does not meet the affidavit and exhibit requirements of subsection 335(2.1).", "fr": "Cela ne satisfait pas aux exigences du paragraphe 335(2.1) concernant l’affidavit et les pièces."}
+      }
+    ],
+    "story": {
+      "title": {"en": "The confirmation in the evidence file", "fr": "La confirmation dans le dossier de preuve"},
+      "text": {"en": "Estelle checks a fictional affidavit about an electronic notice. She looks for both the notice and the electronic message confirming that it was sent, as well as the officer’s statements.", "fr": "Estelle vérifie un affidavit fictif au sujet d’un avis électronique. Elle cherche l’avis, le message électronique confirmant son envoi et les déclarations de l’agent."}
+    }
+  },
+  "eta-import-goods": {
+    "act": "E-15",
+    "rule": "IMP-215-1",
+    "provision": "215(1)",
+    "question": {"en": "Can customs duties increase the GST import value?", "fr": "Les droits de douane peuvent-ils augmenter la valeur servant au calcul de la TPS?"},
+    "cases": [
+      {
+        "facts": {"en": "$1,000 customs value and $60 in included duties", "fr": "Valeur en douane de 1 000 $ et droits inclus de 60 $"},
+        "outcome": {"en": "Assuming the ordinary valuation rule and no other additions, the value is $1,060.", "fr": "Selon la règle ordinaire d’évaluation, sans autre ajout, la valeur est de 1 060 $."}
+      },
+      {
+        "facts": {"en": "$1,000 customs value and no included duties or taxes", "fr": "Valeur en douane de 1 000 $ et aucun droit ni taxe à inclure"},
+        "outcome": {"en": "The ordinary value for this calculation is $1,000.", "fr": "La valeur ordinaire pour ce calcul est de 1 000 $."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Two figures on the border paperwork", "fr": "Deux chiffres sur les documents douaniers"},
+      "text": {"en": "Rana’s business imports goods with a customs value of $1,000 and $60 in duties that must be included. For the usual import GST valuation, she uses $1,060 before applying the tax rate.", "fr": "L’entreprise de Rana importe des biens d’une valeur en douane de 1 000 $ et assujettis à 60 $ de droits à inclure. Aux fins de l’évaluation ordinaire de la TPS à l’importation, elle retient 1 060 $ avant d’appliquer le taux."}
+    }
+  },
+  "eta-imported-taxable-supplies": {
+    "act": "E-15",
+    "rule": "ITS-218-1",
+    "provision": "218",
+    "question": {"en": "What federal tax does section 218 impose on the assumed supply?", "fr": "Quelle taxe fédérale l’article 218 impose-t-il sur la fourniture supposée?"},
+    "cases": [
+      {
+        "facts": {"en": "Imported taxable supply with $400 in consideration", "fr": "Fourniture taxable importée avec une contrepartie de 400 $"},
+        "outcome": {"en": "Section 218 imposes $20 at 5%. Other provisions may affect reporting or provincial tax.", "fr": "L’article 218 impose 20 $, au taux de 5 %. D’autres dispositions peuvent régir la déclaration ou la taxe provinciale."}
+      },
+      {
+        "facts": {"en": "Imported taxable supply with $1,000 in consideration", "fr": "Fourniture taxable importée avec une contrepartie de 1 000 $"},
+        "outcome": {"en": "Section 218 imposes $50 at the same 5% rate.", "fr": "L’article 218 impose 50 $ au même taux de 5 %."}
+      }
+    ],
+    "story": {
+      "title": {"en": "An overseas invoice already classified for tax", "fr": "Une facture étrangère déjà classée aux fins fiscales"},
+      "text": {"en": "Niko has established that a $400 service is an imported taxable supply. He calculates the section 218 federal amount as $20, then checks any other rules that affect the return.", "fr": "Niko a établi qu’un service de 400 $ est une fourniture taxable importée. Il calcule un montant fédéral de 20 $ selon l’article 218, puis vérifie les autres règles pertinentes pour la déclaration."}
+    }
+  },
+  "eta-input-tax-credits": {
+    "act": "E-15",
+    "rule": "ITC-169-4",
+    "provision": "169(4)",
+    "question": {"en": "Can the registrant claim the input tax credit on this return?", "fr": "L’inscrit peut-il demander le crédit de taxe sur les intrants dans cette déclaration?"},
+    "cases": [
+      {
+        "facts": {"en": "Evidence with the required information obtained before filing", "fr": "Pièces comportant les renseignements exigés obtenues avant la production"},
+        "outcome": {"en": "The timing and documentation gate is met if the evidence is sufficient. Other eligibility rules apply.", "fr": "La condition de délai et de documentation est satisfaite si les preuves sont suffisantes. D’autres règles d’admissibilité s’appliquent."}
+      },
+      {
+        "facts": {"en": "Evidence first obtained after filing the return", "fr": "Pièces obtenues seulement après la production de la déclaration"},
+        "outcome": {"en": "The documentation gate was not met when that return was filed.", "fr": "La condition de documentation n’était pas satisfaite à la production de cette déclaration."}
+      }
+    ],
+    "story": {
+      "title": {"en": "An invoice arrives after filing", "fr": "Une facture arrive après la production"},
+      "text": {"en": "Mel checks when the business obtained adequate evidence for a credit. The invoice that supplied the required information arrived after filing, so the business had not met the documentation gate on that return.", "fr": "Mel vérifie quand l’entreprise a obtenu les pièces justificatives suffisantes. La facture fournissant les renseignements exigés est arrivée après la production, de sorte que la condition n’était pas remplie pour cette déclaration."}
+    }
+  },
+  "eta-interprovincial-imports": {
+    "act": "E-15",
+    "rule": "IPI-220.05-1",
+    "provision": "220.05(1)",
+    "question": {"en": "What triggers this rule for goods moved between provinces?", "fr": "Qu’est-ce qui déclenche cette règle sur les biens déplacés entre provinces?"},
+    "cases": [
+      {
+        "facts": {"en": "Ordinary goods brought into a participating province, no exception", "fr": "Bien ordinaire transféré dans une province participante, sans exception"},
+        "outcome": {"en": "The provincial component is determined under the prescribed rules, subject to the other conditions in the section.", "fr": "La composante provinciale est déterminée selon les règles prescrites, sous réserve des autres conditions de l’article."}
+      },
+      {
+        "facts": {"en": "Goods brought into a non-participating province", "fr": "Bien transféré dans une province non participante"},
+        "outcome": {"en": "This subsection’s participating-province trigger is absent.", "fr": "Le fait générateur lié à une province participante est absent."}
+      }
+    ],
+    "story": {
+      "title": {"en": "A move across a provincial boundary", "fr": "Un déplacement entre provinces"},
+      "text": {"en": "A business moves its own display equipment to a participating province. Before estimating the amount, Fatima checks the destination and whether an exception applies to the equipment or its use.", "fr": "Une entreprise transporte son matériel de présentation dans une province participante. Avant d’estimer le montant, Fatima vérifie la destination et les exceptions applicables au matériel ou à son utilisation."}
+    }
+  },
+  "eta-rebates": {
+    "act": "E-15",
+    "rule": "ETA-261-3",
+    "provision": "261(3)",
+    "question": {"en": "Is the ordinary rebate application within two years?", "fr": "La demande ordinaire de remboursement est-elle présentée dans les deux ans?"},
+    "cases": [
+      {
+        "facts": {"en": "Filed 18 months after the mistaken payment", "fr": "Demande produite 18 mois après le paiement fait par erreur"},
+        "outcome": {"en": "The ordinary two-year filing limit is met. The rebate still has other conditions.", "fr": "Le délai ordinaire de deux ans est respecté. Le remboursement comporte d’autres conditions."}
+      },
+      {
+        "facts": {"en": "Filed 25 months after the mistaken payment", "fr": "Demande produite 25 mois après le paiement fait par erreur"},
+        "outcome": {"en": "The ordinary filing limit is exceeded. Check whether a separate statutory exception applies.", "fr": "Le délai ordinaire est dépassé. Il faut vérifier si une exception légale distincte s’applique."}
+      }
+    ],
+    "story": {
+      "title": {"en": "The payment date on the receipt", "fr": "La date de paiement sur le reçu"},
+      "text": {"en": "Pavel finds a receipt showing that he paid an amount by mistake 18 months ago. He uses the payment date to check whether he can still submit an ordinary rebate application under section 261.", "fr": "Pavel trouve un reçu montrant qu’il a payé une somme par erreur il y a 18 mois. Il utilise la date du paiement pour vérifier s’il peut encore présenter une demande ordinaire de remboursement selon l’article 261."}
+    }
+  },
+  "eta-registration-filing": {
+    "act": "E-15",
+    "rule": "RF-240-1",
+    "provision": "240(1)",
+    "question": {"en": "Does the ordinary GST/HST registration rule require registration?", "fr": "La règle ordinaire de TPS/TVH impose-t-elle l’inscription?"},
+    "cases": [
+      {
+        "facts": {"en": "Resident business making taxable supplies in Canada, no exception", "fr": "Entreprise résidente effectuant des fournitures taxables au Canada, sans exception"},
+        "outcome": {"en": "Registration is required under the general rule.", "fr": "L’inscription est obligatoire selon la règle générale."}
+      },
+      {
+        "facts": {"en": "Ordinary resident small supplier with no special registration trigger", "fr": "Petit fournisseur résident ordinaire sans obligation spéciale d’inscription"},
+        "outcome": {"en": "The general rule excepts this supplier. Voluntary registration may be available.", "fr": "La règle générale exempte ce fournisseur. Une inscription volontaire peut être possible."}
+      }
+    ],
+    "story": {
+      "title": {"en": "The first GST/HST registration review", "fr": "Le premier examen de l’obligation d’inscription à la TPS/TVH"},
+      "text": {"en": "Before opening a workshop, Jun checks whether its Canadian sales are taxable and whether it is a small supplier. Those facts help decide whether GST/HST registration is mandatory.", "fr": "Avant d’ouvrir un atelier, Jun vérifie si les ventes au Canada sont taxables et si l’atelier est un petit fournisseur. Ces faits aident à déterminer si l’inscription à la TPS/TVH est obligatoire."}
+    }
+  },
+  "ita-administration": {
+    "act": "I-3.3",
+    "rule": "ITA-152-2",
+    "provision": "152(2)",
+    "question": {"en": "Who receives the notice after a return is examined?", "fr": "Qui reçoit l’avis après l’examen d’une déclaration?"},
+    "cases": [
+      {
+        "facts": {"en": "One taxpayer filed the return", "fr": "Un contribuable a produit la déclaration"},
+        "outcome": {"en": "The Minister must send the filer a notice of assessment after examination.", "fr": "Le ministre doit envoyer un avis de cotisation à la personne qui a produit la déclaration après l’avoir examinée."}
+      },
+      {
+        "facts": {"en": "Another taxpayer supplied supporting records but did not file the return", "fr": "Un autre contribuable a fourni des pièces sans produire la déclaration"},
+        "outcome": {"en": "The duty in subsection 152(2) concerns the filer’s notice. Providing records does not make the other taxpayer its recipient.", "fr": "L’obligation du paragraphe 152(2) vise l’avis destiné au déclarant. La remise de pièces ne fait pas de l’autre contribuable le destinataire."}
+      }
+    ],
+    "story": {
+      "title": {"en": "A notice without a tax balance", "fr": "Un avis même sans solde d’impôt"},
+      "text": {"en": "Sol files a return showing no balance due. After examining it, the Minister sends a notice of assessment. Sol keeps the notice with the return to record what was assessed.", "fr": "Sol produit une déclaration sans solde à payer. Après l’avoir examinée, le ministre envoie un avis de cotisation. Sol conserve l’avis avec la déclaration pour garder une trace de la cotisation."}
+    }
+  },
+  "ita-anti-avoidance": {
+    "act": "I-3.3",
+    "rule": "ITA-245-4",
+    "provision": "245(4)",
+    "story": {
+      "title": {"en": "The facts behind the tax benefit", "fr": "Les faits derrière l’avantage fiscal"},
+      "text": {"en": "For a classroom file, Elena assumes an avoidance transaction yielded a tax benefit. She traces the purpose of the provisions before deciding whether the facts show misuse or abuse. That finding is a distinct step in applying section 245.", "fr": "Dans un dossier d’exercice, Elena suppose qu’une opération d’évitement a produit un avantage fiscal. Elle recherche l’objet des dispositions avant de déterminer si les faits démontrent un abus. Cette conclusion constitue une étape distincte dans l’application de l’article 245."}
+    }
+  },
+  "ita-capital-gains-acb": {
+    "act": "I-3.3",
+    "rule": "ITA-47-1",
+    "provision": "47(1)",
+    "question": {"en": "How does a second purchase affect the cost of identical shares?", "fr": "Quel effet un deuxième achat a-t-il sur le coût d’actions identiques?"},
+    "cases": [
+      {
+        "facts": {"en": "100 shares at $10, then 100 identical shares at $14", "fr": "100 actions à 10 $, puis 100 actions identiques à 14 $"},
+        "outcome": {"en": "With no other adjustments, the pooled cost is $2,400 ÷ 200, or $12 per share.", "fr": "Sans autre rajustement, le coût moyen est de 2 400 $ ÷ 200, soit 12 $ par action."}
+      },
+      {
+        "facts": {"en": "100 shares at $10, then 50 identical shares at $16", "fr": "100 actions à 10 $, puis 50 actions identiques à 16 $"},
+        "outcome": {"en": "The pooled cost is $1,800 ÷ 150, also $12 per share.", "fr": "Le coût moyen est de 1 800 $ ÷ 150, soit également 12 $ par action."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Two purchase receipts and one cost per share", "fr": "Deux reçus d’achat et un coût par action"},
+      "text": {"en": "Mateo adds a second lot of identical shares to his record. Before a later sale, he pools both acquisition costs and divides by the total number of shares, assuming no other adjustments.", "fr": "Mateo ajoute un deuxième lot d’actions identiques à son registre. Avant une vente ultérieure, il additionne les deux coûts d’acquisition et divise le résultat par le nombre total d’actions, en supposant l’absence d’autres rajustements."}
+    }
+  },
+  "ita-capital-gains-core": {
+    "act": "I-3.3",
+    "rule": "ITA-40-1A",
+    "provision": "40(1)(a)",
+    "story": {
+      "title": {"en": "The commission on a sale", "fr": "La commission sur une vente"},
+      "text": {"en": "When Ava sells a capital asset for $60,000, she starts with an adjusted cost base of $44,000. An eligible $2,000 selling commission changes the gain from $16,000 to $14,000 before reserves and other adjustments.", "fr": "Lorsqu’Ava vend une immobilisation pour 60 000 $, elle part d’un prix de base rajusté de 44 000 $. Une commission de vente admissible de 2 000 $ ramène le gain de 16 000 $ à 14 000 $ avant toute provision et tout autre rajustement."}
+    }
+  },
+  "ita-capital-gains-definitions": {
+    "act": "I-3.3",
+    "rule": "ITA-54.2",
+    "provision": "54.2",
+    "question": {"en": "When are shares deemed to be capital property on a business transfer?", "fr": "Quand des actions sont-elles réputées être des immobilisations lors d’un transfert d’entreprise?"},
+    "cases": [
+      {
+        "facts": {"en": "All active-business assets transferred to a corporation for shares", "fr": "Tous les actifs de l’entreprise exploitée activement transférés à une société contre des actions"},
+        "outcome": {"en": "Section 54.2 deems the shares to be capital property of the transferor.", "fr": "L’article 54.2 répute que les actions sont des immobilisations du cédant."}
+      },
+      {
+        "facts": {"en": "Only a minor asset transferred for shares", "fr": "Seul un actif mineur est transféré contre des actions"},
+        "outcome": {"en": "The all-or-substantially-all condition is unmet. The shares’ character must be determined under other rules.", "fr": "La condition visant la totalité ou presque des actifs n’est pas remplie. Il faut déterminer la nature des actions selon d’autres règles."}
+      }
+    ],
+    "story": {
+      "title": {"en": "A transfer list and a share certificate", "fr": "Une liste de transfert et un certificat d’actions"},
+      "text": {"en": "Amina transfers her active shop’s equipment, stock and other assets to a corporation and receives shares. Because the exercise assumes all operating assets were transferred, she marks the shares as capital property under section 54.2.", "fr": "Amina transfère à une société le matériel, les stocks et les autres actifs de son commerce exploité activement, et reçoit des actions. Puisque l’exercice suppose le transfert de tous les actifs d’exploitation, elle classe les actions comme immobilisations selon l’article 54.2."}
+    }
+  },
+  "ita-capital-gains-dispositions": {
+    "act": "I-3.3",
+    "rule": "ITA-39-4",
+    "provision": "39(4)",
+    "question": {"en": "What does a valid Canadian securities election cover?", "fr": "Que vise un choix valide relatif aux titres canadiens?"},
+    "cases": [
+      {
+        "facts": {"en": "Eligible taxpayer elects in the prescribed form for the year of disposition", "fr": "Contribuable admissible qui exerce le choix selon le formulaire prescrit pour l’année de disposition"},
+        "outcome": {"en": "The deeming rule reaches Canadian securities owned in that year and later years.", "fr": "La présomption vise les titres canadiens détenus pendant cette année et les années suivantes."}
+      },
+      {
+        "facts": {"en": "Eligible taxpayer makes no election", "fr": "Contribuable admissible qui n’exerce aucun choix"},
+        "outcome": {"en": "The statutory deeming does not apply. Character follows the otherwise applicable rules.", "fr": "La présomption légale ne s’applique pas. Les autres règles applicables déterminent la nature des titres."}
+      }
+    ],
+    "story": {
+      "title": {"en": "An election that reaches later holdings", "fr": "Un choix qui vise aussi les titres détenus par la suite"},
+      "text": {"en": "An eligible investor, Anaïs, makes the prescribed election after disposing of a Canadian security. She notes that the election carries forward to later Canadian securities, even though she made it with this year’s return.", "fr": "Anaïs, investisseuse admissible, exerce le choix prescrit après avoir disposé d’un titre canadien. Elle note que le choix vise aussi les titres canadiens détenus plus tard, même si elle le présente avec la déclaration de cette année."}
+    }
+  },
+  "ita-cca": {
+    "act": "I-3.3",
+    "rule": "ITA-20-16",
+    "provision": "20(16)",
+    "question": {"en": "Can an empty depreciation class yield a terminal loss?", "fr": "Une catégorie d’amortissement vide peut-elle entraîner une perte finale?"},
+    "cases": [
+      {
+        "facts": {"en": "$3,000 positive balance at year-end, no assets left in the class", "fr": "Solde positif de 3 000 $ à la fin de l’année, sans bien restant dans la catégorie"},
+        "outcome": {"en": "With no exception, the terminal loss is $3,000 and there is no CCA for that class in the year.", "fr": "Sans exception, la perte finale est de 3 000 $ et aucune DPA n’est permise pour cette catégorie pour l’année."}
+      },
+      {
+        "facts": {"en": "$3,000 positive balance at year-end, with one asset still owned", "fr": "Solde positif de 3 000 $ à la fin de l’année, avec un bien encore détenu"},
+        "outcome": {"en": "The ordinary terminal-loss condition is unmet because the class is still occupied.", "fr": "La condition ordinaire de perte finale n’est pas remplie, car la catégorie contient encore un bien."}
+      }
+    ],
+    "story": {
+      "title": {"en": "The last asset in the class", "fr": "Le dernier bien de la catégorie"},
+      "text": {"en": "Hugo disposes of the last machine in a depreciation class. At year-end he confirms the class is empty and still has a positive balance, the two facts needed for the ordinary terminal-loss rule.", "fr": "Hugo dispose de la dernière machine d’une catégorie d’amortissement. À la fin de l’année, il confirme que la catégorie est vide et que son solde reste positif, les deux faits nécessaires à la règle ordinaire de perte finale."}
+    }
+  },
+  "ita-ccb": {
+    "act": "I-3.3",
+    "rule": "ITA-122.6-SCP",
+    "provision": "122.6",
+    "story": {
+      "title": {"en": "The schedule both parents bring", "fr": "L’horaire que les deux parents apportent"},
+      "text": {"en": "Separated parents Mehdi and Tessa each care for their child while the child lives with them on a 60/40 schedule. Assuming the other statutory conditions are met, forty percent meets the residence branch of the shared-custody definition.", "fr": "Les parents séparés Mehdi et Tessa prennent chacun soin de leur enfant lorsqu’il vit avec eux, selon un horaire de 60/40. Si les autres conditions légales sont remplies, quarante pour cent satisfait au critère de résidence de la définition de parent ayant la garde partagée."}
+    }
+  },
+  "ita-corp-basics": {
+    "act": "I-3.3",
+    "rule": "ITA-125-3",
+    "provision": "125(3)",
+    "question": {"en": "How does the agreement divide the federal business limit?", "fr": "Comment la convention répartit-elle le plafond fédéral des affaires?"},
+    "cases": [
+      {
+        "facts": {"en": "Associated CCPCs file a valid 60% and 40% allocation", "fr": "Des SPCC associées déposent une répartition valide de 60 % et 40 %"},
+        "outcome": {"en": "Before other reductions, the business limits are $300,000 and $200,000.", "fr": "Avant les autres réductions, les plafonds des affaires sont de 300 000 $ et de 200 000 $."}
+      },
+      {
+        "facts": {"en": "The filed allocation totals 110%", "fr": "La répartition déposée totalise 110 %"},
+        "outcome": {"en": "The statutory result under subsection 125(3) is nil for each corporation.", "fr": "Le résultat prévu au paragraphe 125(3) est nul pour chaque société."}
+      }
+    ],
+    "story": {
+      "title": {"en": "The allocation with ten points too many", "fr": "La répartition qui dépasse de dix points"},
+      "text": {"en": "Two associated corporations ask Ren to review an agreement that assigns 60% to one and 50% to the other. She identifies the total above 100% before they file.", "fr": "Deux sociétés associées demandent à Ren d’examiner une convention attribuant 60 % à l’une et 50 % à l’autre. Elle repère le dépassement du total de 100 % avant la production."}
+    }
+  },
+  "ita-cwb": {
+    "act": "I-3.3",
+    "rule": "CWB-D-EIND",
+    "provision": "122.7(1)",
+    "story": {
+      "title": {"en": "A young worker checks the age condition", "fr": "Une jeune travailleuse vérifie la condition d’âge"},
+      "text": {"en": "Sofia is eighteen at year-end and lives with her child. Assuming she meets the residence requirement and is not an ineligible individual, the parent branch can qualify her as an eligible individual even though she is under nineteen.", "fr": "Sofia a dix-huit ans à la fin de l’année et vit avec son enfant. Si elle satisfait à l’exigence de résidence et n’est pas exclue, le volet parental peut faire d’elle une personne admissible même si elle a moins de dix-neuf ans."}
+    }
+  },
+  "ita-dividends-integration": {
+    "act": "I-3.3",
+    "rule": "DIV-83-2A",
+    "provision": "83(2)(a)",
+    "question": {"en": "How much is deemed a capital dividend under the election?", "fr": "Quelle part est réputée être un dividende en capital selon le choix?"},
+    "cases": [
+      {
+        "facts": {"en": "A $10,000 dividend and $12,000 in the capital dividend account", "fr": "Dividende de 10 000 $ et compte de dividendes en capital de 12 000 $"},
+        "outcome": {"en": "Assuming a valid election, the full $10,000 is deemed a capital dividend.", "fr": "Si le choix est valide, les 10 000 $ sont entièrement réputés être un dividende en capital."}
+      },
+      {
+        "facts": {"en": "A $10,000 dividend and $6,000 in the account", "fr": "Dividende de 10 000 $ et compte de 6 000 $"},
+        "outcome": {"en": "Only $6,000 is deemed a capital dividend under paragraph 83(2)(a). Excess-election rules need separate review.", "fr": "Seuls 6 000 $ sont réputés être un dividende en capital selon l’alinéa 83(2)a). Il faut examiner séparément les règles du choix excédentaire."}
+      }
+    ],
+    "story": {
+      "title": {"en": "The balance immediately before the dividend", "fr": "Le solde immédiatement avant le dividende"},
+      "text": {"en": "Before a private corporation files a capital dividend election, Quinn reconciles the capital dividend account immediately before the dividend becomes payable. That balance determines the maximum deemed capital dividend under the election.", "fr": "Avant qu’une société privée présente un choix concernant un dividende en capital, Quinn rapproche le compte immédiatement avant que le dividende devienne payable. Ce solde détermine le maximum réputé être un dividende en capital selon le choix."}
+    }
+  },
+  "ita-gst-credit": {
+    "act": "I-3.3",
+    "rule": "ITA-122.5-1-EI",
+    "provision": "122.5(1)",
+    "question": {"en": "Does the age requirement apply to this applicant?", "fr": "La condition d’âge s’applique-t-elle à cette personne?"},
+    "cases": [
+      {
+        "facts": {"en": "Already 19 before the specified month", "fr": "Déjà âgée de 19 ans avant le mois déterminé"},
+        "outcome": {"en": "The age branch of the definition is met. The other eligibility conditions still apply.", "fr": "Le volet de la définition lié à l’âge est satisfait. Les autres conditions d’admissibilité demeurent applicables."}
+      },
+      {
+        "facts": {"en": "Under 19, but previously a parent living with their child", "fr": "Moins de 19 ans, mais a déjà été un parent résidant avec son enfant"},
+        "outcome": {"en": "The parent branch can satisfy the definition without meeting the age branch.", "fr": "Le volet lié au rôle parental peut satisfaire à la définition sans remplir la condition d’âge."}
+      }
+    ],
+    "story": {
+      "title": {"en": "The month before a nineteenth birthday", "fr": "Le mois précédant le dix-neuvième anniversaire"},
+      "text": {"en": "Mei looks at the specified month and sees that her nineteenth birthday falls later. She checks the alternative family-status branches before assessing the rest of the credit rules.", "fr": "Mei constate que son dix-neuvième anniversaire survient après le mois déterminé. Elle vérifie les autres volets liés à la situation familiale avant d’examiner le reste des règles du crédit."}
+    }
+  },
+  "ita-income-basics": {
+    "act": "I-3.3",
+    "rule": "ITA-5-1",
+    "provision": "5(1)",
+    "question": {"en": "Are tips included in employment income?", "fr": "Les pourboires font-ils partie du revenu d’emploi?"},
+    "cases": [
+      {
+        "facts": {"en": "$2,000 in wages and $150 in tips received during the year", "fr": "2 000 $ en salaire et 150 $ en pourboires reçus pendant l’année"},
+        "outcome": {"en": "The amounts contribute $2,150 to employment income before any applicable deductions.", "fr": "Les sommes contribuent à hauteur de 2 150 $ au revenu d’emploi avant les déductions applicables."}
+      },
+      {
+        "facts": {"en": "$2,000 in wages and no tips received", "fr": "2 000 $ en salaire et aucun pourboire reçu"},
+        "outcome": {"en": "The amounts contribute $2,000 to employment income.", "fr": "Les sommes contribuent à hauteur de 2 000 $ au revenu d’emploi."}
+      }
+    ],
+    "story": {
+      "title": {"en": "The tips missing from the wage total", "fr": "Les pourboires absents du total des salaires"},
+      "text": {"en": "Dani keeps a record of wages and tips received during the year. The tip record helps Dani include remuneration that might be missing from the wage total.", "fr": "Dani consigne le salaire et les pourboires reçus pendant l’année. Le registre des pourboires aide à inclure la rémunération qui pourrait manquer dans le total des salaires."}
+    }
+  },
+  "ita-international": {
+    "act": "I-3.3",
+    "rule": "ITA-212-2",
+    "provision": "212(2)",
+    "question": {"en": "What is the domestic Part XIII amount on this taxable dividend?", "fr": "Quel est le montant prévu par la partie XIII pour ce dividende imposable?"},
+    "cases": [
+      {
+        "facts": {"en": "$1,000 taxable dividend to a non-resident, no treaty reduction or exemption", "fr": "Dividende imposable de 1 000 $ à un non-résident, sans réduction conventionnelle ni exemption"},
+        "outcome": {"en": "The domestic tax is 25% of $1,000, or $250.", "fr": "L’impôt prévu par le droit interne est de 25 % de 1 000 $, soit 250 $."}
+      },
+      {
+        "facts": {"en": "$400 taxable dividend on the same assumptions", "fr": "Dividende imposable de 400 $, selon les mêmes hypothèses"},
+        "outcome": {"en": "The domestic tax is $100.", "fr": "L’impôt prévu par le droit interne est de 100 $."}
+      }
+    ],
+    "story": {
+      "title": {"en": "The domestic dividend rate before treaty review", "fr": "Le taux interne sur le dividende avant l’examen de la convention"},
+      "text": {"en": "A Canadian corporation plans a taxable dividend to an investor who is non-resident. Rosa calculates the domestic amount and checks separately whether the investor qualifies for any treaty relief.", "fr": "Une société canadienne prévoit verser un dividende imposable à un investisseur non-résident. Rosa calcule le montant prévu par le droit interne et vérifie séparément si une convention accorde un allègement."}
+    }
+  },
+  "ita-losses": {
+    "act": "I-3.3",
+    "rule": "ITA-111-1-B",
+    "provision": "111(1)(b)",
+    "question": {"en": "How far back can this later net capital loss reach?", "fr": "Jusqu’où peut-on reporter rétrospectivement cette perte en capital nette?"},
+    "cases": [
+      {
+        "facts": {"en": "The net capital loss arose three years after the target year", "fr": "La perte en capital nette est survenue trois ans après l’année visée"},
+        "outcome": {"en": "It falls in the carryback window, subject to the deduction limits and other adjustments.", "fr": "Elle entre dans la période de report rétrospectif, sous réserve des plafonds de déduction et des autres rajustements."}
+      },
+      {
+        "facts": {"en": "The loss arose four years after the target year", "fr": "La perte est survenue quatre ans après l’année visée"},
+        "outcome": {"en": "The later loss falls outside the carryback window for the target year.", "fr": "La perte ultérieure est hors de la période de report rétrospectif pour l’année visée."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Matching the loss year to the gain year", "fr": "Faire correspondre l’année de perte à l’année de gain"},
+      "text": {"en": "A registered loss in 2025 leads Louis to review an earlier year with taxable capital gains. He checks the three-year carryback window first, then looks at how much of the loss is available to deduct.", "fr": "Une perte nette de 2025 amène Louis à revoir une année antérieure qui comportait des gains en capital imposables. Il vérifie d’abord la période de report de trois ans, puis calcule la perte disponible pour la déduction."}
+    }
+  },
+  "ita-non-refundable-credits": {
+    "act": "I-3.3",
+    "rule": "ITA-118.5-1-C",
+    "provision": "118.5(1)(c)",
+    "question": {"en": "Do the tuition fees clear the statutory threshold?", "fr": "Les frais de scolarité dépassent-ils le seuil légal?"},
+    "cases": [
+      {
+        "facts": {"en": "Exactly $100 for the qualifying U.S. institution", "fr": "Exactement 100 $ pour l’établissement américain admissible"},
+        "outcome": {"en": "The amount does not exceed $100, so this branch’s fee threshold is unmet.", "fr": "Le montant ne dépasse pas 100 $, de sorte que le seuil de cette disposition n’est pas atteint."}
+      },
+      {
+        "facts": {"en": "$101 for the qualifying U.S. institution", "fr": "101 $ pour l’établissement américain admissible"},
+        "outcome": {"en": "The amount exceeds $100. The commuting and other eligibility conditions remain relevant.", "fr": "Le montant dépasse 100 $. Les conditions relatives aux déplacements et les autres critères demeurent pertinents."}
+      }
+    ],
+    "story": {
+      "title": {"en": "A border commuter checks a tuition receipt", "fr": "Une étudiante frontalière vérifie son reçu de scolarité"},
+      "text": {"en": "Ana lives in Canada near the border and commutes to a U.S. institution. Before using this provision, she checks that she qualifies as a commuter under the rule and that the tuition fees for that institution exceed $100.", "fr": "Ana habite au Canada près de la frontière et se rend régulièrement dans un établissement américain. Avant d’appliquer la disposition, elle vérifie qu’elle respecte le critère de déplacement et que les frais de scolarité de cet établissement dépassent 100 $."}
+    }
+  },
+  "ita-partnerships-trusts": {
+    "act": "I-3.3",
+    "rule": "ITA-96-1",
+    "provision": "96(1)",
+    "question": {"en": "Where is the allocated income of an ordinary partnership reported?", "fr": "Où déclare-t-on le revenu attribué d’une société de personnes ordinaire?"},
+    "cases": [
+      {
+        "facts": {"en": "Partnership income $20,000 and a 25% share", "fr": "Revenu de 20 000 $ et part de 25 %"},
+        "outcome": {"en": "Before other adjustments, the member’s share is $5,000 for the member’s year in which the partnership fiscal period ends.", "fr": "Avant d’autres rajustements, la part de l’associé est de 5 000 $ dans son année où se termine l’exercice de la société de personnes."}
+      },
+      {
+        "facts": {"en": "Partnership income $20,000 and a 50% share", "fr": "Revenu de 20 000 $ et part de 50 %"},
+        "outcome": {"en": "On the same assumptions, the member’s share is $10,000.", "fr": "Selon les mêmes hypothèses, la part de l’associé est de 10 000 $."}
+      }
+    ],
+    "story": {
+      "title": {"en": "From the partnership statement to the partner’s return", "fr": "Du relevé de la société à la déclaration de l’associée"},
+      "text": {"en": "A design partnership computes income for its fiscal period. Suki puts her allocated share on the return for her tax year in which that period ends.", "fr": "Une société de personnes de design calcule son revenu pour son exercice. Suki inscrit sa part attribuée dans sa déclaration pour son année d’imposition où cet exercice se termine."}
+    }
+  },
+  "ita-registered-plans": {
+    "act": "I-3.3",
+    "rule": "ITA-146-8",
+    "provision": "146(8)",
+    "question": {"en": "Which year includes the ordinary taxable RRSP withdrawal?", "fr": "Dans quelle année inclure le retrait imposable ordinaire d’un REER?"},
+    "cases": [
+      {
+        "facts": {"en": "Received on December 30, 2025", "fr": "Somme reçue le 30 décembre 2025"},
+        "outcome": {"en": "An ordinary taxable benefit received on that date is included in income for 2025.", "fr": "Une prestation imposable ordinaire reçue à cette date est incluse dans le revenu de 2025."}
+      },
+      {
+        "facts": {"en": "Received on January 2, 2026", "fr": "Somme reçue le 2 janvier 2026"},
+        "outcome": {"en": "With the same assumptions, it is included in income for 2026.", "fr": "Selon les mêmes hypothèses, elle est incluse dans le revenu de 2026."}
+      }
+    ],
+    "story": {
+      "title": {"en": "A withdrawal around New Year", "fr": "Un retrait autour du jour de l’An"},
+      "text": {"en": "Nora requests an ordinary taxable RRSP withdrawal in late December and receives it in January. For this example, the year of receipt determines the year of income inclusion.", "fr": "Nora demande un retrait imposable ordinaire de son REER à la fin de décembre et reçoit la somme en janvier. Dans cet exemple, l’année de réception fixe l’année d’inclusion dans le revenu."}
+    }
+  },
+  "ita-seniors-families": {
+    "act": "I-3.3",
+    "rule": "SF-60.03-1-JE",
+    "provision": "60.03(1)",
+    "question": {"en": "Who files the joint pension-splitting election?", "fr": "Qui produit le choix conjoint de fractionnement du revenu de pension?"},
+    "cases": [
+      {
+        "facts": {"en": "Both parties jointly elect and file the prescribed form with their returns by their deadlines", "fr": "Les deux parties font un choix conjoint et joignent le formulaire prescrit à leurs déclarations dans les délais"},
+        "outcome": {"en": "The ordinary joint filing requirement is met.", "fr": "L’exigence ordinaire de production conjointe est satisfaite."}
+      },
+      {
+        "facts": {"en": "Only the pensioner files the form with their return", "fr": "Seul le pensionné joint le formulaire à sa déclaration"},
+        "outcome": {"en": "This does not satisfy the ordinary requirement to file with both returns.", "fr": "Cela ne satisfait pas à l’exigence ordinaire de joindre le formulaire aux deux déclarations."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Two returns and one joint choice", "fr": "Deux déclarations et un choix conjoint"},
+      "text": {"en": "Elise and Benoît decide to split eligible pension income for the year. They coordinate their filings so that the same joint election accompanies both returns by the respective deadlines.", "fr": "Élise et Benoît décident de fractionner le revenu de pension admissible pour l’année. Ils coordonnent leur production pour joindre le même choix conjoint aux deux déclarations dans leurs délais respectifs."}
+    }
+  },
+  "ita-sred": {
+    "act": "I-3.3",
+    "rule": "ITA-37-11",
+    "provision": "37(11)",
+    "question": {"en": "Is the prescribed SR&ED form filed in time for this deduction?", "fr": "Le formulaire prescrit de RS&DE est-il produit à temps pour la déduction?"},
+    "cases": [
+      {
+        "facts": {"en": "Filed exactly 12 months after the return filing due date", "fr": "Produit exactement 12 mois après la date limite de production de la déclaration"},
+        "outcome": {"en": "The timing requirement is met. The expenditure must still qualify.", "fr": "Le délai est respecté. La dépense doit encore être admissible."}
+      },
+      {
+        "facts": {"en": "Filed 13 months after the return filing due date", "fr": "Produit 13 mois après la date limite de production de la déclaration"},
+        "outcome": {"en": "The deadline in subsection 37(11) is missed for the specified deduction.", "fr": "Le délai prévu au paragraphe 37(11) est dépassé pour la déduction visée."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Two dates on the research claim calendar", "fr": "Deux dates au calendrier de la demande de recherche"},
+      "text": {"en": "Tariq records the corporation’s filing due date and the date twelve months after it. The second date is the statutory deadline in this example for filing the prescribed form covering the claimed expenditure.", "fr": "Tariq inscrit la date limite de production de la société ainsi que la date qui tombe douze mois plus tard. Dans cet exemple, la seconde date est l’échéance légale pour le formulaire prescrit qui vise la dépense demandée."}
+    }
+  },
+  "oas-allowance": {
+    "act": "O-9",
+    "rule": "OAS-19-1",
+    "provision": "19(1)",
+    "question": {"en": "Does the applicant meet the age range for the Allowance?", "fr": "Le demandeur a-t-il l’âge requis pour l’Allocation?"},
+    "cases": [
+      {
+        "facts": {"en": "Applicant is 60 and has not reached 65", "fr": "Le demandeur a 60 ans et n’a pas atteint 65 ans"},
+        "outcome": {"en": "The age condition fits. The relationship, residence, income and other requirements still matter.", "fr": "La condition d’âge est remplie. Le lien avec le pensionné, la résidence, le revenu et les autres exigences demeurent pertinents."}
+      },
+      {
+        "facts": {"en": "Applicant has already attained 65 before the month under review", "fr": "Le demandeur a déjà atteint 65 ans avant le mois examiné"},
+        "outcome": {"en": "The age condition for the Allowance is no longer met.", "fr": "La condition d’âge applicable à l’Allocation n’est plus remplie."}
+      }
+    ],
+    "story": {
+      "title": {"en": "The month after the sixty-fifth birthday", "fr": "Le mois suivant le soixante-cinquième anniversaire"},
+      "text": {"en": "Diane keeps her birthday and the payment month on separate lines when reviewing the Allowance. Once the age range no longer fits, she checks separately which senior benefits might apply.", "fr": "Diane distingue la date de son anniversaire du mois de versement lorsqu’elle vérifie son Allocation. Lorsqu’elle ne satisfait plus à la condition d’âge, elle vérifie séparément les prestations pour aînés qui pourraient s’appliquer."}
+    }
+  },
+  "oas-general-recovery": {
+    "act": "O-9",
+    "rule": "OGR-37-1",
+    "provision": "37(1)",
+    "question": {"en": "How much of an excess pension payment must be returned?", "fr": "Quelle part d’un versement de pension excédentaire faut-il restituer?"},
+    "cases": [
+      {
+        "facts": {"en": "Received $700 with entitlement to $650", "fr": "700 $ reçus pour un droit de 650 $"},
+        "outcome": {"en": "The $50 excess must be returned promptly under subsection 37(1).", "fr": "L’excédent de 50 $ doit être restitué sans délai selon le paragraphe 37(1)."}
+      },
+      {
+        "facts": {"en": "Received $700 with no entitlement to the payment", "fr": "700 $ reçus sans droit à ce versement"},
+        "outcome": {"en": "The full payment must be returned promptly.", "fr": "Le versement entier doit être restitué sans délai."}
+      }
+    ],
+    "story": {
+      "title": {"en": "The difference on an overpayment notice", "fr": "L’écart indiqué dans un avis de trop-payé"},
+      "text": {"en": "Omar compares an overpayment notice with a corrected entitlement statement. The corrected pension was $650, so the excess on the $700 payment is $50.", "fr": "Omar compare un avis de trop-payé et un relevé de droits corrigé. La pension corrigée était de 650 $, de sorte que l’excédent du versement de 700 $ est de 50 $."}
+    }
+  },
+  "oas-gis": {
+    "act": "O-9",
+    "rule": "OAS-11-7",
+    "provision": "11(7)",
+    "question": {"en": "Is an earlier month outside the GIS lookback limit?", "fr": "Un mois antérieur dépasse-t-il la limite de rétroactivité du SRG?"},
+    "cases": [
+      {
+        "facts": {"en": "Exactly 11 months before the application month", "fr": "Exactement 11 mois avant le mois de la demande"},
+        "outcome": {"en": "This limit does not exclude that month. Other eligibility conditions still apply.", "fr": "Cette limite n’exclut pas ce mois. Les autres conditions d’admissibilité demeurent applicables."}
+      },
+      {
+        "facts": {"en": "12 months before the application month", "fr": "12 mois avant le mois de la demande"},
+        "outcome": {"en": "The ordinary limit excludes that month, assuming no deemed date or waiver changes the calculation.", "fr": "La limite ordinaire exclut ce mois si aucune date réputée ni dispense ne change le calcul."}
+      }
+    ],
+    "story": {
+      "title": {"en": "The earliest month in an August application", "fr": "Le premier mois visé par une demande d’août"},
+      "text": {"en": "Nell files for the Guaranteed Income Supplement in August. With August as the applicable application month, she checks September of the previous year as the farthest month this lookback rule permits.", "fr": "Nell présente en août une demande de Supplément de revenu garanti. Si août est le mois de demande applicable, elle vérifie septembre de l’année précédente, le mois le plus ancien permis par la règle de rétroactivité."}
+    }
+  },
+  "oas-pension-eligibility-amount": {
+    "act": "O-9",
+    "rule": "OASP-3-3",
+    "provision": "3(3)",
+    "story": {
+      "title": {"en": "The same pension rate, two residence records", "fr": "Le même taux de pension, deux dossiers de résidence"},
+      "text": {"en": "In a workshop, Fran compares two approved partial pension cases before any other adjustments. Twenty complete years of qualifying residence yield 20/40 of the full monthly amount, while thirty yield 30/40.", "fr": "Dans un atelier, Fran compare deux dossiers de pension partielle approuvés avant tout autre ajustement. Vingt années complètes de résidence admissible donnent 20/40 du montant mensuel intégral et trente années en donnent 30/40."}
+    }
+  },
+  "oas-pension-payment": {
+    "act": "O-9",
+    "rule": "OASPAY-9-2",
+    "provision": "9(2)",
+    "question": {"en": "Can a long absence leave pension payments in place?", "fr": "Un séjour prolongé à l’étranger peut-il laisser les versements de pension en place?"},
+    "cases": [
+      {
+        "facts": {"en": "At departure, 20 years of Canadian residence after age 18 are established", "fr": "Au départ, 20 ans de résidence au Canada après l’âge de 18 ans sont établis"},
+        "outcome": {"en": "Subsection 9(2) allows the pension to continue despite the long absence described in subsection 9(1).", "fr": "Le paragraphe 9(2) permet de maintenir la pension malgré l’absence prolongée décrite au paragraphe 9(1)."}
+      },
+      {
+        "facts": {"en": "At departure, only 19 years are established", "fr": "Au départ, seules 19 années sont établies"},
+        "outcome": {"en": "This exception is unavailable. The ordinary suspension rule applies if no other exception changes the result.", "fr": "Cette exception ne s’applique pas. La règle ordinaire de suspension s’applique en l’absence d’une autre exception."}
+      }
+    ],
+    "story": {
+      "title": {"en": "A winter away that becomes a longer stay", "fr": "Un hiver à l’étranger qui se prolonge"},
+      "text": {"en": "When Adele extends her stay abroad beyond six consecutive months after the month of departure, the reviewer checks whether her record already showed twenty years of residence after age eighteen at departure.", "fr": "Lorsqu’Adèle prolonge son séjour à l’étranger au-delà de six mois consécutifs après le mois du départ, l’agent vérifie si elle comptait déjà vingt années de résidence après l’âge de dix-huit ans à son départ."}
+    }
+  },
+  "pilot-cc": {
+    "act": "C-46",
+    "rule": "CC-2-MV",
+    "provision": "2",
+    "story": {
+      "title": {"en": "A bicycle, a car and a train", "fr": "Un vélo, une auto et un train"},
+      "text": {"en": "Avery is indexing exhibits for a mock hearing. She puts an electric car under “motor vehicle” and files railway equipment separately. Section 2 includes motor-driven vehicles like the car and expressly excludes railway equipment.", "fr": "Dans un procès simulé, Avery classe les pièces. Elle range l’auto électrique dans la catégorie « véhicule à moteur » et classe le matériel ferroviaire à part. L’article 2 englobe les véhicules comme l’auto et exclut expressément le matériel ferroviaire."}
+    }
+  },
+  "pilot-ita": {
+    "act": "I-3.3",
+    "rule": "ITA-2-1",
+    "provision": "2(1)",
+    "question": {"en": "Does the resident rule apply on these facts?", "fr": "La règle applicable aux résidents s’applique-t-elle à ces faits?"},
+    "cases": [
+      {
+        "facts": {"en": "Resident in Canada at some point in the year", "fr": "Résident du Canada à un moment de l’année"},
+        "outcome": {"en": "Subsection 2(1) applies to taxable income for the year. Part-year and other computation rules can affect the amount.", "fr": "Le paragraphe 2(1) s’applique au revenu imposable de l’année. Les règles de résidence partielle et d’autres règles de calcul peuvent influer sur le montant."}
+      },
+      {
+        "facts": {"en": "Non-resident throughout the year", "fr": "Non-résident pendant toute l’année"},
+        "outcome": {"en": "The resident rule does not apply. Subsection 2(3) can still apply to specified Canadian income.", "fr": "La règle des résidents ne s’applique pas. Le paragraphe 2(3) peut néanmoins viser certains revenus canadiens."}
+      }
+    ],
+    "story": {
+      "title": {"en": "Which rule starts the return?", "fr": "Quelle règle sert de point de départ à la déclaration?"},
+      "text": {"en": "After a mid-year move, Yuki records when Canadian tax residence began. That timeline helps the preparer choose the applicable charging rule before computing taxable income.", "fr": "Après un déménagement en cours d’année, Yuki note la date à laquelle sa résidence fiscale canadienne a commencé. Cette chronologie aide à choisir la disposition d’assujettissement avant de calculer le revenu imposable."}
+    }
+  }
+}

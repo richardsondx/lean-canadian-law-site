@@ -8,7 +8,7 @@ import acts from "@/data/acts.json";
 import audit from "@/data/audit.json";
 import files from "@/data/rule-files.json";
 import CopyBox from "./CopyBox";
-import Scenarios, { labs } from "./Scenarios";
+import Scenarios, { featuredLabs, labs } from "./Scenarios";
 import paths from "@/data/paths.json";
 import Coverage from "./Coverage";
 import { LawHistory } from "./LawHistory";
@@ -920,11 +920,11 @@ export function Library({ explore = false }: { explore?: boolean }) {
         x.name + " " + x.g.title + " " + (labs[x.b.id]?.join(" ") ?? ""),
       ).includes(norm(q)),
     );
-  const order = Object.keys(labs);
+  const order = Object.keys(featuredLabs);
   options.sort(
     (a, b) =>
-      (labs[a.b.id] ? order.indexOf(a.b.id) : 999) -
-      (labs[b.b.id] ? order.indexOf(b.b.id) : 999),
+      (featuredLabs[a.b.id] ? order.indexOf(a.b.id) : 999) -
+      (featuredLabs[b.b.id] ? order.indexOf(b.b.id) : 999),
   );
   const selected = options.find((o) => o.b.id === id) ?? options[0];
   useEffect(() => {
@@ -1013,7 +1013,7 @@ export function Library({ explore = false }: { explore?: boolean }) {
                   aria-pressed={o === selected}
                   onClick={() => navigate(o.b.id)}
                 >
-                  {labs[o.b.id]?.[lang === "fr" ? 1 : 0] ?? o.name}
+                  {featuredLabs[o.b.id]?.[lang === "fr" ? 1 : 0] ?? o.name}
                   <small>
                     {labs[o.b.id] ? tr("Try it · ", "Essayer · ") : ""}
                     {o.g.title} {o.b.id === "pilot-cc" && o.name}
@@ -1025,7 +1025,7 @@ export function Library({ explore = false }: { explore?: boolean }) {
           <article className={explore ? "" : "panel"}>
             <small>{selected.g.title}</small>
             <h2>
-              {labs[selected.b.id]?.[lang === "fr" ? 1 : 0] ?? selected.name}
+              {featuredLabs[selected.b.id]?.[lang === "fr" ? 1 : 0] ?? selected.name}
             </h2>
             <div className="lawMeta">
               <LawHistory code={selected.g.code} blockId={selected.b.id} />

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useCivic } from "./Civic";
 import { labs } from "./Scenarios";
 import files from "@/data/rule-files.json";
-import stories from "@/data/stories.json";
+import { storyRegistry as stories } from "@/lib/coverage-content";
 import acts from "@/data/acts.json";
 import { blockTitle } from "@/lib/i18n";
 
@@ -39,7 +39,7 @@ export default function Coverage({
         act: a.code,
         ready: ready.some((b) => b.code === a.code),
         demo: ready.find((b) => b.code === a.code && b.demo)?.id,
-        story: stories.find((s) => s.act === a.code)?.key,
+        story: stories.find((s) => s.act === a.code && s.block)?.key,
       }))
     : blocks;
   const filtered = rows.filter(
