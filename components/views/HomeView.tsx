@@ -18,7 +18,7 @@ import {
 import ChallengeBanner from "../ChallengeBanner";
 import AvatarFaces from "@/components/AvatarFaces";
 import { coveragePr } from "@/lib/coverage-pr";
-import PrBadge from "@/components/PrBadge";
+import BlockCredits from "@/components/BlockCredits";
 import LayerTip from "@/components/LayerTip";
 
 import {
@@ -469,7 +469,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                             {checkProgress(checksRun(live, b), lang)} · {lang === "fr" ? "Vérifier" : "Run a check"} →
                           </Link>
                         )}
-                        <Credits
+                        <BlockCredits
                           names={[
                             primary?.github,
                             ...rest.map((p) => p.github),
@@ -706,7 +706,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                               </span>
                             )}
                           </Link>
-                          <Credits
+                          <BlockCredits
                             names={[
                               rec?.lifter ?? lc?.claimant,
                               ...mergeBlockContributors(
@@ -756,37 +756,5 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
       </section>
       {showContribute && <Meaning />}
     </>
-  );
-}
-
-function Credits({
-  names,
-  pr,
-  check,
-  role,
-}: {
-  names: (string | null | undefined)[];
-  pr?: number | null;
-  check?: boolean;
-  role?: string | null;
-}) {
-  const people = Array.from(new Set(names.filter((n): n is string => !!n))).map(
-    (github) => ({
-      github,
-      avatar: "https://github.com/" + github + ".png?size=64",
-    }),
-  );
-  return (
-    <div className="credits">
-      {role && people[0] && (
-        <small>
-          @{people[0].github} · {role}
-        </small>
-      )}
-      <div>
-        <AvatarFaces people={people} />
-        {pr && <PrBadge n={pr} check={check} />}
-      </div>
-    </div>
   );
 }
