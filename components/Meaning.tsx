@@ -1,9 +1,10 @@
 "use client";
 import { useEffect } from "react";
 import { useCivic } from "./Civic";
-import { blockRulesCount } from "@/lib/data";
+import BlockCredits from "./BlockCredits";
+import { blockRulesCount, mergeBlockContributors } from "@/lib/data";
 import { meaning, meaningTaskHref, recommendedModels } from "@/lib/meaning";
-import { blockTitle } from "@/lib/i18n";
+import { blockTitle, dict } from "@/lib/i18n";
 
 export default function Meaning() {
   const { live, groups, tr, lang, fmt } = useCivic();
@@ -60,6 +61,13 @@ export default function Meaning() {
       n: items.filter((b) => state(b) === key).length,
     }));
   const totals = counts(eligible);
+  const { cardRoles } = dict[lang].home;
+  const mergedProofs = new Map(
+    live.submissions.mergedRecent
+      .filter((pr) => pr.block && /^meaning:/i.test(pr.title))
+      .map((pr) => [pr.block, pr] as const)
+      .reverse(),
+  );
   return (
     <section id="layer4" className="meaningSection">
       <p className="layer-label">
@@ -121,7 +129,22 @@ export default function Meaning() {
                     blocks[b.id]?.encoded ??
                     live.rulesByBlock[b.id] ??
                     blockRulesCount(b);
-                  const style = key === "open" ? "unclaimed" : key;
+                  const submitted = held?.pr
+                    ? live.submissions.open.find((pr) => pr.number === held.pr)
+                    : undefined;
+                  const mergedProof = mergedProofs.get(b.id);
+                  const contributors = mergeBlockContributors(b, live.contributorsByBlock[b.id] ?? []);
+                  const primaryRole = contributors[0]?.role;
+                  const role = held
+                    ? tr("claimed the Meaning task", "a réservé la tâche de sens")
+                    : mergedProof
+                      ? tr("contributed proofs", "a contribué aux preuves")
+                      : primaryRole ? cardRoles[primaryRole] : null;
+                  const inReview = key === "claimed" && !!held?.pr;
+                  const style = key === "open" ? "unclaimed" : inReview ? "in-review" : key;
+                  const status = inReview
+                    ? submitted?.draft ? tr("Draft PR", "Brouillon") : dict[lang].common.blockStatus["in-review"]
+                    : names[key];
                   return (
                     <article key={b.id} className={"btile btile-" + style}>
                       <a
@@ -138,25 +161,28 @@ export default function Meaning() {
                               (held && key !== "done" ? "progress" : style)
                             }
                           >
-                            {key === "claimed" && held?.pr
-                              ? tr("In review", "En révision")
-                              : names[key]}
+                            {status}
+                          </span>
+                          <span className="btile-count">
+                            {rules
+                              ? (blocks[b.id]?.verified ?? 0) +
+                                "/" +
+                                rules +
+                                tr(" rules verified", " règles vérifiées")
+                              : label(b.id)}
                           </span>
                         </span>
-                        <span className="btile-count">
-                          {rules
-                            ? (blocks[b.id]?.verified ?? 0) +
-                              "/" +
-                              rules +
-                              tr(" rules verified", " règles vérifiées")
-                            : label(b.id)}
-                        </span>
-                        {held && (
-                          <span className="btile-clock">
-                            @{held.claimant}
-                          </span>
-                        )}
                       </a>
+                      <BlockCredits
+                        names={[
+                          held?.claimant,
+                          mergedProof?.author,
+                          ...contributors.map((person) => person.github),
+                          ...(live.judgingHistory[b.id] ?? []).map((record) => record.judge),
+                        ]}
+                        pr={held ? held.pr : mergedProof?.number}
+                        role={role}
+                      />
                     </article>
                   );
                 })}
