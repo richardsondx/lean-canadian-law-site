@@ -2,6 +2,19 @@
   "note": "Baked copy of the federal repo CHANGELOG.md entries, newest first. The live source is CHANGELOG.md in richardsondx/lean-canadian-law; the site-data generator extension that keeps this file current on its own is Stage 1 of docs/design-plan.md in that repo. Until it lands, this file is updated in the same pull request that adds a changelog entry.",
   "entries": [
     {
+      "id": "layer-4-meaning",
+      "date": "2026-12-16",
+      "tag": "project",
+      "title": {
+        "en": "Introducing Layer 4 “Meaning” and Semantica",
+        "fr": "Lancement de la couche 4 « Sens » et de Semantica"
+      },
+      "body": {
+        "en": "Does the code capture what the law says? Layer 4 uses Semantica to check whether an encoded rule matches a stated interpretation of the English and French texts. In the Canada Labour Code pilot, one proof checks whether the code selects the right notice period for a given length of service. Each proof covers the assumptions it lists. Reviewers still have to decide whether the interpretation holds up.",
+        "fr": "Le code traduit-il le sens de la loi? La couche 4, « Sens », utilise Semantica pour vérifier si une règle encodée correspond à une interprétation explicite des versions française et anglaise du texte. Dans le projet pilote sur le Code canadien du travail, une preuve vérifie si le code choisit la bonne durée de préavis selon les années de service. Chaque preuve se limite aux hypothèses énoncées. Il reste aux réviseurs à évaluer le bien-fondé de l’interprétation."
+      }
+    },
+    {
       "date": "2026-12-10",
       "tag": "rules",
       "title": { "en": "Design Plan v2 rules", "fr": "Règles du Plan de conception v2" },
