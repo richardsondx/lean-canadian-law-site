@@ -62,3 +62,12 @@ for (const event of history.events.filter(event => event.kind === "correction"))
   }
 }
 console.log("Checked audit history, bilingual repeal status and correction pages.");
+
+check("contribute/guide/");
+const contribute = readFileSync("out/contribute/index.html", "utf8");
+assert.match(contribute, /id="layers"[\s\S]*id="steps"[\s\S]*id="project-corrections"/);
+assert.doesNotMatch(contribute, /id="(?:federal-map|layer3|meaning-task)"|Tasks by Act/);
+assert(contribute.includes('href="/contribute/guide/"'));
+const guide = readFileSync("out/contribute/guide/index.html", "utf8");
+for (const anchor of ["tracks", "api"]) assert(guide.includes('id="' + anchor + '"'));
+console.log("Checked the contribution grid, instructions and guide links.");

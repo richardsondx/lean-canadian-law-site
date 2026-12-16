@@ -749,7 +749,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
           </div>
           <p style={{ marginTop: 14, marginBottom: 0 }}>
             {LIFT_TRACK_OPEN ? d.liftGateOpen : d.liftGate}{" "}
-            <Link href="/contribute#tracks">{d.tracksLink}</Link> ·{" "}
+            <Link href="/contribute/guide/#tracks">{d.tracksLink}</Link> ·{" "}
             <Link href="/faq">{d.faqStagesLink}</Link>
           </p>
         </div>

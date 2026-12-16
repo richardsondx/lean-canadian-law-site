@@ -203,7 +203,7 @@ export function Progress({ layer, onMeaning }: { layer?: "text" | "rules" | "log
   const available = ledger ? count(live.blocks, "unclaimed") : open;
   const waiting = ledger ? count(live.blocks, "waiting") : 0;
   const taskLink = (b: Block) => semantic && b.status === "done";
-  const href = (b: Block) => taskLink(b) ? "#meaning-task" :
+  const href = (b: Block) => taskLink(b) ? "/contribute/?layer=meaning&meaning=" + encodeURIComponent(b.id) + "#layers" :
     "/b/" + b.id + (logic && b.status === "done" ? "/lift" : "");
   const description = (b: Block) =>
     blockTitle(b.id, b.title, lang) +
@@ -282,7 +282,7 @@ export function Progress({ layer, onMeaning }: { layer?: "text" | "rules" | "log
                 {live.blocks.map((b) => (
                   <Link
                     key={b.id}
-                    href={href(b)} onClick={taskLink(b) ? () => onMeaning?.(b.id) : undefined}
+                    href={href(b)} onNavigate={taskLink(b) && onMeaning ? (event) => { event.preventDefault(); onMeaning(b.id); } : undefined}
                     className={semantic && status(b) === "unclaimed" && proofs.blocks[b.id]?.verified ? "partial" : status(b)}
                     title={description(b)}
                     aria-label={description(b)}
@@ -316,16 +316,8 @@ export function Progress({ layer, onMeaning }: { layer?: "text" | "rules" | "log
                   {tr("Partial proof coverage", "Couverture partielle")} ·{" "}
                   <a href={proofs.url}>{fmt(proofs.verified)} / {fmt(live.rulesWritten ?? groups.reduce((n, g) => n + g.rules, 0))} {tr("rules verified", "règles vérifiées")} ↗</a></p>
               )}
-              <Link
-                href={semantic ? "#meaning-task" : text ? "/statutes" : logic ? "#layer3" : "#steps"}
-                className="btn"
-              >
-                {semantic ? tr("Explore Meaning tasks", "Voir les tâches de sens") : text
-                  ? tr("Browse statutes", "Parcourir les lois")
-                  : logic
-                    ? tr("Explore logic tasks", "Voir les tâches de logique")
-                    : tr("How to contribute", "Comment contribuer")}{" "}
-                →
+              <Link href="#steps" className="btn">
+                {tr("How to contribute", "Comment contribuer")} →
               </Link>
             </>
           ) : (
@@ -438,7 +430,7 @@ export function Progress({ layer, onMeaning }: { layer?: "text" | "rules" | "log
                   </b>
                 </summary>
                 {g.items.map((b) => (
-                  <Link key={b.id} href={href(b)} onClick={taskLink(b) ? () => onMeaning?.(b.id) : undefined}>
+                  <Link key={b.id} href={href(b)} onNavigate={taskLink(b) && onMeaning ? (event) => { event.preventDefault(); onMeaning(b.id); } : undefined}>
                     {description(b)} →
                   </Link>
                 ))}

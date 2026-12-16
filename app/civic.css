@@ -1954,7 +1954,12 @@ table.compactGrid {
 .meaning-panel .status.partial {background:#f3ebfa;color:#68418a;border-color:#b498ce}
 .meaning-panel .btile-name {overflow-wrap:anywhere}
 .meaningSection .panel {min-width:0;overflow-wrap:anywhere}
-.meaningSection select {display:block;width:100%;padding:10px;margin:8px 0 20px;background:var(--paper);color:inherit;border:1px solid #cbc3b7;font:inherit}
+.meaningTask {width:min(560px, 92vw); max-height:85dvh; padding:0; border:1px solid var(--line); border-radius:10px; background:var(--paper); color:inherit}
+.meaningTask::backdrop {background:#17161470}
+.layerPicker .meaningTask .meaningSection {margin:0; padding:0}
+.meaningTask .task-heading {align-items:center; gap:16px}
+.meaningTask .task-heading h3 {margin:0}
+body:has(.meaningTask[open]) {overflow:hidden}
 .meaningSection details {margin-top:20px}
 .meaningSection summary {cursor:pointer}
 

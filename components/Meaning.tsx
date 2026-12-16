@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Progress, useCivic } from "./Civic";
 import { blockRulesCount } from "@/lib/data";
@@ -11,6 +11,10 @@ export default function Meaning({ ledger = false }: { ledger?: boolean }) {
   const { live, groups, tr, lang, fmt } = useCivic();
   const { blocks, verified, url } = meaning();
   const [selected, set] = useState("");
+  const dialog = useRef<HTMLDialogElement>(null);
+  const eligible = live.blocks.filter((b) => b.status === "done");
+  const current = eligible.find((b) => b.id === selected);
+  const id = current?.id ?? "";
   useEffect(() => {
     if (ledger || location.hash !== "#layer4") return;
     const section = document.getElementById("layer4");
@@ -34,23 +38,23 @@ export default function Meaning({ ledger = false }: { ledger?: boolean }) {
   }, [ledger]);
   useEffect(() => {
     if (!ledger) return;
-    set(new URLSearchParams(window.location.search).get("meaning") ?? "");
-    if (window.location.hash === "#meaning-task") {
-      const frame = requestAnimationFrame(() => {
-        document
-          .getElementById("meaning-task")
-          ?.scrollIntoView({ behavior: "instant" });
-      });
-      return () => cancelAnimationFrame(frame);
-    }
+    const url = new URL(location.href);
+    const requested = url.searchParams.get("meaning");
+    if (requested) set(requested);
   }, [ledger]);
-  const eligible = live.blocks.filter((b) => b.status === "done");
-  const current =
-    eligible.find((b) => b.id === selected) ??
-    eligible.find((b) => blocks[b.id]) ??
-    eligible[0];
-  if (!current) return null;
-  const id = current.id;
+  useEffect(() => {
+    if (id) dialog.current?.showModal();
+  }, [id]);
+  function closeTask() {
+    set("");
+    const url = new URL(location.href);
+    if (url.searchParams.has("meaning")) {
+      url.searchParams.delete("meaning");
+      url.searchParams.set("layer", "meaning");
+      url.hash = "layers";
+      history.replaceState(null, "", url);
+    }
+  }
   const claim = live.meaningClaims?.[id];
   const full = (key: string) =>
     !!blocks[key]?.encoded && blocks[key].verified === blocks[key].encoded;
@@ -194,93 +198,76 @@ export default function Meaning({ ledger = false }: { ledger?: boolean }) {
   return (
     <>
       <Progress layer="meaning" onMeaning={set} />
-      <section id="meaning-task" className="meaningSection">
-        <div className="panel">
-          <h3>{tr("Meaning tasks", "Tâches de sens")}</h3>
-          <p>
-            {tr(
-              "Semantica checks whether a rule matches a stated interpretation of the law. Each proof covers only the conditions it names.",
-              "Semantica vérifie si une règle correspond à une interprétation donnée de la loi. Chaque preuve se limite aux conditions indiquées.",
-            )}
-          </p>
-          <label htmlFor="meaningBlock">
-            {tr("Choose an encoded block", "Choisir un bloc encodé")}
-          </label>
-          <select
-            id="meaningBlock"
-            value={id}
-            onChange={(e) => set(e.target.value)}
-          >
-            {groups.map((g) => (
-              <optgroup key={g.act} label={g.title}>
-                {g.items
-                  .filter((b) => b.status === "done")
-                  .map((b) => (
-                    <option key={b.id} value={b.id}>
-                      {blockTitle(b.id, b.title, lang)}
-                    </option>
-                  ))}
-              </optgroup>
-            ))}
-          </select>
-          <h3>
-            <Link href={"/b/" + id}>
-              {blockTitle(id, current.title, lang)} →
-            </Link>
-          </h3>
-          <strong>{label(id)}</strong>
-          {claim && (
+      {current && (
+        <dialog ref={dialog} className="meaningTask" onClose={closeTask} aria-labelledby="meaningTitle">
+          <div className="meaningSection">
+          <div className="panel">
+            <div className="task-heading">
+              <h3 id="meaningTitle">{blockTitle(id, current.title, lang)}</h3>
+              <form method="dialog"><button className="btn">{tr("Close", "Fermer")}</button></form>
+            </div>
             <p>
-              @{claim.claimant} ·{" "}
-              {claim.pr
-                ? tr("In review", "En révision")
-                : tr("Claimed", "Réservé")}
+              {tr(
+                "Semantica checks whether a rule matches a stated interpretation of the law. Each proof covers only the conditions it names.",
+                "Semantica vérifie si une règle correspond à une interprétation donnée de la loi. Chaque preuve se limite aux conditions indiquées.",
+              )}
             </p>
-          )}
-          <p>
-            {full(id) || claim?.pr
-              ? tr(
-                  "Ask your agent to review the recorded proofs.",
-                  "Demandez à votre agent de vérifier les preuves enregistrées.",
-                )
-              : tr(
-                  "Paste this prompt into your coding agent. It checks availability, claims or resumes this block and submits the proofs for review.",
-                  "Collez cette consigne dans votre agent. Il vérifie la disponibilité, réserve ou reprend ce bloc et soumet les preuves à la révision.",
-                )}
-          </p>
-          <CopyBox
-            key={id + lang + !!claim?.pr}
-            compact
-            buttonLabel={tr("Copy prompt", "Copier la consigne")}
-            text={meaningPrompt(
-              id,
-              full(id) || claim?.pr ? "review" : "work",
-              lang,
-            )}
-          />
-          {(!full(id) || claim) && (
-            <details key={id}>
-              <summary>
-                {tr("Release my claim", "Libérer ma réservation")}
-              </summary>
+            <p><Link href={"/b/" + id}>{tr("View block", "Voir le bloc")} →</Link></p>
+            <strong>{label(id)}</strong>
+            {claim && (
               <p>
-                {tr(
-                  "Your agent checks ownership first. Work under review stays reserved.",
-                  "Votre agent vérifie d’abord le titulaire. Les travaux en révision restent réservés.",
-                )}
+                @{claim.claimant} ·{" "}
+                {claim.pr
+                  ? tr("In review", "En révision")
+                  : tr("Claimed", "Réservé")}
               </p>
-              <CopyBox
-                compact
-                buttonLabel={tr(
-                  "Copy release prompt",
-                  "Copier la consigne de libération",
-                )}
-                text={meaningPrompt(id, "release", lang)}
-              />
-            </details>
-          )}
-        </div>
-      </section>
+            )}
+            <p>
+              {full(id) || claim?.pr
+                ? tr(
+                    "Ask your agent to review the recorded proofs.",
+                    "Demandez à votre agent de vérifier les preuves enregistrées.",
+                  )
+                : tr(
+                    "Paste this prompt into your coding agent. It checks availability, claims or resumes this block and submits the proofs for review.",
+                    "Collez cette consigne dans votre agent. Il vérifie la disponibilité, réserve ou reprend ce bloc et soumet les preuves à la révision.",
+                  )}
+            </p>
+            <CopyBox
+              key={id + lang + !!claim?.pr}
+              compact
+              buttonLabel={tr("Copy prompt", "Copier la consigne")}
+              text={meaningPrompt(
+                id,
+                full(id) || claim?.pr ? "review" : "work",
+                lang,
+              )}
+            />
+            {(!full(id) || claim) && (
+              <details key={id}>
+                <summary>
+                  {tr("Release my claim", "Libérer ma réservation")}
+                </summary>
+                <p>
+                  {tr(
+                    "Your agent checks ownership first. Work under review stays reserved.",
+                    "Votre agent vérifie d’abord le titulaire. Les travaux en révision restent réservés.",
+                  )}
+                </p>
+                <CopyBox
+                  compact
+                  buttonLabel={tr(
+                    "Copy release prompt",
+                    "Copier la consigne de libération",
+                  )}
+                  text={meaningPrompt(id, "release", lang)}
+                />
+              </details>
+            )}
+          </div>
+          </div>
+        </dialog>
+      )}
     </>
   );
 }
