@@ -12,6 +12,27 @@ export default function Meaning({ ledger = false }: { ledger?: boolean }) {
   const { blocks, verified, url } = meaning();
   const [selected, set] = useState("");
   useEffect(() => {
+    if (ledger || location.hash !== "#layer4") return;
+    const section = document.getElementById("layer4");
+    if (!section) return;
+
+    // Live data and fonts resize the task lists above the initial fragment.
+    const events = new AbortController();
+    const align = () => {
+      if (!events.signal.aborted && location.hash === "#layer4")
+        section.scrollIntoView({ behavior: "instant", block: "start" });
+    };
+    const observer = new ResizeObserver(align);
+    observer.observe(document.body);
+    const stop = () => {
+      observer.disconnect();
+      events.abort();
+    };
+    for (const event of ["wheel", "touchstart", "pointerdown", "keydown", "hashchange"])
+      window.addEventListener(event, stop, { passive: true, signal: events.signal });
+    return stop;
+  }, [ledger]);
+  useEffect(() => {
     if (!ledger) return;
     set(new URLSearchParams(window.location.search).get("meaning") ?? "");
     if (window.location.hash === "#meaning-task") {
