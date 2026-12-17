@@ -21,20 +21,22 @@ const reviewReasons: Record<string, [string, string]> = {
   adjudication: ["Adjudication requested", "Arbitrage demandé"],
   pack: ["Independent reviewer needed", "Examen indépendant requis"],
 };
-const ORDER: FindingStatus[] = ["filed", "awaiting-validation", "in-review", "confirmed", "not-reproduced", "already-known", "out-of-scope", "fixed"];
+const OPEN: FindingStatus[] = ["filed", "awaiting-validation", "in-review"];
+const ORDER: FindingStatus[] = [...OPEN, "confirmed", "not-reproduced", "already-known", "out-of-scope", "fixed"];
 export default function FindingsView() {
   const { lang } = useLanguage();
   const t = dict[lang].findings;
   const findings = useSiteData().findings;
-  const [filter, setFilter] = useState<string>("all");
-  const shown = filter === "all" ? findings : findings.filter(f => f.status === filter);
+  const [filter, setFilter] = useState<FindingStatus | "open">("open");
+  const openFindings = findings.filter(f => OPEN.includes(f.status));
+  const shown = filter === "open" ? openFindings : findings.filter(f => f.status === filter);
   const fmtDate = (d: string) => displayDate(d, lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   return (<div className="wrap">
     <div className="hero hero-compact"><p className="eyebrow">{t.eyebrow}</p><h1>{t.h1}</h1>
     <p className="lead">{t.lead}</p></div>
     <section className="block">
       <div className="filter-row" role="group" aria-label={t.filterLabel}>
-        <button type="button" className={`chipbtn${filter === "all" ? " on" : ""}`} aria-pressed={filter === "all"} onClick={() => setFilter("all")}>{t.allLabel} · {findings.length}</button>
+        <button type="button" className={`chipbtn${filter === "open" ? " on" : ""}`} aria-pressed={filter === "open"} onClick={() => setFilter("open")}>{t.openLabel} · {openFindings.length}</button>
         {ORDER.map(s => {
           const n = findings.filter(f => f.status === s).length;
           return <button key={s} type="button" className={`chipbtn${filter === s ? " on" : ""}`} aria-pressed={filter === s} onClick={() => setFilter(s)}>{t.statuses[s]} · {n}</button>;

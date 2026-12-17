@@ -34,15 +34,7 @@ export default function ContributeView() {
   const t = dict[lang].contribute;
   const j = dict[lang].join;
   const { findings } = useSiteData();
-  const corrections = [
-    ...auditCorrections,
-    ...fixedFindings(findings).map(finding => ({
-      id: finding.id,
-      date: finding.fixDate!,
-      title: finding.claim,
-      finding,
-    })),
-  ].sort((a, b) => b.date.localeCompare(a.date));
+  const correctionCount = auditCorrections.length + fixedFindings(findings).length;
   return (
     <div className="wrap">
       <Intro
@@ -94,26 +86,19 @@ export default function ContributeView() {
         </details>
       </section>
       <section className="block discreet" id="project-corrections">
-        <h3>{tr("Corrections to our work", "Corrections apportées à nos travaux")}</h3>
-        <p className="sub">
-          {tr("Published corrections and merged fixes.", "Corrections publiées et correctifs intégrés.")}{" "}
+        <h3>{tr("Project corrections", "Corrections du projet")}</h3>
+        <div className="correctionLinks">
+          <Link href="/report/#corrections">
+            {tr("View all corrections", "Voir toutes les corrections")} ({correctionCount}) →
+          </Link>
           <Link href="/findings/">{tr("See reported findings", "Voir les signalements")} →</Link>
-        </p>
-        {corrections.map(event => (
+        </div>
+        {/* Show history only when linked from the changelog or report. */}
+        {auditCorrections.map(event => (
           <details key={event.id} id={event.id} className="lawHistory auditCorrection">
             <summary>{event.date} · {event.title[lang]}</summary>
-            {"finding" in event ? (
-              <p>
-                {event.finding.repo} · @{event.finding.fixedBy} ·{" "}
-                <a href={event.finding.issueUrl ?? "/findings/"}>{tr("Report", "Signalement")} ↗</a>
-                {event.finding.fixUrl && <> · <a href={event.finding.fixUrl}>{tr("Merged fix", "Correctif intégré")} ↗</a></>}
-              </p>
-            ) : (
-              <>
-                <p>{event.body[lang]}</p>
-                <LawHistory code={event.code} evidenceOnly />
-              </>
-            )}
+            <p>{event.body[lang]}</p>
+            <LawHistory code={event.code} evidenceOnly />
           </details>
         ))}
       </section>
