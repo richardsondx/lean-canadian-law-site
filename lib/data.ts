@@ -52,7 +52,7 @@ export const federalPicture = federalPictureData as unknown as FederalPicture;
 // how it ended (completed by a pull request, released, a duplicate,
 // or closed). A judging entry is one recorded reading of the block:
 // who judged, in which way, and whether it cleared the block.
-export interface ClaimHistoryEntry { claimant: string; issue: number; opened: string; closed: string | null; state: "held" | "completed" | "released" | "duplicate" | "closed"; pr: number | null; reason: string | null }
+export interface ClaimHistoryEntry { capReleasedOn?: string; claimant: string; issue: number; opened: string; closed: string | null; state: "held" | "completed" | "released" | "duplicate" | "closed"; pr: number | null; reason: string | null }
 export interface JudgingHistoryEntry { judge: string | null; pr: number | null; date: string; kind: "second-reading" | "cross-family"; cleared: boolean }
 export const claimHistory = (historyData as unknown as { claimHistory: Record<string, ClaimHistoryEntry[]> }).claimHistory;
 export const judgingHistory = (historyData as unknown as { judgingHistory: Record<string, JudgingHistoryEntry[]> }).judgingHistory;

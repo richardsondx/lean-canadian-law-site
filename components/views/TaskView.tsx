@@ -221,9 +221,10 @@ export default function TaskView({
                       ? tr("✓ Logic lifted", "✓ Logique formalisée")
                       : judge
                         ? tr("Open for review", "Vérification ouverte")
-                        : tr("Claim required", "Réservation requise")}
+                        : dict[lang].design.liftUnclaimed}
               </strong>
             )}
+            {lift && done && <p>{dict[lang].design.stageProse}</p>}
             {lifted && liftRec?.liftPr && <PrBadge n={liftRec.liftPr} />}
             {held && held.pr && <PrBadge n={held.pr} />}
           </div>

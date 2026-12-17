@@ -709,16 +709,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                             )}
                           </Link>
                           <BlockCredits
-                            names={[
-                              rec?.lifter ?? lc?.claimant,
-                              ...mergeBlockContributors(
-                                b,
-                                live.contributorsByBlock[b.id] ?? [],
-                              ).map((p) => p.github),
-                              ...(live.judgingHistory[b.id] ?? []).map(
-                                (record) => record.judge,
-                              ),
-                            ]}
+                            names={[rec?.lifter ?? lc?.claimant]}
                             pr={
                               rec?.liftPr ??
                               lc?.pr ?? null

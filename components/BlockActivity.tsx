@@ -30,6 +30,12 @@ export default function BlockActivity({ id }: { id: string }) {
       date: cl.opened, order: 0, github: cl.claimant, key: `claim-${cl.issue}-opened`,
       body: (<>{fill(t.actClaimed, { name })}{" · "}<a href={`${REPO}/issues/${cl.issue}`}>{fill(t.actClaimLink, { n: cl.issue })}</a></>),
     });
+    if (cl.capReleasedOn) {
+      events.push({
+        date: cl.capReleasedOn, order: 1, github: cl.claimant, key: `claim-${cl.issue}-cap`,
+        body: fill(t.actCap, { name, n: cl.issue }),
+      });
+    }
     if (cl.closed) {
       const reason = cl.reason ? <span className="activity-reason">{" "}{cl.reason}</span> : null;
       if (cl.state === "completed") {
@@ -37,7 +43,7 @@ export default function BlockActivity({ id }: { id: string }) {
           date: cl.closed, order: 2, github: cl.claimant, key: `claim-${cl.issue}-done`,
           body: (<>{fill(t.actCompleted, { name })}{cl.pr ? <>{" · "}<a href={`${REPO}/pull/${cl.pr}`}>{fill(t.actPrLink, { n: cl.pr })}</a></> : null}</>),
         });
-      } else if (cl.state === "released") {
+      } else if (cl.state === "released" && !cl.capReleasedOn) {
         events.push({ date: cl.closed, order: 2, github: cl.claimant, key: `claim-${cl.issue}-released`, body: (<>{fill(t.actReleased, { name })}{reason}</>) });
       } else if (cl.state === "duplicate") {
         events.push({ date: cl.closed, order: 2, github: cl.claimant, key: `claim-${cl.issue}-duplicate`, body: (<>{fill(t.actDuplicate, { name })}{reason}</>) });

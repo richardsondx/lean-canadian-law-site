@@ -226,7 +226,7 @@ function merge(raw: Record<string, unknown>): SiteData {
         const r = e as Record<string, unknown>;
         if (kind === "claim") {
           if (typeof r.claimant !== "string" || typeof r.issue !== "number" || typeof r.opened !== "string" || typeof r.state !== "string") continue;
-          entries.push({ claimant: r.claimant, issue: r.issue, opened: r.opened, closed: typeof r.closed === "string" ? r.closed : null, state: r.state as ClaimHistoryEntry["state"], pr: typeof r.pr === "number" ? r.pr : null, reason: typeof r.reason === "string" ? r.reason : null });
+          entries.push({ capReleasedOn: typeof r.capReleasedOn === "string" ? r.capReleasedOn : undefined, claimant: r.claimant, issue: r.issue, opened: r.opened, closed: typeof r.closed === "string" ? r.closed : null, state: r.state as ClaimHistoryEntry["state"], pr: typeof r.pr === "number" ? r.pr : null, reason: typeof r.reason === "string" ? r.reason : null });
         } else {
           if (typeof r.date !== "string" || typeof r.kind !== "string") continue;
           entries.push({ judge: typeof r.judge === "string" ? r.judge : null, pr: typeof r.pr === "number" ? r.pr : null, date: r.date, kind: r.kind as JudgingHistoryEntry["kind"], cleared: r.cleared === true });
