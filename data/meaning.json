@@ -21,11 +21,15 @@
     }
   },
   "2026-12-16": {
-    "sha": "4f19fb19f852992fac558b52593db82974b075c6",
+    "sha": "91875a2fd98a393ef79634d9cdd722c8b5236468",
     "blocks": {
       "cc-homicide-causation": {
         "verified": 3,
         "encoded": 19
+      },
+      "cc-parties-defences": {
+        "verified": 1,
+        "encoded": 22
       },
       "clc-termination": {
         "verified": 4,
