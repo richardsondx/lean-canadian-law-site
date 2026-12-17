@@ -171,7 +171,7 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
     total = live.blocks.length;
   const text = layer === "text",
     logic = layer === "logic";
-  const proofs = meaning();
+  const proofs = live.meaningCoverage ?? meaning();
   const semantic = layer === "meaning";
   const name = semantic ? tr("Meaning", "Sens") : text
     ? tr("Federal text", "Texte fédéral")
@@ -517,7 +517,7 @@ export function FederalWheel({ date }: { date?: string }) {
     tr("Logic", "Logique"),
     tr("Meaning", "Sens"),
   ];
-  const proofs = meaning(date);
+  const proofs = date ? meaning(date) : live.meaningCoverage ?? meaning();
   const colors = ["#dcd6ca", "#286856", "#39789c", "#734998"];
   const rays = new Map(
     layerHistory(live, date).map(({ block, dates, current }) => [

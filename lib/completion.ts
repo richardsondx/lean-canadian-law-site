@@ -65,10 +65,13 @@ export function layerHistory(live: SiteData, date?: string) {
         : undefined,
       meaningSince(block.id, date),
     ];
+    const hasMeaning = !date && live.meaningCoverage
+      ? !!live.meaningCoverage.blocks[block.id]
+      : !!dates[3];
     return {
       block,
       dates,
-      current: [!!dates[0], rules, lifted, !!dates[3]],
+      current: [!!dates[0], rules, lifted, hasMeaning],
       pr,
       lifter: claim?.lifter,
     };

@@ -1,8 +1,8 @@
 "use client";
 import { torontoDay, timeZone } from "@/lib/toronto.mjs";
 import { score } from "./points";
-// Live site data. The federal repo publishes one JSON file with every
-// number and status this site shows (tools/make-site-data.mjs there,
+// Live site data. The federal repo publishes the public progress and
+// claim feed (tools/make-site-data.mjs there,
 // published to its site-data branch by a GitHub Action on every push,
 // pull request, and claim issue). Pages render at once with the values
 // baked into data/, then this provider reads the JSON and swaps in the
@@ -19,6 +19,7 @@ import {
   claimHistory as bakedClaimHistory, judgingHistory as bakedJudgingHistory, type ClaimHistoryEntry, type JudgingHistoryEntry,
 } from "@/lib/data";
 import type { Block } from "@/lib/claims";
+import { MEANING_COVERAGE_URL, parseMeaningCoverage, type MeaningCoverage } from "@/lib/meaning";
 import contributorSnapshot from "@/data/contributor-snapshot.json";
 import progress from "@/data/progress.json";
 import bakedChallengesJson from "@/lib/challenges-baked.json";
@@ -57,6 +58,7 @@ export interface SiteData {
   learned: typeof bakedLearned;
   albertaExternal: number;
   judgeQueue: typeof bakedQueue;
+  meaningCoverage?: MeaningCoverage;
   meaningClaims?: Record<string,{claimant:string;issue:number|null;pr:number|null}>;
   rulesByBlock: Record<string, number>;
   contributorsByBlock: ContributorsByBlock;
@@ -425,9 +427,17 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
               j.contributors.push({ ...c, waiting: { claims: [], openPrs: [] } });
           }
         }
-        setData(merge(fresh ? j : { ...j, ...contributorSnapshot }));
+        const next = merge(fresh ? j : { ...j, ...contributorSnapshot });
+        setData(current => ({ ...next, meaningCoverage: current.meaningCoverage }));
       })
       .catch(() => { /* baked values stay */ });
+    fetch(MEANING_COVERAGE_URL, { cache: "no-store" })
+      .then(r => r.ok ? r.json() : undefined)
+      .then(report => {
+        const coverage = parseMeaningCoverage(report);
+        if (live && coverage) setData(current => ({ ...current, meaningCoverage: coverage }));
+      })
+      .catch(() => { /* baked coverage stays */ });
     return () => { live = false; };
   }, []);
   return <Ctx.Provider value={data}>{children}</Ctx.Provider>;
