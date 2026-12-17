@@ -1,6 +1,7 @@
+import snapshot from "@/data/coverage-snapshot.json";
 import reports from "@/data/meaning.json";
 type Proof = { verified: number; encoded: number };
-export type MeaningCoverage = { blocks: Record<string, Proof>; verified: number; url: string };
+export type MeaningCoverage = { sha: string; date: string; blocks: Record<string, Proof>; verified: number; url: string };
 const history: Record<string, { sha: string; blocks: Record<string, Proof> }> =
   reports;
 const days = Object.keys(history).sort();
@@ -14,7 +15,7 @@ export const repo = "https://github.com/richardsondx/lean-canadian-law";
 export const MEANING_COVERAGE_URL =
   "https://raw.githubusercontent.com/richardsondx/lean-canadian-law/main/semantic/coverage.json";
 
-export function parseMeaningCoverage(value: unknown): MeaningCoverage | undefined {
+export function parseMeaningCoverage(value: unknown, sha: string, date: string): MeaningCoverage | undefined {
   if (!value || typeof value !== "object") return;
   const { schema, blocks, totals } = value as {
     schema?: unknown;
@@ -35,10 +36,17 @@ export function parseMeaningCoverage(value: unknown): MeaningCoverage | undefine
     if (count) proofs.push([block, { encoded, verified: count }]);
   }
   if (!Number.isSafeInteger(verified) || totals?.verified !== verified) return;
-  return { blocks: Object.fromEntries(proofs), verified, url: repo + "/blob/main/semantic/coverage.md" };
+  return { sha, date, blocks: Object.fromEntries(proofs), verified, url: repo + "/blob/" + sha + "/semantic/coverage.md" };
 }
 
+const current = {
+  day: snapshot.date.slice(0, 10),
+  url: repo + "/blob/" + snapshot.sha + "/semantic/coverage.md",
+  verified: snapshot.coverage.reduce((sum, row) => sum + row.verified, 0),
+  blocks: Object.fromEntries(snapshot.coverage.filter(row => row.verified).map(row => [row.block, row])),
+};
 export function meaning(date?: string) {
+  if (!date) return current;
   const day = days.filter((d) => !date || d <= date).at(-1);
   const blocks: Record<string, Proof> = day ? history[day].blocks : {};
   const verified = Object.values(blocks).reduce((n, b) => n + b.verified, 0);

@@ -1,4 +1,5 @@
 "use client";
+import CoverageStatus from "@/components/CoverageStatus";
 import { meaning, partialQueue, meaningTaskHref } from "@/lib/meaning";
 import AgentActivity from "./AgentActivity";
 import { displayDate } from "@/lib/toronto.mjs";
@@ -173,7 +174,7 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
     logic = layer === "logic";
   const proofs = live.meaningCoverage ?? meaning();
   const semantic = layer === "meaning";
-  const next = semantic ? partialQueue(live.blocks, proofs.blocks, live.meaningClaims)[0]?.block : undefined;
+  const next = semantic && live.meaningCoverage ? partialQueue(live.blocks, proofs.blocks, live.meaningClaims)[0]?.block : undefined;
   const name = semantic ? tr("Meaning", "Sens") : text
     ? tr("Federal text", "Texte fédéral")
     : logic
@@ -267,6 +268,7 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
       className="progress-section"
       id={!ledger ? "project-progress" : undefined}
     >
+      {(!ledger || semantic) && <CoverageStatus />}
       {!ledger && (
         <>
           <p className="kicker">{tr("Project progress", "Avancement")}</p>

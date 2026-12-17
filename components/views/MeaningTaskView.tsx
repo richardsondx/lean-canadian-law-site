@@ -7,6 +7,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import type { Block } from "@/lib/claims";
 import { blockRulesCount } from "@/lib/data";
 import { actLabel, blockTitle } from "@/lib/i18n";
+import CoverageStatus from "@/components/CoverageStatus";
 import { meaning, partialQueue, meaningTaskHref, meaningPrompt, meaningQueueHref, repo } from "@/lib/meaning";
 import { useSiteData } from "@/lib/site-data";
 
@@ -66,7 +67,8 @@ export default function MeaningTaskView({ id, registryBlock }: { id: string; reg
           )}
         </aside>
       </header>
-      {next ? (
+      <CoverageStatus />
+      {!live.meaningCoverage ? null : next ? (
         <section className="agentStart">
           <div>
             <h2>{tr("Finish a partial block first", "Terminez d’abord un bloc partiel")}</h2>

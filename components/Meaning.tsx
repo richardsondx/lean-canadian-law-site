@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { useCivic } from "./Civic";
 import BlockCredits from "./BlockCredits";
 import { blockRulesCount, mergeBlockContributors } from "@/lib/data";
+import CoverageStatus from "@/components/CoverageStatus";
 import { meaning, partialQueue, meaningTaskHref, recommendedModels } from "@/lib/meaning";
 import { blockTitle, dict } from "@/lib/i18n";
 
@@ -61,7 +62,7 @@ export default function Meaning() {
       n: items.filter((b) => state(b) === key).length,
     }));
   const totals = counts(eligible);
-  const queue = partialQueue(eligible, blocks, live.meaningClaims);
+  const queue = live.meaningCoverage ? partialQueue(eligible, blocks, live.meaningClaims) : [];
   const { cardRoles } = dict[lang].home;
   const mergedProofs = new Map(
     live.submissions.mergedRecent
@@ -75,6 +76,7 @@ export default function Meaning() {
         {tr("Layer 4 · Meaning", "Couche 4 · Sens")}
       </p>
       <div className="card map-panel meaning-panel">
+        <CoverageStatus />
         <div className="meaning-heading">
           <p style={{ margin: 0 }}>
             <a href={url}>

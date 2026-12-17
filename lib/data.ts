@@ -142,7 +142,13 @@ export interface DayActivity { date: string; commits: number; updates?: CommitUp
 export const activity = activityData as { note: string; generatedOn: string; repo: string; total: number; from: string; to: string; days: DayActivity[] };
 import type { Block } from "./claims";
 import additional from "@/data/additional-blocks.json";
-export const blocks = [...registry.blocks, ...additional.filter(b=>!registry.blocks.some(old=>old.id===b.id))] as unknown as Block[];
+import snapshot from "@/data/coverage-snapshot.json";
+const known = [...registry.blocks, ...additional.filter(b => !registry.blocks.some(old => old.id === b.id))];
+const currentBlocks = snapshot.registry.blocks.map(row => ({
+  ...row, verifications: known.find(b => b.id === row.id)?.verifications ?? [],
+}));
+// Keep historical links resolvable, but use current scopes for active routes.
+export const blocks = [...currentBlocks, ...known.filter(old => !currentBlocks.some(b => b.id === old.id))] as unknown as Block[];
 export const agentsLive = live;
 export const leaderboard = board;
 export const siteConfig = config;

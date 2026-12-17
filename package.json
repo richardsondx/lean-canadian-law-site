@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "bills:check": "node scripts/bill-status.mjs",
-    "prebuild": "npm run bills:check",
+    "prebuild": "node scripts/coverage-snapshot.mjs && npm run bills:check",
     "build": "next build",
     "start": "next start"
   },

@@ -21,6 +21,8 @@ import {
 import type { Block } from "@/lib/claims";
 import { MEANING_COVERAGE_URL, parseMeaningCoverage, type MeaningCoverage } from "@/lib/meaning";
 import contributorSnapshot from "@/data/contributor-snapshot.json";
+import snapshot from "@/data/coverage-snapshot.json";
+import { validatePair } from "./coverage-pair.mjs";
 import progress from "@/data/progress.json";
 import bakedChallengesJson from "@/lib/challenges-baked.json";
 
@@ -411,16 +413,19 @@ export function rankedPersons(d: SiteData): RankedPerson[] {
   return [...byName.values()].sort((a, b) => b.points - a.points || (b.checked + b.judge) - (a.checked + a.judge) || b.rules - a.rules || a.github.localeCompare(b.github));
 }
 
-const initial = merge({ ...progress, ...contributorSnapshot });
+const initial = merge({ ...progress, ...contributorSnapshot, ...snapshot.registry });
 const Ctx = createContext<SiteData>(initial);
 export function SiteDataProvider({ children }: { children: React.ReactNode }) {
   const [data, setData] = useState<SiteData>(initial);
   useEffect(() => {
     let live = true;
-    fetch(SITE_DATA_URL, { cache: "no-store" })
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    const options = { cache: "no-store", signal: controller.signal } as const;
+    const feed = fetch(SITE_DATA_URL, options)
       .then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then(j => {
-        if (!live || !j || typeof j !== "object") return;
+        if (!live || !j || !(Date.parse(j.generatedAt) >= Date.parse(snapshot.registry.generatedAt))) return;
         // A cached feed from before the export must not erase historical checks.
         const fresh = j.generatedAt >= contributorSnapshot.snapshotAt && Array.isArray(j.contributors) && j.contributors.length > 0;
         // Older feeds have PRs but no commit totals during the rollout.
@@ -432,18 +437,42 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
               j.contributors.push({ ...c, waiting: { claims: [], openPrs: [] } });
           }
         }
-        const next = merge(fresh ? j : { ...j, ...contributorSnapshot });
-        setData(current => ({ ...next, meaningCoverage: current.meaningCoverage }));
-      })
-      .catch(() => { /* baked values stay */ });
-    fetch(MEANING_COVERAGE_URL, { cache: "no-store" })
-      .then(r => r.ok ? r.json() : undefined)
-      .then(report => {
-        const coverage = parseMeaningCoverage(report);
-        if (live && coverage) setData(current => ({ ...current, meaningCoverage: coverage }));
-      })
-      .catch(() => { /* baked coverage stays */ });
-    return () => { live = false; };
+        // Keep unrelated activity updates even when proofs are unavailable.
+        const raw = fresh ? j : { ...j, ...contributorSnapshot };
+        setData(merge({ ...raw, ...snapshot.registry }));
+        return { raw, j };
+      });
+    const report = fetch(MEANING_COVERAGE_URL, options)
+      .then(r => r.ok ? r.json() : undefined);
+    Promise.all([feed, report]).then(async ([result, value]) => {
+      if (!result || !value) return;
+      validatePair(result.j, value);
+      // A frozen claim feed cannot establish that a task is still available.
+      const age = Date.now() - Date.parse(result.j.generatedAt);
+      if (age > 24 * 60 * 60 * 1000 || age < -5 * 60 * 1000) return;
+      let { sha, date } = snapshot;
+      // Reuse the pinned source when every proof count still agrees. Resolve a
+      // changed report to an immutable revision before offering new work.
+      const matches = (rows: typeof snapshot.coverage) => {
+        const byId = new Map(rows.map(row => [row.block, row]));
+        return byId.size === value.blocks.length && value.blocks.every((row: typeof rows[number]) =>
+          byId.get(row.block)?.verified === row.verified && byId.get(row.block)?.encoded === row.encoded);
+      };
+      if (!matches(snapshot.coverage)) {
+        const head = await fetch("https://api.github.com/repos/richardsondx/lean-canadian-law/commits/main", options);
+        if (!head.ok) return;
+        const latest = await head.json();
+        if (!/^[a-f0-9]{40}$/.test(latest.sha) || !(Date.parse(latest.commit.committer.date) > Date.parse(date))) return;
+        const pinned = await fetch(MEANING_COVERAGE_URL.replace("/main/", "/" + latest.sha + "/"), options);
+        if (!pinned.ok || !matches((await pinned.json()).blocks)) return;
+        sha = latest.sha;
+        date = latest.commit.committer.date;
+      }
+      const coverage = parseMeaningCoverage(value, sha, date);
+      if (live && coverage) setData({ ...merge(result.raw), meaningCoverage: coverage });
+    }).catch(() => { /* Retain the labelled, internally consistent snapshot. */ })
+      .finally(() => clearTimeout(timeout));
+    return () => { live = false; clearTimeout(timeout); controller.abort(); };
   }, []);
   return <Ctx.Provider value={data}>{children}</Ctx.Provider>;
 }

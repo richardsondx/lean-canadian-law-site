@@ -1,4 +1,4 @@
-import { meaningSince } from "./meaning";
+import { meaning, meaningSince } from "./meaning";
 import { torontoDay } from "@/lib/toronto.mjs";
 import lifts from "@/data/logic-landings.json";
 import records from "@/data/recovered-landings.json";
@@ -65,8 +65,8 @@ export function layerHistory(live: SiteData, date?: string) {
         : undefined,
       meaningSince(block.id, date),
     ];
-    const hasMeaning = !date && live.meaningCoverage
-      ? !!live.meaningCoverage.blocks[block.id]
+    const hasMeaning = !date
+      ? !!(live.meaningCoverage ?? meaning()).blocks[block.id]
       : !!dates[3];
     return {
       block,
