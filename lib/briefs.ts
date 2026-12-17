@@ -206,7 +206,7 @@ export function findingBrief(f: Finding): string {
 f.status === "out-of-scope" ? "The determination places this issue outside the published scope." : f.status === "fixed"
   ? "The flaw was confirmed and fixed. The fix of record stands in the corrections table on " + base + "/report. Do not refile it, and do not reopen the fix."
   : f.status === "not-reproduced"
-    ? "An independent determination on a fresh sample did not reproduce the flaw, and the finding closed with its counts public. Do not refile the same claim on the same population. A genuinely new claim, on new evidence, is a new finding and starts at " + base + "/report.txt."
+    ? "The recorded determination did not reproduce the reported flaw. See the issue for the evidence and counts. Do not refile the same claim on the same population. A genuinely new claim, on new evidence, is a new finding and starts at " + base + "/report.txt."
     : "The pattern already stands in docs/error-patterns.md or in another finding, and this entry closed as a duplicate. Do not refile it. Work the original instead.",
 "Open findings that still carry a job stand on the board at " + base + "/findings. Pick one of those, or report a new flaw from " + base + "/report.txt.");
   }

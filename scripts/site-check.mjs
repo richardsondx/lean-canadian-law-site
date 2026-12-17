@@ -362,7 +362,7 @@ const home = pageText("/");
 // The findings board: every status count vs the record.
 {
   const text = pageText("/findings");
-  const labels = { "filed": "Filed", "awaiting-validation": "Awaiting validation", "in-review": "In independent review", "confirmed": "Confirmed", "not-reproduced": "Not reproduced", "already-known": "Already known", "fixed": "Fixed" };
+  const labels = { "filed": "Filed", "awaiting-validation": "Awaiting validation", "in-review": "In independent review", "confirmed": "Confirmed", "not-reproduced": "Not reproduced", "already-known": "Already known", "out-of-scope": "Out of scope", "fixed": "Fixed" };
   const counts = {};
   for (const f of findings) counts[f.status] = (counts[f.status] || 0) + 1;
   const wrong = Object.keys(labels).filter(s => !new RegExp(`${labels[s]} · ${counts[s] || 0}(?!\\d)`).test(text));

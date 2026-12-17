@@ -7,11 +7,13 @@ import { dict } from "@/lib/i18n";
 // Compact copy widget for the line a person pastes into their agent for
 // one block or one finding: a short mono preview of the line, then a Copy
 // button. The button copies the full line. Same copy behaviour as CopyBox.
-export default function AgentCopy({ blockId, findingId, briefUrl }: { blockId?: string; findingId?: string; briefUrl?: string }) {
+export default function AgentCopy({ blockId, findingId, briefUrl, issueUrl }: { blockId?: string; findingId?: string; briefUrl?: string; issueUrl?: string }) {
   const [done, setDone] = useState(false);
   const { lang } = useLanguage();
   const t = dict[lang].common;
-  const line = briefUrl
+  const line = issueUrl
+    ? `Read ${siteConfig.domain}/report.txt and apply the finding protocol to the existing issue ${issueUrl}. Check the latest review and linked fixes before acting. Do not refile it.`
+    : briefUrl
     ? `Read ${briefUrl} and follow it.`
     : findingId
       ? `Read ${siteConfig.domain}/f/${findingId}/agent.txt and follow it.`

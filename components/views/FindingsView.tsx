@@ -3,7 +3,7 @@ import { displayDate } from "@/lib/toronto.mjs";
 import { useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
-import { findingStatusClass, type FindingStatus } from "@/lib/data";
+import { findings as builtFindings, findingStatusClass, type FindingStatus } from "@/lib/data";
 import { useSiteData } from "@/lib/site-data";
 import { dict } from "@/lib/i18n";
 import AgentCopy from "@/components/AgentCopy";
@@ -14,6 +14,13 @@ import JudgeQueue from "@/components/JudgeQueue";
 // baked data/findings.json is the fallback), which is written down from
 // the finding itself and its gate record. A rejected finding shows its
 // reason, the same way an accepted one shows its counts.
+const builtStatuses = new Map(builtFindings.map(f => [f.id, f.status]));
+const reviewReasons: Record<string, [string, string]> = {
+  blocked: ["Review blocked", "Examen bloqué"],
+  withdrawn: ["Previous verdict withdrawn", "Décision précédente retirée"],
+  adjudication: ["Adjudication requested", "Arbitrage demandé"],
+  pack: ["Independent reviewer needed", "Examen indépendant requis"],
+};
 const ORDER: FindingStatus[] = ["filed", "awaiting-validation", "in-review", "confirmed", "not-reproduced", "already-known", "out-of-scope", "fixed"];
 export default function FindingsView() {
   const { lang } = useLanguage();
@@ -49,12 +56,15 @@ export default function FindingsView() {
               <p><span className="finding-label">{t.sourceLabel}: </span>{lang === "fr" ? f.source.fr : f.source.en}</p>
               <p className="finding-meta">
                 {f.issueUrl ? <a href={f.issueUrl}>{t.issueLink}</a> : t.noIssue}
+                {f.reason && reviewReasons[f.reason] && <> · {reviewReasons[f.reason][lang === "fr" ? 1 : 0]}</>}
                 {f.evidenceUrl && <> · <a href={f.evidenceUrl}>{lang === "fr" ? "Dossier de validation" : "Validation record"}</a></>}
                 {f.fixUrl && <> · <a href={f.fixUrl}>{lang === "fr" ? "Correctif intégré" : "Merged fix"}</a></>}
               </p>
               <div className="finding-agent">
                 <span className="finding-label">{t.agentLabel}</span>
-                <AgentCopy findingId={f.id} />
+                {f.issueUrl && builtStatuses.get(f.id) !== f.status
+                  ? <AgentCopy findingId={f.id} issueUrl={f.issueUrl} />
+                  : <AgentCopy findingId={f.id} />}
               </div>
             </article>
           ))}
