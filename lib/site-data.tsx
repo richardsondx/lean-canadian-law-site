@@ -417,8 +417,26 @@ const initial = merge({ ...progress, ...contributorSnapshot, ...snapshot.registr
 const Ctx = createContext<SiteData>(initial);
 export function SiteDataProvider({ children }: { children: React.ReactNode }) {
   const [data, setData] = useState<SiteData>(initial);
+  const [generation, refresh] = useState(0);
+  const reload = () => refresh(n => n + 1);
   useEffect(() => {
+    const resume = () => { if (!document.hidden) reload(); };
+    window.addEventListener("offline", reload);
+    window.addEventListener("online", reload);
+    document.addEventListener("visibilitychange", resume);
+    return () => {
+      window.removeEventListener("offline", reload);
+      window.removeEventListener("online", reload);
+      document.removeEventListener("visibilitychange", resume);
+    };
+  }, []);
+  useEffect(() => {
+    setData(initial);
+    if (!navigator.onLine) return;
     let live = true;
+    const maxAge = 24 * 60 * 60 * 1000;
+    const interval = 15 * 60 * 1000;
+    let retry = setTimeout(reload, interval);
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
     const options = { cache: "no-store", signal: controller.signal } as const;
@@ -449,7 +467,7 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
       validatePair(result.j, value);
       // A frozen claim feed cannot establish that a task is still available.
       const age = Date.now() - Date.parse(result.j.generatedAt);
-      if (age > 24 * 60 * 60 * 1000 || age < -5 * 60 * 1000) return;
+      if (age >= maxAge || age < -5 * 60 * 1000) return;
       let { sha, date } = snapshot;
       // Reuse the pinned source when every proof count still agrees. Resolve a
       // changed report to an immutable revision before offering new work.
@@ -469,11 +487,16 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
         date = latest.commit.committer.date;
       }
       const coverage = parseMeaningCoverage(value, sha, date);
-      if (live && coverage) setData({ ...merge(result.raw), meaningCoverage: coverage });
+      const remaining = maxAge - (Date.now() - Date.parse(result.j.generatedAt));
+      if (live && coverage && remaining > 0) {
+        clearTimeout(retry);
+        retry = setTimeout(reload, Math.min(remaining, interval));
+        setData({ ...merge(result.raw), meaningCoverage: coverage });
+      }
     }).catch(() => { /* Retain the labelled, internally consistent snapshot. */ })
       .finally(() => clearTimeout(timeout));
-    return () => { live = false; clearTimeout(timeout); controller.abort(); };
-  }, []);
+    return () => { live = false; clearTimeout(retry); clearTimeout(timeout); controller.abort(); };
+  }, [generation]);
   return <Ctx.Provider value={data}>{children}</Ctx.Provider>;
 }
 export function useSiteData(): SiteData { return useContext(Ctx); }

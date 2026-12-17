@@ -75,9 +75,41 @@ def check(browser, case, task=False):
         if mode == "snapshot":
             assert "Finish these blocks first" not in text
     assert not errors, errors
-    print(json.dumps(dict(case=case, task=task, status=status.inner_text(), hits=hits, network=network,
+    print(json.dumps(dict(url=p.url, browser=browser.version, case=case,
+                          fixture={"malformed": "{", "stale": "ita-cwb 27/42"}.get(case),
+                          queue=p.get_by_text("Finish these blocks first", exact=True).count(), task=task, status=status.inner_text(), hits=hits, network=network,
                           rows=None if task else dict(tiles), prompt=bool(p.locator("#agent").count()))), flush=True)
     p.close()
+
+
+def reconnect(browser):
+    page = browser.new_page()
+    page.clock.install()
+    page.goto(base + "/b/ita-cwb/meaning/", wait_until="domcontentloaded")
+    states = []
+
+    def observe(mode):
+        page.locator(f'[data-coverage="{mode}"]').wait_for(timeout=25000)
+        prompt = page.locator("#agent").count()
+        assert prompt == int(mode == "live")
+        states.append([mode, prompt])
+
+    observe("live")
+    page.route("**/site-data.json", lambda route: route.abort())
+    with page.expect_event("requestfailed", predicate=lambda r: r.url.endswith("/site-data.json")):
+        page.clock.fast_forward(901000)
+    observe("snapshot")
+    page.unroute("**/site-data.json")
+    page.context.set_offline(True)
+    page.wait_for_function("!navigator.onLine")
+    page.context.set_offline(False)
+    observe("live")
+    page.context.set_offline(True)
+    observe("snapshot")
+    page.context.set_offline(False)
+    observe("live")
+    print(json.dumps(dict(case="expiry-and-reconnect", states=states)), flush=True)
+    page.close()
 
 
 with sync_playwright() as pw:
@@ -87,4 +119,5 @@ with sync_playwright() as pw:
         check(browser, scenario)
     for scenario in cases:
         check(browser, scenario, task=True)
+    reconnect(browser)
     browser.close()
