@@ -19,5 +19,30 @@
         "encoded": 48
       }
     }
+  },
+  "2026-12-16": {
+    "sha": "4f19fb19f852992fac558b52593db82974b075c6",
+    "blocks": {
+      "cc-homicide-causation": {
+        "verified": 3,
+        "encoded": 19
+      },
+      "clc-termination": {
+        "verified": 4,
+        "encoded": 4
+      },
+      "ita-cwb": {
+        "verified": 27,
+        "encoded": 42
+      },
+      "oas-pension-eligibility-amount": {
+        "verified": 2,
+        "encoded": 48
+      },
+      "pilot-cc": {
+        "verified": 1,
+        "encoded": 32
+      }
+    }
   }
 }
