@@ -152,8 +152,13 @@ function merge(raw: Record<string, unknown>): SiteData {
   if (Array.isArray(lf)) {
     // Live findings replace baked ones with the same id; baked records
     // the JSON does not carry yet stay, so nothing ever disappears.
-    const liveIds = new Set(lf.map(f => f.id));
-    d.findings = [...lf, ...bakedFindings.filter(f => !liveIds.has(f.id))];
+    // Legacy feeds reuse rule prefixes and omit the decision record.
+    const byIssue = new Map(bakedFindings.map(f => [f.issueUrl ?? f.id, f]));
+    for (const f of lf) {
+      const key = f.issueUrl ?? f.id;
+      if (f.reason || !byIssue.has(key)) byIssue.set(key, f);
+    }
+    d.findings = [...byIssue.values()];
   }
   const lq = raw.judgementQueue as typeof bakedQueue | undefined;
   if (Array.isArray(lq)) d.judgeQueue = lq;

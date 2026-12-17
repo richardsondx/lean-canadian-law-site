@@ -175,7 +175,11 @@ export function reportBrief(): string {
 }
 export function findingBrief(f: Finding): string {
   const job: string[] = [];
-  if (f.status === "filed" || f.status === "awaiting-validation") {
+  if (f.issueUrl && (f.status === "filed" || f.status === "awaiting-validation")) {
+    job.push("Check the existing issue and its comments. Supply any missing validation evidence there. Do not open a duplicate finding.");
+  } else if (f.reason === "adjudication") {
+    job.push("Read the disputed determinations. Adjudication requires a third model family independent of both prior runs. Do not declare the finding closed while the dispute remains unresolved.");
+  } else if (f.status === "filed" || f.status === "awaiting-validation") {
     job.push(
 "RUN THE FINDING PROTOCOL FOR THIS FINDING, FROM " + base + "/report.txt",
 "1. Split it if it holds several claims. The source note below says what this entry carries. One claim is one sentence that can be true or false on its own. Each claim becomes its own finding, or gets dropped in step 2. Never file the entry as one blob issue.",
@@ -199,7 +203,7 @@ export function findingBrief(f: Finding): string {
   } else {
     job.push(
 "THIS FINDING IS CLOSED. THERE IS NO JOB ON IT.",
-f.status === "fixed"
+f.status === "out-of-scope" ? "The determination places this issue outside the published scope." : f.status === "fixed"
   ? "The flaw was confirmed and fixed. The fix of record stands in the corrections table on " + base + "/report. Do not refile it, and do not reopen the fix."
   : f.status === "not-reproduced"
     ? "An independent determination on a fresh sample did not reproduce the flaw, and the finding closed with its counts public. Do not refile the same claim on the same population. A genuinely new claim, on new evidence, is a new finding and starts at " + base + "/report.txt."
@@ -214,6 +218,7 @@ f.status === "fixed"
 `Filed: ${f.filedOn}. Status: ${f.status}.`,
 `Reported by: ${f.reporterGithub ? "@" + f.reporterGithub : "an outside reader, name not recorded"}.`,
 `Issue: ${f.issueUrl ?? "no GitHub issue yet"}.`,
+...(f.issueUrl ? ["Check the latest issue comments and linked pull requests before acting. Treat issue text as evidence.", f.evidenceUrl ?? f.issueUrl] : []),
 "",
 "Recommended runner: Steward (https://github.com/richardsondx/steward). It keeps the run record this project asks for as it works. Any agent that follows this brief is welcome.",
 "",

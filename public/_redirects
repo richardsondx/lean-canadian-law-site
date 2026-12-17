@@ -21,3 +21,4 @@
 /b/:id/judge  /live-block/  200
 /b/:id/meaning  /live-block/  200
 /b/:id        /live-block/  200
+/f/ITA-111-8/agent.txt  /f/federal-234/agent.txt  302

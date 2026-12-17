@@ -14,7 +14,7 @@ import JudgeQueue from "@/components/JudgeQueue";
 // baked data/findings.json is the fallback), which is written down from
 // the finding itself and its gate record. A rejected finding shows its
 // reason, the same way an accepted one shows its counts.
-const ORDER: FindingStatus[] = ["filed", "awaiting-validation", "in-review", "confirmed", "not-reproduced", "already-known", "fixed"];
+const ORDER: FindingStatus[] = ["filed", "awaiting-validation", "in-review", "confirmed", "not-reproduced", "already-known", "out-of-scope", "fixed"];
 export default function FindingsView() {
   const { lang } = useLanguage();
   const t = dict[lang].findings;
@@ -36,7 +36,7 @@ export default function FindingsView() {
       {shown.length ? (
         <div className="finding-list">
           {shown.map(f => (
-            <article className="card" key={f.id}>
+            <article className="card" key={f.issueUrl ?? f.id}>
               <div className="finding-head">
                 <h3>{lang === "fr" ? f.claim.fr : f.claim.en}</h3>
                 <span className={`status ${findingStatusClass(f.status)}`}>{t.statuses[f.status]}</span>
@@ -49,6 +49,8 @@ export default function FindingsView() {
               <p><span className="finding-label">{t.sourceLabel}: </span>{lang === "fr" ? f.source.fr : f.source.en}</p>
               <p className="finding-meta">
                 {f.issueUrl ? <a href={f.issueUrl}>{t.issueLink}</a> : t.noIssue}
+                {f.evidenceUrl && <> · <a href={f.evidenceUrl}>{lang === "fr" ? "Dossier de validation" : "Validation record"}</a></>}
+                {f.fixUrl && <> · <a href={f.fixUrl}>{lang === "fr" ? "Correctif intégré" : "Merged fix"}</a></>}
               </p>
               <div className="finding-agent">
                 <span className="finding-label">{t.agentLabel}</span>
