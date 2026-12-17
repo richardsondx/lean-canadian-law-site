@@ -8,7 +8,7 @@ import { blockTitle, dict } from "@/lib/i18n";
 
 export default function Meaning() {
   const { live, groups, tr, lang, fmt } = useCivic();
-  const { blocks, url } = meaning();
+  const { blocks, url } = live.meaningCoverage ?? meaning();
   const eligible = live.blocks.filter((b) => b.status === "done");
   useEffect(() => {
     if (location.hash !== "#layer4") return;

@@ -21,8 +21,12 @@
     }
   },
   "2026-12-16": {
-    "sha": "91875a2fd98a393ef79634d9cdd722c8b5236468",
+    "sha": "edc62873e27bd688e186857f07879e40db89ea3b",
     "blocks": {
+      "cc-foundations-general": {
+        "verified": 1,
+        "encoded": 43
+      },
       "cc-homicide-causation": {
         "verified": 3,
         "encoded": 19

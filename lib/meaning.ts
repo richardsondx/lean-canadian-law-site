@@ -1,5 +1,6 @@
 import reports from "@/data/meaning.json";
 type Proof = { verified: number; encoded: number };
+export type MeaningCoverage = { blocks: Record<string, Proof>; verified: number; url: string };
 const history: Record<string, { sha: string; blocks: Record<string, Proof> }> =
   reports;
 const days = Object.keys(history).sort();
@@ -10,6 +11,33 @@ export const recommendedModels = [
   "Fable 5.2",
 ];
 export const repo = "https://github.com/richardsondx/lean-canadian-law";
+export const MEANING_COVERAGE_URL =
+  "https://raw.githubusercontent.com/richardsondx/lean-canadian-law/main/semantic/coverage.json";
+
+export function parseMeaningCoverage(value: unknown): MeaningCoverage | undefined {
+  if (!value || typeof value !== "object") return;
+  const { schema, blocks, totals } = value as {
+    schema?: unknown;
+    blocks?: unknown;
+    totals?: { verified?: unknown };
+  };
+  if (schema !== "calaw-semantic-coverage/2" || !Array.isArray(blocks) || !blocks.length) return;
+
+  const seen = new Set<string>();
+  const proofs: [string, Proof][] = [];
+  let verified = 0;
+  for (const row of blocks) {
+    const { block, encoded, verified: count } = row ?? {};
+    if (typeof block !== "string" || !/^[a-z0-9_-]+$/.test(block) || seen.has(block)
+      || !Number.isSafeInteger(encoded) || !Number.isSafeInteger(count) || count < 0 || count > encoded) return;
+    seen.add(block);
+    verified += count;
+    if (count) proofs.push([block, { encoded, verified: count }]);
+  }
+  if (!Number.isSafeInteger(verified) || totals?.verified !== verified) return;
+  return { blocks: Object.fromEntries(proofs), verified, url: repo + "/blob/main/semantic/coverage.md" };
+}
+
 export function meaning(date?: string) {
   const day = days.filter((d) => !date || d <= date).at(-1);
   const blocks: Record<string, Proof> = day ? history[day].blocks : {};

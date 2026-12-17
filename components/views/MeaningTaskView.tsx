@@ -17,7 +17,7 @@ export default function MeaningTaskView({ id, registryBlock }: { id: string; reg
   const tr = (en: string, fr: string) => lang === "fr" ? fr : en;
   const title = blockTitle(id, block?.title ?? id, lang);
   const claim = live.meaningClaims?.[id];
-  const { blocks, url } = meaning();
+  const { blocks, url } = live.meaningCoverage ?? meaning();
   const proof = blocks[id];
   const verified = proof?.verified ?? 0;
   const rules = proof?.encoded ?? live.rulesByBlock[id] ?? (block ? blockRulesCount(block) : 0);
