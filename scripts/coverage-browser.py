@@ -16,14 +16,17 @@ report = {"schema": "calaw-semantic-coverage/2", "blocks": snapshot["coverage"],
 def check(browser, case, task=False):
     p = browser.new_page(java_script_enabled=case != "static",
                          viewport={"width": 390 if task else 1280, "height": 850})
-    errors, hits = [], []
+    errors, hits, network = [], [], []
+    suffixes = ("/semantic/coverage.json", "/site-data.json")
+    p.on("response", lambda r: network.append([r.url, r.status]) if r.url.endswith(suffixes) else None)
+    p.on("requestfailed", lambda r: network.append([r.url, r.failure]) if r.url.endswith(suffixes) else None)
     p.on("pageerror", lambda error: errors.append(str(error)))
 
     def intercept(route):
         url = route.request.url
         if url.endswith("/semantic/coverage.json"):
             hits.append("proof")
-            if case == "abort":
+            if case in ("abort", "both-down"):
                 return route.abort()
             if case == "503":
                 return route.fulfill(status=503, body="unavailable")
@@ -37,7 +40,7 @@ def check(browser, case, task=False):
                 return route.fulfill(json=old)
         if url.endswith("/site-data.json"):
             hits.append("feed")
-            if case == "feed-down":
+            if case in ("feed-down", "both-down"):
                 return route.abort()
         if case == "stale" and "api.github.com/" in url:
             return route.fulfill(json={"sha": snapshot["sha"], "commit": {"committer": {"date": snapshot["date"]}}})
@@ -48,7 +51,11 @@ def check(browser, case, task=False):
     status = p.locator("[data-coverage]").first
     mode = "live" if case == "normal" else "snapshot"
     if case != "static":
+        if case == "normal":
+            p.locator('[data-coverage="live"]').first.wait_for(timeout=25000)
         p.wait_for_load_state("networkidle", timeout=35000)
+        if case == "both-down":
+            assert sum(isinstance(code, str) for _, code in network) >= 2, network
         assert {"proof", "feed"} <= set(hits), hits
     assert status.get_attribute("data-coverage") == mode, (case, status.inner_text())
     assert snapshot["sha"] in status.locator("a").get_attribute("href")
@@ -68,15 +75,16 @@ def check(browser, case, task=False):
         if mode == "snapshot":
             assert "Finish these blocks first" not in text
     assert not errors, errors
-    print(json.dumps(dict(case=case, task=task, status=status.inner_text(), hits=hits,
+    print(json.dumps(dict(case=case, task=task, status=status.inner_text(), hits=hits, network=network,
                           rows=None if task else dict(tiles), prompt=bool(p.locator("#agent").count()))), flush=True)
     p.close()
 
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chrome")
-    for scenario in ["static", "normal", "abort", "503", "malformed", "stale", "feed-down"]:
+    cases = ["normal", "abort", "503", "malformed", "stale", "feed-down", "both-down"]
+    for scenario in ["static", *cases]:
         check(browser, scenario)
-    for scenario in ["abort", "normal"]:
+    for scenario in cases:
         check(browser, scenario, task=True)
     browser.close()
