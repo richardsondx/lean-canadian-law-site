@@ -2004,3 +2004,26 @@ table.compactGrid {
 .meaning-queue {padding-inline-start:1.6rem; line-height:1.5}
 .meaning-queue li {margin-block:.4rem; overflow-wrap:anywhere}
 .meaning-queue li::marker {font-weight:700; color:#79499a}
+
+.logic-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px 24px;
+  margin: 0 0 12px;
+  padding: 16px 20px;
+  background: #edf4f7;
+  color: #173f56;
+  border-left: 4px solid #39789c;
+  border-radius: 4px 8px 8px 4px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.logic-notice-rate {
+  white-space: nowrap;
+  font: 600 clamp(18px, 2vw, 24px) var(--mono);
+}
+.logic-notice-rate span { color: #39789c; }
+.logic-notice p { margin: 3px 0 0; color: #294b60; font-size: inherit; line-height: inherit; }
+@media (max-width: 760px) {
+  .logic-notice { flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; }
+}

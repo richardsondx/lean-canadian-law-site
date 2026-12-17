@@ -1,4 +1,5 @@
 "use client";
+import LogicNotice from "../LogicNotice";
 import Meaning from "../Meaning";
 import { displayDate, torontoDay } from "@/lib/toronto.mjs";
 import { checksRun, checkProgress } from "@/lib/checks";
@@ -504,6 +505,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
           <span>{d.layer3}</span>
           <LayerTip layer={3} />
         </p>
+        <LogicNotice done={done.length} lifted={picture.layers.lifting.blocksLifted} at={live.generatedAt ?? ""} fr={lang === "fr"} />
         <div className="card map-panel logic-panel">
           <p style={{ margin: 0 }}>
             {fill(d.liftingLine, {
