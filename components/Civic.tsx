@@ -1,5 +1,5 @@
 "use client";
-import { meaning, meaningTaskHref } from "@/lib/meaning";
+import { meaning, partialQueue, meaningTaskHref } from "@/lib/meaning";
 import AgentActivity from "./AgentActivity";
 import { displayDate } from "@/lib/toronto.mjs";
 import { ResearchLibrary } from "./ResearchLibrary";
@@ -173,6 +173,7 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
     logic = layer === "logic";
   const proofs = live.meaningCoverage ?? meaning();
   const semantic = layer === "meaning";
+  const next = semantic ? partialQueue(live.blocks, proofs.blocks, live.meaningClaims)[0]?.block : undefined;
   const name = semantic ? tr("Meaning", "Sens") : text
     ? tr("Federal text", "Texte fédéral")
     : logic
@@ -248,7 +249,7 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
     [
       tr("04 · Meaning", "04 · Sens"),
       live.blocks.filter(fullyVerified).length,
-      total,
+      done,
       0,
       "#layer4",
     ],
@@ -284,6 +285,11 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
                   {completed}/{total} {tr("blocks", "blocs")}
                 </b>
               </div>
+              {next && (
+                <p>{tr("Finish first", "À terminer en premier")} ·{" "}
+                  <a href={meaningTaskHref(next.id)}>{blockTitle(next.id, next.title, lang)} →</a>
+                </p>
+              )}
               <div className="matrix">
                 {live.blocks.map((b) => (
                   <TaskLink

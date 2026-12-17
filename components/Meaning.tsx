@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useCivic } from "./Civic";
 import BlockCredits from "./BlockCredits";
 import { blockRulesCount, mergeBlockContributors } from "@/lib/data";
-import { meaning, meaningTaskHref, recommendedModels } from "@/lib/meaning";
+import { meaning, partialQueue, meaningTaskHref, recommendedModels } from "@/lib/meaning";
 import { blockTitle, dict } from "@/lib/i18n";
 
 export default function Meaning() {
@@ -61,6 +61,7 @@ export default function Meaning() {
       n: items.filter((b) => state(b) === key).length,
     }));
   const totals = counts(eligible);
+  const queue = partialQueue(eligible, blocks, live.meaningClaims);
   const { cardRoles } = dict[lang].home;
   const mergedProofs = new Map(
     live.submissions.mergedRecent
@@ -77,13 +78,16 @@ export default function Meaning() {
         <div className="meaning-heading">
           <p style={{ margin: 0 }}>
             <a href={url}>
-              {fmt(eligible.filter((b) => full(b.id)).length)} / {fmt(live.blocks.length)}{" "}
-              {tr("blocks verified", "blocs vérifiés")} ↗
+              {fmt(eligible.filter((b) => full(b.id)).length)} / {fmt(eligible.length)}{" "}
+              {tr("eligible blocks verified", "blocs admissibles vérifiés")} ↗
             </a>
             {" · "}
             {tr(
-              "Each square represents one block.",
-              "Chaque case représente un bloc.",
+              "A block is complete when every rule has a proof.",
+              "Un bloc est terminé lorsque chaque règle a une preuve.",
+            )}
+            {live.blocks.length > eligible.length && (
+              <>{" · "}{fmt(live.blocks.length - eligible.length)} {tr("waiting for rules", "en attente des règles")}</>
             )}
           </p>
           <div className="meaning-models">
@@ -108,6 +112,21 @@ export default function Meaning() {
             </span>
           ))}
         </div>
+        {queue.length > 0 && (
+          <div className="act-group">
+            <h4>{tr("Finish these blocks first", "Terminez ces blocs en premier")}</h4>
+            <ol className="meaning-queue">
+              {queue.map(({ block, remaining }) => (
+                <li key={block.id}>
+                  <a href={meaningTaskHref(block.id)}>{blockTitle(block.id, block.title, lang)}</a>
+                  {" · "}{fmt(remaining)} {remaining === 1
+                    ? tr("rule left", "règle à vérifier")
+                    : tr("rules left", "règles à vérifier")}
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
         {groups.map((g) => {
           const items = g.items.filter((b) => b.status === "done");
           if (!items.length) return null;

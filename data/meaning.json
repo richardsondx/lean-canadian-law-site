@@ -21,8 +21,12 @@
     }
   },
   "2026-12-16": {
-    "sha": "edc62873e27bd688e186857f07879e40db89ea3b",
+    "sha": "33394fbaf27bb17439dc6d116695fce21c81f823",
     "blocks": {
+      "cc-extraterritorial-jurisdiction": {
+        "verified": 1,
+        "encoded": 49
+      },
       "cc-foundations-general": {
         "verified": 1,
         "encoded": 43

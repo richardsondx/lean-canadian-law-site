@@ -53,6 +53,18 @@ export function meaningSince(id: string, date?: string) {
   return days.find((d) => (!date || d <= date) && history[d].blocks[id]);
 }
 
+/** Rank only available, already-started work. Keep the registry order for ties. */
+export function partialQueue<T extends { id: string; status: string }>(
+  registry: readonly T[], proofs: MeaningCoverage["blocks"], claims?: Record<string, unknown>,
+) {
+  return registry.flatMap(block => {
+    const proof = proofs[block.id];
+    if (block.status !== "done" || claims?.[block.id] || !proof?.verified ||
+        proof.verified >= proof.encoded) return [];
+    return [{ block, remaining: proof.encoded - proof.verified }];
+  }).sort((a, b) => a.remaining - b.remaining);
+}
+
 export const meaningQueueHref = "/contribute/?layer=meaning#layers";
 export function meaningTaskHref(id: string) {
   return `/b/${encodeURIComponent(id)}/meaning/`;
@@ -79,7 +91,7 @@ export function meaningPrompt(
   return [
     intro,
     check,
-    `Confirm the block is encoded. Inspect current semantic coverage and select uncovered rule IDs. If complete, held by someone else or already in review, stop and report status. Resume my existing claim if present. Otherwise check my two-claim Meaning limit, then open "Meaning: ${id}" with the exact block ID, your actual agent and exact drafting model (including version), rule IDs and scope. Recheck ownership before starting. If another claimant was first, close only your new duplicate and stop.`,
-    `Implement scoped Semantica proofs for the selected rules. Compare both official language versions, document assumptions and test boundary cases. Run the prescribed Lean and Semantica checks and regenerate coverage. Count each block and rule ID once. If checks fail, report blockers. When they pass, submit a pull request titled "Meaning: ${id}" linking your issue with Closes #number. Include exactly one plain line in the PR body reading "Model family and version: <actual drafting model and version>". Replace the placeholder with the model that produced the proofs, including the numeric version. Do not infer it from the client or reviewer. If unknown, ask before submitting. Steward uses this declaration for independent review. Report links, proof scope and test results. Do not merge or deploy.`,
+    `Confirm the block is encoded. The goal is to verify every remaining rule in this block. List all rule IDs from the current generated module. Subtract only distinct verified rule IDs for this block in semantic/coverage.json checks. Ignore auxiliary findings. Treat missing coverage as unverified and reconcile any discrepancies with the current inventory before starting. If complete, held by someone else or already in review, stop and report status. Resume my existing claim if present. Before opening a new claim for a block with zero verified rules, check current coverage and open Meaning issues and PRs across all blocks. If any partially verified block is available, stop and link to the one with the fewest rules remaining at https://law.nshipyard.com/b/<block-id>/meaning/ instead of claiming a new block. Do not switch blocks without my approval. For a new claim check my two-claim Meaning limit, then open "Meaning: ${id}" with the exact block ID, your actual agent and exact drafting model (including version), all remaining rule IDs and scope. Recheck ownership before starting. If another claimant was first, close only your new duplicate and stop.`,
+    `Implement scoped Semantica proofs for every remaining rule. Preserve existing proofs. Work in batches, recording verified and outstanding IDs after each batch. Continue through all independent rules even if one is blocked. A successful batch is not completion. Never weaken a proof, omit a rule or change a denominator to reach completion. Compare both official language versions, document assumptions and test boundary cases. Run the prescribed Lean and Semantica checks and regenerate coverage. Count each block and rule ID once. Compare the regenerated verified IDs with the full current inventory. Report before and after counts. If checks fail or any IDs remain unverified, keep the claim open, preserve progress, list outstanding IDs and blockers and give the next step. Do not submit a closing PR in that case. Only when all checks pass and every rule is verified, submit a pull request titled "Meaning: ${id}" linking your issue with Closes #number. Include exactly one plain line in the PR body reading "Model family and version: <actual drafting model and version>". Replace the placeholder with the model that produced the proofs, including the numeric version. Do not infer it from the client or reviewer. If unknown, ask before submitting. Steward uses this declaration for independent review. Report links, proof scope and test results. Do not merge or deploy.`,
   ].join("\n\n");
 }

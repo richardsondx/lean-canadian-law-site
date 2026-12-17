@@ -7,7 +7,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import type { Block } from "@/lib/claims";
 import { blockRulesCount } from "@/lib/data";
 import { actLabel, blockTitle } from "@/lib/i18n";
-import { meaning, meaningPrompt, meaningQueueHref, repo } from "@/lib/meaning";
+import { meaning, partialQueue, meaningTaskHref, meaningPrompt, meaningQueueHref, repo } from "@/lib/meaning";
 import { useSiteData } from "@/lib/site-data";
 
 export default function MeaningTaskView({ id, registryBlock }: { id: string; registryBlock?: Block }) {
@@ -23,6 +23,7 @@ export default function MeaningTaskView({ id, registryBlock }: { id: string; reg
   const rules = proof?.encoded ?? live.rulesByBlock[id] ?? (block ? blockRulesCount(block) : 0);
   const complete = rules > 0 && verified === rules;
   const eligible = block?.status === "done";
+  const next = !claim && !verified && eligible ? partialQueue(live.blocks, blocks, live.meaningClaims)[0]?.block : undefined;
   const review = complete || Boolean(claim?.pr);
   const status = !eligible ? tr("Waiting for rules", "En attente des règles")
     : complete ? tr("Complete", "Terminé")
@@ -65,7 +66,16 @@ export default function MeaningTaskView({ id, registryBlock }: { id: string; reg
           )}
         </aside>
       </header>
-      {eligible ? (
+      {next ? (
+        <section className="agentStart">
+          <div>
+            <h2>{tr("Finish a partial block first", "Terminez d’abord un bloc partiel")}</h2>
+            <p>{tr("This block has no proofs yet. Start with the available block closest to completion.",
+              "Ce bloc ne contient encore aucune preuve. Commencez par le bloc libre le plus près d’être terminé.")}</p>
+          </div>
+          <a className="btn" href={meaningTaskHref(next.id)}>{blockTitle(next.id, next.title, lang)} →</a>
+        </section>
+      ) : eligible ? (
         <>
           <section id="agent" className="agentStart" aria-labelledby="meaning-agent-title">
             <div>
@@ -73,8 +83,8 @@ export default function MeaningTaskView({ id, registryBlock }: { id: string; reg
               <p>{review
                 ? tr("Ask your agent to review the recorded proofs.", "Demandez à votre agent de vérifier les preuves enregistrées.")
                 : tr(
-                  "Paste this prompt into your coding agent. It checks availability, claims or resumes this block and submits the proofs for review.",
-                  "Collez cette consigne dans votre agent. Il vérifie la disponibilité, réserve ou reprend ce bloc et soumet les preuves à la révision.",
+                  "Paste this prompt into your coding agent. It claims or resumes this block and works through every remaining rule. If blocked, it lists the unfinished rules and keeps the claim open.",
+                  "Collez cette consigne dans votre agent. Il réserve ou reprend ce bloc et traite chaque règle restante. En cas de blocage, il indique les règles à terminer et conserve la réservation.",
                 )}</p>
             </div>
             <CopyBox text={meaningPrompt(id, review ? "review" : "work", lang)} buttonLabel={tr("Copy prompt", "Copier la consigne")} />

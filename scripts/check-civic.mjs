@@ -6,6 +6,14 @@ const json = file => JSON.parse(readFileSync(file, "utf8"));
 const { blocks, blocksSummary, jurisdictions } = json("data/progress.json");
 const files = json("data/rule-files.json");
 const home = readFileSync("out/index.html", "utf8");
+const reports = json("data/meaning.json");
+const proofs = reports[Object.keys(reports).sort().at(-1)].blocks;
+const queue = blocks.filter(b => b.status === "done" && proofs[b.id]?.verified &&
+  proofs[b.id].verified < proofs[b.id].encoded);
+const remaining = b => proofs[b.id].encoded - proofs[b.id].verified;
+queue.sort((a,b) => remaining(a) - remaining(b));
+const queueHtml = home.match(/<ol class="meaning-queue">(.*?)<\/ol>/s)?.[1] ?? "";
+assert.deepEqual([...queueHtml.matchAll(/href="\/b\/([^/]+)\/meaning\/"/g)].map(m => m[1]), queue.map(b => b.id));
 const check = route => assert(existsSync("out/" + route + "index.html"), route);
 for (const page of ["", "about/", "statutes/", "explore/", "audit/", "contribute/", "library/", "sponsors/"]) check(page);
 assert(!existsSync("out/stats/index.html"));
@@ -23,7 +31,19 @@ for (const block of blocks) {
     assert(home.includes(meaningHref), block.id + " Meaning tile");
     assert(html.includes(meaningHref), block.id + " Meaning task link");
     const task = readFileSync(dir + "meaning/index.html", "utf8");
-    assert(task.includes('id="meaning-agent-title"') && task.includes("Layer 4 · Meaning — " + block.id), block.id + " Meaning prompt");
+    const proof = proofs[block.id];
+    if (!proof?.verified && queue.length) {
+      assert(task.includes('href="/b/' + queue[0].id + '/meaning/"'), block.id + " priority link");
+      assert(!task.includes('id="meaning-agent-title"'), block.id + " must defer");
+    } else {
+      assert(task.includes('id="meaning-agent-title"') && task.includes("Layer 4 · Meaning — " + block.id), block.id + " Meaning prompt");
+      if (proof?.verified && proof.verified === proof.encoded) assert(task.includes("Review only"));
+      else {
+        assert(task.includes("every remaining rule"));
+        assert(task.includes("keep the claim open"));
+        assert(task.includes("Only when all checks pass and every rule is verified"));
+      }
+    }
   }
 }
 for (const {slug} of jurisdictions) check("jurisdictions/" + slug + "/");

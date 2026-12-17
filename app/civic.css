@@ -2000,3 +2000,7 @@ table.compactGrid {
   font-size: 12px;
   line-height: 1.5;
 }
+
+.meaning-queue {padding-inline-start:1.6rem; line-height:1.5}
+.meaning-queue li {margin-block:.4rem; overflow-wrap:anywhere}
+.meaning-queue li::marker {font-weight:700; color:#79499a}
