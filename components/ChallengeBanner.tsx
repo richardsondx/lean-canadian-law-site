@@ -86,7 +86,7 @@ export default function ChallengeBanner({
                 ? "/b/" + block.id + "/"
                 : "/challenges/"
               : next
-                ? building ? "/municipal/" : "/contribute/#agent"
+                ? building ? "/provincial/#provinces" : "/contribute/#agent"
                 : "/sponsors/#tiers"
           }
         >
@@ -95,7 +95,7 @@ export default function ChallengeBanner({
               ? tr("Follow progress", "Suivre les progrès")
               : tr("Join the challenge", "Participer au défi")
             : next
-              ? building ? tr("See municipal tasks", "Voir les tâches municipales") : tr("Get your agent ready", "Préparer votre agent")
+              ? building ? tr("Choose a province", "Choisir une province") : tr("Get your agent ready", "Préparer votre agent")
               : dict[lang].home.challengeNameBtn}{" "}
           →
         </Link>

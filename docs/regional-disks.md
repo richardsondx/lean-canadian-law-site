@@ -12,17 +12,28 @@ The old Ontario denominator was four language-by-format collections and two code
 
 [Block selection](../lib/regional-tasks.ts) now drives the wheel, matrix, ledger and detail links. Each ID has one owner. A language is a source attribute. Claim state and scheduling dependencies are separate from layer evidence.
 
-| View | Rays on a fresh installation | Text | Rules, Logic, Meaning |
-| --- | ---: | ---: | --- |
-| Ontario | 3 | 1 | 0 each |
-| Six other accessible provincial repositories | 1 each | 1 each | 0 each |
-| Three provinces awaiting access | No registered blocks | Unknown | Unknown |
-| Provincial aggregate | 9 | 7 | 0 each |
-| Municipal | 15 | 0 | 0 each |
+## Provincial inventory and scope selection
 
-Ontario includes one scoped ESA block and two OBC proposals. Provincial groups by province. A province groups by instrument. Municipal groups city-owned proposals by city. The two national reviews and two Ontario items remain linked from the housing challenge. They do not count as city blocks. There are 26 distinct IDs across the seven provincial pilot blocks and 19 planning records. A draft is an inventory slot only. Its original holder or reported completion is visible on the detail page. All four cells stay pale until corresponding evidence exists.
+Federal’s [registry](../../lean-canadian-law/docs/rules-blocks.json) identifies a Part or a coherent regime. A contribution covers the whole scope and the definitions it needs. The [sizing rule](../../lean-canadian-law/docs/block-sizing.md) calls for a recorded decision when a scope exceeds 12 sections, 60 estimated rules or 40 required definitions. The reviewer can approve the whole scope or register a split. Never divide an instrument into equal batches based solely on its length.
 
-The 137,426 Ontario index entries include multiple languages. Their count describes the entire repository. The small disk is deliberately limited to named blocks. The seven pilot Text anchors comprise six existing section-index fixtures and one pair of pinned Ontario source spans. They establish availability only. They cannot establish a faithful interpretation, prove a whole statute or certify current law.
+[The index builder](../scripts/provincial_index.py) reads each checkout’s generated Lean records at the pinned revision. It retains context and schedules and pairs languages by instrument identifier. The site lists every indexed instrument under Text. These are structural records and source links, not a republication of statutory prose. The disk shows only scoped work. The seven pilot scopes and 52 proposed whole instruments have Text evidence. Only the ESA pilot has a local claim adapter. The 52 proposals are an editorial shortlist focused on housing, construction and related laws. Their rule estimates and definition closure remain unknown. Unknown values cannot clear the sizing gate.
+
+| Province | Indexed section entries | Instrument records after language pairing | Disk blocks |
+| --- | ---: | ---: | ---: |
+| Ontario | 137,426 | 3,087 | 8 |
+| British Columbia | 56,078 | 3,463 | 12 |
+| Alberta | 48,716 | 1,355 | 9 |
+| Saskatchewan | 47,015 | 1,123 | 5 |
+| Manitoba | 90,713 | 1,612 | 11 |
+| New Brunswick | 69,732 | 1,299 | 7 |
+| Nova Scotia | 40,370 | 1,532 | 7 |
+| Total | 490,050 | 13,471 | 59 |
+
+Ontario’s 72,988 English and 64,438 French entries include language variants. There are 2,441 paired instruments. Manitoba’s index also includes 372 group identifiers and 281 rule identifiers outside the printed section totals. Confirm their classification before splitting. Nova Scotia can have multiple instruments with the same chapter designation. The importer preserves each record.
+
+Each local provincial checkout has `docs/scope-review.json` and `tools/size_block.py`. Run the latter without arguments to list estimates still needed. Supply an ID, `--rules` and `--definitions` to check estimates. Use `python3 scripts/test_indices.py` in the site checkout to compare scopes with the extracted identifiers and test all three thresholds.
+
+Each municipality belongs to a province. Only its own by-laws appear on the city disk. Toronto and Ottawa link the two Ontario code tasks as dependencies. National and provincial dependencies are separate from city credit. Ontario’s code instrument in the provincial index is distinct from a full technical review of incorporated material. No draft status counts as evidence.
 
 Only the Ontario ESA pilot has a local review adapter. One accepted Rules commit adds one rule to the centre and one Rules block to the legend. A second read or a second presentation of that ID adds nothing. Logic and Meaning count separate accepted commits. The Meaning test compares two manually prepared predicates. It lacks independent legal validation and cannot replace the public semantic review. Partial multi-rule coverage is still a future integration task. No regional score enters the federal feed.
 

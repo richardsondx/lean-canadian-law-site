@@ -14,10 +14,10 @@ The [live homepage](https://law.nshipyard.com/) already had the blueprint and fe
 | --- | --- |
 | /provincial/ | Open a block from the disk or select a province card. See public repositories, compiled section counts and recent commits. Open an existing jurisdiction page. |
 | /jurisdictions/ontario/ | See Ontario activity and follow the Toronto or Ottawa project. Both include the shared Ontario work. |
-| /municipal/ | Pick a task on the disk or filter by city. Use the four evidence layers and open dedicated detail pages. See [disk audit](regional-disks.md). |
+| /jurisdictions/ontario/toronto/ | Browse Toronto laws, open a task and inspect shared dependencies. The former municipal hub redirects to province selection. |
 | /library/ | Keep the federal interactive examples and choose a jurisdiction level. |
 | /library/provincial/ | Open the catalogue filtered to a province with indexed titles. Missing titles are explicit. |
-| /library/municipal/ | Search draft source names and identifiers, follow issuer references, and open a task. The index does not certify currency or applicability. |
+| /library/provincial/?jur=ontario&city=toronto | Select a province, then a municipality to see its by-laws and examples. |
 | /municipal.txt | Read review constraints and national task descriptions. It gives no authority to claim or publish. |
 
 ## What the original plan missed

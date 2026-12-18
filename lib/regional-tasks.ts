@@ -1,3 +1,4 @@
+import scopes from "@/data/regional-scopes.json";
 import pilots from "@/data/regional-blocks.json";
 import board from "@/data/building.json";
 export const levels = ["text", "rules", "logic", "meaning"];
@@ -20,16 +21,22 @@ export type Evidence = {
   }[];
 };
 export const allTasks = (fr: boolean) => [
-  ...pilots.map((p) => ({
-    ...p,
-    source: p,
-    plan: null,
-    scope: "provincial",
-    title:
-      fr && p.id === esa
-        ? "Loi de 2000 sur les normes d’emploi · par. 20 (2)"
-        : p.title,
-  })),
+  ...[...pilots, ...scopes]
+    .sort(
+      (a, b) =>
+        pilots.findIndex((p) => p.slug === a.slug) -
+        pilots.findIndex((p) => p.slug === b.slug),
+    )
+    .map((p) => ({
+      ...p,
+      source: p,
+      plan: null,
+      scope: "provincial",
+      title:
+        fr && p.id === esa
+          ? "Loi de 2000 sur les normes d’emploi · par. 20 (2)"
+          : p.title,
+    })),
   ...board.tasks.map((p) => ({
     ...p,
     scope: p.scope === "ontario" ? "provincial" : p.scope,
@@ -42,7 +49,10 @@ export const allTasks = (fr: boolean) => [
 export type Task = ReturnType<typeof allTasks>[number];
 export const blocks = (fr: boolean, scope: string, province?: string) =>
   allTasks(fr).filter(
-    (t) => t.scope === scope && (!province || province === t.slug),
+    (t) =>
+      t.scope === scope &&
+      !(scope === "provincial" && t.plan) &&
+      (!province || province === t.slug),
   );
 export function status(t: Task, i: number, data?: Evidence) {
   if (t.plan) return "waiting";

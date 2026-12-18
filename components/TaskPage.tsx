@@ -1,4 +1,6 @@
 "use client";
+import { cityPath } from "@/lib/city";
+import { cities } from "@/lib/building.mjs";
 import { useEffect, useState } from "react";
 import { allTasks, levels, esa, status } from "@/lib/regional-tasks";
 import { useCivic } from "./Civic";
@@ -22,14 +24,19 @@ export default function TaskPage({ id }: { id: string }) {
     index = i < 0 ? 1 : i,
     level = levels[index],
     pilot = id === esa;
-  const back =
-    from === "province"
+  const city =
+    t.scope === "municipal"
+      ? t.slug
+      : from && Object.hasOwn(cities, from)
+        ? from
+        : "";
+  const back = city
+    ? cityPath(city)
+    : from === "province" || (t.plan && t.scope === "provincial")
       ? "/jurisdictions/" + t.slug + "/"
-      : from === "municipal" ||
-          t.scope === "base" ||
-          (t.scope === "municipal" && from !== "contribute")
-        ? "/municipal/"
-        : "/contribute/?scope=" + t.scope;
+      : t.scope === "base"
+        ? "/provincial/"
+        : "/contribute/?scope=provincial";
   const url =
     back +
     (back.includes("?") ? "&" : "?") +
@@ -186,14 +193,20 @@ export default function TaskPage({ id }: { id: string }) {
                       "Les contrôles provinciaux et municipaux préalables sont requis.",
                     )}
             </p>
-            <a href="/municipal/#tasks">
+            <a
+              href={
+                city
+                  ? cityPath(city) + "#dependencies"
+                  : "/provincial/#provinces"
+              }
+            >
               {tr("Building code prerequisites", "Prérequis du code")} →
             </a>
           </>
         ) : !pilot ? (
           <p>
             {tr(
-              "The repository identifies this section. A versioned source and independent review are required before claiming Rules.",
+              "The repository identifies this scope. A versioned source and independent review are required before claiming Rules.",
               "L’article est indexé. Une source datée et une vérification indépendante sont requises.",
             )}
           </p>

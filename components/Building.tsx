@@ -1,70 +1,79 @@
 "use client";
-import { RegionActivity } from "./Regions";
+import { cityName } from "./Regions";
 import RegionWheel from "./RegionWheel";
 import { LayerPicker } from "./views/ContributeView";
 import { useCivic } from "./Civic";
 import { allTasks, taskLink } from "@/lib/regional-tasks";
-import { useEffect } from "react";
-export default function Building() {
-  const { tr, lang } = useCivic();
-  useEffect(() => {
-    const old = allTasks(false).find(
-      (t) => t.id === new URLSearchParams(location.search).get("task"),
-    );
-    if (old) location.replace(taskLink(old));
-  }, []);
+import { parentOf, libraryPath } from "@/lib/city";
+import { jurName } from "@/lib/i18n";
+export default function Building({ city }: { city: string }) {
+  const { tr, lang, live } = useCivic(),
+    slug = parentOf(city);
+  const laws = allTasks(lang === "fr").filter(
+    (t) => t.scope === "municipal" && t.slug === city,
+  );
   return (
     <div className="wrap">
       <section className="regionHero">
         <div>
-          <p className="kicker">
-            {tr(
-              "Build Canada · Community challenge",
-              "Build Canada · Défi collectif",
+          <a className="kicker" href={"/jurisdictions/" + slug + "/#cities"}>
+            ←{" "}
+            {jurName(
+              slug,
+              live.jurisdictions.find((j) => j.slug === slug)?.name || slug,
+              lang,
             )}
-          </p>
-          <h1>
-            {tr("Municipal building codes", "Codes du bâtiment municipaux")}
-          </h1>
+          </a>
+          <h1>{cityName(city)}</h1>
           <p>
+            {tr("Municipal laws", "Règlements municipaux")} ·{" "}
             {tr(
-              "Six cities, one block at a time. City by-laws are grouped by city. The national model and provincial codes are shared prerequisites.",
-              "Six villes, un bloc à la fois. Les règlements sont regroupés par ville. Le modèle national et les codes provinciaux sont des prérequis communs.",
+              "Select a by-law to read its source or a block to review the work.",
+              "Choisissez un règlement pour lire la source ou un bloc pour examiner le travail.",
             )}
           </p>
-          <a href="#layers" className="btn">
-            {tr("See municipal tasks", "Voir les tâches municipales")} ↓
+          <a className="btn" href={libraryPath(slug, city)}>
+            {tr("Open Law Library", "Voir la bibliothèque")} →
           </a>
         </div>
-        <RegionWheel scope="municipal" />
-      </section>
-      <section id="tasks">
-        <LayerPicker municipal />
+        <RegionWheel scope="municipal" province={city} />
       </section>
       <section className="block">
-        <p className="kicker">
-          {tr("Shared prerequisites", "Prérequis communs")}
-        </p>
-        <h2>{tr("Building codes", "Codes du bâtiment")}</h2>
+        <h2>{tr("Municipal laws", "Règlements municipaux")}</h2>
+        {laws.map((t) => (
+          <a
+            className="blockRow"
+            key={t.id}
+            href={libraryPath(slug, city) + "&law=" + t.id}
+          >
+            {t.plan?.sourceDoc} →
+          </a>
+        ))}
+      </section>
+      <LayerPicker municipal province={city} />
+      <section className="block" id="dependencies">
+        <p className="kicker">Build Canada</p>
+        <h2>
+          {tr("Building code prerequisites", "Prérequis du code du bâtiment")}
+        </h2>
         <p>
           {tr(
-            "Review the national model first, then provincial changes and permits. Zoning and other by-laws follow city by city. Draft claims and inherited rules earn no credit.",
-            "Vérifiez le modèle national, puis les modifications provinciales et les permis. Le zonage et les autres règlements suivent par ville. Les tâches provisoires ou héritées ne donnent aucun point.",
+            "Review the national model and local adoption before zoning. These shared tasks are excluded from city totals.",
+            "Vérifiez le modèle national et l’adoption locale avant le zonage. Ces tâches partagées sont exclues des totaux municipaux.",
           )}
         </p>
         {allTasks(lang === "fr")
-          .filter((t) => t.plan && t.scope !== "municipal")
+          .filter(
+            (t) =>
+              t.scope === "base" ||
+              (t.plan && t.scope === "provincial" && t.slug === slug),
+          )
           .map((t) => (
-            <a
-              className="blockRow"
-              key={t.id}
-              href={taskLink(t, 1, "municipal")}
-            >
-              {t.plan?.sourceDoc} · {t.title} →
+            <a className="blockRow" key={t.id} href={taskLink(t, 1, city)}>
+              {t.title} →
             </a>
           ))}
       </section>
-      <RegionActivity scope="municipal" />
     </div>
   );
 }

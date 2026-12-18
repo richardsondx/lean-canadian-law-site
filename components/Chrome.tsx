@@ -52,15 +52,51 @@ export function Header() {
   const t = dict[lang].chrome;
   const path = usePathname().replace(/\/$/, "") || "/";
   const fr = lang === "fr";
-  const links = [
-    ["/", t.navHome],
-    ["/explore", fr ? "Explorer" : "Explore"],
-    ["/audit", fr ? "Audit des lois" : "Law Audit"],
-    ["/bills", fr ? "Projets de loi" : "Bills"],
-    ["/contribute", t.navContribute],
-    ["/contributors", t.navLeaderboard],
-    ["/about", fr ? "À propos" : "About"],
+  const groups = [
+    {
+      label: fr ? "Explorer" : "Explore",
+      items: [
+        ["/explore", fr ? "Explorer" : "Explore"],
+        ["/audit", fr ? "Audit des lois" : "Law Audit"],
+        ["/bills", fr ? "Projets de loi" : "Bills"],
+        ["/library", fr ? "Bibliothèque" : "Law Library"],
+      ],
+    },
+    {
+      label: t.navContribute,
+      items: [
+        ["/contribute", t.navContribute],
+        ["/contributors", t.navLeaderboard],
+      ],
+    },
   ];
+  const [menu, show] = useState(-1);
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    function outside(e: Event) {
+      if (!(e.target as Element)?.closest?.(".topGroup")) show(-1);
+    }
+    function escape(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        if (menu >= 0)
+          ref.current
+            ?.querySelector<HTMLButtonElement>(
+              ".topGroup button[aria-expanded=true]",
+            )
+            ?.focus();
+        else setOpen(false);
+        show(-1);
+      }
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [menu]);
   const [open, setOpen] = useState(false);
   // While the mobile menu is open, the page behind it does not scroll.
   useEffect(() => {
@@ -71,7 +107,49 @@ export function Header() {
       document.body.style.overflow = prev;
     };
   }, [open]);
-  const close = () => setOpen(false);
+  const close = () => {
+    show(-1);
+    setOpen(false);
+  };
+  function navigation() {
+    const link = (url: string, label: string) => (
+      <Link
+        href={url}
+        key={url}
+        onClick={close}
+        aria-current={
+          path === url ||
+          (url === "/provincial" && path.startsWith("/jurisdictions/"))
+            ? "page"
+            : undefined
+        }
+      >
+        {label}
+      </Link>
+    );
+    return (
+      <>
+        {link("/", t.navHome)}
+        {groups.map(({ label, items }, i) => (
+          <div className="topGroup" key={i}>
+            <button
+              aria-expanded={menu === i}
+              onClick={() => show(menu === i ? -1 : i)}
+            >
+              {label} <span aria-hidden="true">⌄</span>
+            </button>
+            {menu === i && (
+              <div className="groupPanel">
+                {items.map(([url, name]) => link(url, name))}
+              </div>
+            )}
+          </div>
+        ))}
+        {link("/provincial", "Provinces")}
+        {link("/about", fr ? "À propos" : "About")}
+      </>
+    );
+  }
   return (
     <>
       <header className="nav">
@@ -81,21 +159,20 @@ export function Header() {
           <span className="wordmark">{t.siteName}</span>
         </Link>
         <div className="nav-right">
-          <nav className="nav-links">
-            {links.map(([url, label]) => (
-              <Link
-                key={url}
-                href={url}
-                aria-current={path === url || (url === "/bills" && path.startsWith("/bills/")) ? "page" : undefined}
-              >
-                {label}
-              </Link>
-            ))}
-            <Link className="navGithub" href="/github" aria-label={t.footerRepo} title={t.footerRepo} aria-current={path === "/github" ? "page" : undefined}><GithubMark /></Link>
+          <nav className="nav-links" ref={ref}>
+            {navigation()}{" "}
+            <Link
+              className="navGithub"
+              href="/github"
+              aria-label={t.footerRepo}
+              title={t.footerRepo}
+              aria-current={path === "/github" ? "page" : undefined}
+            >
+              <GithubMark />
+            </Link>
           </nav>
-          <Link className="btn support-link" href="/sponsors/">{t.navSupport}</Link>
-          <Link className="btn library-link" href="/library">
-            {fr ? "Bibliothèque" : "Law Library"}
+          <Link className="btn support-link" href="/sponsors/">
+            {t.navSupport}
           </Link>
           <LangToggle />
           <button
@@ -103,7 +180,10 @@ export function Header() {
             className="menu-btn"
             aria-label={t.menuLabel}
             aria-expanded={open}
-            onClick={() => setOpen(true)}
+            onClick={() => {
+              show(-1);
+              setOpen(true);
+            }}
           >
             <svg
               width="22"
@@ -154,11 +234,7 @@ export function Header() {
             </button>
           </div>
           <nav className="mobile-menu-links">
-            {links.map(([url, label]) => (
-              <Link key={url} href={url} onClick={close}>
-                {label}
-              </Link>
-            ))}
+            {navigation()}{" "}
             <Link href="/sponsors" onClick={close}>
               {t.navSupport}
             </Link>
@@ -168,7 +244,9 @@ export function Header() {
             <Link href="/report" onClick={close}>
               {t.navReport}
             </Link>
-            <Link href="/github" onClick={close}><GithubMark /> {t.footerRepo}</Link>
+            <Link href="/github" onClick={close}>
+              <GithubMark /> {t.footerRepo}
+            </Link>
           </nav>
         </div>
       ) : null}
@@ -181,7 +259,7 @@ export function NewsletterSection() {
   const t = dict[lang].chrome;
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">(
-    "idle"
+    "idle",
   );
   async function onSubscribe(e: React.FormEvent) {
     e.preventDefault();
@@ -227,9 +305,7 @@ export function NewsletterSection() {
                 aria-label={t.newsletterPlaceholder}
               />
               <button type="submit" disabled={state === "sending"}>
-                {state === "sending"
-                  ? t.newsletterSending
-                  : t.newsletterButton}
+                {state === "sending" ? t.newsletterSending : t.newsletterButton}
               </button>
             </form>
           )}
@@ -259,76 +335,80 @@ export function Footer() {
   const t = dict[lang].chrome;
   return (
     <>
-    <NewsletterSection />
-    <footer className="footer">
-      <div className="footer-inner">
-        <p className="footer-brand">{t.siteName}</p>
-        <p>{t.footerText}</p>
-        <nav className="footlinks">
-          <Link href="/about">{lang === "fr" ? "À propos" : "About"}</Link>
-          <Link href="/contributors">{t.footerLeaderboard}</Link>
-          <Link href="/backers">{t.footerBackers}</Link>
-          <ResearchLibrary footer />
-          <Link href="/report">{t.footerReport}</Link>
-          <Link href="/findings">{t.footerFindings}</Link>
-          <Link href="/submissions">{t.footerSubmissions}</Link>
-          <Link href="/changelog">{t.footerChangelog}</Link>
-          <Link href="/faq">{t.footerFaq}</Link>
-          <Link href="/github" aria-label={t.footerRepo}><GithubMark /></Link>
-        </nav>
-        <div className="footer-sponsor" data-sponsor-slot="footer">
-          {supporters.filter(
-            (s) => s.tier === "Sponsor" || s.tier === "Lead Sponsor",
-          ).length > 0 ? (
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              <p className="band-title" style={{ margin: 0 }}>
-                {supporters.filter(
-                  (s) => s.tier === "Sponsor" || s.tier === "Lead Sponsor",
-                ).length === 1
-                  ? t.footerSponsor
-                  : t.footerSponsorPlural}
-              </p>
-              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-                {supporters
-                  .filter(
+      <NewsletterSection />
+      <footer className="footer">
+        <div className="footer-inner">
+          <p className="footer-brand">{t.siteName}</p>
+          <p>{t.footerText}</p>
+          <nav className="footlinks">
+            <Link href="/about">{lang === "fr" ? "À propos" : "About"}</Link>
+            <Link href="/contributors">{t.footerLeaderboard}</Link>
+            <Link href="/backers">{t.footerBackers}</Link>
+            <ResearchLibrary footer />
+            <Link href="/report">{t.footerReport}</Link>
+            <Link href="/findings">{t.footerFindings}</Link>
+            <Link href="/submissions">{t.footerSubmissions}</Link>
+            <Link href="/changelog">{t.footerChangelog}</Link>
+            <Link href="/faq">{t.footerFaq}</Link>
+            <Link href="/github" aria-label={t.footerRepo}>
+              <GithubMark />
+            </Link>
+          </nav>
+          <div className="footer-sponsor" data-sponsor-slot="footer">
+            {supporters.filter(
+              (s) => s.tier === "Sponsor" || s.tier === "Lead Sponsor",
+            ).length > 0 ? (
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: 10 }}
+              >
+                <p className="band-title" style={{ margin: 0 }}>
+                  {supporters.filter(
                     (s) => s.tier === "Sponsor" || s.tier === "Lead Sponsor",
-                  )
-                  .map((s) => (
-                    <a
-                      key={s.name}
-                      href={s.link ?? s.website}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={s.name}
-                      className="footer-slot footer-slot-filled"
-                      style={
-                        s.background
-                          ? {
-                              background: s.background,
-                              borderColor: s.background,
-                            }
-                          : undefined
-                      }
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={s.logo} alt={s.name} />
-                    </a>
-                  ))}
+                  ).length === 1
+                    ? t.footerSponsor
+                    : t.footerSponsorPlural}
+                </p>
+                <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+                  {supporters
+                    .filter(
+                      (s) => s.tier === "Sponsor" || s.tier === "Lead Sponsor",
+                    )
+                    .map((s) => (
+                      <a
+                        key={s.name}
+                        href={s.link ?? s.website}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={s.name}
+                        className="footer-slot footer-slot-filled"
+                        style={
+                          s.background
+                            ? {
+                                background: s.background,
+                                borderColor: s.background,
+                              }
+                            : undefined
+                        }
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={s.logo} alt={s.name} />
+                      </a>
+                    ))}
+                </div>
               </div>
-            </div>
-          ) : (
-            <>
-              <Link href="/sponsors" className="footer-slot">
-                {t.footerSponsorSlot}
-              </Link>
-              <p className="muted" style={{ margin: 0 }}>
-                {t.footerSponsor}
-              </p>
-            </>
-          )}
+            ) : (
+              <>
+                <Link href="/sponsors" className="footer-slot">
+                  {t.footerSponsorSlot}
+                </Link>
+                <p className="muted" style={{ margin: 0 }}>
+                  {t.footerSponsor}
+                </p>
+              </>
+            )}
+          </div>
         </div>
-      </div>
-    </footer>
+      </footer>
     </>
   );
 }

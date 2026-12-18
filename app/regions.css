@@ -744,3 +744,112 @@
   min-height: 0;
   padding-bottom: 0;
 }
+.topGroup {
+  position: relative;
+}
+.topGroup button {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.topGroup button span {
+  display: inline-block;
+  margin-left: 3px;
+  transform: translateY(-2px);
+}
+.topGroup button[aria-expanded="true"] span {
+  transform: rotate(180deg) translateY(-3px);
+}
+.topGroup button:is(:hover, [aria-expanded="true"]) {
+  color: var(--ink);
+}
+.nav-links .groupPanel {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 7px);
+  min-width: 195px;
+  padding: 7px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--paper, #fbf8f3);
+  box-shadow: 0 10px 25px #30271718;
+  z-index: 20;
+}
+.nav .groupPanel a {
+  display: block;
+  padding: 13px 14px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.nav .groupPanel a:hover {
+  background: var(--surface);
+  text-decoration: none;
+}
+.mobile-menu-links .topGroup button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-size: 20px;
+  padding: 12px 4px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--line);
+}
+.mobile-menu-links .groupPanel {
+  padding-left: 22px;
+}
+.mobile-menu-links .groupPanel a {
+  font-size: 17px;
+}
+.mobile-menu {
+  overflow-y: auto;
+}
+.places label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.places select,
+.sourceIndex input {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: inherit;
+  font: inherit;
+  padding: 12px;
+  max-width: 100%;
+  min-width: 0;
+}
+.places label {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.sourceIndex details {
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.sourceIndex summary {
+  cursor: pointer;
+}
+.sourceIndex small {
+  font: 12px var(--mono);
+  color: var(--ink-soft);
+}
+.sourceIndex p {
+  line-height: 1.65;
+}
+.sourceIndex .toolbar {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.sourceIndex input {
+  flex: 1;
+}

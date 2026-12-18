@@ -1,5 +1,4 @@
-import RegionalLibrary from "@/components/RegionalLibrary";
-export const metadata = { title: "Law Library · municipal" };
+import OldCity from "@/components/OldCity";
 export default function Page() {
-  return <RegionalLibrary municipal={true} />;
+  return <OldCity library />;
 }

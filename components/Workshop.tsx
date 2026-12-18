@@ -704,7 +704,7 @@ export function Workshop() {
               {tr("Contributors", "Contributeurs")} →
             </Link>
             <Link href="/provincial/">Provincial →</Link>
-            <Link href="/municipal/">Municipal →</Link>
+            <Link href="/provincial/">Provinces →</Link>
             {!confirm ? (
               <button onClick={() => reset(true)}>
                 {tr("Reset practice", "Réinitialiser")}

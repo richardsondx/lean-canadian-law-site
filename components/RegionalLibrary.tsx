@@ -1,4 +1,6 @@
 "use client";
+import SourceIndex from "./SourceIndex";
+import { parentOf, cityPath } from "@/lib/city";
 import { useEffect, useState } from "react";
 import { Intro, useCivic } from "./Civic";
 import { LibraryNav, cityName } from "./Regions";
@@ -109,15 +111,18 @@ function Example({ id }: { id: string }) {
     </section>
   );
 }
-export default function RegionalLibrary({ municipal = false }) {
+export default function RegionalLibrary() {
   const { tr, lang, live } = useCivic();
   const [q, query] = useState(""),
+    [city, selectCity] = useState(""),
     [jur, filter] = useState(""),
     [id, pick] = useState(""),
     [interactive, only] = useState(false);
-  const places = Object.keys(municipal ? cities : provinceCodes);
+  const places = Object.keys(provinceCodes);
+  const choices = Object.keys(cities).filter((c) => parentOf(c) === jur);
+  const municipal = !!city && choices.includes(city);
   const name = (s: string) =>
-    municipal
+    Object.hasOwn(cities, s)
       ? cityName(s)
       : jurName(
           s,
@@ -152,6 +157,7 @@ export default function RegionalLibrary({ municipal = false }) {
     function restore() {
       const params = new URLSearchParams(location.search);
       filter(params.get("jur") || "");
+      selectCity(params.get("city") || "");
       pick(params.get("law") || params.get("task") || "");
       query(params.get("q") || "");
       only(params.get("try") === "1");
@@ -161,7 +167,13 @@ export default function RegionalLibrary({ municipal = false }) {
     return () => window.removeEventListener("popstate", restore);
   }, []);
   function update(
-    next: { jur?: string; q?: string; law?: string; try?: string },
+    next: {
+      city?: string;
+      jur?: string;
+      q?: string;
+      law?: string;
+      try?: string;
+    },
     push = false,
   ) {
     const url = new URL(location.href);
@@ -171,6 +183,7 @@ export default function RegionalLibrary({ municipal = false }) {
       else url.searchParams.delete(k);
     if (push) history.pushState(null, "", url);
     else history.replaceState(null, "", url);
+    if (next.city !== undefined) selectCity(next.city);
     if (next.jur !== undefined) filter(next.jur);
     if (next.q !== undefined) query(next.q);
     if (next.law !== undefined) pick(next.law);
@@ -178,14 +191,14 @@ export default function RegionalLibrary({ municipal = false }) {
   }
   const options = laws.filter(
     (l) =>
-      (!jur || l.slug === jur) &&
+      (municipal ? l.slug === city : !jur || l.slug === jur) &&
       (!interactive || examples[l.id]) &&
       norm([l.title, l.terms, name(l.slug)].join(" ")).includes(norm(q.trim())),
   );
   const current = options.find((l) => l.id === id) || options[0];
   return (
     <div className="wrap reader">
-      <LibraryNav scope={municipal ? "municipal" : "provincial"} />
+      <LibraryNav scope="provincial" />
       <Intro
         tag={tr("Law Library", "Bibliothèque")}
         title={tr("Interactive Law Library", "Bibliothèque interactive")}
@@ -194,6 +207,57 @@ export default function RegionalLibrary({ municipal = false }) {
           "Recherchez des lois, consultez leur source et testez certaines règles. Illustrations sans vérification Lean ni avis juridique.",
         )}
       />
+      <div className="regionNav places">
+        <label>
+          Province{" "}
+          <select
+            aria-label="Province"
+            value={jur}
+            onChange={(e) =>
+              update(
+                { jur: e.target.value, city: "", law: "", q: "", try: "" },
+                true,
+              )
+            }
+          >
+            <option value="">
+              {tr("All provinces", "Toutes les provinces")}
+            </option>
+            {places.map((s) => (
+              <option key={s} value={s}>
+                {name(s)}
+              </option>
+            ))}
+          </select>
+        </label>
+        {choices.length > 0 && (
+          <label>
+            {tr("Municipality", "Municipalité")}{" "}
+            <select
+              aria-label={tr("Municipality", "Municipalité")}
+              value={municipal ? city : ""}
+              onChange={(e) =>
+                update({ city: e.target.value, q: "", law: "", try: "" }, true)
+              }
+            >
+              <option value="">
+                {tr("Provincial laws", "Lois provinciales")}
+              </option>
+              {choices.map((c) => (
+                <option key={c} value={c}>
+                  {cityName(c)}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        {jur && (
+          <a href={municipal ? cityPath(city) : "/jurisdictions/" + jur + "/"}>
+            {municipal ? cityName(city) : name(jur)} ·{" "}
+            {tr("Contribute", "Contribuer")} →
+          </a>
+        )}
+      </div>
       <div className="toolbar lawFilters">
         <input
           type="search"
@@ -202,22 +266,6 @@ export default function RegionalLibrary({ municipal = false }) {
           value={q}
           onChange={(e) => update({ q: e.target.value, law: "" })}
         />
-        <select
-          aria-label={municipal ? tr("City", "Ville") : "Province"}
-          value={jur}
-          onChange={(e) => update({ jur: e.target.value, law: "" })}
-        >
-          <option value="">
-            {municipal
-              ? tr("All cities", "Toutes les villes")
-              : tr("All provinces", "Toutes les provinces")}
-          </option>
-          {places.map((s) => (
-            <option value={s} key={s}>
-              {name(s)}
-            </option>
-          ))}
-        </select>
         <label>
           <input
             type="checkbox"
@@ -274,18 +322,21 @@ export default function RegionalLibrary({ municipal = false }) {
         <div className="panel">
           <p>
             {tr(
-              "No indexed laws match these filters.",
-              "Aucune loi indexée ne correspond à ces filtres.",
+              "No featured laws match these filters.",
+              "Aucune loi en vedette ne correspond à ces filtres.",
             )}
           </p>
           <button
             className="btn secondary"
-            onClick={() => update({ law: "", q: "", jur: "", try: "" })}
+            onClick={() => update({ law: "", q: "", try: "" })}
           >
             {tr("Clear filters", "Effacer les filtres")}
           </button>
         </div>
       )}
+      {jur && !municipal && !interactive && (
+        <SourceIndex slug={jur} search={q} />
+      )}{" "}
     </div>
   );
 }

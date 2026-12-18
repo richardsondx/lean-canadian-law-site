@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useCivic } from "./Civic";
 import { useEvidence } from "./Evidence";
 import { blocks, status, taskLink, levels, esa } from "@/lib/regional-tasks";
+import { cityPath as locationPath } from "@/lib/city";
 import { provinceCodes } from "@/lib/province-work";
 export default function RegionWheel({
   scope,
@@ -43,12 +44,8 @@ export default function RegionWheel({
   ];
   const colors = ["#dcd6ca", "#286856", "#39789c", "#734998"];
   const municipal = scope === "municipal";
-  const from = province ? "province" : "hub";
-  const groups = [
-    ...new Set(
-      rows.map((t) => (province ? (t.plan ? "OBC" : t.code) : t.slug)),
-    ),
-  ];
+  const from = municipal ? "city" : province ? "province" : "hub";
+  const groups = [...new Set(rows.map((t) => (province ? t.code : t.slug)))];
   const counts = levels.map(
     (_, i) => rows.filter((t) => status(t, i, data) === "done").length,
   );
@@ -88,9 +85,7 @@ export default function RegionWheel({
         )}
       >
         {groups.map((g) => {
-          const items = rows.filter(
-            (t) => (province ? (t.plan ? "OBC" : t.code) : t.slug) === g,
-          );
+          const items = rows.filter((t) => (province ? t.code : t.slug) === g);
           const mid = ((start + items.length / 2) * step * Math.PI) / 180;
           return (
             <g key={g}>
@@ -141,7 +136,11 @@ export default function RegionWheel({
                 y={-Math.cos(mid) * 189 + 3}
                 fill="#625d54"
               >
-                {province ? g : provinceCodes[g] || g.slice(0, 3).toUpperCase()}
+                {province
+                  ? g.length > 8
+                    ? g.slice(-7)
+                    : g
+                  : provinceCodes[g] || g.slice(0, 3).toUpperCase()}
               </text>
             </g>
           );
@@ -157,10 +156,10 @@ export default function RegionWheel({
           <a
             key={name}
             href={
-              (province
-                ? "/jurisdictions/" + province + "/"
-                : municipal
-                  ? "/municipal/"
+              (municipal
+                ? locationPath(province!)
+                : province
+                  ? "/jurisdictions/" + province + "/"
                   : "/contribute/?scope=provincial") +
               (municipal || province ? "?" : "&") +
               "layer=" +

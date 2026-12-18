@@ -191,7 +191,7 @@ export function LayerPicker({
       if (!province && !municipal)
         change(
           ["provincial", "municipal"].includes(params.get("scope") || "")
-            ? params.get("scope")!
+            ? "provincial"
             : "federal",
         );
       select(
@@ -221,7 +221,7 @@ export function LayerPicker({
           role="group"
           aria-label={tr("Task jurisdiction", "Compétence")}
         >
-          {["federal", "provincial", "municipal"].map((s, i) => (
+          {["federal", "provincial"].map((s, i) => (
             <button
               key={s}
               aria-pressed={scope === s}
@@ -241,7 +241,6 @@ export function LayerPicker({
                 [
                   tr("Federal tasks", "Tâches fédérales"),
                   tr("Provincial tasks", "Tâches provinciales"),
-                  tr("Municipal tasks", "Tâches municipales"),
                 ][i]
               }
             </button>
@@ -291,10 +290,7 @@ export function LayerPicker({
         !municipal && (
           <div className="regionNav">
             <Link href={"/" + scope + "/"}>
-              {scope === "municipal"
-                ? tr("Municipal hub", "Portail municipal")
-                : tr("Provincial hub", "Portail provincial")}{" "}
-              →
+              {tr("Provinces", "Provinces")} →
             </Link>
             <Link href="/contributors/#local">
               {tr("Local leaderboard", "Classement local")} →

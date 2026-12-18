@@ -1,4 +1,5 @@
 "use client";
+import SourceIndex from "./SourceIndex";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useCivic } from "./Civic";
@@ -41,7 +42,7 @@ export default function RegionalProgress({
           lang,
         );
   const groupId = (t: (typeof rows)[number]) =>
-    province ? (t.plan ? "Ontario Building Code" : t.code) : t.slug;
+    province ? (t.plan ? t.plan.sourceDoc : t.title) : t.slug;
   const groups = [...new Set(rows.map(groupId))];
   const filtered = rows.filter((t) => !filter || filter === t.slug);
   type Row = (typeof rows)[number];
@@ -50,12 +51,7 @@ export default function RegionalProgress({
     taskLink(
       t,
       level,
-      province
-        ? "province"
-        : typeof window !== "undefined" &&
-            location.pathname.startsWith("/municipal")
-          ? "hub"
-          : "contribute",
+      municipal ? "city" : province ? "province" : "contribute",
     ) + (filter ? "&filter=" + filter : "");
   if (!rows.length) return null;
   const count = (items: Row[], s: string) =>
@@ -189,10 +185,7 @@ export default function RegionalProgress({
             .map((s) => {
               const groupRows = filtered.filter((t) => groupId(t) === s);
               return (
-                <details
-                  key={s}
-                  open={!!province || !!filter || s === groups[0]}
-                >
+                <details key={s} open={!!filter || s === groups[0]}>
                   <summary>
                     {province ? s : group(s)}{" "}
                     <b>
@@ -213,6 +206,18 @@ export default function RegionalProgress({
             })}
         </div>
       </div>
+      {!municipal &&
+        level === 0 &&
+        (province || filter ? (
+          <SourceIndex slug={province || filter} />
+        ) : (
+          <p>
+            {tr(
+              "Select a province above to search its complete Text index.",
+              "Choisissez une province pour consulter son index complet.",
+            )}
+          </p>
+        ))}
     </section>
   );
 }

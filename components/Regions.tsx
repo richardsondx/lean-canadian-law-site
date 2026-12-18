@@ -1,5 +1,6 @@
 "use client";
 
+import { cityPath } from "@/lib/city";
 import RegionWheel from "./RegionWheel";
 import Link from "next/link";
 import { useState } from "react";
@@ -16,19 +17,13 @@ export function LibraryNav({ scope = "federal" }) {
   const { tr } = useCivic();
   return (
     <nav className="regionNav" aria-label={tr("Law Library", "Bibliothèque")}>
-      {["federal", "provincial", "municipal"].map((s, i) => (
+      {["federal", "provincial"].map((s, i) => (
         <Link
           key={s}
           aria-current={scope === s ? "page" : undefined}
           href={i ? "/library/" + s + "/" : "/library/"}
         >
-          {
-            [
-              tr("Federal", "Fédéral"),
-              tr("Provincial", "Provincial"),
-              tr("Municipal", "Municipal"),
-            ][i]
-          }
+          {[tr("Federal", "Fédéral"), tr("Provinces", "Provinces")][i]}
         </Link>
       ))}
     </nav>
@@ -37,7 +32,7 @@ export function LibraryNav({ scope = "federal" }) {
 export function ProvinceCards() {
   const { live, lang } = useCivic();
   return (
-    <div className="provinceCards">
+    <div className="provinceCards" id="provinces">
       {live.jurisdictions
         .filter((j) => codes[j.slug])
         .map((j) => (
@@ -129,8 +124,8 @@ export function Provinces() {
           <h1>{tr("Provincial law", "Droit provincial")}</h1>
           <p>
             {tr(
-              "Explore registered blocks across seven provincial repositories. English and French versions share one block. Ontario’s two building code proposals are awaiting evidence.",
-              "Consultez les blocs de sept dépôts provinciaux. Les versions anglaise et française partagent un bloc. Deux projets du code ontarien attendent des preuves.",
+              "Explore proposed and registered blocks across seven provincial repositories. English and French versions share one block. Select a province to browse its municipalities.",
+              "Consultez les blocs de sept dépôts provinciaux. Les versions anglaise et française partagent un bloc. Choisissez une province pour voir ses municipalités.",
             )}
           </p>
           <Link
@@ -165,8 +160,8 @@ export function ProvinceWork({ slug }: { slug: string }) {
             <p>
               {j.counts.sections.toLocaleString(lang + "-CA")}{" "}
               {tr(
-                "sections indexed across the repository. The disk covers only registered blocks.",
-                "articles indexés dans le dépôt. Le disque montre uniquement les blocs enregistrés.",
+                "section entries across all languages. The disk shows scoped work. Search the complete index under Text.",
+                "entrées toutes langues confondues. Consultez l’index complet sous Texte.",
               )}
             </p>
           )}
@@ -196,19 +191,17 @@ export function CityLinks({ slug }: { slug: string }) {
   );
   if (!local.length) return null;
   return (
-    <section className="block">
-      <p className="kicker">{tr("Building codes", "Codes du bâtiment")}</p>
-      <h2>{tr("City projects", "Projets municipaux")}</h2>
-      <p>
-        {tr(
-          "Provincial statutes and building code reviews are tracked separately.",
-          "Les lois provinciales et les vérifications du code du bâtiment sont suivies séparément.",
-        )}
-      </p>
-      <div className="regionNav">
-        {local.map((k) => (
-          <Link key={k} href={"/municipal/?city=" + k + "#tasks"}>
-            {cityName(k)} →
+    <section className="block" id="cities">
+      <h2>{tr("Municipalities", "Municipalités")}</h2>
+      <div className="provinceCards">
+        {local.map((city) => (
+          <Link key={city} href={cityPath(city)}>
+            <div>
+              <strong>{cityName(city)}</strong>
+              <br />
+              <small>{tr("Municipal laws", "Règlements municipaux")}</small>
+            </div>
+            <span>→</span>
           </Link>
         ))}
       </div>
