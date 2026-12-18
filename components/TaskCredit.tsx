@@ -39,14 +39,8 @@ export function TextCredit({
         ]}
       />
       <span>
-        {c.role === "claimant"
-          ? fr
-            ? "Réservation"
-            : "Claimant"
-          : fr
-            ? "Texte"
-            : "Text"}{" "}
-        · @{c.login}
+        {c.role === "claimant" && (fr ? "Réservation · " : "Claimant · ")}
+        @{c.login}
       </span>
     </span>
   );
