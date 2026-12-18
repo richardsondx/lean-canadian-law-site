@@ -324,3 +324,378 @@
   color: inherit;
   text-decoration: underline;
 }
+.diskMode {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+.diskMode button {
+  background: none;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  cursor: pointer;
+  font: 500 13px var(--sans);
+  padding: 10px;
+}
+.diskMode button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--ink);
+}
+.regionWheel small {
+  display: block;
+  text-align: center;
+  color: var(--ink-soft);
+  margin-top: 14px;
+  font: 13px/1.5 var(--sans);
+}
+.workshop {
+  padding-block: 42px;
+}
+.workshop h1 {
+  font: 600 clamp(38px, 5vw, 68px)/1.08 var(--display);
+  letter-spacing: -0.04em;
+  margin: 14px 0;
+}
+.workshop h2,
+.localRank h2 {
+  font: 600 clamp(27px, 3vw, 38px)/1.12 var(--display);
+  letter-spacing: -0.03em;
+  margin: 10px 0;
+}
+.workshop p:not(.kicker),
+.localRank p:not(.kicker) {
+  max-width: 75ch;
+  line-height: 1.55;
+  margin: 12px 0;
+}
+.workshop h3 {
+  font: 600 23px var(--display);
+  margin-top: 24px;
+}
+.workshop label {
+  display: grid;
+  gap: 7px;
+  font: 600 14px var(--sans);
+  min-width: 0;
+}
+.workshop input,
+.workshop select {
+  background: var(--paper);
+  border: 1px solid #b5afa5;
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  font: 400 16px var(--sans);
+  border-radius: 5px;
+  padding: 13px;
+}
+.workshop input {
+  font-family: var(--mono);
+}
+.workFields,
+.workGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: 18px;
+  margin: 25px 0;
+}
+.workGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.workGrid section {
+  border: 1px solid var(--line);
+  padding: clamp(16px, 2.5vw, 30px);
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+.workGrid section + section {
+  background: var(--surface);
+  border-top: 4px solid var(--green);
+}
+.workSteps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.workSteps div {
+  padding: 12px 0;
+  border-top: 5px solid var(--line);
+  overflow-wrap: anywhere;
+  color: var(--ink-soft);
+}
+.workSteps div[aria-current],
+.workSteps div[data-done="true"] {
+  border-color: var(--stage);
+  color: var(--ink);
+}
+.workSteps div:nth-child(1) {
+  --stage: #a89878;
+}
+.workSteps div:nth-child(2) {
+  --stage: #286856;
+}
+.workSteps div:nth-child(3) {
+  --stage: #39789c;
+}
+.workSteps div:nth-child(4) {
+  --stage: #734998;
+}
+.workSteps span {
+  display: block;
+  margin-top: 5px;
+  font: 13px var(--mono);
+}
+.workshop details {
+  margin: 15px 0;
+}
+.workshop summary,
+.workshop button {
+  cursor: pointer;
+}
+.workshop button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.workshop summary,
+.workLink {
+  font: 500 14px var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.workLink {
+  display: block;
+  background: none;
+  border: 0;
+  color: var(--ink-soft);
+  padding: 0;
+  margin-top: 20px;
+}
+.workActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+.workRef,
+.workshop pre,
+.workshop code,
+.workEvents div {
+  font: 13px/1.5 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.workshop pre,
+.workSuccess,
+.workFail {
+  padding: 14px;
+  background: var(--paper);
+  border-radius: 5px;
+  margin-block: 14px;
+}
+.workSuccess {
+  background: #e0eee4;
+  color: #164c39;
+}
+.workFail,
+.workshop [role="alert"] {
+  color: #982f16;
+  background: #ffede1;
+  padding: 12px;
+}
+.workshop a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.workEvents div,
+.localRank {
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+}
+.localRank {
+  scroll-margin-top: 85px;
+  margin: 36px 0 12px;
+  padding-top: 32px;
+}
+.localRank table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+}
+.localRank th,
+.localRank td {
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 3px;
+  overflow-wrap: anywhere;
+}
+.localRank th:first-child,
+.localRank td:first-child {
+  width: 8%;
+  text-align: left;
+}
+.localRank th:nth-child(2),
+.localRank td:nth-child(2) {
+  text-align: left;
+  width: 45%;
+}
+@media (max-width: 720px) {
+  .workGrid,
+  .workFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workSteps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .localRank table {
+    font-size: 13px;
+  }
+  .workshop {
+    padding-top: 24px;
+  }
+  .workshop .btn {
+    font-size: 14px;
+  }
+}
+.regionalControls,
+.provinceRows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+.regionalControls select {
+  background: var(--paper);
+  font: inherit;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  max-width: 100%;
+}
+.provinceRows > div {
+  border-top: 1px solid var(--line);
+  margin: 0;
+  padding: 16px 0;
+  font-size: 14px;
+}
+.provinceRows button {
+  font: 600 16px var(--sans);
+  text-align: left;
+  flex: 1;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+  padding: 0;
+}
+.provinceRows button[aria-pressed="true"] {
+  color: var(--red);
+}
+.provinceRows span {
+  color: var(--ink-soft);
+  font: 12px var(--mono);
+}
+.provinceRows a,
+.provinceDetail a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.provinceDetail {
+  margin-top: 20px;
+}
+.provinceDetail p:not(.kicker) {
+  font-size: 15px;
+  margin: 8px 0;
+}
+#province-tasks {
+  scroll-margin-top: 74px;
+}
+.scopeNav button {
+  flex: 1;
+}
+@media (max-width: 700px) {
+  .provinceRows > div {
+    display: grid;
+  }
+  .scopeNav button {
+    font-size: 13px;
+    padding: 9px 4px;
+  }
+}
+.reader .lawFilters {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.reader .lawFilters input[type="search"] {
+  flex: 1 1 260px;
+  min-width: 0;
+  margin: 0;
+}
+.reader .lawFilters input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.lawFilters label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.lawExample {
+  border-top: 1px solid var(--line);
+  margin: 20px 0;
+  padding-top: 8px;
+}
+.lawExample input {
+  display: block;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  font: inherit;
+  width: 100%;
+  max-width: 360px;
+}
+.lawExample output {
+  display: block;
+  color: var(--green);
+  font-weight: 600;
+  margin: 15px 0;
+}
+@media (max-width: 760px) {
+  .localRank table {
+    display: table;
+  }
+  .localRank thead {
+    display: table-header-group;
+  }
+  .localRank tbody {
+    display: table-row-group;
+  }
+  .localRank tr {
+    display: table-row;
+    border: none;
+    background: transparent;
+  }
+  .localRank td,
+  .localRank th {
+    display: table-cell;
+    width: auto;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .localRank td::before {
+    display: none;
+  }
+  .localRank th:nth-child(2),
+  .localRank td:nth-child(2) {
+    width: 40%;
+  }
+}

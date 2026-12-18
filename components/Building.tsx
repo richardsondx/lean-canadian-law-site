@@ -1,8 +1,9 @@
 "use client";
+import { PracticeLink } from "./Workshop";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useCivic } from "./Civic";
-import { cityName, Wheel, RegionActivity, LibraryNav } from "./Regions";
+import { cityName, Wheel, RegionActivity } from "./Regions";
 import board from "@/data/building.json";
 import { cities, unlocked } from "@/lib/building.mjs";
 import CopyBox from "./CopyBox";
@@ -21,7 +22,7 @@ function applicable(t: Task, city: string) {
     t.scope === cities[city as keyof typeof cities]
   );
 }
-export default function Building({ library = false }) {
+export default function Building() {
   const { tr, lang, live } = useCivic();
   const [city, setCity] = useState("");
   const [id, setId] = useState("");
@@ -134,113 +135,88 @@ export default function Building({ library = false }) {
   const rays = tasks.map((t, i) => ({
     key: codes[i],
     label: place(t) + " · " + title(t) + " · " + status(t),
-    on: [
-      true,
-      t.state === "claimed",
-      t.state === "done",
-      t.state === "inherited",
-    ],
+    on: [false, false, false, false],
   }));
   return (
     <div className="wrap">
-      {library && <LibraryNav scope="municipal" />}
-      {library ? (
-        <div className="regionIntro">
-          <p className="kicker">{tr("Law Library", "Bibliothèque")}</p>
-          <h1>{tr("Municipal sources", "Sources municipales")}</h1>
-          <p>
+      <section className="regionHero">
+        <div>
+          <p className="kicker">
             {tr(
-              "Browse the planned sources and related code tasks. The index contains draft references. Check the edition and effective date with the issuing authority.",
-              "Consultez les références provisoires et les tâches associées. Vérifiez l’édition et la date auprès de l’autorité compétente.",
+              "Build Canada · Community challenge",
+              "Build Canada · Défi collectif",
             )}
           </p>
-        </div>
-      ) : (
-        <>
-          <section className="regionHero">
-            <div>
-              <p className="kicker">
-                {tr(
-                  "Build Canada · Community challenge",
-                  "Build Canada · Défi collectif",
-                )}
-              </p>
-              <h1>
-                {tr("Municipal building codes", "Codes du bâtiment municipaux")}
-              </h1>
-              <p>
-                {tr(
-                  "Can a computer check a building plan? Start with the national model, then compare provincial codes and local by-laws across six cities.",
-                  "Un ordinateur peut-il vérifier un plan ? Comparez le modèle national aux codes provinciaux et aux règlements de six villes.",
-                )}
-              </p>
-              <div className="cta-row">
-                <button className="btn" onClick={() => select(part3)}>
-                  {tr("Review Part 3", "Vérifier la partie 3")} →
-                </button>
-                <a className="btn secondary" href="#tasks">
-                  {tr("All tasks", "Toutes les tâches")}
-                </a>
-              </div>
-              <p className="regionNote">
-                {tr(
-                  "Preview · Statuses come from the draft board. Claims and scores are offline.",
-                  "Aperçu · États provisoires. Réservations et points désactivés.",
-                )}
-              </p>
-              <Link href="/library/municipal/">
-                {tr("Browse source index", "Consulter les sources")} →
-              </Link>
-            </div>
-            <Wheel
-              rays={rays}
-              count={tasks.length}
-              labels={[
-                tr("Listed", "Inscrit"),
-                tr("Claimed", "Réservé"),
-                tr("Done", "Terminé"),
-                tr("Inherited", "Hérité"),
-              ]}
-              unit={tr("TASKS", "TÂCHES")}
-              selected={selected ? codes[tasks.indexOf(selected)] : ""}
-              choose={(k) => select(tasks[codes.indexOf(k)], "")}
-            />
-          </section>
-          <RegionActivity scope="municipal" />
-          <details className="reviewRules">
-            <summary>
-              {tr("How a task gets verified", "Comment vérifier une tâche")}
-            </summary>
-            <p>
-              {tr(
-                "First, confirm the edition, permissions and local adoption. Extract tables and numbers with software and record where every value came from.",
-                "Confirmez l’édition, les autorisations et l’adoption locale. Extrayez les tableaux et les nombres par programme et consignez la source de chaque valeur.",
-              )}
-            </p>
-            <p>
-              {tr(
-                "Two independent model families must agree. A third checks their reading against the source before anyone writes Lean. A reviewer then checks the proof, exceptions and boundary cases.",
-                "Deux familles de modèles doivent s’accorder. Une troisième vérifie leur lecture avant la rédaction en Lean. Une personne vérifie ensuite la preuve, les exceptions et les cas limites.",
-              )}
-            </p>
-            <a href="/municipal.txt">
-              {tr("Read the agent brief", "Consulter les consignes de l’agent")}{" "}
-              ↗
+          <h1>
+            {tr("Municipal building codes", "Codes du bâtiment municipaux")}
+          </h1>
+          <p>
+            {tr(
+              "Can a computer check a building plan? Start with the national model, then compare provincial codes and local by-laws across six cities.",
+              "Un ordinateur peut-il vérifier un plan ? Comparez le modèle national aux codes provinciaux et aux règlements de six villes.",
+            )}
+          </p>
+          <div className="cta-row">
+            <PracticeLink />
+            <button className="btn" onClick={() => select(part3)}>
+              {tr("Review Part 3", "Vérifier la partie 3")} →
+            </button>
+            <a className="btn secondary" href="#tasks">
+              {tr("All tasks", "Toutes les tâches")}
             </a>
-          </details>
-        </>
-      )}
-      <section id="tasks" className="taskShelf">
-        <p className="kicker">
-          {library
-            ? tr("Source index", "Index des sources")
-            : tr("Contribution desk", "Contributions")}
+          </div>
+          <p className="regionNote">
+            {tr(
+              "Draft statuses are separate from verified coverage. Practice claims and scores stay local.",
+              "Les états provisoires sont distincts des preuves vérifiées. Les exercices restent en local.",
+            )}
+          </p>
+          <Link href="/library/municipal/">
+            {tr("Browse source index", "Consulter les sources")} →
+          </Link>
+        </div>
+        <Wheel
+          rays={rays}
+          count={tasks.length}
+          keys={tasks.map((t) => t.id)}
+          unit={tr("TASKS", "TÂCHES")}
+          selected={selected ? codes[tasks.indexOf(selected)] : ""}
+          choose={(k) => select(tasks[codes.indexOf(k)], "")}
+        />
+      </section>
+      <RegionActivity scope="municipal" />
+      <details className="reviewRules">
+        <summary>
+          {tr("How a task gets verified", "Comment vérifier une tâche")}
+        </summary>
+        <p>
+          {tr(
+            "First, confirm the edition, permissions and local adoption. Extract tables and numbers with software and record where every value came from.",
+            "Confirmez l’édition, les autorisations et l’adoption locale. Extrayez les tableaux et les nombres par programme et consignez la source de chaque valeur.",
+          )}
         </p>
-        <h2>
-          {library
-            ? tr("Find a source", "Trouver une source")
-            : tr("Choose a task", "Choisir une tâche")}
-        </h2>
+        <p>
+          {tr(
+            "Two independent model families must agree. A third checks their reading against the source before anyone writes Lean. A reviewer then checks the proof, exceptions and boundary cases.",
+            "Deux familles de modèles doivent s’accorder. Une troisième vérifie leur lecture avant la rédaction en Lean. Une personne vérifie ensuite la preuve, les exceptions et les cas limites.",
+          )}
+        </p>
+        <a href="/municipal.txt">
+          {tr("Read the agent brief", "Consulter les consignes de l’agent")} ↗
+        </a>
+      </details>
+      <section id="tasks" className="taskShelf">
+        <p className="kicker">{tr("Contribution desk", "Contributions")}</p>
+        <h2>{tr("Choose a task", "Choisir une tâche")}</h2>
+        <p>
+          {tr(
+            "The five phases set the order of work. Each task has four layers of its own.",
+            "Les cinq phases fixent l’ordre du travail. Chaque tâche a quatre niveaux.",
+          )}{" "}
+          <Link href="/contribute/?scope=municipal&layer=text#layers">
+            {tr("View all four layers", "Voir les quatre niveaux")} →
+          </Link>
+        </p>
         <div className="regionNav">
           <button
             aria-pressed={!city}
@@ -299,7 +275,7 @@ export default function Building({ library = false }) {
             <section key={name} className="codeLayer">
               <div>
                 <p className="kicker">
-                  {tr("Layer", "Niveau")} 0{i + 1} ·{" "}
+                  {tr("Phase", "Phase")} 0{i + 1} ·{" "}
                   {i
                     ? tr("Coming soon", "À venir")
                     : tr("Review", "Vérification")}
@@ -338,7 +314,7 @@ export default function Building({ library = false }) {
                           <small>
                             {place(t)} · {t.code}
                           </small>
-                          <strong>{library ? t.sourceDoc : title(t)}</strong>
+                          <strong>{title(t)}</strong>
                           {person}
                         </span>
                         <span className="taskState" data-status={t.state}>
@@ -349,7 +325,7 @@ export default function Building({ library = false }) {
                       {expanded && (
                         <div className="codeDetail">
                           <p>
-                            <strong>{library ? title(t) : t.sourceDoc}</strong>
+                            <strong>{t.sourceDoc}</strong>
                           </p>
                           <p>{lang === "fr" ? t.briefFr : t.brief}</p>
                           <p>
@@ -389,13 +365,8 @@ export default function Building({ library = false }) {
                               "Fiche provisoire · Édition et preuve non vérifiées.",
                             )}
                           </p>
-                          {library ? (
-                            <Link
-                              href={"/municipal/?task=" + t.id + "#" + t.id}
-                            >
-                              {tr("View task", "Voir la tâche")} →
-                            </Link>
-                          ) : i === 0 ? (
+                          <PracticeLink task={t.id} />
+                          {i === 0 ? (
                             <CopyBox
                               label={tr(
                                 "Independent review · Paste into your agent",

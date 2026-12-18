@@ -1,4 +1,5 @@
 "use client";
+import {LocalBoard} from "../Workshop";
 import PointsGuide from "@/components/PointsGuide";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -28,6 +29,7 @@ export default function ContributorsView() {
         <PointsGuide lang={lang} />
         <BoardTable limit={10} showHolding={false} />
       </section>
+      <LocalBoard/>
       <section className="block">
         <h2>{t.everyoneH2}</h2>
         <AllContributorsTable lang={lang} />

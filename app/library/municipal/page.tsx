@@ -1,3 +1,5 @@
-import Building from "@/components/Building";
-export const metadata={title:"Municipal sources · Lean Canadian Law"};
-export default function Page(){return <Building library/>}
+import RegionalLibrary from "@/components/RegionalLibrary";
+export const metadata = { title: "Law Library · municipal" };
+export default function Page() {
+  return <RegionalLibrary municipal={true} />;
+}

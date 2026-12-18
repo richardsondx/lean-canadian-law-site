@@ -1,0 +1,236 @@
+[
+  {
+    "id": "ontario",
+    "slug": "ontario",
+    "repo": "lean-ontario-law",
+    "code": "EN-A",
+    "kind": "acts",
+    "total": 857,
+    "blob": "19efc8e00c37170854c1871fe0133a37782d5127"
+  },
+  {
+    "id": "ontario-en-r",
+    "slug": "ontario",
+    "repo": "lean-ontario-law",
+    "code": "EN-R",
+    "kind": "regs",
+    "total": 2227,
+    "blob": "19efc8e00c37170854c1871fe0133a37782d5127"
+  },
+  {
+    "id": "ontario-fr-a",
+    "slug": "ontario",
+    "repo": "lean-ontario-law",
+    "code": "FR-A",
+    "kind": "acts",
+    "total": 857,
+    "blob": "19efc8e00c37170854c1871fe0133a37782d5127"
+  },
+  {
+    "id": "ontario-fr-r",
+    "slug": "ontario",
+    "repo": "lean-ontario-law",
+    "code": "FR-R",
+    "kind": "regs",
+    "total": 1587,
+    "blob": "19efc8e00c37170854c1871fe0133a37782d5127"
+  },
+  {
+    "id": "alberta",
+    "slug": "alberta",
+    "repo": "lean-alberta-law",
+    "code": "ACT",
+    "kind": "acts",
+    "total": 438,
+    "blob": "57015efbfe03a546ae30ca3f444b6564bc78b2a5"
+  },
+  {
+    "id": "alberta-reg",
+    "slug": "alberta",
+    "repo": "lean-alberta-law",
+    "code": "REG",
+    "kind": "regs",
+    "total": 917,
+    "blob": "57015efbfe03a546ae30ca3f444b6564bc78b2a5"
+  },
+  {
+    "id": "british-columbia",
+    "slug": "british-columbia",
+    "repo": "lean-british-columbia-law",
+    "code": "ACT",
+    "kind": "acts",
+    "total": 890,
+    "blob": "07fed6174f40fb38c732e3861b8ec87584951be7"
+  },
+  {
+    "id": "british-columbia-reg",
+    "slug": "british-columbia",
+    "repo": "lean-british-columbia-law",
+    "code": "REG",
+    "kind": "regs",
+    "total": 2573,
+    "blob": "07fed6174f40fb38c732e3861b8ec87584951be7"
+  },
+  {
+    "id": "quebec",
+    "slug": "quebec",
+    "repo": "lean-quebec-law",
+    "code": "ACT",
+    "kind": "acts",
+    "total": null,
+    "blob": null
+  },
+  {
+    "id": "quebec-reg",
+    "slug": "quebec",
+    "repo": "lean-quebec-law",
+    "code": "REG",
+    "kind": "regs",
+    "total": null,
+    "blob": null
+  },
+  {
+    "id": "manitoba",
+    "slug": "manitoba",
+    "repo": "lean-manitoba-law",
+    "code": "EN-A",
+    "kind": "acts",
+    "total": 517,
+    "blob": "151741c8496eb848dfde19994cc49c16cf1ac22a"
+  },
+  {
+    "id": "manitoba-en-r",
+    "slug": "manitoba",
+    "repo": "lean-manitoba-law",
+    "code": "EN-R",
+    "kind": "regs",
+    "total": 1095,
+    "blob": "151741c8496eb848dfde19994cc49c16cf1ac22a"
+  },
+  {
+    "id": "manitoba-fr-a",
+    "slug": "manitoba",
+    "repo": "lean-manitoba-law",
+    "code": "FR-A",
+    "kind": "acts",
+    "total": 517,
+    "blob": "151741c8496eb848dfde19994cc49c16cf1ac22a"
+  },
+  {
+    "id": "manitoba-fr-r",
+    "slug": "manitoba",
+    "repo": "lean-manitoba-law",
+    "code": "FR-R",
+    "kind": "regs",
+    "total": 1095,
+    "blob": "151741c8496eb848dfde19994cc49c16cf1ac22a"
+  },
+  {
+    "id": "saskatchewan",
+    "slug": "saskatchewan",
+    "repo": "lean-saskatchewan-law",
+    "code": "ACT",
+    "kind": "acts",
+    "total": 481,
+    "blob": "f40d7cf14f4a5d5d8711e737081c2fbcc125059d"
+  },
+  {
+    "id": "saskatchewan-reg",
+    "slug": "saskatchewan",
+    "repo": "lean-saskatchewan-law",
+    "code": "REG",
+    "kind": "regs",
+    "total": 642,
+    "blob": "f40d7cf14f4a5d5d8711e737081c2fbcc125059d"
+  },
+  {
+    "id": "nova-scotia",
+    "slug": "nova-scotia",
+    "repo": "lean-nova-scotia-law",
+    "code": "HTML",
+    "kind": "html",
+    "total": 1486,
+    "blob": "bc596589b15de4c2701f5190ed4c57fc6ce54ec9"
+  },
+  {
+    "id": "nova-scotia-pdf",
+    "slug": "nova-scotia",
+    "repo": "lean-nova-scotia-law",
+    "code": "PDF",
+    "kind": "pdf",
+    "total": 46,
+    "blob": "bc596589b15de4c2701f5190ed4c57fc6ce54ec9"
+  },
+  {
+    "id": "new-brunswick",
+    "slug": "new-brunswick",
+    "repo": "lean-new-brunswick-law",
+    "code": "EN-A",
+    "kind": "acts",
+    "total": 426,
+    "blob": "fdc0962c9b1ec47d781255b5660aa1afaa33b4e5"
+  },
+  {
+    "id": "new-brunswick-en-r",
+    "slug": "new-brunswick",
+    "repo": "lean-new-brunswick-law",
+    "code": "EN-R",
+    "kind": "regs",
+    "total": 873,
+    "blob": "fdc0962c9b1ec47d781255b5660aa1afaa33b4e5"
+  },
+  {
+    "id": "new-brunswick-fr-a",
+    "slug": "new-brunswick",
+    "repo": "lean-new-brunswick-law",
+    "code": "FR-A",
+    "kind": "acts",
+    "total": 426,
+    "blob": "fdc0962c9b1ec47d781255b5660aa1afaa33b4e5"
+  },
+  {
+    "id": "new-brunswick-fr-r",
+    "slug": "new-brunswick",
+    "repo": "lean-new-brunswick-law",
+    "code": "FR-R",
+    "kind": "regs",
+    "total": 873,
+    "blob": "fdc0962c9b1ec47d781255b5660aa1afaa33b4e5"
+  },
+  {
+    "id": "newfoundland-and-labrador",
+    "slug": "newfoundland-and-labrador",
+    "repo": "lean-newfoundland-law",
+    "code": "ACT",
+    "kind": "acts",
+    "total": null,
+    "blob": null
+  },
+  {
+    "id": "newfoundland-and-labrador-reg",
+    "slug": "newfoundland-and-labrador",
+    "repo": "lean-newfoundland-law",
+    "code": "REG",
+    "kind": "regs",
+    "total": null,
+    "blob": null
+  },
+  {
+    "id": "prince-edward-island",
+    "slug": "prince-edward-island",
+    "repo": "lean-pei-law",
+    "code": "ACT",
+    "kind": "acts",
+    "total": null,
+    "blob": null
+  },
+  {
+    "id": "prince-edward-island-reg",
+    "slug": "prince-edward-island",
+    "repo": "lean-pei-law",
+    "code": "REG",
+    "kind": "regs",
+    "total": null,
+    "blob": null
+  }
+]

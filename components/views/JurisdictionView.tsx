@@ -1,5 +1,7 @@
 "use client";
 import { displayDate } from "@/lib/toronto.mjs";
+import {LayerPicker} from "./ContributeView";
+import {provinceCodes} from "@/lib/province-work";
 import {ProvinceWork} from "../Regions";
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
@@ -24,6 +26,13 @@ export default function JurisdictionView({ slug }: { slug: string }) {
   const bDates = b ? (b.started && b.finished && b.started === b.finished
     ? fill(t.builderStartedFinished, { date: fmtDate(b.started) })
     : <>{b.started ? fill(t.builderStarted, { date: fmtDate(b.started) }) : null}{b.started && b.finished ? " " : null}{b.finished ? fill(t.builderFinished, { date: fmtDate(b.finished) }) : null}</>) : null;
+  if(provinceCodes[slug])return <div className="wrap">
+    <ProvinceWork slug={slug} />
+    <LayerPicker province={slug}/>
+    <section className="block"><h2>{lang==="fr"?"Dépôt provincial":"Provincial repository"}</h2>
+    <p className="sub">{j.status==="Permission needed"?(lang==="fr"?j.reasonFr:j.reasonEn):jurNote(j.slug,j.note,lang)}</p>
+    <JurPeople people={j.people}/><div className="regionNav">{j.repoUrl&&<a href={j.repoUrl}>{j.repoName} ↗</a>}<Link href={"/report/?jur="+slug}>{t.reportProblem}</Link><Link href={"/library/provincial/?jur="+slug}>{lang==="fr"?"Bibliothèque":"Law Library"} →</Link></div></section>
+  </div>
   return (<div className="wrap">
     <div className="hero"><p className="eyebrow">{t.eyebrow}</p>
     <div className="jur-hero">
@@ -65,7 +74,6 @@ export default function JurisdictionView({ slug }: { slug: string }) {
       </>
     )}
     <p className="sub" style={{marginTop:20}}><Link href="/report">{fill(t.reportFlaw, { name })}</Link></p></div>
-    <ProvinceWork slug={slug} />
     {j.status === "Permission needed" ? null : (<section className="block"><p className="kicker">{t.openKicker}</p><h2>{fill(t.needsH2, { name })}</h2>
       <p className="sub">{statusText}</p>
       <div className="grid c2">{types.map(x => (<div className="card" key={x.name}><h3>{x.name}</h3><p>{x.detail}</p></div>))}</div>

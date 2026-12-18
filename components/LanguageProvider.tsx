@@ -18,6 +18,8 @@ function metaFor(pathname: string, lang: Lang): { title: string; desc: string } 
     const name = lang === "fr" ? "Projets de loi · Expérience" : "Bills · Experiment";
     return {title: (key.endsWith("c-22") ? "C-22 · " : "") + name, desc: lang === "fr" ? "Comparer des amendements et tester un projet avec votre agent." : "Compare amendments and test a bill with your own agent."};
   }
+  if (key.startsWith("library/")) return {title:(lang==="fr"?"Bibliothèque":"Law Library")+" · "+(key.endsWith("municipal")?"Municipal":"Provincial"),desc:m.jurisdictionDesc};
+  if (key==="workshop") return {title:lang==="fr"?"Atelier de contribution":"Contributor workshop",desc:m.jurisdictionDesc};
   if (["municipal","provincial","library/municipal","library/provincial"].includes(key)) {
     const title = key.endsWith("municipal") ? (lang==="fr"?"Codes du bâtiment municipaux":"Municipal building codes") : (lang==="fr"?"Droit provincial":"Provincial law");
     return {title: title+" · Lean Canadian Law",desc: m.jurisdictionDesc};
