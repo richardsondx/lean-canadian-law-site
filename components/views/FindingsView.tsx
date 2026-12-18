@@ -28,26 +28,39 @@ function inlineCode(text: string) {
   );
 }
 
-const OPEN: FindingStatus[] = ["filed", "awaiting-validation", "in-review"];
-const ORDER: FindingStatus[] = [...OPEN, "confirmed", "not-reproduced", "already-known", "out-of-scope", "fixed"];
+const groups = ["open", "inProgress", "fixed", "closed"] as const;
+type Group = typeof groups[number];
+const groupByStatus: Record<FindingStatus, Group> = {
+  filed: "open",
+  "awaiting-validation": "open",
+  "in-review": "inProgress",
+  confirmed: "inProgress",
+  fixed: "fixed",
+  "not-reproduced": "closed",
+  "already-known": "closed",
+  "out-of-scope": "closed",
+};
+
 export default function FindingsView() {
   const { lang } = useLanguage();
   const t = dict[lang].findings;
   const findings = useSiteData().findings;
-  const [filter, setFilter] = useState<FindingStatus | "open">("open");
-  const openFindings = findings.filter(f => OPEN.includes(f.status));
-  const shown = filter === "open" ? openFindings : findings.filter(f => f.status === filter);
+  const [filter, setFilter] = useState<Group>("open");
+  const byGroup: Record<Group, typeof findings> = { open: [], inProgress: [], fixed: [], closed: [] };
+  for (const finding of findings) byGroup[groupByStatus[finding.status] ?? "open"].push(finding);
+  const shown = byGroup[filter];
   const fmtDate = (d: string) => displayDate(d, lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   return (<div className="wrap">
     <div className="hero hero-compact"><p className="eyebrow">{t.eyebrow}</p><h1>{t.h1}</h1>
     <p className="lead">{t.lead}</p></div>
     <section className="block">
-      <div className="filter-row" role="group" aria-label={t.filterLabel}>
-        <button type="button" className={`chipbtn${filter === "open" ? " on" : ""}`} aria-pressed={filter === "open"} onClick={() => setFilter("open")}>{t.openLabel} · {openFindings.length}</button>
-        {ORDER.map(s => {
-          const n = findings.filter(f => f.status === s).length;
-          return <button key={s} type="button" className={`chipbtn${filter === s ? " on" : ""}`} aria-pressed={filter === s} onClick={() => setFilter(s)}>{t.statuses[s]} · {n}</button>;
-        })}
+      <div className={`filter-row ${styles.filters}`} role="group" aria-label={t.filterLabel}>
+        {groups.map(group => (
+          <button key={group} type="button" className={`chipbtn${filter === group ? " on" : ""}`}
+            aria-pressed={filter === group} onClick={() => setFilter(group)}>
+            {t.groups[group]} · {byGroup[group].length}
+          </button>
+        ))}
       </div>
       {shown.length ? (
         <div className="finding-list">
