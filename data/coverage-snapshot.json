@@ -282,29 +282,27 @@
   ],
   "cc-summary-conviction-commencement": [
    "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning"
+  ],
+  "ei-benefit-repayment": [
+   "CaLaw.Semantics.EiBenefitRepayment"
   ]
  },
- "sha": "1153a12a7370c6a61a1e5a53f4aa20ac6f6424ed",
- "date": "2026-12-18T14:12:21Z",
+ "sha": "85779c24a5098ee68008046e6709179e23a36948",
+ "date": "2026-12-18T19:37:32Z",
  "registry": {
-  "generatedAt": "2026-12-18T14:16:29.338Z",
+  "generatedAt": "2026-12-18T19:35:05.386Z",
   "blocksSummary": {
    "total": 202,
-   "done": 180,
-   "claimed": 5,
-   "unclaimed": 17,
-   "rulesWritten": 9466
+   "done": 184,
+   "claimed": 7,
+   "unclaimed": 11,
+   "rulesWritten": 9598
   },
   "meaningClaims": {
    "ita-gst-credit": {
     "claimant": "kdc2000",
     "issue": 1511,
     "pr": 1526
-   },
-   "ei-benefit-repayment": {
-    "claimant": "kdc2000",
-    "issue": 1514,
-    "pr": 1518
    }
   },
   "blocks": [
@@ -1544,17 +1542,17 @@
     "id": "cc-case-management-judge",
     "title": "Case management judge",
     "act": "Criminal Code (C-46)",
-    "status": "unclaimed",
-    "holder": null,
-    "claimedOn": null,
+    "status": "done",
+    "holder": "IntoTheDerk",
+    "claimedOn": "2026-12-18",
     "landedOn": null,
-    "updated": "2026-12-17",
+    "updated": "2026-12-18",
     "dependsOn": [
      "pilot-cc"
     ],
-    "rules": 0,
+    "rules": 25,
     "scope": "Part XVIII.1 §§ 551.1, 551.2, 551.3, 551.4, 551.5, 551.6 and 551.7",
-    "notes": "Unclaimed child registered under the Steward-approved ten-child split recorded on claim issue #1342. Statement hash stmt-a847547d is computed from this exact child registry scope; no claim or draft is recorded."
+    "notes": "25 rules cover every operative provision in Part XVIII.1 ss. 551.1–551.7: 12 duty, 8 power, 2 applicationGate, 2 definition, 1 permission. Subsection 551.1(3) is repealed and has no operative text in either language. Three override edges: 1 resolves to encoded s. 551.4(1), 2 are marked unencoded (the s. 551.7 joint-hearing gate and adjournment by the court). Eighteen definition-link occurrences across 8 rules point to 7 distinct definitions in earlier slices: person, prosecutor, provincial court judge, counsel, clerk of the court, count, and indictment. Definition closure: 12 terms (11 s. 2 terms used directly or through linked definitions, plus the local case-management-judge role); 7 linked to earlier slices and 4 named gaps: peace officer, prison, territorial division, and writing. The local role is established by the appointment rule. Named external gaps/dependencies include s. 599(1), Charter applications, general trial-judge powers, case-law standards for necessity/fairness/interests of justice, and repeal-saving effects for matters spanning the repeal. Sixteen rules carry 22 prose conditions, all explicitly marked as Design Plan v2 debt. Five golden fact patterns: three written before the rules plus two commencement/repeal boundary cases; 0 formulas. Accounting: 25 rules, 0 unaccounted items. Comparator accounting: 0 formula rules, 0 unaccounted items in EN and FR; no boundary suite or formula properties apply. Independent blind second reading by a fresh same-family OpenAI Codex GPT-6 Luna agent: 25 rules, 175 fields; 150 ok, 0 wrong, 0 missing, 8 contestable defLinks (the reader was restricted to ss. 551.1–551.7 and could not inspect s. 2), 17 not applicable; 12 correction fields applied in the fix cycle (kind 1, actor 2, statement 5, conditions 4), 0 sustained unchanged, 0 not sustained. Final reread found no remaining wrong or missing fields. The drafter separately resolved the referenced definitions from the imported earlier slices. Bilingual differences recorded: 551.2 shall assist/favorise; 551.4(1) any orders and decisions/decisions and orders made by the judge; 551.6(2) the powers/tous les pouvoirs; 551.7(6) without delay/immédiatement; 551.7(8) removal-disposal-reception/transfer-reception-measures wording. Sources checked for commencement: S.C. 2011, c. 16, s. 4 and SI/2011-62 (in force 2011-08-15); S.C. 2019, c. 25, ss. 250–251 and s. 406 (in force 2019-09-19). Applicable source window recorded as [2019-09-19, 2026-07-21]; no claim is made about later versions. Reviewer of record: rules-block drafter, OpenAI Codex GPT-6 Luna, 2026-12-18; source version above. Independent reviewer: blind second reader, OpenAI Codex GPT-6 Luna, 2026-12-18, same family. No CBCA or provincial Securities Act intersection. Statement hash: stmt-a847547d, from claim issue 1639."
    },
    {
     "id": "cc-trial-jurisdiction",
@@ -1624,7 +1622,7 @@
     "id": "cc-nunavut-court-of-justice",
     "title": "Nunavut Court of Justice",
     "act": "Criminal Code (C-46)",
-    "status": "unclaimed",
+    "status": "in-review",
     "holder": null,
     "claimedOn": null,
     "landedOn": null,
@@ -1633,6 +1631,8 @@
      "pilot-cc"
     ],
     "rules": 0,
+    "pr": 1661,
+    "prRules": 36,
     "scope": "Part XIX.1 §§ 573, 573.1 and 573.2",
     "notes": "Unclaimed child registered under the Steward-approved ten-child split recorded on claim issue #1342. Statement hash stmt-2549595d is computed from this exact child registry scope; no claim or draft is recorded."
    },
@@ -1769,19 +1769,18 @@
     "id": "cc-jury-challenges-replacement",
     "title": "Jury challenges and replacement",
     "act": "Criminal Code (C-46)",
-    "status": "in-review",
-    "holder": null,
-    "claimedOn": null,
+    "status": "done",
+    "holder": "IntoTheDerk",
+    "claimedOn": "2026-12-17",
     "landedOn": null,
     "updated": "2026-12-17",
     "dependsOn": [
-     "pilot-cc"
+     "pilot-cc",
+     "cc-appeals-supreme-court"
     ],
-    "rules": 0,
-    "pr": 1537,
-    "prRules": 37,
+    "rules": 37,
     "scope": "Part XX: ss. 636 to 644, including 642.1 and the grouped 636 and 637 repeal marker. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
-    "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975."
+    "notes": "37 rules across eight live bilingual Body sections, §§638–644 including 642.1. §§636 and 637 are one grouped repeal, with separate §638(3)–(4) and §638(5) repeal entries. Six edges, one targeting a provision in scope; 24 definition links; 64 prose conditions marked as Design Plan v2 debt. No formulas or amounts. Original submission and contributor second-reading receipts are preserved. Its six expectations were formalized during drafting. Supplemental Steward review of the exact corrected rule trio passed 37/37 rules and 259/259 fields, with the five English scanner notices adjudicated and French accounting clear. The corrective package distinguishes the original submitter's verification from the later source-focused reread. Published parent fallback statement hash stmt-fac3c78f from claim #1536; child brief HTTP 404; independently computed registered child hash stmt-bd64a6c2. Parent #1510 and predecessor #975 are retained."
    },
    {
     "id": "cc-jury-trial-continuity-publication",
@@ -2716,18 +2715,21 @@
     "id": "cc-summary-recognizance-administration",
     "title": "Summary recognizance administration",
     "act": "Criminal Code (C-46)",
-    "status": "unclaimed",
-    "holder": null,
-    "claimedOn": null,
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-18",
     "landedOn": null,
-    "updated": "2026-12-17",
+    "updated": "2026-12-18",
     "dependsOn": [
      "pilot-cc",
-     "cc-summary-conviction-commencement"
+     "cc-summary-conviction-commencement",
+     "cc-foundations-general",
+     "cc-appeals-supreme-court",
+     "cc-assaults"
     ],
-    "rules": 0,
+    "rules": 46,
     "scope": "Part XXVII, ss. 810.21, 810.22, 810.3, 810.4, 810.5, 811 and 811.1; Steward-approved split on retained #1512, Ref #975.",
-    "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6)."
+    "notes": "46 rules cover seven live sections, all 22 direct units and all 18 lettered branches. The generator records 11 override edges, 3 internal, 60 definition links and 84 prose conditions as marked debt. The separate source-first corrective reading cleared all 216 fields across 27 revised records. Printed domestic-violence sampling references and limits in the sampled regulations remain explicit gaps. References retained #1512 and #975. Statement hash: stmt-e8ffc574, from claim issue 1612."
    },
    {
     "id": "cc-summary-appeal-initiation-release",
@@ -2752,25 +2754,6 @@
     "id": "cc-summary-appeal-procedure",
     "title": "Summary appeal procedure",
     "act": "Criminal Code (C-46)",
-    "status": "in-review",
-    "holder": null,
-    "claimedOn": null,
-    "landedOn": null,
-    "updated": "2026-12-17",
-    "dependsOn": [
-     "pilot-cc",
-     "cc-summary-conviction-commencement"
-    ],
-    "rules": 0,
-    "pr": 1631,
-    "prRules": 29,
-    "scope": "Part XXVII, ss. 821–828, including the s. 823 repeal marker; Steward-approved split on retained #1512, Ref #975.",
-    "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6)."
-   },
-   {
-    "id": "cc-summary-appeal-transcript",
-    "title": "Summary appeal transcript and hearing",
-    "act": "Criminal Code (C-46)",
     "status": "unclaimed",
     "holder": null,
     "claimedOn": null,
@@ -2781,8 +2764,29 @@
      "cc-summary-conviction-commencement"
     ],
     "rules": 0,
-    "scope": "Part XXVII, ss. 829–838; Steward-approved split on retained #1512, Ref #975.",
+    "scope": "Part XXVII, ss. 821–828, including the s. 823 repeal marker; Steward-approved split on retained #1512, Ref #975.",
     "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6)."
+   },
+   {
+    "id": "cc-summary-appeal-transcript",
+    "title": "Summary appeal transcript and hearing",
+    "act": "Criminal Code (C-46)",
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-18",
+    "landedOn": null,
+    "updated": "2026-12-18",
+    "dependsOn": [
+     "pilot-cc",
+     "cc-summary-conviction-commencement",
+     "cc-appeals-supreme-court",
+     "cc-foundations-general",
+     "cc-jury-prior-convictions-jurisdiction",
+     "cc-jury-qualifications-empanelling"
+    ],
+    "rules": 24,
+    "scope": "Part XXVII, ss. 829–838; Steward-approved split on retained #1512, Ref #975.",
+    "notes": "Completes Part XXVII §§829–838 under retained #1512 and #975. Restores IntoTheDerk’s original draft from commit 19307592 under the active claim. 24 rules, 6 priority edges (3 internal), 36 definition links, 37 prose conditions, and 25 Lean golden assertions. The separate initial and integration readings remain recorded. The latest independent scope reread cleared 56 fields in 7 changed records, with 17 unchanged. The three bilingual reservations and the external S.C. 2019, c. 25, ss. 357–358 transitions remain documented. English accounting retains the whole-section §831 definition flag accounted for by its custody-expedition companion. French accounting reports zero flags. No typed formulas. Statement hash: stmt-4860c964, from claim issue 1633."
    },
    {
     "id": "cc-summary-appeal-law-fees",
@@ -3727,11 +3731,11 @@
      "refsToTombstones": 149
     },
     "coverage": {
-     "blocksDone": 180,
+     "blocksDone": 184,
      "blocksTotal": 202
     },
     "lifting": {
-     "blocksLifted": 70,
+     "blocksLifted": 71,
      "blocksLiftClaimed": 2,
      "bilingualVerified": 0
     },
@@ -3773,7 +3777,7 @@
     "cc-duties-negligence": "logic-lifted",
     "cc-maid-suicide-organs": "logic-lifted",
     "cc-bodily-harm-threats": "logic-lifted",
-    "cc-assaults": "prose-encoded",
+    "cc-assaults": "logic-lifted",
     "cc-sexual-offences": "prose-encoded",
     "cc-sexual-activity-evidence": "prose-encoded",
     "cc-records-production": "prose-encoded",
@@ -4220,11 +4224,13 @@
      "liftPr": 1161
     },
     "cc-assaults": {
-     "state": "claimed",
-     "claimant": "richardsondx",
-     "issue": 1578,
-     "pr": 1585,
-     "lastProgress": "2026-12-17"
+     "state": "lifted",
+     "claimant": null,
+     "issue": null,
+     "pr": null,
+     "lastProgress": null,
+     "lifter": "richardsondx",
+     "liftPr": 1585
     },
     "cc-sexual-offences": {
      "state": "unclaimed",
@@ -4950,8 +4956,8 @@
      "state": "claimed",
      "claimant": "richardsondx",
      "issue": 1632,
-     "pr": null,
-     "lastProgress": null
+     "pr": 1635,
+     "lastProgress": "2026-12-18"
     },
     "cc-summary-conviction-information-defects": {
      "state": "lifted",
@@ -4963,11 +4969,11 @@
      "liftPr": null
     },
     "cc-summary-conviction-trials": {
-     "state": "unclaimed",
-     "claimant": null,
-     "issue": null,
-     "pr": null,
-     "lastProgress": null
+     "state": "claimed",
+     "claimant": "richardsondx",
+     "issue": 1663,
+     "pr": 1664,
+     "lastProgress": "2026-12-18"
     },
     "cc-summary-conviction-adjudication": {
      "state": "lifted",
@@ -5625,6 +5631,11 @@
    "verified": 45
   },
   {
+   "block": "cc-case-management-judge",
+   "encoded": 25,
+   "verified": 0
+  },
+  {
    "block": "cc-conditional-sentence-conditions",
    "encoded": 22,
    "verified": 22
@@ -5710,6 +5721,11 @@
    "verified": 19
   },
   {
+   "block": "cc-jury-challenges-replacement",
+   "encoded": 37,
+   "verified": 0
+  },
+  {
    "block": "cc-jury-counts-particulars",
    "encoded": 38,
    "verified": 0
@@ -5735,6 +5751,11 @@
    "verified": 0
   },
   {
+   "block": "cc-jury-prior-convictions-jurisdiction",
+   "encoded": 25,
+   "verified": 0
+  },
+  {
    "block": "cc-jury-qualifications-empanelling",
    "encoded": 32,
    "verified": 0
@@ -5742,6 +5763,11 @@
   {
    "block": "cc-jury-venue-amendment-records",
    "encoded": 47,
+   "verified": 0
+  },
+  {
+   "block": "cc-jury-verdicts",
+   "encoded": 18,
    "verified": 0
   },
   {
@@ -5850,6 +5876,11 @@
    "verified": 39
   },
   {
+   "block": "cc-parole-ineligibility-orders",
+   "encoded": 27,
+   "verified": 0
+  },
+  {
    "block": "cc-parole-ineligibility-review-application",
    "encoded": 34,
    "verified": 34
@@ -5868,6 +5899,11 @@
    "block": "cc-parties-defences",
    "encoded": 22,
    "verified": 22
+  },
+  {
+   "block": "cc-preliminary-inquiry-jurisdiction",
+   "encoded": 25,
+   "verified": 0
   },
   {
    "block": "cc-recognizances-default-enforcement",
@@ -5980,6 +6016,16 @@
    "verified": 21
   },
   {
+   "block": "cc-summary-appeal-initiation-release",
+   "encoded": 34,
+   "verified": 0
+  },
+  {
+   "block": "cc-summary-appeal-law-fees",
+   "encoded": 10,
+   "verified": 0
+  },
+  {
    "block": "cc-summary-conviction-adjudication",
    "encoded": 17,
    "verified": 0
@@ -5997,6 +6043,11 @@
   {
    "block": "cc-summary-conviction-trials",
    "encoded": 35,
+   "verified": 0
+  },
+  {
+   "block": "cc-summary-peace-bond-general",
+   "encoded": 42,
    "verified": 0
   },
   {
@@ -6102,7 +6153,7 @@
   {
    "block": "ei-benefit-repayment",
    "encoded": 22,
-   "verified": 0
+   "verified": 22
   },
   {
    "block": "ei-fishing-provincial-plans",
@@ -6370,38 +6421,13 @@
    "verified": 0
   },
   {
-   "block": "cc-parole-ineligibility-orders",
-   "encoded": 27,
+   "block": "cc-summary-recognizance-administration",
+   "encoded": 46,
    "verified": 0
   },
   {
-   "block": "cc-preliminary-inquiry-jurisdiction",
-   "encoded": 25,
-   "verified": 0
-  },
-  {
-   "block": "cc-jury-verdicts",
-   "encoded": 18,
-   "verified": 0
-  },
-  {
-   "block": "cc-jury-prior-convictions-jurisdiction",
-   "encoded": 25,
-   "verified": 0
-  },
-  {
-   "block": "cc-summary-peace-bond-general",
-   "encoded": 42,
-   "verified": 0
-  },
-  {
-   "block": "cc-summary-appeal-initiation-release",
-   "encoded": 34,
-   "verified": 0
-  },
-  {
-   "block": "cc-summary-appeal-law-fees",
-   "encoded": 10,
+   "block": "cc-summary-appeal-transcript",
+   "encoded": 24,
    "verified": 0
   }
  ]
