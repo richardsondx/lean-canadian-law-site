@@ -5,6 +5,7 @@ import files from "@/data/rule-files.json";
 import { LawHistory } from "@/components/LawHistory";
 import CopyBox from "@/components/CopyBox";
 import { blockBrief, liftBrief } from "@/lib/briefs";
+import { proofForLift, reuseLabel, integrationLabel } from "@/lib/lift";
 import { meaningTaskHref } from "@/lib/meaning";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -115,6 +116,7 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
   const tr = (en: string, fr: string) => (lang === "fr" ? fr : en);
   const status = displayStatus(b, live.claimsByBlock);
   const { n: pr, check } = coveragePr(live, b);
+  const proof = proofForLift(live, id);
   const lifted = liftStage !== "prose-encoded";
   const code = b.act.match(/\(([^()]+)\)$/)?.[1];
   // Give queued independent reviews priority over an available lift.
@@ -139,7 +141,7 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
     : !isDone
       ? tr("Write the rules", "Rédiger les règles")
       : needsLift
-        ? tr("Encode the logic", "Formaliser la logique")
+        ? proof ? integrationLabel(lang) : tr("Encode the logic", "Formaliser la logique")
         : tr("Review the rules", "Vérifier les règles");
   const date = (v: string) =>
     displayDate(v, lang + "-CA", {
@@ -304,7 +306,7 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
               <Link href={`/b/${id}/lift`}>
                 {lifted
                   ? tr("View the logic", "Voir la logique")
-                  : tr("Encode the logic", "Formaliser la logique")}{" "}
+                  : proof ? integrationLabel(lang) : tr("Encode the logic", "Formaliser la logique")}{" "}
                 →
               </Link>
             </h2>
@@ -318,7 +320,7 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
               </div>
             ) : (
               <p>
-                {tr(
+                {proof ? tr("Reuse the verified interpretations and connect the matching conditions to the rules.", "Réutilisez les interprétations vérifiées et reliez les conditions correspondantes aux règles.") : tr(
                   "Your agent turns written conditions into tests Lean can run.",
                   "Votre agent traduit les conditions en tests exécutables par Lean.",
                 )}{" "}
@@ -332,10 +334,10 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
             <p className="kicker">{tr("Layer 4 · Meaning", "Couche 4 · Sens")}</p>
             <h2>
               <a href={meaningTaskHref(id)}>
-                {tr("Verify the meaning", "Vérifier le sens")} →
+                {proof && proof.verified === proof.encoded ? tr("✓ Meaning complete", "✓ Sens vérifié") : tr("Verify the meaning", "Vérifier le sens")} →
               </a>
             </h2>
-            <p>{tr(
+            <p>{proof ? reuseLabel(proof, lang) : tr(
               "Your agent checks a stated interpretation against both versions of the Act.",
               "Votre agent vérifie une interprétation donnée à partir des deux versions de la loi.",
             )}</p>

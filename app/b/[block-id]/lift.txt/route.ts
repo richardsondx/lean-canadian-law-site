@@ -1,3 +1,5 @@
+import snapshot from "@/data/coverage-snapshot.json";
+import type { FederalPicture } from "@/lib/data";
 import { blocks, siteConfig } from "@/lib/data";
 import { liftBrief } from "@/lib/briefs";
 export const dynamic = "force-static";
@@ -15,5 +17,12 @@ export async function GET(_req: Request, { params }: { params: Promise<{ "block-
     `Its brief: ${siteConfig.domain}/b/${b.id}/agent.txt`,
     "",
   ].join("\n"), { headers: { "content-type": "text/plain; charset=utf-8" } });
+  const picture = snapshot.registry.federalPicture as unknown as FederalPicture;
+  const stage = picture.blockStages[id];
+  if (stage === "logic-lifted" || stage === "bilingual-m3-verified") {
+    return new Response(`Layer 3 complete for ${id}. Do not claim or repeat this lift.\n`, {
+      headers: { "content-type": "text/plain; charset=utf-8" },
+    });
+  }
   return new Response(liftBrief(b) + "\n", { headers: { "content-type": "text/plain; charset=utf-8" } });
 }

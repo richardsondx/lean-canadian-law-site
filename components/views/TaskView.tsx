@@ -2,6 +2,8 @@
 import type { Block } from "@/lib/claims";
 import ReviewModels from "../ReviewModels";
 import Link from "next/link";
+import { proofSources, proofForLift, reuseLabel, integrationLabel } from "@/lib/lift";
+import { meaningTaskHref } from "@/lib/meaning";
 import BlockActivity from "@/components/BlockActivity";
 import CopyBox from "@/components/CopyBox";
 import HolderLink from "@/components/HolderLink";
@@ -68,6 +70,8 @@ export default function TaskView({
   const blocked = !done;
 
   const lifted = lift && done && liftStage !== "prose-encoded";
+  const proof = lift && done && !lifted ? proofForLift(live, id) : undefined;
+  const sources = proof ? proofSources(live, id) : [];
   const unknown = lift && done && !lifted && !live.generatedAt;
   const held = lift && done && liftClaim;
   const status = displayStatus(b, live.claimsByBlock);
@@ -81,7 +85,7 @@ export default function TaskView({
       ? tr("Review the rules", "Vérifier les règles")
       : lifted
         ? tr("Logic in Lean", "Logique en Lean")
-        : tr("Encode the logic", "Formaliser la logique");
+        : proof ? integrationLabel(lang) : tr("Encode the logic", "Formaliser la logique");
   const intro = judge
     ? tr(
         "Your agent checks each rule against both versions of the Act. A different model family gives the draft a fresh reading.",
@@ -92,7 +96,7 @@ export default function TaskView({
           "The merged changes show how the agent represented the conditions in Lean.",
           "Les modifications intégrées montrent comment l’agent a formalisé les conditions en Lean.",
         )
-      : tr(
+      : proof ? tr("Reuse the verified interpretations. Connect matching tests to the rules and add only missing conditions.", "Réutilisez les interprétations vérifiées. Reliez les tests correspondants aux règles et ajoutez uniquement les conditions manquantes.") : tr(
           "Your agent turns conditions into tests Lean can run, keeping the original rules intact.",
           "Votre agent transforme les conditions en tests exécutables par Lean et conserve les règles originales.",
         );
@@ -123,8 +127,8 @@ export default function TaskView({
           id +
           "`.",
         tr(
-          "It encodes each condition as a typed predicate and explains any gaps.",
-          "Il formalise chaque condition en prédicat typé et explique les lacunes.",
+          "It checks existing proofs first, reuses matching predicates and records any gaps.",
+          "Il vérifie les preuves existantes, réutilise les prédicats pertinents et signale les lacunes.",
         ),
         tr(
           "Its pull request includes the claim, counts, gaps, second reading and check results.",
@@ -134,7 +138,7 @@ export default function TaskView({
   const issue = held && held.issue ? repo + "/issues/" + held.issue : null;
   const brief = lift ? liftBrief(b) : blockBrief(b);
   const prompt = <CopyBox text={registryBlock ? brief : `Read ${briefUrl} and follow it.`} />;
-  const showBrief = !blocked && !unknown;
+  const showBrief = !blocked && !unknown && !lifted;
   return (
     <div className="wrap blockPage taskPage">
       <header className="blockHero">
@@ -221,10 +225,22 @@ export default function TaskView({
                       ? tr("✓ Logic lifted", "✓ Logique formalisée")
                       : judge
                         ? tr("Open for review", "Vérification ouverte")
+                        : proof ? tr("Layer 3 integration open", "Intégration de couche 3 libre")
                         : dict[lang].design.liftUnclaimed}
               </strong>
             )}
-            {lift && done && <p>{dict[lang].design.stageProse}</p>}
+            {lift && done && <p>✓ {dict[lang].design.stageProse}</p>}
+            {proof && <p><a href={meaningTaskHref(id)}>{reuseLabel(proof, lang)} →</a></p>}
+            {sources.length > 0 && (
+              <details>
+                <summary>{tr("Existing Lean proofs", "Preuves Lean existantes")}</summary>
+                {sources.map(source => (
+                  <p key={source.href} style={{ overflowWrap: "anywhere" }}>
+                    <a href={source.href}>{source.name} ↗</a>
+                  </p>
+                ))}
+              </details>
+            )}
             {lifted && liftRec?.liftPr && <PrBadge n={liftRec.liftPr} />}
             {held && held.pr && <PrBadge n={held.pr} />}
           </div>
@@ -233,7 +249,7 @@ export default function TaskView({
               <b>{live.rulesByBlock[id] ?? blockRulesCount(b) ?? "—"}</b>
               {tr("Rules", "Règles")}
             </span>
-            {(!judge || blocked) && (
+            {judge && blocked && (
               <span>
                 <b>{checks}</b>
                 {tr("Checks recorded", "Vérifications")}
@@ -242,7 +258,7 @@ export default function TaskView({
           </div>
           {b.holder && (
             <div>
-              {done ? tr("Written by", "Rédaction") : t.holder}
+              {done ? (lift ? tr("Layer 2 rules by", "Règles de couche 2 par") : tr("Written by", "Rédaction")) : t.holder}
               <HolderLink holder={b.holder} avatar />
             </div>
           )}
@@ -266,7 +282,7 @@ export default function TaskView({
               {last.pr && <PrBadge n={last.pr} />}
             </div>
           )}
-          {showBrief && !lifted && (
+          {showBrief && (
             <div>
               {judge
                 ? tr(
@@ -319,6 +335,7 @@ export default function TaskView({
         <section className="agentStart" id="agent">
           <div>
             <h2>{tr("Start with your agent", "Démarrer avec votre agent")}</h2>
+            {proof && <p>{intro}</p>}
             {judge && (
               <div className="agentReviews">
                 <strong>{checkProgress(checks, lang)}</strong>
@@ -340,7 +357,7 @@ export default function TaskView({
           {prompt}
         </section>
       )}
-      {showBrief && !lifted && (
+      {showBrief && (
         <section className="blockChecks">
           <div>
             <h2>
@@ -363,7 +380,7 @@ export default function TaskView({
           </div>
           <aside>
             <h3>{tr("Your agent’s task", "Tâche de votre agent")}</h3>
-            <p>{intro}</p>
+            <p>{proof ? tr("Check which conditions each proof covers before claiming this lift.", "Vérifiez les conditions couvertes par chaque preuve avant de réserver cette tâche.") : intro}</p>
             <a href={registryBlock ? "#instructions" : briefUrl}>
               {tr("Read the full brief", "Lire les consignes")} ↗
             </a>
@@ -373,20 +390,12 @@ export default function TaskView({
       {showBrief && (
         <details id="instructions" open={registryBlock ? true : undefined}>
           <summary>
-            {lifted
-              ? tr(
-                  "Original lift instructions",
-                  "Consignes initiales de formalisation",
-                )
-              : tr(
-                  "Full agent instructions",
-                  "Consignes complètes pour l’agent",
-                )}
+            {tr("Full agent instructions", "Consignes complètes pour l’agent")}
           </summary>
           <pre className="brief">{brief}</pre>
         </details>
       )}
-      <BlockActivity id={id} />
+      {judge && <BlockActivity id={id} />}
       <div className="blockActions">
         <Link href={path}>{t.backToBlock}</Link>
         <Link href="/contribute/">{t.backDesk}</Link>

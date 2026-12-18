@@ -1,5 +1,5 @@
 "use client";
-import LogicNotice from "../LogicNotice";
+import { proofForLift, reuseLabel, integrationLabel } from "@/lib/lift";
 import Meaning from "../Meaning";
 import { displayDate, torontoDay } from "@/lib/toronto.mjs";
 import { checksRun, checkProgress } from "@/lib/checks";
@@ -505,7 +505,6 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
           <span>{d.layer3}</span>
           <LayerTip layer={3} />
         </p>
-        <LogicNotice done={done.length} lifted={picture.layers.lifting.blocksLifted} at={live.generatedAt ?? ""} fr={lang === "fr"} />
         <div className="card map-panel logic-panel">
           <p style={{ margin: 0 }}>
             {fill(d.liftingLine, {
@@ -662,6 +661,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                           ? liftClaimFor(picture, b.id)
                           : null;
                       const rec = liftRecordFor(picture, b.id);
+                      const proof = proofForLift(live, b.id);
                       return (
                         <article
                           key={b.id}
@@ -693,7 +693,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                                 <span
                                   className={`status ${statusClass("unclaimed")}`}
                                 >
-                                  {d.liftUnclaimed}
+                                  {proof ? integrationLabel(lang) : d.liftUnclaimed}
                                 </span>
                               )}
                               {rules !== null && (
@@ -704,7 +704,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                             </span>
                             {stage === "prose-encoded" && (
                               <span className="btile-ready">
-                                {d.stageProse}
+                                {proof ? reuseLabel(proof, lang) : d.stageProse}
                               </span>
                             )}
                           </Link>

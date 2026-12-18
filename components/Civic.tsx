@@ -1,4 +1,5 @@
 "use client";
+import { proofForLift, reuseLabel, integrationLabel } from "@/lib/lift";
 import CoverageStatus from "@/components/CoverageStatus";
 import { meaning, partialQueue, meaningTaskHref } from "@/lib/meaning";
 import AgentActivity from "./AgentActivity";
@@ -213,8 +214,10 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
   const TaskLink = semantic ? "a" : Link;
   const href = (b: Block) => semantic && b.status === "done" ? meaningTaskHref(b.id) :
     "/b/" + b.id + (logic && b.status === "done" ? "/lift" : "");
-  const description = (b: Block) =>
-    blockTitle(b.id, b.title, lang) +
+  const description = (b: Block) => {
+    const proof = logic && b.status === "done" && status(b) !== "done" && proofForLift(live, b.id);
+    return blockTitle(b.id, b.title, lang) +
+    (proof ? " · " + reuseLabel(proof, lang) + " · " + integrationLabel(lang) : "") +
     (semantic && proofs.blocks[b.id] ? " · " + proofs.blocks[b.id].verified + "/" + proofs.blocks[b.id].encoded + tr(" rules verified", " règles vérifiées") : "") +
     " · " +
     (status(b) === "done"
@@ -224,6 +227,7 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
         : status(b) === "unclaimed"
           ? tr("Open", "Libre")
           : tr("Active", "En cours"));
+  };
   const lift = live.federalPicture.layers.lifting;
   const bars: [string, number, number, number, string, number?][] = [
     [

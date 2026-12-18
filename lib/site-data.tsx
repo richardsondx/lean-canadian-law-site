@@ -22,7 +22,7 @@ import type { Block } from "@/lib/claims";
 import { MEANING_COVERAGE_URL, parseMeaningCoverage, type MeaningCoverage } from "@/lib/meaning";
 import contributorSnapshot from "@/data/contributor-snapshot.json";
 import snapshot from "@/data/coverage-snapshot.json";
-import { validatePair } from "./coverage-pair.mjs";
+import { liftOverlay, validatePair } from "./coverage-pair.mjs";
 import progress from "@/data/progress.json";
 import bakedChallengesJson from "@/lib/challenges-baked.json";
 
@@ -457,7 +457,9 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
         }
         // Keep unrelated activity updates even when proofs are unavailable.
         const raw = fresh ? j : { ...j, ...contributorSnapshot };
-        setData(merge({ ...raw, ...snapshot.registry }));
+        setData(merge({ ...raw, ...snapshot.registry,
+          federalPicture: liftOverlay(snapshot.registry, j),
+        }));
         return { raw, j };
       });
     const report = fetch(MEANING_COVERAGE_URL, options)

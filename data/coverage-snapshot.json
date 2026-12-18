@@ -1,14 +1,299 @@
 {
- "sha": "73bc9f7b8a7bb62216f96550b1d93a78c1a7ef50",
- "date": "2026-12-17T23:12:26Z",
+ "proofModules": {
+  "ita-cwb": [
+   "CaLaw.Semantics.Bindings",
+   "CaLaw.Semantics.CanadaWorkersBenefitGates",
+   "CaLaw.Semantics.CwbAdvances",
+   "CaLaw.Semantics.Tax"
+  ],
+  "oas-pension-eligibility-amount": [
+   "CaLaw.Semantics.Bindings",
+   "CaLaw.Semantics.OasPensionEligibilityAmountGates"
+  ],
+  "cc-homicide-causation": [
+   "CaLaw.Semantics.Bindings",
+   "CaLaw.Semantics.Criminal",
+   "CaLaw.Semantics.HomicideCausationGates"
+  ],
+  "clc-termination": [
+   "CaLaw.Semantics.Labour"
+  ],
+  "pilot-cc": [
+   "CaLaw.Semantics.CriminalCodeGates",
+   "CaLaw.Semantics.CriminalPilot"
+  ],
+  "cc-parties-defences": [
+   "CaLaw.Semantics.PartiesDefences",
+   "CaLaw.Semantics.PartiesDefencesGates"
+  ],
+  "cc-foundations-general": [
+   "CaLaw.Semantics.FoundationsGeneral",
+   "CaLaw.Semantics.FoundationsGeneralGates"
+  ],
+  "cc-extraterritorial-jurisdiction": [
+   "CaLaw.Semantics.ExtraterritorialJurisdiction",
+   "CaLaw.Semantics.ExtraterritorialJurisdictionGates"
+  ],
+  "cc-alternative-measures-a": [
+   "CaLaw.Semantics.AlternativeMeasuresAMeaning"
+  ],
+  "cc-alternative-measures-b": [
+   "CaLaw.Semantics.AlternativeMeasuresBMeaning"
+  ],
+  "cc-animal-offences-orders": [
+   "CaLaw.Semantics.CcAnimalOffencesOrdersMeaning"
+  ],
+  "cc-appeals-commission-establishment": [
+   "CaLaw.Semantics.CcAppealsCommissionEstablishmentMeaning"
+  ],
+  "cc-appeals-indictable-powers": [
+   "CaLaw.Semantics.CcAppealsIndictablePowersMeaning"
+  ],
+  "cc-appeals-indictable-procedure": [
+   "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning"
+  ],
+  "cc-appeals-indictable-rights": [
+   "CaLaw.Semantics.CcAppealsIndictableRightsMeaning"
+  ],
+  "cc-appeals-miscarriages": [
+   "CaLaw.Semantics.MiscarriagesOfJusticeMeaning"
+  ],
+  "cc-appeals-supreme-court": [
+   "CaLaw.Semantics.CcAppealsSupremeCourtMeaning"
+  ],
+  "cc-assaults": [
+   "CaLaw.Semantics.CcAssaultsMeaning"
+  ],
+  "cc-attendance-evidence-b": [
+   "CaLaw.Semantics.AttendanceEvidenceBMeaning"
+  ],
+  "cc-attendance-evidence-c": [
+   "CaLaw.Semantics.AttendanceEvidenceMeaning"
+  ],
+  "cc-attendance-process-a": [
+   "CaLaw.Semantics.AttendanceProcessAMeaning"
+  ],
+  "cc-attendance-process-b": [
+   "CaLaw.Semantics.CcAttendanceProcessBMeaning"
+  ],
+  "cc-authority-peace-officers": [
+   "CaLaw.Semantics.AuthorityPeaceOfficersMeaning"
+  ],
+  "cc-bodily-harm-threats": [
+   "CaLaw.Semantics.BodilyHarmThreatsMeaning"
+  ],
+  "cc-conditional-sentence-eligibility": [
+   "CaLaw.Semantics.CcConditionalSentenceEligibilityMeaning"
+  ],
+  "cc-conditional-sentence-modification-transfer": [
+   "CaLaw.Semantics.CcConditionalSentenceModificationTransferMeaning"
+  ],
+  "cc-conditional-sentence-supervision-breach": [
+   "CaLaw.Semantics.CcConditionalSentenceSupervisionBreachMeaning"
+  ],
+  "cc-conjugal-marriage": [
+   "CaLaw.Semantics.ConjugalMarriageMeaning"
+  ],
+  "cc-custody-administration": [
+   "CaLaw.Semantics.CcCustodyAdministrationMeaning"
+  ],
+  "cc-defamatory-libel": [
+   "CaLaw.Semantics.DefamatoryLibelMeaning"
+  ],
+  "cc-duties-negligence": [
+   "CaLaw.Semantics.DutiesNegligenceMeaning"
+  ],
+  "cc-extraordinary-remedies-review": [
+   "CaLaw.Semantics.ExtraordinaryRemediesReviewMeaning"
+  ],
+  "cc-false-pretences": [
+   "CaLaw.Semantics.FalsePretencesMeaning"
+  ],
+  "cc-forgery-documents": [
+   "CaLaw.Semantics.ForgeryDocumentsMeaning"
+  ],
+  "cc-hate-conversion-therapy": [
+   "CaLaw.Semantics.HateConversionTherapyMeaning"
+  ],
+  "cc-kidnapping-trafficking-abduction": [
+   "CaLaw.Semantics.KidnappingTraffickingAbductionMeaning"
+  ],
+  "cc-maid-suicide-organs": [
+   "CaLaw.Semantics.MaidSuicideOrgansMeaning"
+  ],
+  "cc-maritime-property-boundaries": [
+   "CaLaw.Semantics.CcMaritimePropertyBoundariesMeaning"
+  ],
+  "cc-mental-disorder-appeals": [
+   "CaLaw.Semantics.CcMentalDisorderAppealsMeaning"
+  ],
+  "cc-mental-disorder-assessment-orders": [
+   "CaLaw.Semantics.CcMentalDisorderAssessmentOrdersMeaning"
+  ],
+  "cc-mental-disorder-definitions": [
+   "CaLaw.Semantics.CcMentalDisorderDefinitionsMeaning"
+  ],
+  "cc-mental-disorder-disposition-reviews": [
+   "CaLaw.Semantics.CcMentalDisorderDispositionReviewsMeaning"
+  ],
+  "cc-mental-disorder-disposition-terms": [
+   "CaLaw.Semantics.CcMentalDisorderDispositionTermsMeaning"
+  ],
+  "cc-mental-disorder-enforcement": [
+   "CaLaw.Semantics.CcMentalDisorderEnforcementMeaning"
+  ],
+  "cc-mental-disorder-fitness": [
+   "CaLaw.Semantics.CcMentalDisorderFitnessMeaning"
+  ],
+  "cc-mental-disorder-hearing-records": [
+   "CaLaw.Semantics.CcMentalDisorderHearingRecordsMeaning"
+  ],
+  "cc-mental-disorder-high-risk-dual-status": [
+   "CaLaw.Semantics.CcMentalDisorderHighRiskDualStatusMeaning"
+  ],
+  "cc-mental-disorder-initial-hearings": [
+   "CaLaw.Semantics.CcMentalDisorderInitialHearingsMeaning"
+  ],
+  "cc-mental-disorder-interprovincial-transfers": [
+   "CaLaw.Semantics.CcMentalDisorderInterprovincialTransfersMeaning"
+  ],
+  "cc-mental-disorder-publication-orders": [
+   "CaLaw.Semantics.CcMentalDisorderPublicationOrdersMeaning"
+  ],
+  "cc-mental-disorder-report-privilege": [
+   "CaLaw.Semantics.CcMentalDisorderReportPrivilegeMeaning"
+  ],
+  "cc-mental-disorder-stays": [
+   "CaLaw.Semantics.CcMentalDisorderStaysMeaning"
+  ],
+  "cc-mental-disorder-treatment-orders": [
+   "CaLaw.Semantics.CcMentalDisorderTreatmentOrdersMeaning"
+  ],
+  "cc-mental-disorder-verdicts-boards": [
+   "CaLaw.Semantics.CcMentalDisorderVerdictsBoardsMeaning"
+  ],
+  "cc-mischief-general": [
+   "CaLaw.Semantics.CcMischiefGeneralMeaning"
+  ],
+  "cc-murder-manslaughter": [
+   "CaLaw.Semantics.MurderManslaughterMeaning"
+  ],
+  "cc-part-xi-protected-premises-recording": [
+   "CaLaw.Semantics.CcPartXiProtectedPremisesRecordingMeaning"
+  ],
+  "cc-recognizances-default-enforcement": [
+   "CaLaw.Semantics.RecognizancesDefaultEnforcementMeaning"
+  ],
+  "cc-records-admissibility": [
+   "CaLaw.Semantics.RecordsAdmissibilityMeaning"
+  ],
+  "cc-records-production": [
+   "CaLaw.Semantics.RecordsProductionMeaning"
+  ],
+  "cc-remediation-agreements-approval": [
+   "CaLaw.Semantics.CcRemediationAgreementsApprovalMeaning"
+  ],
+  "cc-remediation-agreements-b": [
+   "CaLaw.Semantics.CcRemediationAgreementsBMeaning"
+  ],
+  "cc-remote-attendance-a": [
+   "CaLaw.Semantics.CcRemoteAttendanceAMeaning"
+  ],
+  "cc-sentencing-dispositions-discharge": [
+   "CaLaw.Semantics.SentencingDischargeMeaning"
+  ],
+  "cc-sentencing-dispositions-fines": [
+   "CaLaw.Semantics.SentencingFinesMeaning"
+  ],
+  "cc-sentencing-dispositions-probation-administration": [
+   "CaLaw.Semantics.ProbationAdministrationMeaning"
+  ],
+  "cc-sentencing-dispositions-probation-conditions": [
+   "CaLaw.Semantics.ProbationConditionsMeaning"
+  ],
+  "cc-sentencing-dispositions-restitution": [
+   "CaLaw.Semantics.RestitutionMeaning"
+  ],
+  "cc-sentencing-dispositions-surcharges": [
+   "CaLaw.Semantics.SentencingSurchargesMeaning"
+  ],
+  "cc-sentencing-principles": [
+   "CaLaw.Semantics.SentencingPrinciplesMeaning"
+  ],
+  "cc-sentencing-procedure-commencement": [
+   "CaLaw.Semantics.SentencingProcedureCommencementMeaning"
+  ],
+  "cc-sentencing-procedure-hearing": [
+   "CaLaw.Semantics.SentencingHearingsMeaning"
+  ],
+  "cc-sentencing-procedure-impact-statements": [
+   "CaLaw.Semantics.SentencingImpactStatementsMeaning"
+  ],
+  "cc-sentencing-procedure-proof-orders": [
+   "CaLaw.Semantics.SentencingProofOrdersMeaning"
+  ],
+  "cc-sexual-activity-evidence": [
+   "CaLaw.Semantics.SexualActivityEvidenceMeaning"
+  ],
+  "cc-sexual-commodification": [
+   "CaLaw.Semantics.SexualCommodificationMeaning"
+  ],
+  "cc-sexual-offences": [
+   "CaLaw.Semantics.CcSexualOffencesMeaning"
+  ],
+  "cc-special-theft-rules": [
+   "CaLaw.Semantics.CcSpecialTheftRulesMeaning"
+  ],
+  "cc-theft-devices-misappropriation": [
+   "CaLaw.Semantics.TheftDevicesMisappropriationMeaning"
+  ],
+  "cc-theft-robbery": [
+   "CaLaw.Semantics.TheftRobberyMeaning"
+  ],
+  "cc-undertakings-continuity": [
+   "CaLaw.Semantics.UndertakingsContinuityMeaning"
+  ],
+  "cc-extraordinary-remedies-entry": [
+   "CaLaw.Semantics.ExtraordinaryRemedies"
+  ],
+  "cc-appeals-commission-operations": [
+   "CaLaw.Semantics.CcAppealsCommissionOperationsMeaning"
+  ],
+  "cc-arson-false-alarms": [
+   "CaLaw.Semantics.CcArsonFalseAlarmsMeaning"
+  ],
+  "cc-attendance-evidence-a": [
+   "CaLaw.Semantics.CcAttendanceEvidenceAMeaning"
+  ],
+  "cc-parole-ineligibility-review-application": [
+   "CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning"
+  ],
+  "cc-conditional-sentence-conditions": [
+   "CaLaw.Semantics.CcConditionalSentenceConditionsMeaning"
+  ],
+  "cc-custody-sentence-calculation": [
+   "CaLaw.Semantics.CustodySentenceCalculationMeaning"
+  ],
+  "cc-jury-indictment-preferral": [
+   "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning"
+  ],
+  "cc-parole-ineligibility-review-hearing": [
+   "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning"
+  ],
+  "cc-summary-conviction-commencement": [
+   "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning"
+  ]
+ },
+ "sha": "2855de78360928a286cdce3a384904dd162d8801",
+ "date": "2026-12-18T01:51:20Z",
  "registry": {
-  "generatedAt": "2026-12-17T23:10:45.357Z",
+  "generatedAt": "2026-12-18T03:30:21.394Z",
   "blocksSummary": {
    "total": 193,
-   "done": 167,
+   "done": 172,
    "claimed": 5,
-   "unclaimed": 21,
-   "rulesWritten": 9108
+   "unclaimed": 16,
+   "rulesWritten": 9260
   },
   "meaningClaims": {
    "ita-gst-credit": {
@@ -1269,6 +1554,45 @@
     "id": "cc-jury-venue-amendment-records",
     "title": "Jury trial venue, amendment and records",
     "act": "Criminal Code (C-46)",
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-17",
+    "landedOn": null,
+    "updated": "2026-12-17",
+    "dependsOn": [
+     "pilot-cc",
+     "cc-appeals-supreme-court",
+     "cc-foundations-general",
+     "cc-assaults"
+    ],
+    "rules": 47,
+    "scope": "Part XX: ss. 599 to 605, including the 602 and 604 repeal markers. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
+    "notes": "47 rules across five operative sections, with §§599(2), 602 and 604 repeal markers. 10 edges, 64 definition links and 80 prose conditions marked Design Plan v2 debt. One exact three-day notice quantity. Preserves distinct venue order, amendment, record-access and exhibit release mechanisms with the exact version and bilingual reservations. Independent blind Steward initially passed 313/322 ordinary fields and 37/46 complete records and the exact three-day quantity. Final exact review passed 329/329 fields, 47/47 records, the exact quantity and seven independent plus seven author-sealed scenario groups. Twelve EN lexical D1 and three raw FR source-selection flags adjudicated. Exact French source-anchored accounting reports zero flags. Child brief HTTP 404. Canonical registered scope and filed claim use stmt-42b5e09e. References retained #1510 and #975. Statement hash: stmt-42b5e09e, from claim issue 1531."
+   },
+   {
+    "id": "cc-jury-pleas",
+    "title": "Jury trial pleas",
+    "act": "Criminal Code (C-46)",
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-17",
+    "landedOn": null,
+    "updated": "2026-12-17",
+    "dependsOn": [
+     "pilot-cc",
+     "cc-appeals-supreme-court",
+     "cc-foundations-general",
+     "cc-murder-manslaughter",
+     "cc-defamatory-libel"
+    ],
+    "rules": 38,
+    "scope": "Part XX: ss. 606 to 610. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
+    "notes": "38 rules across all five operative §§606–610 and the §606(5) repeal metadata. Seven scoped edges, 44 definition links and 68 recorded prose conditions. The sealed author cases and independent Steward reread cover plea eligibility and acceptance, notice and savings, the former-plea rules and separate indictment bars. One five-year eligibility literal and zero formulas. The dependency record covers the three incorporated instruments and historical sources. The first read tracked five finding groups, with corrected scope, edge wording, link and sufficiency records independently reread. Retains #1510 and #975. Statement hash: stmt-0592509f from claim #1553."
+   },
+   {
+    "id": "cc-jury-libellous-pleas-organization-records",
+    "title": "Jury libellous pleas, organization and records",
+    "act": "Criminal Code (C-46)",
     "status": "in-review",
     "holder": null,
     "claimedOn": null,
@@ -1278,40 +1602,8 @@
      "pilot-cc"
     ],
     "rules": 0,
-    "pr": 1535,
-    "prRules": 47,
-    "scope": "Part XX: ss. 599 to 605, including the 602 and 604 repeal markers. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
-    "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975."
-   },
-   {
-    "id": "cc-jury-pleas",
-    "title": "Jury trial pleas",
-    "act": "Criminal Code (C-46)",
-    "status": "unclaimed",
-    "holder": null,
-    "claimedOn": null,
-    "landedOn": null,
-    "updated": "2026-12-17",
-    "dependsOn": [
-     "pilot-cc"
-    ],
-    "rules": 0,
-    "scope": "Part XX: ss. 606 to 610. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
-    "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975."
-   },
-   {
-    "id": "cc-jury-libellous-pleas-organization-records",
-    "title": "Jury libellous pleas, organization and records",
-    "act": "Criminal Code (C-46)",
-    "status": "unclaimed",
-    "holder": null,
-    "claimedOn": null,
-    "landedOn": null,
-    "updated": "2026-12-17",
-    "dependsOn": [
-     "pilot-cc"
-    ],
-    "rules": 0,
+    "pr": 1586,
+    "prRules": 25,
     "scope": "Part XX: ss. 611 to 625.1, including the grouped 614 to 619 repeal marker. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
     "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975."
    },
@@ -1319,17 +1611,17 @@
     "id": "cc-jury-qualifications-empanelling",
     "title": "Jury qualifications and empanelling",
     "act": "Criminal Code (C-46)",
-    "status": "unclaimed",
-    "holder": null,
-    "claimedOn": null,
+    "status": "done",
+    "holder": "IntoTheDerk",
+    "claimedOn": "2026-12-17",
     "landedOn": null,
     "updated": "2026-12-17",
     "dependsOn": [
      "pilot-cc"
     ],
-    "rules": 0,
+    "rules": 32,
     "scope": "Part XX: ss. 626 to 635, including 626.1 and 631.1 and the 628 and 634 repeal markers. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
-    "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975."
+    "notes": "32 rules: 23 operative rules for all 10 live sections and 9 definition/scope records, including eight s. 2 terms; both repeal markers are retained as source metadata. One external notwithstanding edge, 0 internal edges, 19 prose conditions marked Design Plan v2 debt, 6 golden cases and 6 kernel golden assertions. No formulas; comparators, boundary and properties are not-applicable. Accounting reports 0 unaccounted items. Definition closure: Attorney General, count, organization, person, indictment, prosecutor, clerk of the court and counsel are encoded in this slice; the s. 626(1) qualification rule is also encoded. Named gaps include incorporated provincial jury-qualification/summons laws; the ordinary procedural terms and case-specific standards listed in verifications/cc-jury-qualifications-empanelling/definition-closure.md; the Canada Elections Act and Director of Public Prosecutions Act references; and case-law application. Independent blind second reading, same-family OpenAI Codex GPT-6 Luna: 20 finding groups applied, 0 sustained, 0 not sustained; final reread found no remaining field defects. Golden cases were recorded after the first draft and before the final correction cycle; this timing deviation is disclosed in the verification packet. Child brief returned HTTP 404; inherited parent hash per Steward's #1510 ruling. Statement hash: stmt-fac3c78f, from claim issue #1545."
    },
    {
     "id": "cc-jury-challenges-replacement",
@@ -1971,19 +2263,19 @@
     "id": "cc-remote-attendance-b",
     "title": "Remote attendance B",
     "act": "Criminal Code (C-46)",
-    "status": "in-review",
-    "holder": null,
-    "claimedOn": null,
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-17",
     "landedOn": null,
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "dependsOn": [
-     "pilot-cc"
+     "pilot-cc",
+     "cc-remote-attendance-a",
+     "cc-appeals-supreme-court"
     ],
-    "rules": 0,
-    "pr": 1534,
-    "prRules": 18,
+    "rules": 18,
     "scope": "Part XXII.01, ss. 715.234 to 715.27; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
-    "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII.01, ss. 715.234 to 715.27. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding."
+    "notes": "Restores all 18 original rules from djennings016's Google Gemini 4 Neon fork c3f4faaf with its attribution and historical October source and reader report retained in the original contribution record. Corrected upstream against the July bilingual pin. Nine live sections, two local definitions, eight external or descriptive edges, 13 definition links, 46 prose conditions, five combination checks and eight Lean golden checks. The two s. 715.25 repeal markers are metadata. One raw T1 is adjudicated as part of the guilty-plea inquiry capability and supplies no override. The exact child brief returned HTTP 404. Statement hash: stmt-44141a53, computed from the exact child scope and filed in claim #1533. Legacy parent hash stmt-bb984339. References prior #1332 and retained #1221 and #975."
    },
    {
     "id": "cc-remediation-agreements-a",
@@ -2203,18 +2495,21 @@
     "id": "cc-summary-conviction-adjudication",
     "title": "Summary conviction adjudication",
     "act": "Criminal Code (C-46)",
-    "status": "unclaimed",
-    "holder": null,
-    "claimedOn": null,
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-17",
     "landedOn": null,
     "updated": "2026-12-17",
     "dependsOn": [
      "pilot-cc",
-     "cc-summary-conviction-commencement"
+     "cc-summary-conviction-commencement",
+     "cc-sentencing-dispositions-discharge",
+     "cc-appeals-supreme-court",
+     "cc-jury-qualifications-empanelling"
     ],
-    "rules": 0,
+    "rules": 17,
     "scope": "Part XXVII, ss. 804–809, including the s. 805 repeal marker; Steward-approved split on retained #1512, Ref #975.",
-    "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6)."
+    "notes": "17 rules cover all five operative sections in the approved ss. 804–809 scope. Section 805 is retained as repeal metadata. One scoped deeming edge, 37 definition links, 32 prose conditions, one combination and 14 golden Lean checks. Three raw English accounting flags are resolved by statute scope and the paired same-provision record, and French overlay accounting has zero flags. The §806(1) French minute wording and the 2019 bilingual commencement boundaries are sourced. References retained #1512 and #975. Statement hash: stmt-f38e170c, from claim issue 1558."
    },
    {
     "id": "cc-summary-peace-bond-general",
@@ -3276,11 +3571,11 @@
      "refsToTombstones": 149
     },
     "coverage": {
-     "blocksDone": 167,
+     "blocksDone": 172,
      "blocksTotal": 193
     },
     "lifting": {
-     "blocksLifted": 62,
+     "blocksLifted": 68,
      "blocksLiftClaimed": 2,
      "bilingualVerified": 0
     },
@@ -3400,22 +3695,22 @@
     "cc-appeals-commission-operations": "prose-encoded",
     "cc-attendance-process-a": "prose-encoded",
     "cc-attendance-process-b": "prose-encoded",
-    "cc-attendance-evidence-a": "prose-encoded",
-    "cc-attendance-evidence-b": "prose-encoded",
-    "cc-attendance-evidence-c": "prose-encoded",
-    "cc-remote-attendance-a": "prose-encoded",
+    "cc-attendance-evidence-a": "logic-lifted",
+    "cc-attendance-evidence-b": "logic-lifted",
+    "cc-attendance-evidence-c": "logic-lifted",
+    "cc-remote-attendance-a": "logic-lifted",
     "cc-remote-attendance-b": "prose-encoded",
     "cc-remediation-agreements-a": "prose-encoded",
     "cc-remediation-agreements-approval": "prose-encoded",
     "cc-remediation-agreements-b": "prose-encoded",
     "cc-alternative-measures-a": "prose-encoded",
     "cc-alternative-measures-b": "prose-encoded",
-    "cc-extraordinary-remedies-entry": "prose-encoded",
+    "cc-extraordinary-remedies-entry": "logic-lifted",
     "cc-undertakings-continuity": "prose-encoded",
     "cc-recognizances-default-enforcement": "prose-encoded",
     "cc-extraordinary-remedies-review": "prose-encoded",
     "cc-summary-conviction-commencement": "prose-encoded",
-    "cc-summary-conviction-information-defects": "prose-encoded",
+    "cc-summary-conviction-information-defects": "logic-lifted",
     "cc-summary-conviction-trials": "prose-encoded",
     "cc-summary-conviction-adjudication": "prose-encoded",
     "cc-summary-peace-bond-general": "prose-encoded",
@@ -3760,11 +4055,11 @@
      "liftPr": 1161
     },
     "cc-assaults": {
-     "state": "unclaimed",
-     "claimant": null,
-     "issue": null,
-     "pr": null,
-     "lastProgress": null
+     "state": "claimed",
+     "claimant": "richardsondx",
+     "issue": 1578,
+     "pr": 1585,
+     "lastProgress": "2026-12-17"
     },
     "cc-sexual-offences": {
      "state": "unclaimed",
@@ -4314,39 +4609,47 @@
      "lastProgress": null
     },
     "cc-attendance-evidence-a": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": "richardsondx",
+     "liftPr": 1550
     },
     "cc-attendance-evidence-b": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": "richardsondx",
+     "liftPr": 1552
     },
     "cc-attendance-evidence-c": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": "richardsondx",
+     "liftPr": 1560
     },
     "cc-remote-attendance-a": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": "richardsondx",
+     "liftPr": 1566
     },
     "cc-remote-attendance-b": {
-     "state": "unclaimed",
-     "claimant": null,
-     "issue": null,
-     "pr": null,
-     "lastProgress": null
+     "state": "claimed",
+     "claimant": "richardsondx",
+     "issue": 1579,
+     "pr": 1582,
+     "lastProgress": "2026-12-17"
     },
     "cc-remediation-agreements-a": {
      "state": "unclaimed",
@@ -4384,11 +4687,13 @@
      "lastProgress": null
     },
     "cc-extraordinary-remedies-entry": {
-     "state": "claimed",
-     "claimant": "richardsondx",
-     "issue": 1538,
-     "pr": 1540,
-     "lastProgress": "2026-12-17"
+     "state": "lifted",
+     "claimant": null,
+     "issue": null,
+     "pr": null,
+     "lastProgress": null,
+     "lifter": "richardsondx",
+     "liftPr": 1540
     },
     "cc-undertakings-continuity": {
      "state": "unclaimed",
@@ -4419,11 +4724,13 @@
      "lastProgress": null
     },
     "cc-summary-conviction-information-defects": {
-     "state": "claimed",
-     "claimant": "richardsondx",
-     "issue": 1542,
-     "pr": 1544,
-     "lastProgress": "2026-12-17"
+     "state": "lifted",
+     "claimant": null,
+     "issue": null,
+     "pr": null,
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-summary-conviction-trials": {
      "state": "unclaimed",
@@ -5013,7 +5320,7 @@
   {
    "block": "cc-appeals-commission-operations",
    "encoded": 22,
-   "verified": 0
+   "verified": 22
   },
   {
    "block": "cc-appeals-indictable-powers",
@@ -5043,7 +5350,7 @@
   {
    "block": "cc-arson-false-alarms",
    "encoded": 21,
-   "verified": 0
+   "verified": 21
   },
   {
    "block": "cc-assaults",
@@ -5053,7 +5360,7 @@
   {
    "block": "cc-attendance-evidence-a",
    "encoded": 11,
-   "verified": 0
+   "verified": 11
   },
   {
    "block": "cc-attendance-evidence-b",
@@ -5088,7 +5395,7 @@
   {
    "block": "cc-conditional-sentence-conditions",
    "encoded": 22,
-   "verified": 0
+   "verified": 22
   },
   {
    "block": "cc-conditional-sentence-eligibility",
@@ -5118,7 +5425,7 @@
   {
    "block": "cc-custody-sentence-calculation",
    "encoded": 26,
-   "verified": 0
+   "verified": 26
   },
   {
    "block": "cc-defamatory-libel",
@@ -5178,11 +5485,21 @@
   {
    "block": "cc-jury-indictment-preferral",
    "encoded": 36,
-   "verified": 0
+   "verified": 36
   },
   {
    "block": "cc-jury-joinder-bench-warrants",
    "encoded": 39,
+   "verified": 0
+  },
+  {
+   "block": "cc-jury-qualifications-empanelling",
+   "encoded": 32,
+   "verified": 0
+  },
+  {
+   "block": "cc-jury-venue-amendment-records",
+   "encoded": 47,
    "verified": 0
   },
   {
@@ -5293,12 +5610,12 @@
   {
    "block": "cc-parole-ineligibility-review-application",
    "encoded": 34,
-   "verified": 0
+   "verified": 34
   },
   {
    "block": "cc-parole-ineligibility-review-hearing",
    "encoded": 18,
-   "verified": 0
+   "verified": 18
   },
   {
    "block": "cc-part-xi-protected-premises-recording",
@@ -5339,6 +5656,11 @@
    "block": "cc-remote-attendance-a",
    "encoded": 10,
    "verified": 10
+  },
+  {
+   "block": "cc-remote-attendance-b",
+   "encoded": 18,
+   "verified": 0
   },
   {
    "block": "cc-sentencing-dispositions-discharge",
@@ -5418,7 +5740,7 @@
   {
    "block": "cc-summary-conviction-commencement",
    "encoded": 25,
-   "verified": 0
+   "verified": 25
   },
   {
    "block": "cc-summary-conviction-information-defects",
@@ -5798,6 +6120,16 @@
   {
    "block": "pilot-ita",
    "encoded": 31,
+   "verified": 0
+  },
+  {
+   "block": "cc-jury-pleas",
+   "encoded": 38,
+   "verified": 0
+  },
+  {
+   "block": "cc-summary-conviction-adjudication",
+   "encoded": 17,
    "verified": 0
   }
  ]
