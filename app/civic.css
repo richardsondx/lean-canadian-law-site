@@ -2149,3 +2149,6 @@ button[aria-pressed=true] .semanticaCount { background: #453458; color: #f4ecff;
 .plainConditions ul { margin: .25rem 0 0; }
 .plainConditions li + li { margin-top: .25rem; }
 details.lessonExercise summary { font-weight: 600; cursor: pointer; }
+.readerContext { border-inline-start: 3px solid #cba052; padding-inline-start: 1rem; margin-block: 1rem; overflow-wrap:anywhere; }
+.readerContext p b { display:block; }
+.readerContext summary { cursor:pointer; font-weight:600; color:#174e42; }

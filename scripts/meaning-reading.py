@@ -13,6 +13,7 @@ records = {}
 metadata = {}
 links = {}
 quotes = {}
+conditions = {}
 quoted = r'"(?:[^"\\]|\\.)*"'
 for source in [*sorted(Path('CaLaw/Rules').glob('*.lean')), Path('Rules/CriminalCode.lean')]:
     text = source.read_text()
@@ -27,6 +28,8 @@ for source in [*sorted(Path('CaLaw/Rules').glob('*.lean')), Path('Rules/Criminal
             metadata[(source,match[1])] = dict(kind=kind[1] if kind else 'unknown',
                                                 actor=field('actor'), provision=field('provision'))
             records.setdefault(match[1], []).append((source, text.count('\n', 0, match.start())+1, json.loads(statement[1])))
+            facts = re.search(r'conditions\s*:=\s*\[((?:'+quoted+r'|[\s,])*)\]',body)
+            conditions[source,match[1]] = [json.loads(v) for v in re.findall(quoted,facts[1])] if facts else []
             quotes[source,match[1]] = field('quote')
             definitions = re.search(r'defLinks\s*:=\s*\[([^\]]*)\]',body)
             overrides = re.findall(r'kind\s*:=\s*\.(\w+),\s*target\s*:=\s*"([^"]+)",\s*targetEncoded\s*:=\s*(true|false)', body)
@@ -55,6 +58,23 @@ for key, info in metadata.items():
         if kind == 'exception' and encoded == 'true' and re.fullmatch(number,target):
             exceptions[act,target].append(key)
 
+def continued(rest, previous):
+    while True:
+        match=re.match(r'(?:,\s*(?:(?:or|and)\s+)?|\s+(?:or|and)\s+)(\([\w.]+\)|'+number+r')(?=$|[\s,;.]|\))',rest)
+        if not match:
+            return
+        item=match[1]
+        if item.startswith('('):
+            if parent(previous)==previous or previous.rsplit('(',1)[1][0].isdigit()!=item[1].isdigit():
+                return
+            item=parent(previous)+item
+        elif '(' not in item:
+            # A bare quantity or year could be unrelated.
+            return
+        yield item
+        previous=item
+        rest=rest[match.end():]
+
 def dependencies(root, labels):
     seen = {root[1]}
     context, gaps = [], []
@@ -70,7 +90,9 @@ def dependencies(root, labels):
             item = metadata[candidate]
             context.append(dict(rule=candidate[1], provision=item['provision'], relation=relation,
                                 text=excerpt or links[candidate][2], source=links[candidate][3],
-                                via=p if depth else ''))
+                                via=p if depth else '',
+                                criteria=conditions[candidate] if not depth and relation in
+                                ('When this exception applies','Referenced rule','How this fits into the wider rule') else []))
 
         def resolve(target, relation):
             matches = [k for k in by_number[act,target] if k != key]
@@ -136,6 +158,14 @@ def dependencies(root, labels):
                         continue
                     target=base+target
                 resolve(target,'Referenced rule')
+                # A continued citation inherits only the omitted level. Never
+                # treat an unrelated parenthesized aside as another paragraph.
+                for other in continued(prose[m.end():],target):
+                    resolve(other,'Referenced rule')
+            for m in re.finditer(r'\b(?:one of|under|in) ('+number+r'\([a-z]\))(?=,? (?:or |and )?\([a-z]\))',prose,re.I):
+                if m[1].split('(')[0]==p.split('(')[0]:
+                    for other in [m[1],*continued(prose[m.end():],m[1])]:
+                        resolve(other,'Referenced rule')
         if depth and 'meaning assigned by section' in text:
             for m in reference.finditer(text):
                 resolve(m[2],'Definition')

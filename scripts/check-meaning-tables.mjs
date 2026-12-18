@@ -21,6 +21,7 @@ for (const row of [...tables.rules, ...tables.readings]) {
     assert(!seen.has(c.rule),row.id);
     seen.add(c.rule);
     assert.equal(c.rule.split("-")[0],row.rule.split("-")[0],row.id);
+    assert(Array.isArray(c.criteria) && c.criteria.every(f=>typeof f==="string"), row.id);
     assert(c.text && c.relation && c.provision && typeof c.via==="string",row.id);
     assert.match(c.source,/^(CaLaw\/)?Rules\/\w+\.lean#L\d+$/);
   }

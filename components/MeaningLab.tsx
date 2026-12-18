@@ -7,7 +7,7 @@ import { guide, evaluate, approved } from "@/lib/meaning-guide.mjs";
 import reviews from "@/data/meaning-reviews/approved.json";
 import { repo } from "@/lib/meaning";
 
-type Reference = { rule:string; provision:string; text:string; relation:string; via:string; source:string };
+type Reference = { criteria:string[]; rule:string; provision:string; text:string; relation:string; via:string; source:string };
 type Entry = {
   context: Reference[]; missing: string[];
   kind: string; actor: string; provision: string;
@@ -30,7 +30,7 @@ async function load(url: string): Promise<Tables> {
       ![...data.rules,...data.readings].every((r: Entry) =>
         [r.id,r.block,r.rule,r.title,r.scope,r.source,r.kind,r.actor,r.provision].every(v => typeof v === "string") &&
         (!r.phrases || (Array.isArray(r.phrases) && r.phrases.every(v => typeof v === "string"))) &&
-        Array.isArray(r.context) && r.context.every(c => [c.rule,c.provision,c.text,c.relation,c.via,c.source].every(v=>typeof v==="string")) &&
+        Array.isArray(r.context) && r.context.every(c => Array.isArray(c.criteria) && c.criteria.every(v=>typeof v==="string") && [c.rule,c.provision,c.text,c.relation,c.via,c.source].every(v=>typeof v==="string")) &&
         Array.isArray(r.missing) && r.missing.every(v=>typeof v==="string") &&
         Array.isArray(r.labels) && r.labels.length <= 10 &&
         Array.isArray(r.limits) && [...r.labels,...r.limits].every(v => typeof v === "string") &&
@@ -173,6 +173,12 @@ function Guide({row, revision}: {row: Entry; revision: string}) {
     <h3 lang="en">{copy.heading}</h3>
     <p className="guideIntro" lang="en">{copy.intro}</p>
     <div className="lessonBody" lang="en">
+      {!!copy.notes.length && <div className="readerContext">
+        {copy.notes.map(([label,body]:string[],i:number)=><p key={i}><b>{label}</b> {body}</p>)}
+        {copy.sources.length>0 && <details><summary>Supporting sources</summary>
+          <ul>{copy.sources.map(({label,url}:{label:string;url:string})=><li key={url}><a href={url}>{label} ↗</a></li>)}</ul>
+        </details>}
+      </div>}
       {copy.steps.map(([name,value]:string[],i:number) => <p key={i}><b>{name}</b> · {value}</p>)}
       {copy.terms.map((term:string) => <p key={term}>{term}</p>)}
       {copy.conditions && <section className="plainConditions">
@@ -205,9 +211,12 @@ function Guide({row, revision}: {row: Entry; revision: string}) {
       {!!copy.context.length && <section className="lawContext">
         <strong>How the rules fit together</strong>
         {copy.context.map((c:Reference & {label:string; wording:string}, i:number) =>
-          <details key={c.rule} open={!c.via && (c.relation.includes("exception") || (i===0 && copy.type!=="Court procedure" && c.relation!=="Definition" && c.relation!=="Related rule"))}>
+          <details key={c.rule} open={!copy.notes.length && !c.via && (c.relation.includes("exception") || (i===0 && copy.type!=="Court procedure" && c.relation!=="Definition" && c.relation!=="Related rule"))}>
             <summary>{c.label} · {c.provision}{c.via && <small> (from {c.via})</small>}</summary>
             <p>{c.wording}</p>
+            {c.criteria.length>0 && <details><summary>Conditions in this provision</summary>
+              <ul>{c.criteria.map((fact,i)=><li key={i}>{fact}</li>)}</ul>
+            </details>}
             <a href={repo+"/blob/"+revision+"/"+c.source}>Source for {c.provision} ↗</a>
           </details>)}
         {available && <small>These explanations give context. The example only checks the facts listed in it.</small>}
@@ -239,6 +248,8 @@ function Guide({row, revision}: {row: Entry; revision: string}) {
         <p className="resultRule" lang="en">{statement(copy.ruleText, row, mask, focus)}</p>}
       {uncertain ? <p>{tr("There isn’t enough information yet.", "Il manque encore des renseignements.")}</p> :
         <p lang="en">{outcome === "1" ? copy.yes : copy.no}</p>}
+      {known !== 0 && !uncertain && decisive!==all && <p lang="en">The answers below are enough for this example. The other answers can change without changing this result.</p>}
+      {known !== 0 && uncertain && <p lang="en">These remaining questions could change the result.</p>}
       {known !== 0 && <ul>{relevant.map(i => <li key={i}>
         {!uncertain && copy.reasons.length > 0 ?
           <span lang="en">{copy.reasons[i][mask & (1 << i) ? 1 : 0]}</span> :

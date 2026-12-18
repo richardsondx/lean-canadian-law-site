@@ -98,3 +98,27 @@ for (const bad of [{accuracy:false},{readability:false},{reviewer:record.author}
 for (const change of [{context:[{...row.context[0],text:"new wording"}]}, {missing:["new gap"]},{labels:["new"]},{title:"edited"},{scope:"new scope"},{bits:"1"}])
   assert(!await approved({...row,...change},record));
 console.log(cases, "Lean cases, partial answers, review and revision checks passed");
+
+// Test the behaviour of the public explanation layer independently of the
+// selected semantic IDs. A new document must still invalidate review.
+const casesByRule = rule=>allRows.find(r=>r.rule===rule);
+linked("CC-692-3-B","CC-692-2");
+for (const letter of "ABC") linked("CC-732.2-5-D","CC-732.2-5-"+letter);
+const appeal=casesByRule("CC-692-3-B");
+const rerouted={...appeal,id:"new-binding",rule:"CC-NEW",context:appeal.context.filter(c=>c.provision!=="692(2)")};
+assert.equal(guide(appeal).notes.filter(([name])=>name.startsWith("Appeal route")).length,2);
+assert.equal(guide(rerouted).notes.filter(([name])=>name.startsWith("Appeal route")).length,1);
+assert.notEqual(await fingerprint(appeal),await fingerprint({...appeal,context:rerouted.context}));
+assert(draftFor("CC-273-3").notes.some(([,s])=>s.includes("ten years")));
+assert.equal(draftFor("CC-215-3").mode,"limits");
+assert.equal(draftFor("CWB-D-ROI").sources.length,5);
+assert(draftFor("CLC-230-3").sources.some(s=>s.url.endsWith("/section-30.html")));
+for(const [q,fragment] of [["At least 13 weeks","is included"],["More than 13 weeks","outside"],["Not less than 13 weeks",""]]){
+  const hint=guide({...appeal,labels:[q],id:"new",title:"Duration",context:[]}).hints[0];
+  if(fragment) assert(hint.includes(fragment)); else assert.equal(hint,"");
+}
+for(const row of allRows) {
+  const draft=guide(row);
+  for (const [k,s] of draft.notes) assert(k&&s&&!s.includes("undefined"),row.rule);
+  for (const source of draft.sources) assert.match(source.url,/^https:\/\/(laws-lois\.justice\.gc\.ca|www\.canada\.ca|decisions\.scc-csc\.ca)\//);
+}

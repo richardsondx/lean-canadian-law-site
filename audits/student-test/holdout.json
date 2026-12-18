@@ -1,0 +1,911 @@
+[
+  {
+    "id": "calaw-cc-719-3b-gate",
+    "rule": "CC-719-3B",
+    "url": "http://localhost:3137/library/?block=cc-sentencing-procedure-commencement&rule=CC-719-3B#meaning-guide",
+    "heading": "What must the court granting custody credit do?",
+    "intro": "The sentencing court must limit eligible credit to at most one day per day spent in custody as a result of the offence. The formula gives the ceiling, in days. It leaves the court's actual award and any rounding outside the expression.",
+    "lesson": "Who · The court granting custody credit\n\nSummary conviction names a way of handling a criminal charge. It is not a summary of the facts.\n\nWhat the example checks\nAll of these must be true\nThe court is determining sentence for a person convicted of the offence\nThe court grants credit for custody resulting from that offence\n\nA duty tells us what someone must do. It doesn’t tell us whether they did it.\n\nHow the rules fit together\nCourt · 716\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "Court · 716\n\nFor Part XXIII, court means a superior court of criminal jurisdiction, a court of criminal jurisdiction, a justice or provincial court judge acting as a summary conviction court under Part XXVII, or a court hearing an appeal. The Code section 2 definitions of the two criminal courts, justice and provincial court judge are outside this slice.\n\nSource for 716 ↗"
+    ],
+    "hints": [
+      "Look for the finding in the court record. A charge alone doesn’t show that there was a conviction."
+    ],
+    "sources": [],
+    "changedLesson": "Who · The court granting custody credit\n\nSummary conviction names a way of handling a criminal charge. It is not a summary of the facts.\n\nWhat the example checks\nAll of these must be true\nThe court is determining sentence for a person convicted of the offence\nThe court grants credit for custody resulting from that offence\n\nA duty tells us what someone must do. It doesn’t tell us whether they did it.\n\nHow the rules fit together\nCourt · 716\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Is the court determining sentence for a person convicted of the offence?",
+      "2. Does this describe the situation? The court grants credit for custody resulting from that offence."
+    ],
+    "example": "What this means\nCriminal Code · section 719(3)\n\nThe sentencing court must limit eligible credit to at most one day per day spent in custody as a result of the offence. The formula gives the ceiling, in days. It leaves the court's actual award and any rounding outside the expression.\n\nThe facts match the trigger for this duty.\n\nYes — The court is determining sentence for a person convicted of the offence\nYes — The court grants credit for custody resulting from that offence",
+    "allNo": "What this means\nCriminal Code · section 719(3)\n\nThe sentencing court must limit eligible credit to at most one day per day spent in custody as a result of the offence. The formula gives the ceiling, in days. It leaves the court's actual award and any rounding outside the expression.\n\nThis trigger for the duty is missing.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — The court grants credit for custody resulting from that offence",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-sch-xxv-on-superior-gate",
+    "rule": "CC-SCH-XXV-ON-SUPERIOR",
+    "url": "http://localhost:3137/library/?block=cc-undertakings-continuity&rule=CC-SCH-XXV-ON-SUPERIOR#meaning-guide",
+    "heading": "When does this provision matter?",
+    "intro": "The court designated in column II is “The Superior Court of Justice in respect of undertakings or all other release orders or recognizances”. The clerk designated in column III is “A Registrar of the Superior Court of Justice”.",
+    "lesson": "What the example checks\nAll of these must be true\nThe jurisdiction designated in column I is Ontario\nThe instrument is an undertaking, or a release order or recognizance outside the Ontario Court of Appeal row\n\nCheck the starting conditions before deciding what follows.\n\nHow the rules fit together\nSchedule · 762(2)\nClerk of the court · 762(2)\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "Schedule · 762(2)\n\nFor Part XXV, schedule means the schedule to that Part.\n\nSource for 762(2) ↗",
+      "Clerk of the court · 762(2)\n\nFor Part XXV, clerk of the court is the officer in column III of the schedule for the court shown in column II of the same row.\n\nSource for 762(2) ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "What the example checks\nAll of these must be true\nThe jurisdiction designated in column I is Ontario\nThe instrument is an undertaking, or a release order or recognizance outside the Ontario Court of Appeal row\n\nCheck the starting conditions before deciding what follows.\n\nHow the rules fit together\nSchedule · 762(2)\nClerk of the court · 762(2)\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Is the jurisdiction designated in column I Ontario?",
+      "2. Is the instrument an undertaking, or a release order or recognizance outside the Ontario Court of Appeal row?"
+    ],
+    "example": "What this means\nCriminal Code · Schedule [to Part XXV]\n\nThe court designated in column II is “The Superior Court of Justice in respect of undertakings or all other release orders or recognizances”. The clerk designated in column III is “A Registrar of the Superior Court of Justice”.\n\nThese facts fall within the scope checked here.\n\nYes — The jurisdiction designated in column I is Ontario\nYes — The instrument is an undertaking, or a release order or recognizance outside the Ontario Court of Appeal row",
+    "allNo": "What this means\nCriminal Code · Schedule [to Part XXV]\n\nThe court designated in column II is “The Superior Court of Justice in respect of undertakings or all other release orders or recognizances”. The clerk designated in column III is “A Registrar of the Superior Court of Justice”.\n\nThese facts don’t establish that this provision applies.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — The instrument is an undertaking, or a release order or recognizance outside the Ontario Court of Appeal row",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-443-1-indictable-gate",
+    "rule": "CC-443-1-INDICTABLE",
+    "url": "http://localhost:3137/library/?block=cc-maritime-property-boundaries&rule=CC-443-1-INDICTABLE#meaning-guide",
+    "heading": "What penalty is possible?",
+    "intro": "On indictment, either branch of the subsection 443(1) offence is punishable by imprisonment for up to five years.",
+    "lesson": "Maximum mentioned · five years — a limit, not a deadline.\n\nSummary conviction names a way of handling a criminal charge. It is not a summary of the facts.\n\nWhen this matters\n\nThe person is convicted on indictment under subsection 443(1).\n\nA possible penalty is not a prediction of what a judge will decide.\n\nHow the rules fit together\nReferenced rule · 443(1)\n\nEither branch of the subsection 443(1) offence is punishable on summary conviction if prosecuted summarily.\n\nConditions in this provision\nSource for 443(1) ↗\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "Referenced rule · 443(1)\n\nEither branch of the subsection 443(1) offence is punishable on summary conviction if prosecuted summarily.\n\nConditions in this provision\nThe person is convicted summarily under subsection 443(1).\nSource for 443(1) ↗"
+    ],
+    "hints": [
+      "Look for the finding in the court record. A charge alone doesn’t show that there was a conviction."
+    ],
+    "sources": [],
+    "changedLesson": "Maximum mentioned · five years — a limit, not a deadline.\n\nSummary conviction names a way of handling a criminal charge. It is not a summary of the facts.\n\nWhen this matters\n\nThe person is convicted on indictment under subsection 443(1).\n\nA possible penalty is not a prediction of what a judge will decide.\n\nHow the rules fit together\nReferenced rule · 443(1)\n\nEither branch of the subsection 443(1) offence is punishable on summary conviction if prosecuted summarily.\n\nConditions in this provision\nSource for 443(1) ↗\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Is the person convicted on indictment under subsection 443(1)?"
+    ],
+    "example": "What this means\nCriminal Code · section 443(1)\n\nOn indictment, either branch of the subsection 443(1) offence is punishable by imprisonment for up to five years.\n\nThe facts match this penalty provision. No sentence has been determined.\n\nYes — The person is convicted on indictment under subsection 443(1)",
+    "allNo": "What this means\nCriminal Code · section 443(1)\n\nOn indictment, either branch of the subsection 443(1) offence is punishable by imprisonment for up to five years.\n\nThe conditions for this penalty haven’t been established.\n\nNo — The person is convicted on indictment under subsection 443(1)",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-364-2-gate",
+    "rule": "CC-364-2",
+    "url": "http://localhost:3137/library/?block=cc-false-pretences&rule=CC-364-2#meaning-guide",
+    "heading": "What does this provision explain?",
+    "intro": "Proof of nonpayment and at least one listed circumstance is proof of fraud in the absence of any contrary evidence. Food, beverages and accommodation are covered. French uses 'd’autres commodités' for the third category. Any application to amenities beyond accommodation is reserved.",
+    "lesson": "What the example checks\nAll of these must be true\nIn proceedings under this section, the evidence shows the accused obtained food, a beverage or accommodation at a business providing it and did not pay for it\nThe evidence also shows at least one of these circumstances: feigned possession of baggage, false or pretended baggage, surreptitious removal or attempted removal of the accused’s baggage or a material part of it, absconding or leaving those premises surreptitiously, knowingly making a false statement to get credit or time to pay, or offering a worthless cheque, draft or security in payment for the food, beverage or accommodation obtained\nNo contrary evidence exists\nSee an example\nHow the rules fit together\nCheque · 364(3)\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "Cheque · 364(3)\n\nFor section 364, cheque includes its ordinary meaning and a bill of exchange drawn on an institution whose business practice is to honour bills of exchange drawn on it by its depositors. English also mentions a practice confined to particular kinds of bills, while French uses 'de tout genre'. The particular-kind-only case is reserved.\n\nSource for 364(3) ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "feedback0": "In proceedings under this section, the evidence shows the accused obtained food, a beverage or accommodation at a business providing it and did not pay for it · Yes → No",
+    "changedLesson": "What the example checks\nAll of these must be true\nIn proceedings under this section, the evidence shows the accused obtained food, a beverage or accommodation at a business providing it and did not pay for it\nThe evidence also shows at least one of these circumstances: feigned possession of baggage, false or pretended baggage, surreptitious removal or attempted removal of the accused’s baggage or a material part of it, absconding or leaving those premises surreptitiously, knowingly making a false statement to get credit or time to pay, or offering a worthless cheque, draft or security in payment for the food, beverage or accommodation obtained\nNo contrary evidence exists\nSee an example\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nIn proceedings under this section, the evidence shows the accused obtained food, a beverage or accommodation at a business providing it and did not pay for it · No\nThe evidence also shows at least one of these circumstances: feigned possession of baggage, false or pretended baggage, surreptitious removal or attempted removal of the accused’s baggage or a material part of it, absconding or leaving those premises surreptitiously, knowingly making a false statement to get credit or time to pay, or offering a worthless cheque, draft or security in payment for the food, beverage or accommodation obtained · Yes\nNo contrary evidence exists · Yes\nRestore the example\n\nIn proceedings under this section, the evidence shows the accused obtained food, a beverage or accommodation at a business providing it and did not pay for it · Yes → No\n\nHow the rules fit together\nCheque · 364(3)\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Does this describe the example? In proceedings under this section, the evidence shows the accused obtained food, a beverage or accommodation at a business providing it and did not pay for it.",
+      "2. Does this describe the example? The evidence also shows at least one of these circumstances: feigned possession of baggage, false or pretended baggage, surreptitious removal or attempted removal of the accused’s baggage or a material part of it, absconding or leaving those premises surreptitiously, knowingly making a false statement to get credit or time to pay, or offering a worthless cheque, draft or security in payment for the food, beverage or accommodation obtained.",
+      "3. Does this describe the example? No contrary evidence exists."
+    ],
+    "example": "What this means\nCriminal Code · section 364(2)\n\nProof of nonpayment and at least one listed circumstance is proof of fraud in the absence of any contrary evidence. Food, beverages and accommodation are covered. French uses 'd’autres commodités' for the third category. Any application to amenities beyond accommodation is reserved.\n\nAll the listed conditions are present in this example.\n\nYes — In proceedings under this section, the evidence shows the accused obtained food, a beverage or accommodation at a business providing it and did not pay for it\nYes — The evidence also shows at least one of these circumstances: feigned possession of baggage, false or pretended baggage, surreptitious removal or attempted removal of the accused’s baggage or a material part of it, absconding or leaving those premises surreptitiously, knowingly making a false statement to get credit or time to pay, or offering a worthless cheque, draft or security in payment for the food, beverage or accommodation obtained\nYes — No contrary evidence exists",
+    "allNo": "What this means\nCriminal Code · section 364(2)\n\nProof of nonpayment and at least one listed circumstance is proof of fraud in the absence of any contrary evidence. Food, beverages and accommodation are covered. French uses 'd’autres commodités' for the third category. Any application to amenities beyond accommodation is reserved.\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — No contrary evidence exists",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-445.1-1-c-direct-gate",
+    "rule": "CC-445.1-1-c-DIRECT",
+    "url": "http://localhost:3137/library/?block=cc-animal-offences-orders&rule=CC-445.1-1-c-DIRECT#meaning-guide",
+    "heading": "What is restricted?",
+    "intro": "Wilfully administering a substance of the kind prohibited in paragraph (1)(c), without reasonable excuse, to a domestic animal or bird or a captive wild animal or bird constitutes an offence. The separate owner-permission route is addressed in this paragraph.",
+    "lesson": "What the example checks\nAll of these must be true\nThe animal or bird is domestic or wild by nature and held in captivity\nThe person wilfully administers a substance described in paragraph (1)(c) and has no reasonable excuse\nSee an example\n\nThis restriction alone cannot decide guilt or establish that another action is allowed.\n\nHow the rules fit together\nReferenced rule · 445.1(1)(c)\n\nAn owner who wilfully permits the administration of a substance described in paragraph (1)(c) to their domestic animal or bird or captive wild animal or bird commits the stated owner-permission offence in the shared case. Cases turning on how the reasonable-excuse words extend to owner permission remain reserved.\n\nConditions in this provision\nSource for 445.1(1)(c) ↗\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "Referenced rule · 445.1(1)(c)\n\nAn owner who wilfully permits the administration of a substance described in paragraph (1)(c) to their domestic animal or bird or captive wild animal or bird commits the stated owner-permission offence in the shared case. Cases turning on how the reasonable-excuse words extend to owner permission remain reserved.\n\nConditions in this provision\nThe owner owns the domestic animal or bird or the animal or bird wild by nature and held in captivity.\nThe owner wilfully permits the administration described in paragraph (1)(c) and lacks a reasonable excuse in the common case.\nSource for 445.1(1)(c) ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "feedback0": "The animal or bird is domestic or wild by nature and held in captivity · Yes → No",
+    "changedLesson": "What the example checks\nAll of these must be true\nThe animal or bird is domestic or wild by nature and held in captivity\nThe person wilfully administers a substance described in paragraph (1)(c) and has no reasonable excuse\nSee an example\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nThe animal or bird is domestic or wild by nature and held in captivity · No\nThe person wilfully administers a substance described in paragraph (1)(c) and has no reasonable excuse · Yes\nRestore the example\n\nThe animal or bird is domestic or wild by nature and held in captivity · Yes → No\n\nThis restriction alone cannot decide guilt or establish that another action is allowed.\n\nHow the rules fit together\nReferenced rule · 445.1(1)(c)\n\nAn owner who wilfully permits the administration of a substance described in paragraph (1)(c) to their domestic animal or bird or captive wild animal or bird commits the stated owner-permission offence in the shared case. Cases turning on how the reasonable-excuse words extend to owner permission remain reserved.\n\nConditions in this provision\nSource for 445.1(1)(c) ↗\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Does this describe the example? The animal or bird is domestic or wild by nature and held in captivity.",
+      "2. Does this describe the example? The person wilfully administers a substance described in paragraph (1)(c) and has no reasonable excuse."
+    ],
+    "example": "What this means\nCriminal Code · section 445.1(1)(c)\n\nWilfully administering a substance of the kind prohibited in paragraph (1)(c), without reasonable excuse, to a domestic animal or bird or a captive wild animal or bird constitutes an offence. The separate owner-permission route is addressed in this paragraph.\n\nAll the listed conditions are present in this example.\n\nYes — The animal or bird is domestic or wild by nature and held in captivity\nYes — The person wilfully administers a substance described in paragraph (1)(c) and has no reasonable excuse",
+    "allNo": "What this means\nCriminal Code · section 445.1(1)(c)\n\nWilfully administering a substance of the kind prohibited in paragraph (1)(c), without reasonable excuse, to a domestic animal or bird or a captive wild animal or bird constitutes an offence. The separate owner-permission route is addressed in this paragraph.\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — The person wilfully administers a substance described in paragraph (1)(c) and has no reasonable excuse",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-278.16-5-gate",
+    "rule": "CC-278.16-5",
+    "url": "http://localhost:3137/library/?block=cc-records-production&rule=CC-278.16-5#meaning-guide",
+    "heading": "What must the judge do?",
+    "intro": "When ordering production to the accused, the judge shall direct that a copy be provided to the prosecutor unless the judge determines it is not in the interests of justice to do so.",
+    "lesson": "Who · The judge\n\nThe prosecutor presents the case against the accused.\n\nWhat the example checks\nAll of these must be true\nThe judge orders production of the record or therapeutic record, or part of it, to the accused\nThe judge does not determine that providing a copy to the prosecutor is not in the interests of justice\n\nA duty tells us what someone must do. It doesn’t tell us whether they did it.\n\nHow the rules fit together\nDefines 'record' for sections 278.11 to… · 278.1\nDefines 'therapeutic record' for sections 278.11… · 278.1\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "Defines 'record' for sections 278.11 to… · 278.1\n\nDefines 'record' for sections 278.11 to 278.36 as any form of record containing personal information for which there is a reasonable expectation of privacy (including medical, education, employment, child welfare, adoption, social services records, personal journals and diaries, and records protected by federal or provincial legislation), excluding records made by persons responsible for the investigation or prosecution of the offence.\n\nSource for 278.1 ↗",
+      "Defines 'therapeutic record' for sections 278.11… · 278.1\n\nDefines 'therapeutic record' for sections 278.11 to 278.36 as any form of record, regardless of its contents, produced in the course of psychiatric treatment or any therapy or counselling provided by a health care professional entitled under provincial or foreign law to provide it.\n\nSource for 278.1 ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "Who · The judge\n\nThe prosecutor presents the case against the accused.\n\nWhat the example checks\nAll of these must be true\nThe judge orders production of the record or therapeutic record, or part of it, to the accused\nThe judge does not determine that providing a copy to the prosecutor is not in the interests of justice\n\nA duty tells us what someone must do. It doesn’t tell us whether they did it.\n\nHow the rules fit together\nDefines 'record' for sections 278.11 to… · 278.1\nDefines 'therapeutic record' for sections 278.11… · 278.1\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Does this describe the situation? The judge orders production of the record or therapeutic record, or part of it, to the accused.",
+      "2. Does this describe the situation? The judge does not determine that providing a copy to the prosecutor is not in the interests of justice."
+    ],
+    "example": "What this means\nCriminal Code · section 278.16(5)\n\nWhen ordering production to the accused, the judge shall direct that a copy be provided to the prosecutor unless the judge determines it is not in the interests of justice to do so.\n\nThe facts match the trigger for this duty.\n\nYes — The judge orders production of the record or therapeutic record, or part of it, to the accused\nYes — The judge does not determine that providing a copy to the prosecutor is not in the interests of justice",
+    "allNo": "What this means\nCriminal Code · section 278.16(5)\n\nWhen ordering production to the accused, the judge shall direct that a copy be provided to the prosecutor unless the judge determines it is not in the interests of justice to do so.\n\nThis trigger for the duty is missing.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — The judge does not determine that providing a copy to the prosecutor is not in the interests of justice",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-689-1-b-gate",
+    "rule": "CC-689-1-b",
+    "url": "http://localhost:3137/library/?block=cc-appeals-indictable-powers&rule=CC-689-1-b#meaning-guide",
+    "heading": "When does the order take effect?",
+    "intro": "If the trial court makes an order for compensation or for the restitution of property under section 738 or 739 or an order of forfeiture of property under section 164.2(1) or 462.37(1) or (2.01), and an appeal is taken or an application for leave to appeal is made, the operation of the order is suspended until the appeal or application has been determined.",
+    "lesson": "Forfeiture means losing property under a legal order.\n\nWhat the example checks\nAll of these must be true\nthe trial court makes an order for compensation or for the restitution of property under section 738 or 739, or an order of forfeiture of property under section 164.2(1) or 462.37(1) or (2.01)\nan appeal is taken or an application for leave to appeal is made\nSee an example\nHow the rules fit together\nParts of section 738 · 738(1)\n\nOn application of the Attorney General or on its own motion, the court may order the offender to make restitution to another person under the applicable paragraph in addition to any other measure.\n\nSource for 738(1) ↗\nParts of section 738 · 738(2)\nTrial court · 673\nProperty · 2\nPossible exception · 739.1 (from 738(1))\nCourt · 716 (from 738(1))\nAttorney General · 2 (from 738(1))\nThese explanations give context. The example only checks the facts listed in it.\n\nThis guide doesn’t include the full details of 164.2(1), 462.37(1), 462.37(2.01).",
+    "context": [
+      "Parts of section 738 · 738(1)\n\nOn application of the Attorney General or on its own motion, the court may order the offender to make restitution to another person under the applicable paragraph in addition to any other measure.\n\nSource for 738(1) ↗",
+      "Parts of section 738 · 738(2)\n\nThe lieutenant governor in council may make regulations precluding inclusion of enforcement of a restitution order as an optional condition of probation or conditional sentence orders.\n\nSource for 738(2) ↗",
+      "Trial court · 673\n\nIn this Part, trial court means the court by which an accused was tried and includes a judge or provincial court judge acting under Part XIX.\n\nSource for 673 ↗",
+      "Property · 2\n\nIn the Criminal Code, “property” includes (a) real and personal property of every description and deeds and instruments relating to or evidencing the title or right to property, or giving a right to recover or receive money or goods; (b) property originally in the possession or under the control of any person, and any property into or for which it has been converted or exchanged and anything acquired at any time by the conversion or exchange; and (c) any postal card, postage stamp or other stamp issued or prepared for issue under the authority of Parliament or the legislature of a province for the payment to the Crown or a corporate body of any fee, rate or duty, whether or not it is in the possession of the Crown or of any person.\n\nSource for 2 ↗",
+      "Possible exception · 739.1 (from 738(1))\n\nThe court remains able to make a restitution order under section 738 or 739 notwithstanding the offender's financial means or ability to pay. The respective restitution tests still govern.\n\nSource for 739.1 ↗",
+      "Court · 716 (from 738(1))\n\nFor Part XXIII, court means a superior court of criminal jurisdiction, a court of criminal jurisdiction, a justice or provincial court judge acting as a summary conviction court under Part XXVII, or a court hearing an appeal. The Code section 2 definitions of the two criminal courts, justice and provincial court judge are outside this slice.\n\nSource for 716 ↗",
+      "Attorney General · 2 (from 738(1))\n\nIn the Criminal Code, “Attorney General” means (a) with respect to proceedings to which this Act applies, the Attorney General or Solicitor General of the province in which those proceedings are taken, including his or her lawful deputy, or, if those proceedings are referred to in subsection 2.3(1), the Attorney General of Canada or the Attorney General or Solicitor General of the province in which those proceedings are taken, including the lawful deputy of any of them; (b) the Attorney General of Canada, including his or her lawful deputy, with respect to Yukon, the Northwest Territories and Nunavut, or proceedings commenced at the instance of the Government of Canada and conducted by or on behalf of that Government in respect of an offence under any Act of Parliament, other than this Act or the Canada Elections Act, or any regulation made under such an Act; and (c) the Director of Public Prosecutions appointed under subsection 3(1) of the Director of Public Prosecutions Act with respect to proceedings in relation to an offence under the Canada Elections Act.\n\nSource for 2 ↗"
+    ],
+    "hints": [
+      "Check whether an appeal was filed and what happened to it. An intention to appeal doesn’t show it was filed."
+    ],
+    "sources": [],
+    "feedback0": "the trial court makes an order for compensation or for the restitution of property under section 738 or 739, or an order of forfeiture of property under section 164.2(1) or 462.37(1) or (2.01) · Yes → No",
+    "changedLesson": "Forfeiture means losing property under a legal order.\n\nWhat the example checks\nAll of these must be true\nthe trial court makes an order for compensation or for the restitution of property under section 738 or 739, or an order of forfeiture of property under section 164.2(1) or 462.37(1) or (2.01)\nan appeal is taken or an application for leave to appeal is made\nSee an example\n\nThese facts don’t establish this delay. They don’t set a new deadline.\n\nthe trial court makes an order for compensation or for the restitution of property under section 738 or 739, or an order of forfeiture of property under section 164.2(1) or 462.37(1) or (2.01) · No\nan appeal is taken or an application for leave to appeal is made · Yes\nRestore the example\n\nthe trial court makes an order for compensation or for the restitution of property under section 738 or 739, or an order of forfeiture of property under section 164.2(1) or 462.37(1) or (2.01) · Yes → No\n\nHow the rules fit together\nParts of section 738 · 738(1)\n\nOn application of the Attorney General or on its own motion, the court may order the offender to make restitution to another person under the applicable paragraph in addition to any other measure.\n\nSource for 738(1) ↗\nParts of section 738 · 738(2)\nTrial court · 673\nProperty · 2\nPossible exception · 739.1 (from 738(1))\nCourt · 716 (from 738(1))\nAttorney General · 2 (from 738(1))\nThese explanations give context. The example only checks the facts listed in it.\n\nThis guide doesn’t include the full details of 164.2(1), 462.37(1), 462.37(2.01).",
+    "questions": [
+      "1. Does this describe the example? the trial court makes an order for compensation or for the restitution of property under section 738 or 739, or an order of forfeiture of property under section 164.2(1) or 462.37(1) or (2.01).",
+      "2. Does this describe the example? an appeal is taken or an application for leave to appeal is made."
+    ],
+    "example": "What this means\nCriminal Code · section 689(1)(b)\n\nIf the trial court makes an order for compensation or for the restitution of property under s. 738 or 739 or an order of forfeiture of property under s. 164.2(1) or 462.37(1) or (2.01), and an appeal is taken or an application for leave to appeal is made, the operation of the order is suspended until the appeal or application has been determined.\n\nThese answers match the conditions for the delay.\n\nYes — the trial court makes an order for compensation or for the restitution of property under section 738 or 739, or an order of forfeiture of property under section 164.2(1) or 462.37(1) or (2.01)\nYes — an appeal is taken or an application for leave to appeal is made",
+    "allNo": "What this means\nCriminal Code · section 689(1)(b)\n\nIf the trial court makes an order for compensation or for the restitution of property under s. 738 or 739 or an order of forfeiture of property under s. 164.2(1) or 462.37(1) or (2.01), and an appeal is taken or an application for leave to appeal is made, the operation of the order is suspended until the appeal or application has been determined.\n\nThese facts don’t establish this delay. They don’t set a new deadline.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — an appeal is taken or an application for leave to appeal is made",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-319-3.1-d-gate",
+    "rule": "CC-319-3.1-d",
+    "url": "http://localhost:3137/library/?block=cc-hate-conversion-therapy&rule=CC-319-3.1-d#meaning-guide",
+    "heading": "When does the usual rule change?",
+    "intro": "No person shall be convicted under subsection 319(2.1) if, in good faith, they intended to point out, for the purpose of removal, matters producing or tending to produce feelings of antisemitism toward Jews. Good faith and antisemitism are named gaps.",
+    "lesson": "Summary conviction names a way of handling a criminal charge. It is not a summary of the facts.\n\nWhat the example checks\nAll of these must be true\nthe person acted in good faith\nthe person intended to point out, for the purpose of removal, matters producing or tending to produce feelings of antisemitism toward Jews\n\nIf this exception fails, check the underlying rule before drawing a conclusion.\n\nHow the rules fit together\nRule affected by this exception · 319(2.1)\n\nWilfully promoting antisemitism by condoning, denying or downplaying the Holocaust through communicating statements, other than in private conversation, is a hybrid offence punishable on indictment by up to two years imprisonment or on summary conviction (section 787(1) penalty outside this block). Antisemitism, private conversation, and wilfully are named gaps.\n\nSource for 319(2.1) ↗\nPossible exception · 319(3.1)(a) (from 319(2.1))\nPossible exception · 319(3.1)(c) (from 319(2.1))\nPossible exception · 319(6.1) (from 319(2.1))\nCommunicating · 319(7) (from 319(2.1))\nStatements · 319(7) (from 319(2.1))\nHolocaust · 319(7) (from 319(2.1))\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "Rule affected by this exception · 319(2.1)\n\nWilfully promoting antisemitism by condoning, denying or downplaying the Holocaust through communicating statements, other than in private conversation, is a hybrid offence punishable on indictment by up to two years imprisonment or on summary conviction (section 787(1) penalty outside this block). Antisemitism, private conversation, and wilfully are named gaps.\n\nSource for 319(2.1) ↗",
+      "Possible exception · 319(3.1)(a) (from 319(2.1))\n\nNo person shall be convicted under subsection 319(2.1) if they establish that the statements communicated were true. Paragraph 319(3.1)(b) is repealed (2026, c. 15, section 4).\n\nSource for 319(3.1)(a) ↗",
+      "Possible exception · 319(3.1)(c) (from 319(2.1))\n\nNo person shall be convicted under subsection 319(2.1) if the statements were relevant to a subject of public interest whose discussion was for the public benefit and they believed them true on reasonable grounds. Public interest, public benefit, and reasonable grounds are named gaps.\n\nSource for 319(3.1)(c) ↗",
+      "Possible exception · 319(6.1) (from 319(2.1))\n\nNo proceeding for an offence under subsection 319(2), (2.1) or (2.2) shall be instituted without the consent of the Attorney General (defined in section 2, outside this block). Section 319(1) requires no Attorney General consent.\n\nSource for 319(6.1) ↗",
+      "Communicating · 319(7) (from 319(2.1))\n\nFor section 319, communicating includes communicating by telephone, broadcasting or other audible or visible means.\n\nSource for 319(7) ↗",
+      "Statements · 319(7) (from 319(2.1))\n\nFor section 319, statements includes words spoken or written or recorded electronically or electro-magnetically or otherwise, and gestures, signs or other visible representations.\n\nSource for 319(7) ↗",
+      "Holocaust · 319(7) (from 319(2.1))\n\nFor section 319, Holocaust means the planned and deliberate state-sponsored persecution and annihilation of European Jewry by the Nazis and their collaborators from 1933 to 1945.\n\nSource for 319(7) ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "Summary conviction names a way of handling a criminal charge. It is not a summary of the facts.\n\nWhat the example checks\nAll of these must be true\nthe person acted in good faith\nthe person intended to point out, for the purpose of removal, matters producing or tending to produce feelings of antisemitism toward Jews\n\nIf this exception fails, check the underlying rule before drawing a conclusion.\n\nHow the rules fit together\nRule affected by this exception · 319(2.1)\n\nWilfully promoting antisemitism by condoning, denying or downplaying the Holocaust through communicating statements, other than in private conversation, is a hybrid offence punishable on indictment by up to two years imprisonment or on summary conviction (section 787(1) penalty outside this block). Antisemitism, private conversation, and wilfully are named gaps.\n\nSource for 319(2.1) ↗\nPossible exception · 319(3.1)(a) (from 319(2.1))\nPossible exception · 319(3.1)(c) (from 319(2.1))\nPossible exception · 319(6.1) (from 319(2.1))\nCommunicating · 319(7) (from 319(2.1))\nStatements · 319(7) (from 319(2.1))\nHolocaust · 319(7) (from 319(2.1))\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Does this describe the situation? The person acted in good faith.",
+      "2. Does this describe the situation? The person intended to point out, for the purpose of removal, matters producing or tending to produce feelings of antisemitism toward Jews."
+    ],
+    "example": "What this means\nCriminal Code · section 319(3.1)(d)\n\nNo person shall be convicted under subsection 319(2.1) if, in good faith, they intended to point out, for the purpose of removal, matters producing or tending to produce feelings of antisemitism toward Jews. Good faith and antisemitism are named gaps.\n\nThe facts match this exception.\n\nYes — the person acted in good faith\nYes — the person intended to point out, for the purpose of removal, matters producing or tending to produce feelings of antisemitism toward Jews",
+    "allNo": "What this means\nCriminal Code · section 319(3.1)(d)\n\nNo person shall be convicted under subsection 319(2.1) if, in good faith, they intended to point out, for the purpose of removal, matters producing or tending to produce feelings of antisemitism toward Jews. Good faith and antisemitism are named gaps.\n\nThis exception hasn’t been established. Other exceptions may exist.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — the person intended to point out, for the purpose of removal, matters producing or tending to produce feelings of antisemitism toward Jews",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-672.501-9-gate",
+    "rule": "CC-672.501-9",
+    "url": "http://localhost:3137/library/?block=cc-mental-disorder-publication-orders&rule=CC-672.501-9#meaning-guide",
+    "heading": "Who gets to decide?",
+    "intro": "The Review Board may attach any conditions it thinks fit to a subsection (3) order.",
+    "lesson": "Who · The Review Board\n\nThe prosecutor presents the case against the accused.\n\nWhen this matters\n\nThe Review Board makes an order under subsection (3).\n\nLook for the choice here. Permission alone doesn’t require anyone to use it.\n\nHow the rules fit together\nReferenced rule · 672.501(3)\n\nAt a hearing referred to in section 672.5 for an accused declared not criminally responsible on account of mental disorder or unfit to stand trial for an offence outside subsections (1) and (2), the Review Board may order that information that could identify the victim or witness may not be published in a document, broadcast or transmitted in any way. The prosecutor, a victim or a witness must apply, and the Board must be satisfied that the order is necessary for the proper administration of justice.\n\nConditions in this provision\nSource for 672.501(3) ↗\nReview Board · 672.1(1)\nPossible exception · 672.501(4) (from 672.501(3))\nAccused · 672.1(1) (from 672.501(3))\nthis verdict finds that the accused… · 672.1(1) (from 672.501(3))\nUnfit to stand trial · 2 (from 672.501(3))\nProsecutor · 2 (from 672.501(3))\nVictim · 2 (from 672.501(3))\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "Referenced rule · 672.501(3)\n\nAt a hearing referred to in section 672.5 for an accused declared not criminally responsible on account of mental disorder or unfit to stand trial for an offence outside subsections (1) and (2), the Review Board may order that information that could identify the victim or witness may not be published in a document, broadcast or transmitted in any way. The prosecutor, a victim or a witness must apply, and the Board must be satisfied that the order is necessary for the proper administration of justice.\n\nConditions in this provision\nThe Review Board holds a hearing referred to in section 672.5 in respect of an accused found not criminally responsible on account of mental disorder or unfit to stand trial.\nThe offence is outside subsections (1) and (2).\nThe prosecutor, a victim or a witness applies.\nThe Review Board is satisfied the order is necessary for the proper administration of justice.\nSource for 672.501(3) ↗",
+      "Review Board · 672.1(1)\n\nIn Part XX.1, a Review Board is the Review Board established or designated for a province under subsection 672.38(1).\n\nSource for 672.1(1) ↗",
+      "Possible exception · 672.501(4) (from 672.501(3))\n\nAn order under subsection (1), (2) or (3) does not apply to disclosure of information in the administration of justice when the disclosure is not intended to make that information known in the community.\n\nSource for 672.501(4) ↗",
+      "Accused · 672.1(1) (from 672.501(3))\n\nIn Part XX.1, accused includes a defendant in summary conviction proceedings and an accused in respect of whom a verdict of not criminally responsible on account of mental disorder has been rendered.\n\nSource for 672.1(1) ↗",
+      "this verdict finds that the accused… · 672.1(1) (from 672.501(3))\n\nIn Part XX.1, this verdict finds that the accused committed the act or made the omission forming the basis of the charged offence and is not criminally responsible on account of mental disorder.\n\nSource for 672.1(1) ↗",
+      "Unfit to stand trial · 2 (from 672.501(3))\n\nIn the Criminal Code, unfit to stand trial means unable because of mental disorder to conduct a defence before verdict or instruct counsel to do so, and in particular unable to understand the proceedings' nature or object, understand their possible consequences, or communicate with counsel.\n\nSource for 2 ↗",
+      "Prosecutor · 2 (from 672.501(3))\n\nIn the Criminal Code, prosecutor means the Attorney General or, where the Attorney General does not intervene, the person who institutes proceedings under the Act, and includes counsel acting for either.\n\nSource for 2 ↗",
+      "Victim · 2 (from 672.501(3))\n\nIn the Criminal Code, “victim” means a person against whom an offence has been committed, or is alleged to have been committed, who has suffered, or is alleged to have suffered, physical or emotional harm, property damage or economic loss as the result of the commission or alleged commission of the offence; it also includes, for the purposes of sections 672.5, 722 and 745.63, a person who has suffered physical or emotional harm, property damage or economic loss as the result of the commission of an offence against any other person.\n\nSource for 2 ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "Who · The Review Board\n\nThe prosecutor presents the case against the accused.\n\nWhen this matters\n\nThe Review Board makes an order under subsection (3).\n\nLook for the choice here. Permission alone doesn’t require anyone to use it.\n\nHow the rules fit together\nReferenced rule · 672.501(3)\n\nAt a hearing referred to in section 672.5 for an accused declared not criminally responsible on account of mental disorder or unfit to stand trial for an offence outside subsections (1) and (2), the Review Board may order that information that could identify the victim or witness may not be published in a document, broadcast or transmitted in any way. The prosecutor, a victim or a witness must apply, and the Board must be satisfied that the order is necessary for the proper administration of justice.\n\nConditions in this provision\nSource for 672.501(3) ↗\nReview Board · 672.1(1)\nPossible exception · 672.501(4) (from 672.501(3))\nAccused · 672.1(1) (from 672.501(3))\nthis verdict finds that the accused… · 672.1(1) (from 672.501(3))\nUnfit to stand trial · 2 (from 672.501(3))\nProsecutor · 2 (from 672.501(3))\nVictim · 2 (from 672.501(3))\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Does this describe the situation? The Review Board makes an order under subsection (3)."
+    ],
+    "example": "What this means\nCriminal Code · section 672.501(9)\n\nThe Review Board may attach any conditions it thinks fit to a subsection (3) order.\n\nThe decision is available under the conditions checked here. The decision maker still has a choice.\n\nYes — The Review Board makes an order under subsection (3)",
+    "allNo": "What this means\nCriminal Code · section 672.501(9)\n\nThe Review Board may attach any conditions it thinks fit to a subsection (3) order.\n\nThese answers don’t establish this power.\n\nNo — The Review Board makes an order under subsection (3)",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-241.2-2-gate",
+    "rule": "CC-241.2-2",
+    "url": "http://localhost:3137/library/?block=cc-maid-suicide-organs&rule=CC-241.2-2#meaning-guide",
+    "heading": "What does this provision explain?",
+    "intro": "A person has a grievous and irremediable medical condition only if (a) they have a serious and incurable illness, disease or disability, (b) they are in an advanced state of irreversible decline in capability, and (c) that illness, disease or disability or that state of decline causes them enduring physical or psychological suffering that is intolerable to them and cannot be relieved under conditions they consider acceptable. Paragraph (d) is repealed. Gaps: serious and incurable illness, disease or disability, and advanced state of irreversible decline (no statutory definition; case law).",
+    "lesson": "How the rules fit together\nmental illness is not considered to… · 241.2(2.1)\n\nThis guide doesn’t include the full details of 241.2(2)(a).",
+    "context": [
+      "mental illness is not considered to… · 241.2(2.1)\n\nFor the purposes of section 241.2(2)(a), a mental illness is not considered to be an illness, disease or disability.\n\nSource for 241.2(2.1) ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "How the rules fit together\nmental illness is not considered to… · 241.2(2.1)\n\nThis guide doesn’t include the full details of 241.2(2)(a).",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-236-2-gate",
+    "rule": "CC-236-2",
+    "url": "http://localhost:3137/library/?block=cc-murder-manslaughter&rule=CC-236-2#meaning-guide",
+    "heading": "What step is required?",
+    "intro": "The court sentencing for manslaughter must consider imposing imprisonment for life if the person committed the manslaughter (a) while engaging in, or after having engaged in, a pattern of coercive or controlling conduct toward an intimate partner victim with intent to cause the victim to believe their safety is threatened; (b) while exercising control over the victim's movements with intent to exploit the victim within the meaning of section 279.04; (c) while committing or attempting an offence of a sexual nature or for a sexual purpose; or (d) while motivated by hate on a listed ground. The duty is to consider, not to impose.",
+    "lesson": "Who · The court that imposes a sentence for manslaughter\n\nCulpable means legally blameworthy.\n\nA duty tells us what someone must do. It doesn’t tell us whether they did it.\n\nHow the rules fit together\nParts of section 279.04 · 279.04(1)\n\nFor sections 279.01 to 279.03, a person exploits another person if they cause them to provide, or offer to provide, labour or a service by engaging in conduct that, in all the circumstances, could reasonably be expected to cause the other person to believe that their safety or the safety of a person known to them would be threatened if they failed to provide, or offer to provide, the labour or service. Safety includes psychological safety (section 279.04(4)).\n\nSource for 279.04(1) ↗\nParts of section 279.04 · 279.04(2)\nParts of section 279.04 · 279.04(3)\nParts of section 279.04 · 279.04(4)\nCulpable homicide that is not murder… · 234\nfemale person commits infanticide when, by… · 233 (from 234)\nCulpable homicide is murder where the… · 229(a)(i) (from 234)\nCulpable homicide is murder where the… · 229(a)(ii) (from 234)\nCulpable homicide is murder where a person who · 229(b) (from 234)\nCulpable homicide is murder where a… · 229(c) (from 234)",
+    "context": [
+      "Parts of section 279.04 · 279.04(1)\n\nFor sections 279.01 to 279.03, a person exploits another person if they cause them to provide, or offer to provide, labour or a service by engaging in conduct that, in all the circumstances, could reasonably be expected to cause the other person to believe that their safety or the safety of a person known to them would be threatened if they failed to provide, or offer to provide, the labour or service. Safety includes psychological safety (section 279.04(4)).\n\nSource for 279.04(1) ↗",
+      "Parts of section 279.04 · 279.04(2)\n\nIn determining whether an accused exploits a complainant under section 279.04(1), the court must consider all the circumstances, including the nature of the relationship between the accused and the person who made the complaint and each of the following facts for which there is evidence: (a) force or another form of coercion used, threatened or attempted; (b) deception; (c) abuse of a position of trust, power or authority; (d) controlling or directive behaviour, including over finances, living conditions, appearance, communications, the labour or service, its advertising, or identity or immigration status documents; (e) degrading or humiliating behaviour; (e.1) violence used, threatened or attempted against any animal known to the person who made the complaint; (e.2) damage done, threatened or attempted, to the property of the person who made the complaint or of anyone known to them; (f) exposure to behaviour in (a) to (e.2) directed at another person; (g) an undue benefit received in relation to the labour or service; (h) the person who made the complaint's vulnerability, including because of age, mental or physical disability or personal circumstances such as the use of intoxicating substances, isolation, social or economic disadvantage, immigration status or any circumstance that has resulted or may result in victimization; and (i) manipulation by targeting the person who made the complaint's vulnerabilities. The list is not exhaustive (\"including\"); the provision does not say what weight any fact carries.\n\nSource for 279.04(2) ↗",
+      "Parts of section 279.04 · 279.04(3)\n\nFor sections 279.01 to 279.03, a person also exploits another person if they cause them, by means of deception or the use or threat of force or of any other form of coercion, to have an organ or tissue removed.\n\nSource for 279.04(3) ↗",
+      "Parts of section 279.04 · 279.04(4)\n\nFor section 279.04, and for greater certainty, a person's safety includes their psychological safety.\n\nSource for 279.04(4) ↗",
+      "Culpable homicide that is not murder… · 234\n\nCulpable homicide that is not murder or infanticide is manslaughter. Relied on from cc-homicide-causation: culpable homicide (section 222(5)).\n\nSource for 234 ↗",
+      "female person commits infanticide when, by… · 233 (from 234)\n\nA female person commits infanticide when, by a wilful act or omission, she causes the death of her newly-born child, if at the time she is not fully recovered from the effects of giving birth and, by reason of that or of the effect of lactation consequent on the birth, her mind is then disturbed.\n\nSource for 233 ↗",
+      "Culpable homicide is murder where the… · 229(a)(i) (from 234)\n\nCulpable homicide is murder where the person who causes the death of a human being means to cause that death. Relied on from cc-homicide-causation: culpable homicide and human being (sections 222(5) and 223(1)).\n\nSource for 229(a)(i) ↗",
+      "Culpable homicide is murder where the… · 229(a)(ii) (from 234)\n\nCulpable homicide is murder where the person who causes the death of a human being means to cause that human being bodily harm that the person knows is likely to cause death, and is reckless whether death ensues or not.\n\nSource for 229(a)(ii) ↗",
+      "Culpable homicide is murder where a person who · 229(b) (from 234)\n\nCulpable homicide is murder where a person who means to cause death to one human being, or means to cause that human being bodily harm the person knows is likely to cause death and is reckless whether death ensues, by accident or mistake causes the death of another human being, even though the person does not mean to cause death or bodily harm to that other human being (transferred intent).\n\nSource for 229(b) ↗",
+      "Culpable homicide is murder where a… · 229(c) (from 234)\n\nCulpable homicide is murder where a person, for an unlawful object, does anything that the person knows is likely to cause death, and by doing so causes the death of a human being, even if the person desires to effect the object without causing death or bodily harm to anyone.\n\nSource for 229(c) ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "Who · The court that imposes a sentence for manslaughter\n\nCulpable means legally blameworthy.\n\nA duty tells us what someone must do. It doesn’t tell us whether they did it.\n\nHow the rules fit together\nParts of section 279.04 · 279.04(1)\n\nFor sections 279.01 to 279.03, a person exploits another person if they cause them to provide, or offer to provide, labour or a service by engaging in conduct that, in all the circumstances, could reasonably be expected to cause the other person to believe that their safety or the safety of a person known to them would be threatened if they failed to provide, or offer to provide, the labour or service. Safety includes psychological safety (section 279.04(4)).\n\nSource for 279.04(1) ↗\nParts of section 279.04 · 279.04(2)\nParts of section 279.04 · 279.04(3)\nParts of section 279.04 · 279.04(4)\nCulpable homicide that is not murder… · 234\nfemale person commits infanticide when, by… · 233 (from 234)\nCulpable homicide is murder where the… · 229(a)(i) (from 234)\nCulpable homicide is murder where the… · 229(a)(ii) (from 234)\nCulpable homicide is murder where a person who · 229(b) (from 234)\nCulpable homicide is murder where a… · 229(c) (from 234)",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-737.1-2-gate",
+    "rule": "CC-737.1-2",
+    "url": "http://localhost:3137/library/?block=cc-sentencing-dispositions-surcharges&rule=CC-737.1-2#meaning-guide",
+    "heading": "What must the court do?",
+    "intro": "As soon as feasible after a finding of guilt and in any event before imposing the sentence, the court must inquire of the prosecutor if reasonable steps have been taken to provide the victims with an opportunity to indicate whether they are seeking restitution for their losses and damages, the amount of which must be readily ascertainable.",
+    "lesson": "Who · The court\n\nThe prosecutor presents the case against the accused.\n\nWhat the example checks\nAll of these must be true\nthere is a finding of guilt\nthe sentence has not yet been imposed\n\nA duty tells us what someone must do. It doesn’t tell us whether they did it.",
+    "context": [],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "Who · The court\n\nThe prosecutor presents the case against the accused.\n\nWhat the example checks\nAll of these must be true\nthere is a finding of guilt\nthe sentence has not yet been imposed\n\nA duty tells us what someone must do. It doesn’t tell us whether they did it.",
+    "questions": [
+      "1. Does this describe the situation? There is a finding of guilt.",
+      "2. Has the sentence not yet been imposed?"
+    ],
+    "example": "What this means\nCriminal Code · section 737.1(2)\n\nAs soon as feasible after a finding of guilt and in any event before imposing the sentence, the court must inquire of the prosecutor if reasonable steps have been taken to provide the victims with an opportunity to indicate whether they are seeking restitution for their losses and damages, the amount of which must be readily ascertainable.\n\nThe facts match the trigger for this duty.\n\nYes — there is a finding of guilt\nYes — the sentence has not yet been imposed",
+    "allNo": "What this means\nCriminal Code · section 737.1(2)\n\nAs soon as feasible after a finding of guilt and in any event before imposing the sentence, the court must inquire of the prosecutor if reasonable steps have been taken to provide the victims with an opportunity to indicate whether they are seeking restitution for their losses and damages, the amount of which must be readily ascertainable.\n\nThis trigger for the duty is missing.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — the sentence has not yet been imposed",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-273.1-1.1-gate",
+    "rule": "CC-273.1-1.1",
+    "url": "http://localhost:3137/library/?block=cc-sexual-offences&rule=CC-273.1-1.1#meaning-guide",
+    "heading": "When does this provision matter?",
+    "intro": "Consent must exist when the sexual activity in question takes place.",
+    "lesson": "What the example checks\nAll of these must be true\nAgreement\nContemporaneous with activity\nSee an example\n\nCheck the starting conditions before deciding what follows.\n\nHow the rules fit together\n272 and 273, consent is the… · 273.1(1)\nWhat may limit this rule · 273.1(2) (from 273.1(1))\nComplainant · 2 (from 273.1(1))\nThese explanations give context. The example only checks the facts listed in it.\n\nThis guide doesn’t include the full details of 265(3).",
+    "context": [
+      "272 and 273, consent is the… · 273.1(1)\n\nFor sections 271, 272 and 273, consent is the person who made the complaint’s voluntary agreement to engage in the sexual activity in question, subject to sections 273.1(2) and 265(3).\n\nSource for 273.1(1) ↗",
+      "What may limit this rule · 273.1(2) (from 273.1(1))\n\nFor subsection (1), no consent is obtained when another person expresses agreement, the person who made the complaint is unconscious or otherwise incapable of consenting, the accused induces participation by abusing trust, power or authority, or the person who made the complaint expresses by words or conduct a lack of agreement to begin or continue the activity after consenting.\n\nSource for 273.1(2) ↗",
+      "Complainant · 2 (from 273.1(1))\n\nIn the Criminal Code, \"complainant\" means the victim of an alleged offence.\n\nSource for 2 ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "feedback0": "Agreement · Yes → No",
+    "changedLesson": "What the example checks\nAll of these must be true\nAgreement\nContemporaneous with activity\nSee an example\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nAgreement · No\nContemporaneous with activity · Yes\nRestore the example\n\nAgreement · Yes → No\n\nCheck the starting conditions before deciding what follows.\n\nHow the rules fit together\n272 and 273, consent is the… · 273.1(1)\nWhat may limit this rule · 273.1(2) (from 273.1(1))\nComplainant · 2 (from 273.1(1))\nThese explanations give context. The example only checks the facts listed in it.\n\nThis guide doesn’t include the full details of 265(3).",
+    "questions": [
+      "1. Does this describe the example? Agreement.",
+      "2. Does this describe the example? Contemporaneous with activity."
+    ],
+    "example": "What this means\nCriminal Code · section 273.1(1.1)\n\nConsent must exist when the sexual activity in question takes place.\n\nAll the listed conditions are present in this example.\n\nYes — Agreement\nYes — Contemporaneous with activity",
+    "allNo": "What this means\nCriminal Code · section 273.1(1.1)\n\nConsent must exist when the sexual activity in question takes place.\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — Contemporaneous with activity",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-431.2-1-public-use-gate",
+    "rule": "CC-431.2-1-PUBLIC-USE",
+    "url": "http://localhost:3137/library/?block=cc-part-xi-protected-premises-recording&rule=CC-431.2-1-PUBLIC-USE#meaning-guide",
+    "heading": "What does this provision explain?",
+    "intro": "For section 431.2, a place of public use encompasses the parts of land, a building, street, waterway or other location open or accessible to members of the public continuously, periodically or occasionally. The statute’s examples remain subject to this public-access criterion.",
+    "lesson": "When this matters\n\nThe definition is used for section 431.2.\n\nThis guide doesn’t include the full details of 431.2.",
+    "context": [],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "When this matters\n\nThe definition is used for section 431.2.\n\nThis guide doesn’t include the full details of 431.2.",
+    "questions": [
+      "1. Is the definition used for section 431.2?"
+    ],
+    "example": "What this means\nCriminal Code · section 431.2(1)\n\nFor section 431.2, a place of public use encompasses the parts of land, a building, street, waterway or other location open or accessible to members of the public continuously, periodically or occasionally. The statute’s examples remain subject to this public-access criterion.\n\nThe example fits the definition’s checked conditions.\n\nYes — The definition is used for section 431.2",
+    "allNo": "What this means\nCriminal Code · section 431.2(1)\n\nFor section 431.2, a place of public use encompasses the parts of land, a building, street, waterway or other location open or accessible to members of the public continuously, periodically or occasionally. The statute’s examples remain subject to this public-access criterion.\n\nThe example falls outside the conditions checked here.\n\nNo — The definition is used for section 431.2",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-715-47-2-gate",
+    "rule": "CC-715-47-2",
+    "url": "http://localhost:3137/library/?block=cc-alternative-measures-a&rule=CC-715-47-2#meaning-guide",
+    "heading": "What stays in effect?",
+    "intro": "Failure by a police officer to consider subsection (1) options does not invalidate a subsequent charge for the offence.",
+    "lesson": "What the example checks\nAll of these must be true\nPolice omission\nInvalidity claim only\nSee an example\n\nIdentify what the provision leaves unchanged.\n\nHow the rules fit together\nReferenced rule · 715.47(1)\n\nWhen appropriate in the circumstances and without risk to public safety, a police officer must, instead of proceeding with the laying of an information, consider taking no further action, issuing a warning, or, with the person's consent, referring them to a program or to an agency or another service provider in the community that may assist them or, if authorized, to an alternative measure. In performing that consideration, the officer takes into account the interests of the victim, society and the person alleged to have committed the offence and has regard to the purpose and principles in sections 715.45 and 715.46.\n\nConditions in this provision\nSource for 715.47(1) ↗\nAlternative measures are measures other than… · 715.44 (from 715.47(1))\nevery one, person, owner and similar… · 2 (from 715.47(1))\nVictim · 2 (from 715.47(1))\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "Referenced rule · 715.47(1)\n\nWhen appropriate in the circumstances and without risk to public safety, a police officer must, instead of proceeding with the laying of an information, consider taking no further action, issuing a warning, or, with the person's consent, referring them to a program or to an agency or another service provider in the community that may assist them or, if authorized, to an alternative measure. In performing that consideration, the officer takes into account the interests of the victim, society and the person alleged to have committed the offence and has regard to the purpose and principles in sections 715.45 and 715.46.\n\nConditions in this provision\nIt is appropriate in the circumstances and does not pose a risk to the safety of the public\nSource for 715.47(1) ↗",
+      "Alternative measures are measures other than… · 715.44 (from 715.47(1))\n\nAlternative measures are measures other than judicial proceedings under this Act applicable in respect of a person aged 18 or older alleged to have committed an offence.\n\nSource for 715.44 ↗",
+      "every one, person, owner and similar… · 2 (from 715.47(1))\n\nIn the Criminal Code, every one, person, owner and similar expressions include Her Majesty and an organization.\n\nSource for 2 ↗",
+      "Victim · 2 (from 715.47(1))\n\nIn the Criminal Code, “victim” means a person against whom an offence has been committed, or is alleged to have been committed, who has suffered, or is alleged to have suffered, physical or emotional harm, property damage or economic loss as the result of the commission or alleged commission of the offence; it also includes, for the purposes of sections 672.5, 722 and 745.63, a person who has suffered physical or emotional harm, property damage or economic loss as the result of the commission of an offence against any other person.\n\nSource for 2 ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "feedback0": "Police omission · Yes → No",
+    "changedLesson": "What the example checks\nAll of these must be true\nPolice omission\nInvalidity claim only\nSee an example\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nPolice omission · No\nInvalidity claim only · Yes\nRestore the example\n\nPolice omission · Yes → No\n\nIdentify what the provision leaves unchanged.\n\nHow the rules fit together\nReferenced rule · 715.47(1)\n\nWhen appropriate in the circumstances and without risk to public safety, a police officer must, instead of proceeding with the laying of an information, consider taking no further action, issuing a warning, or, with the person's consent, referring them to a program or to an agency or another service provider in the community that may assist them or, if authorized, to an alternative measure. In performing that consideration, the officer takes into account the interests of the victim, society and the person alleged to have committed the offence and has regard to the purpose and principles in sections 715.45 and 715.46.\n\nConditions in this provision\nSource for 715.47(1) ↗\nAlternative measures are measures other than… · 715.44 (from 715.47(1))\nevery one, person, owner and similar… · 2 (from 715.47(1))\nVictim · 2 (from 715.47(1))\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Does this describe the example? Police omission.",
+      "2. Does this describe the example? Invalidity claim only."
+    ],
+    "example": "What this means\nCriminal Code · section 715.47(2)\n\nFailure by a police officer to consider subsection (1) options does not invalidate a subsequent charge for the offence.\n\nAll the listed conditions are present in this example.\n\nYes — Police omission\nYes — Invalidity claim only",
+    "allNo": "What this means\nCriminal Code · section 715.47(2)\n\nFailure by a police officer to consider subsection (1) options does not invalidate a subsequent charge for the offence.\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — Invalidity claim only",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-327-2-forfeit-gate",
+    "rule": "CC-327-2-FORFEIT",
+    "url": "http://localhost:3137/library/?block=cc-special-theft-rules&rule=CC-327-2-FORFEIT#meaning-guide",
+    "heading": "Who gets to decide?",
+    "intro": "A qualifying device may be ordered forfeited to the Crown in addition to any punishment imposed. For the commission limb, English connects the offence to the device, while French refers to the device by means of which it was committed. Both separately cover possession constituting the offence.",
+    "lesson": "Who · The court\n\nWhat the example checks\nAll of these must be true\nConviction under subsection 327(1) or paragraph 326(1)(b)\nThe offence was committed in relation to the device or possession of it constituted the offence\nSee an example\n\nLook for the choice here. Permission alone doesn’t require anyone to use it.\n\nHow the rules fit together\nReferenced rule · 327(1)\n\nWithout lawful excuse, dealing in a device by any listed act is a hybrid offence when the device is primarily designed or adapted for unpaid telecommunication use or service and the person knows it was used or is intended for that purpose.\n\nConditions in this provision\nSource for 327(1) ↗\nReferenced rule · 326(1)(b)\nDevice · 327(4)\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "Referenced rule · 327(1)\n\nWithout lawful excuse, dealing in a device by any listed act is a hybrid offence when the device is primarily designed or adapted for unpaid telecommunication use or service and the person knows it was used or is intended for that purpose.\n\nConditions in this provision\nNo lawful excuse.\nThe person makes, possesses, sells, offers for sale, imports, obtains for use, distributes or makes available the device.\nThe device is designed or adapted primarily to use a telecommunication facility or obtain a telecommunication service without paying a lawful charge.\nThe person knows that the device has been used or is intended for that purpose.\nSource for 327(1) ↗",
+      "Referenced rule · 326(1)(b)\n\nUsing a telecommunication facility or obtaining a telecommunication service is theft when done fraudulently, maliciously or without colour of right.\n\nConditions in this provision\nfraudulently, maliciously, or without colour of right\nThe person uses a telecommunication facility or obtains a telecommunication service.\nSource for 326(1)(b) ↗",
+      "Device · 327(4)\n\nFor section 327, device includes a component and a computer program within subsection 342.1(2).\n\nSource for 327(4) ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "feedback0": "Conviction under subsection 327(1) or paragraph 326(1)(b) · Yes → No",
+    "changedLesson": "Who · The court\n\nWhat the example checks\nAll of these must be true\nConviction under subsection 327(1) or paragraph 326(1)(b)\nThe offence was committed in relation to the device or possession of it constituted the offence\nSee an example\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nConviction under subsection 327(1) or paragraph 326(1)(b) · No\nThe offence was committed in relation to the device or possession of it constituted the offence · Yes\nRestore the example\n\nConviction under subsection 327(1) or paragraph 326(1)(b) · Yes → No\n\nLook for the choice here. Permission alone doesn’t require anyone to use it.\n\nHow the rules fit together\nReferenced rule · 327(1)\n\nWithout lawful excuse, dealing in a device by any listed act is a hybrid offence when the device is primarily designed or adapted for unpaid telecommunication use or service and the person knows it was used or is intended for that purpose.\n\nConditions in this provision\nSource for 327(1) ↗\nReferenced rule · 326(1)(b)\nDevice · 327(4)\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Does this describe the example? Conviction under subsection 327(1) or paragraph 326(1)(b).",
+      "2. Does this describe the example? The offence was committed in relation to the device or possession of it constituted the offence."
+    ],
+    "example": "What this means\nCriminal Code · section 327(2)\n\nA qualifying device may be ordered forfeited to the Crown in addition to any punishment imposed. For the commission limb, English connects the offence to the device, while French refers to the device by means of which it was committed. Both separately cover possession constituting the offence.\n\nAll the listed conditions are present in this example.\n\nYes — Conviction under subsection 327(1) or paragraph 326(1)(b)\nYes — The offence was committed in relation to the device or possession of it constituted the offence",
+    "allNo": "What this means\nCriminal Code · section 327(2)\n\nA qualifying device may be ordered forfeited to the Crown in addition to any punishment imposed. For the commission limb, English connects the offence to the device, while French refers to the device by means of which it was committed. Both separately cover possession constituting the offence.\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — The offence was committed in relation to the device or possession of it constituted the offence",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-682-5-gate",
+    "rule": "CC-682-5",
+    "url": "http://localhost:3137/library/?block=cc-appeals-indictable-procedure&rule=CC-682-5#meaning-guide",
+    "heading": "What may the Minister of Justice do?",
+    "intro": "The Minister of Justice is entitled, on request, to receive a copy or transcript of any material prepared under section 682(1) and (2).",
+    "lesson": "Who · The Minister of Justice\n\nWhen this matters\n\nthe Minister of Justice requests it.\n\nLook for the choice here. Permission alone doesn’t require anyone to use it.\n\nHow the rules fit together\nReferenced rule · 682(1)\n\nWhere an appeal is taken or an application for leave to appeal is made under Part XXI, the judge or provincial court judge who presided at the trial must, at the request of the court of appeal or a judge of that court and in accordance with rules of court, furnish a report on the case or on any matter relating to the case that is specified in the request.\n\nConditions in this provision\nSource for 682(1) ↗\nThese explanations give context. The example only checks the facts listed in it.\n\nThis guide doesn’t include the full details of 682(2).",
+    "context": [
+      "Referenced rule · 682(1)\n\nWhere an appeal is taken or an application for leave to appeal is made under Part XXI, the judge or provincial court judge who presided at the trial must, at the request of the court of appeal or a judge of that court and in accordance with rules of court, furnish a report on the case or on any matter relating to the case that is specified in the request.\n\nConditions in this provision\nan appeal is taken or an application for leave to appeal is made under Part XXI\nthe court of appeal or a judge of that court requests the report\nSource for 682(1) ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "Who · The Minister of Justice\n\nWhen this matters\n\nthe Minister of Justice requests it.\n\nLook for the choice here. Permission alone doesn’t require anyone to use it.\n\nHow the rules fit together\nReferenced rule · 682(1)\n\nWhere an appeal is taken or an application for leave to appeal is made under Part XXI, the judge or provincial court judge who presided at the trial must, at the request of the court of appeal or a judge of that court and in accordance with rules of court, furnish a report on the case or on any matter relating to the case that is specified in the request.\n\nConditions in this provision\nSource for 682(1) ↗\nThese explanations give context. The example only checks the facts listed in it.\n\nThis guide doesn’t include the full details of 682(2).",
+    "questions": [
+      "1. Does this describe the situation? The Minister of Justice requests it."
+    ],
+    "example": "What this means\nCriminal Code · section 682(5)\n\nThe Minister of Justice is entitled, on request, to receive a copy or transcript of any material prepared under s. 682(1) and (2).\n\nThese facts match the permission described above. They do not require anyone to exercise it.\n\nYes — the Minister of Justice requests it",
+    "allNo": "What this means\nCriminal Code · section 682(5)\n\nThe Minister of Justice is entitled, on request, to receive a copy or transcript of any material prepared under s. 682(1) and (2).\n\nThis provision doesn’t establish permission on those facts.\n\nNo — the Minister of Justice requests it",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-676-3-gate",
+    "rule": "CC-676-3",
+    "url": "http://localhost:3137/library/?block=cc-appeals-indictable-rights&rule=CC-676-3#meaning-guide",
+    "heading": "What is allowed?",
+    "intro": "The Attorney General or instructed counsel may appeal a verdict that an accused is unfit to stand trial on a question of law alone.",
+    "lesson": "Who · The Attorney General or counsel instructed for that purpose\n\nA question of law asks, for example, whether the court used the right legal test. A disagreement about what a witness saw is a different kind of question.\n\nWhen this matters\n\n1. The verdict is that an accused is unfit to stand trial. 2. The ground involves a question of law alone.\n\nLook for the choice here. Permission alone doesn’t require anyone to use it.\n\nHow the rules fit together\nAttorney General · 2\nCourt of appeal · 673\nIndictment · 673 (from 673)\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "Attorney General · 2\n\nIn the Criminal Code, “Attorney General” means (a) with respect to proceedings to which this Act applies, the Attorney General or Solicitor General of the province in which those proceedings are taken, including his or her lawful deputy, or, if those proceedings are referred to in subsection 2.3(1), the Attorney General of Canada or the Attorney General or Solicitor General of the province in which those proceedings are taken, including the lawful deputy of any of them; (b) the Attorney General of Canada, including his or her lawful deputy, with respect to Yukon, the Northwest Territories and Nunavut, or proceedings commenced at the instance of the Government of Canada and conducted by or on behalf of that Government in respect of an offence under any Act of Parliament, other than this Act or the Canada Elections Act, or any regulation made under such an Act; and (c) the Director of Public Prosecutions appointed under subsection 3(1) of the Director of Public Prosecutions Act with respect to proceedings in relation to an offence under the Canada Elections Act.\n\nSource for 2 ↗",
+      "Court of appeal · 673\n\nIn this Part, court of appeal means, for the province or territory where the person was tried by indictment, the court of appeal defined in section 2. The referenced section 2 definition is a named gap.\n\nSource for 673 ↗",
+      "Indictment · 673 (from 673)\n\nIn this Part, indictment includes an information or charge in respect of which a person was tried for an indictable offence under Part XIX.\n\nSource for 673 ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "Who · The Attorney General or counsel instructed for that purpose\n\nA question of law asks, for example, whether the court used the right legal test. A disagreement about what a witness saw is a different kind of question.\n\nWhen this matters\n\n1. The verdict is that an accused is unfit to stand trial. 2. The ground involves a question of law alone.\n\nLook for the choice here. Permission alone doesn’t require anyone to use it.\n\nHow the rules fit together\nAttorney General · 2\nCourt of appeal · 673\nIndictment · 673 (from 673)\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Is the verdict that an accused is unfit to stand trial; the ground involves a question of law alone?"
+    ],
+    "example": "What this means\nCriminal Code · section 676(3)\n\nThe Attorney General or instructed counsel may appeal a verdict that an accused is unfit to stand trial on a question of law alone. Prose conditions are marked debt under Design Plan v2.\n\nThese facts match the permission described above. They do not require anyone to exercise it.\n\nYes — The verdict is that an accused is unfit to stand trial; the ground involves a question of law alone",
+    "allNo": "What this means\nCriminal Code · section 676(3)\n\nThe Attorney General or instructed counsel may appeal a verdict that an accused is unfit to stand trial on a question of law alone. Prose conditions are marked debt under Design Plan v2.\n\nThis provision doesn’t establish permission on those facts.\n\nNo — The verdict is that an accused is unfit to stand trial; the ground involves a question of law alone",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-777-2-b-gate",
+    "rule": "CC-777-2-b",
+    "url": "http://localhost:3137/library/?block=cc-extraordinary-remedies-review&rule=CC-777-2-b#meaning-guide",
+    "heading": "What must the court or judge reviewing the matter do?",
+    "intro": "On the remittal route, remit the matter to the convicting judge, justice or provincial court judge and direct that officer to impose punishment no greater than what may lawfully be imposed.",
+    "lesson": "Who · The court or judge reviewing the matter\n\nWhat the example checks\nAll of these must be true\nThe proceedings are ones to which subsection 777(1) applies\nThe court or judge is satisfied that the person was properly convicted of an offence\nThe court or judge is satisfied that the punishment imposed exceeds the punishment that might lawfully have been imposed\nThe court or judge selects the remittal route under paragraph 777(2)(b)\nSee an example\n\nA duty tells us what someone must do. It doesn’t tell us whether they did it.\n\nHow the rules fit together\nHow this fits into the wider rule · 777(2)\n\nCorrect the sentence under paragraph (a) or remit the matter with the statutory direction under paragraph (b).\n\nConditions in this provision\nSource for 777(2) ↗\nProvincial court judge · 2\nevery one, person, owner and similar… · 2 (from 2)\nThese explanations give context. The example only checks the facts listed in it.\n\nThis guide doesn’t include the full details of 777(1).",
+    "context": [
+      "How this fits into the wider rule · 777(2)\n\nCorrect the sentence under paragraph (a) or remit the matter with the statutory direction under paragraph (b).\n\nConditions in this provision\nThe proceedings are ones to which subsection 777(1) applies.\nThe court or judge is satisfied that the person was properly convicted of an offence.\nThe court or judge is satisfied that the punishment imposed exceeds the punishment that might lawfully have been imposed.\nSource for 777(2) ↗",
+      "Provincial court judge · 2\n\nIn the Criminal Code, provincial court judge means a person appointed or authorized under provincial legislation, by any title, with the powers and authority of two or more justices of the peace, and includes that person's lawful deputy.\n\nSource for 2 ↗",
+      "every one, person, owner and similar… · 2 (from 2)\n\nIn the Criminal Code, every one, person, owner and similar expressions include Her Majesty and an organization.\n\nSource for 2 ↗"
+    ],
+    "hints": [
+      "Look for this finding in the decision or reasons. Leave it open if the decision maker hasn’t made the finding.",
+      "Look for this finding in the decision or reasons. Leave it open if the decision maker hasn’t made the finding."
+    ],
+    "sources": [],
+    "feedback0": "The proceedings are ones to which subsection 777(1) applies · Yes → No",
+    "changedLesson": "Who · The court or judge reviewing the matter\n\nWhat the example checks\nAll of these must be true\nThe proceedings are ones to which subsection 777(1) applies\nThe court or judge is satisfied that the person was properly convicted of an offence\nThe court or judge is satisfied that the punishment imposed exceeds the punishment that might lawfully have been imposed\nThe court or judge selects the remittal route under paragraph 777(2)(b)\nSee an example\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nThe proceedings are ones to which subsection 777(1) applies · No\nThe court or judge is satisfied that the person was properly convicted of an offence · Yes\nThe court or judge is satisfied that the punishment imposed exceeds the punishment that might lawfully have been imposed · Yes\nThe court or judge selects the remittal route under paragraph 777(2)(b) · Yes\nRestore the example\n\nThe proceedings are ones to which subsection 777(1) applies · Yes → No\n\nA duty tells us what someone must do. It doesn’t tell us whether they did it.\n\nHow the rules fit together\nHow this fits into the wider rule · 777(2)\n\nCorrect the sentence under paragraph (a) or remit the matter with the statutory direction under paragraph (b).\n\nConditions in this provision\nSource for 777(2) ↗\nProvincial court judge · 2\nevery one, person, owner and similar… · 2 (from 2)\nThese explanations give context. The example only checks the facts listed in it.\n\nThis guide doesn’t include the full details of 777(1).",
+    "questions": [
+      "1. Does this describe the example? The proceedings are ones to which subsection 777(1) applies.",
+      "2. Does this describe the example? The court or judge is satisfied that the person was properly convicted of an offence.",
+      "3. Does this describe the example? The court or judge is satisfied that the punishment imposed exceeds the punishment that might lawfully have been imposed.",
+      "4. Does this describe the example? The court or judge selects the remittal route under paragraph 777(2)(b)."
+    ],
+    "example": "What this means\nCriminal Code · section 777(2)(b)\n\nOn the remittal route, remit the matter to the convicting judge, justice or provincial court judge and direct that officer to impose punishment no greater than what may lawfully be imposed.\n\nAll the listed conditions are present in this example.\n\nYes — The proceedings are ones to which subsection 777(1) applies\nYes — The court or judge is satisfied that the person was properly convicted of an offence\nYes — The court or judge is satisfied that the punishment imposed exceeds the punishment that might lawfully have been imposed\nYes — The court or judge selects the remittal route under paragraph 777(2)(b)",
+    "allNo": "What this means\nCriminal Code · section 777(2)(b)\n\nOn the remittal route, remit the matter to the convicting judge, justice or provincial court judge and direct that officer to impose punishment no greater than what may lawfully be imposed.\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — The court or judge selects the remittal route under paragraph 777(2)(b)",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-739.2-full-gate",
+    "rule": "CC-739.2-FULL",
+    "url": "http://localhost:3137/library/?block=cc-sentencing-dispositions-restitution&rule=CC-739.2-FULL#meaning-guide",
+    "heading": "What must the court do?",
+    "intro": "Specify the day by which the offender must pay the full amount in the restitution order unless the court considers that instalments should be used.",
+    "lesson": "Who · The court\n\nSummary conviction names a way of handling a criminal charge. It is not a summary of the facts.\n\nWhat the example checks\nAll of these must be true\nThe court is making an order under section 738 or 739\nThe court does not consider instalments appropriate\nThe conduct was engaged in on or after July 23, 2015 under S.C. 2015, c. 13, sections 44 and 60(1)\n\nA duty tells us what someone must do. It doesn’t tell us whether they did it.\n\nHow the rules fit together\nParts of section 738 · 738(1)\n\nOn application of the Attorney General or on its own motion, the court may order the offender to make restitution to another person under the applicable paragraph in addition to any other measure.\n\nSource for 738(1) ↗\nParts of section 738 · 738(2)\nCourt · 716\nPossible exception · 739.1 (from 738(1))\nAttorney General · 2 (from 738(1))\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "Parts of section 738 · 738(1)\n\nOn application of the Attorney General or on its own motion, the court may order the offender to make restitution to another person under the applicable paragraph in addition to any other measure.\n\nSource for 738(1) ↗",
+      "Parts of section 738 · 738(2)\n\nThe lieutenant governor in council may make regulations precluding inclusion of enforcement of a restitution order as an optional condition of probation or conditional sentence orders.\n\nSource for 738(2) ↗",
+      "Court · 716\n\nFor Part XXIII, court means a superior court of criminal jurisdiction, a court of criminal jurisdiction, a justice or provincial court judge acting as a summary conviction court under Part XXVII, or a court hearing an appeal. The Code section 2 definitions of the two criminal courts, justice and provincial court judge are outside this slice.\n\nSource for 716 ↗",
+      "Possible exception · 739.1 (from 738(1))\n\nThe court remains able to make a restitution order under section 738 or 739 notwithstanding the offender's financial means or ability to pay. The respective restitution tests still govern.\n\nSource for 739.1 ↗",
+      "Attorney General · 2 (from 738(1))\n\nIn the Criminal Code, “Attorney General” means (a) with respect to proceedings to which this Act applies, the Attorney General or Solicitor General of the province in which those proceedings are taken, including his or her lawful deputy, or, if those proceedings are referred to in subsection 2.3(1), the Attorney General of Canada or the Attorney General or Solicitor General of the province in which those proceedings are taken, including the lawful deputy of any of them; (b) the Attorney General of Canada, including his or her lawful deputy, with respect to Yukon, the Northwest Territories and Nunavut, or proceedings commenced at the instance of the Government of Canada and conducted by or on behalf of that Government in respect of an offence under any Act of Parliament, other than this Act or the Canada Elections Act, or any regulation made under such an Act; and (c) the Director of Public Prosecutions appointed under subsection 3(1) of the Director of Public Prosecutions Act with respect to proceedings in relation to an offence under the Canada Elections Act.\n\nSource for 2 ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "Who · The court\n\nSummary conviction names a way of handling a criminal charge. It is not a summary of the facts.\n\nWhat the example checks\nAll of these must be true\nThe court is making an order under section 738 or 739\nThe court does not consider instalments appropriate\nThe conduct was engaged in on or after July 23, 2015 under S.C. 2015, c. 13, sections 44 and 60(1)\n\nA duty tells us what someone must do. It doesn’t tell us whether they did it.\n\nHow the rules fit together\nParts of section 738 · 738(1)\n\nOn application of the Attorney General or on its own motion, the court may order the offender to make restitution to another person under the applicable paragraph in addition to any other measure.\n\nSource for 738(1) ↗\nParts of section 738 · 738(2)\nCourt · 716\nPossible exception · 739.1 (from 738(1))\nAttorney General · 2 (from 738(1))\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Is the court making an order under section 738 or 739?",
+      "2. Does this describe the situation? The court does not consider instalments appropriate.",
+      "3. Was the conduct engaged in on or after July 23, 2015 under S.C. 2015, c. 13, ss. 44 and 60(1)?"
+    ],
+    "example": "What this means\nCriminal Code · section 739.2\n\nSpecify the day by which the offender must pay the full amount in the restitution order unless the court considers that instalments should be used.\n\nThe facts match the trigger for this duty.\n\nYes — The court is making an order under section 738 or 739\nYes — The court does not consider instalments appropriate\nYes — The conduct was engaged in on or after July 23, 2015 under S.C. 2015, c. 13, sections 44 and 60(1)",
+    "allNo": "What this means\nCriminal Code · section 739.2\n\nSpecify the day by which the offender must pay the full amount in the restitution order unless the court considers that instalments should be used.\n\nThis trigger for the duty is missing.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — The conduct was engaged in on or after July 23, 2015 under S.C. 2015, c. 13, sections 44 and 60(1)",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-696.75-3-gate",
+    "rule": "CC-696.75-3",
+    "url": "http://localhost:3137/library/?block=cc-appeals-commission-establishment&rule=CC-696.75-3#meaning-guide",
+    "heading": "What step is required?",
+    "intro": "If possible, at least one half of the commissioners must be outside the class of commissioners described in subsection (2).",
+    "lesson": "Who · The Governor in Council as appointing authority\n\nWhen this matters\n\nMeeting the minimum share outside the subsection (2) qualified class is possible.\n\nA duty tells us what someone must do. It doesn’t tell us whether they did it.\n\nHow the rules fit together\nReferenced rule · 696.75(2)\n\nAt least one third of the commissioners, including the Chief Commissioner, must be members in good standing of a provincial bar and have at least ten years' criminal-law practice experience at appointment.\n\nConditions in this provision\nSource for 696.75(2) ↗\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "Referenced rule · 696.75(2)\n\nAt least one third of the commissioners, including the Chief Commissioner, must be members in good standing of a provincial bar and have at least ten years' criminal-law practice experience at appointment.\n\nConditions in this provision\nCount commissioners who satisfy both the bar-standing and ten-year experience tests at the time of appointment. The Chief Commissioner must be one of them.\nSource for 696.75(2) ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "Who · The Governor in Council as appointing authority\n\nWhen this matters\n\nMeeting the minimum share outside the subsection (2) qualified class is possible.\n\nA duty tells us what someone must do. It doesn’t tell us whether they did it.\n\nHow the rules fit together\nReferenced rule · 696.75(2)\n\nAt least one third of the commissioners, including the Chief Commissioner, must be members in good standing of a provincial bar and have at least ten years' criminal-law practice experience at appointment.\n\nConditions in this provision\nSource for 696.75(2) ↗\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Does this describe the situation? Meeting the minimum share outside the subsection (2) qualified class is possible."
+    ],
+    "example": "What this means\nCriminal Code · section 696.75(3)\n\nIf possible, at least one half of the commissioners must be outside the class of commissioners described in subsection (2).\n\nThe starting condition is present. The duty described above is the next step, even if it has not been carried out.\n\nYes — Meeting the minimum share outside the subsection (2) qualified class is possible",
+    "allNo": "What this means\nCriminal Code · section 696.75(3)\n\nIf possible, at least one half of the commissioners must be outside the class of commissioners described in subsection (2).\n\nThis trigger for the duty is missing.\n\nNo — Meeting the minimum share outside the subsection (2) qualified class is possible",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-278.32-1-gate",
+    "rule": "CC-278.32-1",
+    "url": "http://localhost:3137/library/?block=cc-records-admissibility&rule=CC-278.32-1#meaning-guide",
+    "heading": "What is restricted?",
+    "intro": "No person shall publish, broadcast, or transmit: (a) contents of a section 278.3(1) application; (b) evidence, information, or representations at its consideration or at a section 278.31 hearing; (c) the section 278.3(5) decision unless the judge orders publication considering privacy and interests of justice; or (d) the section 278.31(4) determination and reasons unless the evidence is held admissible or the judge orders publication considering privacy and interests of justice.",
+    "lesson": "Admissibility is about whether a court may consider something as evidence.\n\nThe prosecutor presents the case against the accused.\n\nWhat the example checks\nAll of these must be true\nCovered application or hearing content\nPublication or transmission\nSee an example\n\nThis restriction alone cannot decide guilt or establish that another action is allowed.\n\nHow the rules fit together\nPossible exception · 278.32(1.1)\n\nThe publication ban in section 278.32(1) does not apply to disclosures: (a) in the course of the administration of justice not aimed at making the information known in the community; (b) by a complainant or witness about themselves without intentionally or recklessly identifying another protected person; or (c) by a complainant or witness not aimed at making the information known to the public (including to legal/health professionals or persons in a relationship of trust).\n\nSource for 278.32(1.1) ↗\nReferenced rule · 278.3(1)\nParts of section 278.31 · 278.31(1)\nParts of section 278.31 · 278.31(2)\nParts of section 278.31 · 278.31(3)\nParts of section 278.31 · 278.31(4)\nParts of section 278.31 · 278.31(5)\nReferenced rule · 278.3(5)\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "Possible exception · 278.32(1.1)\n\nThe publication ban in section 278.32(1) does not apply to disclosures: (a) in the course of the administration of justice not aimed at making the information known in the community; (b) by a complainant or witness about themselves without intentionally or recklessly identifying another protected person; or (c) by a complainant or witness not aimed at making the information known to the public (including to legal/health professionals or persons in a relationship of trust).\n\nSource for 278.32(1.1) ↗",
+      "Referenced rule · 278.3(1)\n\nApplication may be made by or on behalf of the accused to the judge, provincial court judge, or justice for a hearing under section 278.31 to determine whether a record or therapeutic record (or part) is admissible under section 278.29(2).\n\nSource for 278.3(1) ↗",
+      "Parts of section 278.31 · 278.31(1)\n\nThe jury and the public shall be excluded from a hearing to determine whether the record or therapeutic record (or part) is admissible under section 278.29(2).\n\nSource for 278.31(1) ↗",
+      "Parts of section 278.31 · 278.31(2)\n\nThe complainant is not a compellable witness at the hearing, but may appear and make submissions.\n\nSource for 278.31(2) ↗",
+      "Parts of section 278.31 · 278.31(3)\n\nThe judge, provincial court judge, or justice shall, as soon as feasible, inform a complainant who participates in the hearing of their right to be represented by counsel.\n\nSource for 278.31(3) ↗",
+      "Parts of section 278.31 · 278.31(4)\n\nAt the conclusion of the hearing, the judge shall determine admissibility under section 278.29(2) and provide reasons stating: (a) which part is admitted if not all; (b) which section 278.29(3) factors affected the determination; (c) for an admitted record, how it is expected to be relevant to a trial issue; and (d) for an admitted therapeutic record, how it is likely to raise a reasonable doubt and why no other evidence is capable of doing so.\n\nSource for 278.31(4) ↗",
+      "Parts of section 278.31 · 278.31(5)\n\nThe reasons provided under section 278.31(4) must be entered in the record of the proceedings or, if the proceedings are not recorded, provided in writing.\n\nSource for 278.31(5) ↗",
+      "Referenced rule · 278.3(5)\n\nIf satisfied that the application complied with section 278.3(2), a copy was given to the prosecutor and filed with the clerk at least 60 days previously (or shorter interval allowed in the interests of justice), and the record or therapeutic record is capable of being admissible, the judge shall grant the application and hold a section 278.31 hearing.\n\nConditions in this provision\nThe application was made in accordance with subsection 278.3(2)\nA copy of the application was given to the prosecutor and filed with the clerk of the court at least 60 days previously or within any shorter interval allowed in the interests of justice\nThe record or therapeutic record, or part of it, sought to be adduced is capable of being admissible\nSource for 278.3(5) ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "feedback0": "Covered application or hearing content · Yes → No",
+    "changedLesson": "Admissibility is about whether a court may consider something as evidence.\n\nThe prosecutor presents the case against the accused.\n\nWhat the example checks\nAll of these must be true\nCovered application or hearing content\nPublication or transmission\nSee an example\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nCovered application or hearing content · No\nPublication or transmission · Yes\nRestore the example\n\nCovered application or hearing content · Yes → No\n\nThis restriction alone cannot decide guilt or establish that another action is allowed.\n\nHow the rules fit together\nPossible exception · 278.32(1.1)\n\nThe publication ban in section 278.32(1) does not apply to disclosures: (a) in the course of the administration of justice not aimed at making the information known in the community; (b) by a complainant or witness about themselves without intentionally or recklessly identifying another protected person; or (c) by a complainant or witness not aimed at making the information known to the public (including to legal/health professionals or persons in a relationship of trust).\n\nSource for 278.32(1.1) ↗\nReferenced rule · 278.3(1)\nParts of section 278.31 · 278.31(1)\nParts of section 278.31 · 278.31(2)\nParts of section 278.31 · 278.31(3)\nParts of section 278.31 · 278.31(4)\nParts of section 278.31 · 278.31(5)\nReferenced rule · 278.3(5)\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Does this describe the example? Covered application or hearing content.",
+      "2. Does this describe the example? Publication or transmission."
+    ],
+    "example": "What this means\nCriminal Code · section 278.32(1)\n\nNo person shall publish, broadcast, or transmit: (a) contents of a s. 278.3(1) application; (b) evidence, information, or representations at its consideration or at a s. 278.31 hearing; (c) the s. 278.3(5) decision unless the judge orders publication considering privacy and interests of justice; or (d) the s. 278.31(4) determination and reasons unless the evidence is held admissible or the judge orders publication considering privacy and interests of justice.\n\nAll the listed conditions are present in this example.\n\nYes — Covered application or hearing content\nYes — Publication or transmission",
+    "allNo": "What this means\nCriminal Code · section 278.32(1)\n\nNo person shall publish, broadcast, or transmit: (a) contents of a s. 278.3(1) application; (b) evidence, information, or representations at its consideration or at a s. 278.31 hearing; (c) the s. 278.3(5) decision unless the judge orders publication considering privacy and interests of justice; or (d) the s. 278.31(4) determination and reasons unless the evidence is held admissible or the judge orders publication considering privacy and interests of justice.\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — Publication or transmission",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-731-1a-gate",
+    "rule": "CC-731-1A",
+    "url": "http://localhost:3137/library/?block=cc-sentencing-dispositions-discharge&rule=CC-731-1A#meaning-guide",
+    "heading": "Who gets to decide?",
+    "intro": "The court may suspend the passing of sentence and direct release on the conditions set in a probation order.",
+    "lesson": "Who · The court\n\nWhat the example checks\nAll of these must be true\nThe offender is convicted of an offence with no minimum punishment prescribed by law\nThe court has regard to the age and character of the offender, the nature of the offence and the circumstances of its commission. The French uses réputation where the English uses character\nSee an example\n\nLook for the choice here. Permission alone doesn’t require anyone to use it.",
+    "context": [],
+    "hints": [
+      "Look for the finding in the court record. A charge alone doesn’t show that there was a conviction."
+    ],
+    "sources": [],
+    "feedback0": "The offender is convicted of an offence with no minimum punishment prescribed by law · Yes → No",
+    "changedLesson": "Who · The court\n\nWhat the example checks\nAll of these must be true\nThe offender is convicted of an offence with no minimum punishment prescribed by law\nThe court has regard to the age and character of the offender, the nature of the offence and the circumstances of its commission. The French uses réputation where the English uses character\nSee an example\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nThe offender is convicted of an offence with no minimum punishment prescribed by law · No\nThe court has regard to the age and character of the offender, the nature of the offence and the circumstances of its commission. The French uses réputation where the English uses character · Yes\nRestore the example\n\nThe offender is convicted of an offence with no minimum punishment prescribed by law · Yes → No\n\nLook for the choice here. Permission alone doesn’t require anyone to use it.",
+    "questions": [
+      "1. Does this describe the example? The offender is convicted of an offence with no minimum punishment prescribed by law.",
+      "2. Does this describe the example? The court has regard to the age and character of the offender, the nature of the offence and the circumstances of its commission. The French uses réputation where the English uses character."
+    ],
+    "example": "What this means\nCriminal Code · section 731(1)(a)\n\nThe court may suspend the passing of sentence and direct release on the conditions set in a probation order.\n\nAll the listed conditions are present in this example.\n\nYes — The offender is convicted of an offence with no minimum punishment prescribed by law\nYes — The court has regard to the age and character of the offender, the nature of the offence and the circumstances of its commission. The French uses réputation where the English uses character",
+    "allNo": "What this means\nCriminal Code · section 731(1)(a)\n\nThe court may suspend the passing of sentence and direct release on the conditions set in a probation order.\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — The court has regard to the age and character of the offender, the nature of the offence and the circumstances of its commission. The French uses réputation where the English uses character",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-269.1-1-gate",
+    "rule": "CC-269.1-1",
+    "url": "http://localhost:3137/library/?block=cc-assaults&rule=CC-269.1-1#meaning-guide",
+    "heading": "What is restricted?",
+    "intro": "Every official, or every person acting at the instigation of or with the consent or acquiescence of an official, who inflicts torture on any other person commits the offence under section 269.1(1). The punishment is carried in CC-269.1-1P.",
+    "lesson": "A police officer is one example of a peace officer.\n\nIndictable is a category of criminal offence. Check the charge rather than guessing from the incident.\n\nWhat the example checks\nThis must be true\nInflicts torture\nAt least one of these must be true\nOfficial\nOfficial instigation\nOfficial consent or acquiescence\nSee an example\n\nThis restriction alone cannot decide guilt or establish that another action is allowed.\n\nHow the rules fit together\nReferenced rule · 269.1(1)\n\nThe section 269.1(1) offence is an indictable offence, and the person is liable to imprisonment for a term of up to fourteen years.\n\nSource for 269.1(1) ↗\nOfficial · 269.1(2)\nTorture · 269.1(2)\nThe Criminal Code defines peace officer… · 2 (from 269.1(2))\nPublic officer · 2 (from 269.1(2))\nCanadian Forces · 2 (from 269.1(2))\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "Referenced rule · 269.1(1)\n\nThe section 269.1(1) offence is an indictable offence, and the person is liable to imprisonment for a term of up to fourteen years.\n\nSource for 269.1(1) ↗",
+      "Official · 269.1(2)\n\nFor the purposes of section 269.1, \"official\" means a peace officer, a public officer, a member of the Canadian Forces, or any person who may exercise powers, under a law in force in a foreign state, that would, in Canada, be exercised by a peace officer, public officer or member of the Canadian Forces, whether the person exercises the powers in Canada or outside Canada.\n\nSource for 269.1(2) ↗",
+      "Torture · 269.1(2)\n\nFor the purposes of section 269.1, \"torture\" means any act or omission by which severe pain or suffering, whether physical or mental, is intentionally inflicted on a person for a purpose including obtaining information or a statement from the person or a third person, punishing the person for an act the person or a third person committed or is suspected of having committed, or intimidating or coercing the person or a third person, or for any reason based on discrimination of any kind; it does not include any act or omission arising only from, inherent in or incidental to lawful sanctions.\n\nSource for 269.1(2) ↗",
+      "The Criminal Code defines peace officer… · 2 (from 269.1(2))\n\nThe Criminal Code defines peace officer by an inclusive list. It covers the officers and office holders in paragraphs (a) to (c), designated cross-border officers during operations or incidental activity, authorized customs, excise and immigration officers on the terms stated, designated fishery guardians and officers carrying out their specified duties, pilots in command of the aircraft described in paragraph (f) while in flight, and Canadian Forces personnel appointed or assigned duties under paragraph (g). The appointments, designations and aircraft qualification requirements refer to the legislation in the quote.\n\nSource for 2 ↗",
+      "Public officer · 2 (from 269.1(2))\n\nIn the Criminal Code, \"public officer\" includes an officer of customs or excise, an officer of the Canadian Forces, an officer of the Royal Canadian Mounted Police, and any officer while engaged in enforcing the laws of Canada relating to revenue, customs, excise, trade or navigation.\n\nSource for 2 ↗",
+      "Canadian Forces · 2 (from 269.1(2))\n\nIn the Criminal Code, “Canadian Forces” means the armed forces of Her Majesty raised by Canada.\n\nSource for 2 ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "feedback0": "Official · Yes → No",
+    "changedLesson": "A police officer is one example of a peace officer.\n\nIndictable is a category of criminal offence. Check the charge rather than guessing from the incident.\n\nWhat the example checks\nThis must be true\nInflicts torture\nAt least one of these must be true\nOfficial\nOfficial instigation\nOfficial consent or acquiescence\nSee an example\n\nThis test doesn’t establish the restriction. That doesn’t prove the conduct is allowed.\n\nOfficial · No\nOfficial instigation · No\nOfficial consent or acquiescence · No\nInflicts torture · Yes\nRestore the example\n\nOfficial · Yes → No\n\nThis restriction alone cannot decide guilt or establish that another action is allowed.\n\nHow the rules fit together\nReferenced rule · 269.1(1)\n\nThe section 269.1(1) offence is an indictable offence, and the person is liable to imprisonment for a term of up to fourteen years.\n\nSource for 269.1(1) ↗\nOfficial · 269.1(2)\nTorture · 269.1(2)\nThe Criminal Code defines peace officer… · 2 (from 269.1(2))\nPublic officer · 2 (from 269.1(2))\nCanadian Forces · 2 (from 269.1(2))\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Does this describe the example? Official.",
+      "2. Does this describe the example? Official instigation.",
+      "3. Does this describe the example? Official consent or acquiescence.",
+      "4. Does this describe the example? Inflicts torture."
+    ],
+    "example": "What this means\nCriminal Code · section 269.1(1)\n\nEvery official, or every person acting at the instigation of or with the consent or acquiescence of an official, who inflicts torture on any other person commits the offence under s. 269.1(1). The punishment is carried in CC-269.1-1P.\n\nThe facts match the restriction before exceptions are considered.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nYes — Official\nYes — Inflicts torture",
+    "allNo": "What this means\nCriminal Code · section 269.1(1)\n\nEvery official, or every person acting at the instigation of or with the consent or acquiescence of an official, who inflicts torture on any other person commits the offence under s. 269.1(1). The punishment is carried in CC-269.1-1P.\n\nThis test doesn’t establish the restriction. That doesn’t prove the conduct is allowed.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — Inflicts torture",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-342-1-b-gate",
+    "rule": "CC-342-1-b",
+    "url": "http://localhost:3137/library/?block=cc-theft-devices-misappropriation&rule=CC-342-1-b#meaning-guide",
+    "heading": "What is restricted?",
+    "intro": "Every person who forges or falsifies a credit card commits a hybrid offence under section 342(1) (paras. (e) and (f)).",
+    "lesson": "Summary conviction names a way of handling a criminal charge. It is not a summary of the facts.\n\nWhen this matters\n\nthe person forges or falsifies a credit card.\n\nThis restriction alone cannot decide guilt or establish that another action is allowed.\n\nHow the rules fit together\nHow this fits into the wider rule · 342(1)\n\nAn offence under section 342(1)(a) to (d) is a hybrid offence: on indictment, imprisonment for a term of up to ten years (para. (e)); or on summary conviction (para. (f)).\n\nConditions in this provision\nSource for 342(1) ↗\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "How this fits into the wider rule · 342(1)\n\nAn offence under section 342(1)(a) to (d) is a hybrid offence: on indictment, imprisonment for a term of up to ten years (para. (e)); or on summary conviction (para. (f)).\n\nConditions in this provision\nthe person commits an offence under any of paras. 342(1)(a) to (d)\nSource for 342(1) ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "Summary conviction names a way of handling a criminal charge. It is not a summary of the facts.\n\nWhen this matters\n\nthe person forges or falsifies a credit card.\n\nThis restriction alone cannot decide guilt or establish that another action is allowed.\n\nHow the rules fit together\nHow this fits into the wider rule · 342(1)\n\nAn offence under section 342(1)(a) to (d) is a hybrid offence: on indictment, imprisonment for a term of up to ten years (para. (e)); or on summary conviction (para. (f)).\n\nConditions in this provision\nSource for 342(1) ↗\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Does this describe the situation? The person forges or falsifies a credit card."
+    ],
+    "example": "What this means\nCriminal Code · section 342(1)(b)\n\nEvery person who forges or falsifies a credit card commits a hybrid offence under s. 342(1) (paras. (e) and (f)).\n\nThe facts match the restriction before exceptions are considered.\n\nYes — the person forges or falsifies a credit card",
+    "allNo": "What this means\nCriminal Code · section 342(1)(b)\n\nEvery person who forges or falsifies a credit card commits a hybrid offence under s. 342(1) (paras. (e) and (f)).\n\nThis test doesn’t establish the restriction. That doesn’t prove the conduct is allowed.\n\nNo — the person forges or falsifies a credit card",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-715-37-4-gate",
+    "rule": "CC-715-37-4",
+    "url": "http://localhost:3137/library/?block=cc-remediation-agreements-approval&rule=CC-715-37-4#meaning-guide",
+    "heading": "When does this provision matter?",
+    "intro": "For a victim or community impact statement under subsection (3)(c), the rules in sections 722 to 722.2 apply with necessary modifications, except subsection 722(6).",
+    "lesson": "The prosecutor presents the case against the accused.\n\nWhat the example checks\nThis must be true\nImpact statement\nThis must be false\nSubsection 722 6\nSee an example\n\nCheck the starting conditions before deciding what follows.\n\nHow the rules fit together\nWhen this exception applies · 715.37(4)(a)\n\nMust consider a victim or community impact statement, and any other evidence concerning a victim, when deciding whether to approve the agreement under subsection (6).\n\nSource for 715.37(4)(a) ↗\nWhen this exception applies · 715.37(4)(b)\n\nMust make the inquiry referred to in subsection 722(2) at the application hearing.\n\nSource for 715.37(4)(b) ↗\nWhen this exception applies · 715.37(4)(c)\n\nHas the clerk's duty under section 722.1 or section 722.2(5) to make reasonable efforts to provide the organization or its counsel a copy of the statement as soon as feasible after obtaining it.\n\nSource for 715.37(4)(c) ↗\nWording for 715.37(3)(c) · 715.37(3)\nParts of section 722(6) · 722(6)(a)\nParts of section 722(6) · 722(6)(b)\nRemediation agreement · 715.3(1)\nVictim · 715.3(1)\nCourt · 715.3(1) (from 715.37(4)(a))\nProsecutor · 2 (from 715.37(4)(c))\nOrganization · 715.3(1) (from 715.37(4)(c))\nThese explanations give context. The example only checks the facts listed in it.\n\nThis guide doesn’t include the full details of 722(6), 722, further references.",
+    "context": [
+      "When this exception applies · 715.37(4)(a)\n\nMust consider a victim or community impact statement, and any other evidence concerning a victim, when deciding whether to approve the agreement under subsection (6).\n\nSource for 715.37(4)(a) ↗",
+      "When this exception applies · 715.37(4)(b)\n\nMust make the inquiry referred to in subsection 722(2) at the application hearing.\n\nSource for 715.37(4)(b) ↗",
+      "When this exception applies · 715.37(4)(c)\n\nHas the clerk's duty under section 722.1 or section 722.2(5) to make reasonable efforts to provide the organization or its counsel a copy of the statement as soon as feasible after obtaining it.\n\nSource for 715.37(4)(c) ↗",
+      "Wording for 715.37(3)(c) · 715.37(3)\n\n(3) To determine whether to approve the agreement, the court hearing an application must consider (a) any reparations, statement and other measure referred to in paragraph 715.34(1)(g); (b) any statement made by the prosecutor under subsection 715.36(3); (c) any victim or community impact statement presented to the court; and (d) any victim surcharge referred to in paragraph 715.34(1)(h).\n\nSource for 715.37(3) ↗",
+      "Parts of section 722(6) · 722(6)(a)\n\nDuring presentation, the victim may have a photograph of themselves from before the offence if the court considers it non-disruptive.\n\nSource for 722(6)(a) ↗",
+      "Parts of section 722(6) · 722(6)(b)\n\nDuring presentation on the victim's behalf, the presenter may have a photograph of the victim from before the offence if the court considers it non-disruptive. Representative eligibility remains governed by section 2.2.\n\nSource for 722(6)(b) ↗",
+      "Remediation agreement · 715.3(1)\n\nIn Part XXII.1, a remediation agreement is an agreement between an organization accused of an offence and a prosecutor to stay proceedings related to that offence if the organization complies with its terms.\n\nSource for 715.3(1) ↗",
+      "Victim · 715.3(1)\n\nIn Part XXII.1, victim has the meaning in Criminal Code section 2 and, for an offence under section 3 or 4 of the Corruption of Foreign Public Officials Act, includes a person outside Canada.\n\nSource for 715.3(1) ↗",
+      "Court · 715.3(1) (from 715.37(4)(a))\n\nIn Part XXII.1, court means a superior court of criminal jurisdiction, but not a court of appeal.\n\nSource for 715.3(1) ↗",
+      "Prosecutor · 2 (from 715.37(4)(c))\n\nIn the Criminal Code, prosecutor means the Attorney General or, where the Attorney General does not intervene, the person who institutes proceedings under the Act, and includes counsel acting for either.\n\nSource for 2 ↗",
+      "Organization · 715.3(1) (from 715.37(4)(c))\n\nIn Part XXII.1, organization has the meaning in Criminal Code section 2, except that it does not include a public body, trade union or municipality.\n\nSource for 715.3(1) ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "feedback0": "Impact statement · Yes → No",
+    "changedLesson": "The prosecutor presents the case against the accused.\n\nWhat the example checks\nThis must be true\nImpact statement\nThis must be false\nSubsection 722 6\nSee an example\n\nThese facts don’t establish that this provision applies.\n\nImpact statement · No\nSubsection 722 6 · No\nRestore the example\n\nImpact statement · Yes → No\n\nCheck the starting conditions before deciding what follows.\n\nHow the rules fit together\nWhen this exception applies · 715.37(4)(a)\n\nMust consider a victim or community impact statement, and any other evidence concerning a victim, when deciding whether to approve the agreement under subsection (6).\n\nSource for 715.37(4)(a) ↗\nWhen this exception applies · 715.37(4)(b)\n\nMust make the inquiry referred to in subsection 722(2) at the application hearing.\n\nSource for 715.37(4)(b) ↗\nWhen this exception applies · 715.37(4)(c)\n\nHas the clerk's duty under section 722.1 or section 722.2(5) to make reasonable efforts to provide the organization or its counsel a copy of the statement as soon as feasible after obtaining it.\n\nSource for 715.37(4)(c) ↗\nWording for 715.37(3)(c) · 715.37(3)\nParts of section 722(6) · 722(6)(a)\nParts of section 722(6) · 722(6)(b)\nRemediation agreement · 715.3(1)\nVictim · 715.3(1)\nCourt · 715.3(1) (from 715.37(4)(a))\nProsecutor · 2 (from 715.37(4)(c))\nOrganization · 715.3(1) (from 715.37(4)(c))\nThese explanations give context. The example only checks the facts listed in it.\n\nThis guide doesn’t include the full details of 722(6), 722, further references.",
+    "questions": [
+      "1. Does this describe the example? Impact statement.",
+      "2. Does this describe the example? Subsection 722 6."
+    ],
+    "example": "What this means\nCriminal Code · section 715.37(4)\n\nFor a victim or community impact statement under subsection (3)(c), the rules in ss. 722 to 722.2 apply with necessary modifications, except subsection 722(6).\n\nThese facts fall within the scope checked here.\n\nYes — Impact statement\nNo — Subsection 722 6",
+    "allNo": "What this means\nCriminal Code · section 715.37(4)\n\nFor a victim or community impact statement under subsection (3)(c), the rules in ss. 722 to 722.2 apply with necessary modifications, except subsection 722(6).\n\nThese facts don’t establish that this provision applies.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — Impact statement",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-732.2-3-c-gate",
+    "rule": "CC-732.2-3-C",
+    "url": "http://localhost:3137/library/?block=cc-sentencing-dispositions-probation-administration&rule=CC-732.2-3-C#meaning-guide",
+    "heading": "Who gets to decide?",
+    "intro": "The court may decrease the period for which the probation order remains in force.",
+    "lesson": "Who · The court that made the probation order\n\nA law can be passed before it takes effect. The date it takes effect matters here.\n\nSummary conviction names a way of handling a criminal charge. It is not a summary of the facts.\n\nWhat the example checks\nAll of these must be true\nThe offender, probation officer or prosecutor applies to the court that made the probation order\nThe court hears the offender and one or both of the probation officer and the prosecutor\nSee an example\n\nLook for the choice here. Permission alone doesn’t require anyone to use it.\n\nHow the rules fit together\nCourt · 716\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "Court · 716\n\nFor Part XXIII, court means a superior court of criminal jurisdiction, a court of criminal jurisdiction, a justice or provincial court judge acting as a summary conviction court under Part XXVII, or a court hearing an appeal. The Code section 2 definitions of the two criminal courts, justice and provincial court judge are outside this slice.\n\nSource for 716 ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "feedback0": "The offender, probation officer or prosecutor applies to the court that made the probation order · Yes → No",
+    "changedLesson": "Who · The court that made the probation order\n\nA law can be passed before it takes effect. The date it takes effect matters here.\n\nSummary conviction names a way of handling a criminal charge. It is not a summary of the facts.\n\nWhat the example checks\nAll of these must be true\nThe offender, probation officer or prosecutor applies to the court that made the probation order\nThe court hears the offender and one or both of the probation officer and the prosecutor\nSee an example\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nThe offender, probation officer or prosecutor applies to the court that made the probation order · No\nThe court hears the offender and one or both of the probation officer and the prosecutor · Yes\nRestore the example\n\nThe offender, probation officer or prosecutor applies to the court that made the probation order · Yes → No\n\nLook for the choice here. Permission alone doesn’t require anyone to use it.\n\nHow the rules fit together\nCourt · 716\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Does this describe the example? The offender, probation officer or prosecutor applies to the court that made the probation order.",
+      "2. Does this describe the example? The court hears the offender and one or both of the probation officer and the prosecutor."
+    ],
+    "example": "What this means\nCriminal Code · section 732.2(3)(c)\n\nThe court may decrease the period for which the probation order remains in force.\n\nAll the listed conditions are present in this example.\n\nYes — The offender, probation officer or prosecutor applies to the court that made the probation order\nYes — The court hears the offender and one or both of the probation officer and the prosecutor",
+    "allNo": "What this means\nCriminal Code · section 732.2(3)(c)\n\nThe court may decrease the period for which the probation order remains in force.\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — The court hears the offender and one or both of the probation officer and the prosecutor",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-430-6-b-gate",
+    "rule": "CC-430-6-b",
+    "url": "http://localhost:3137/library/?block=cc-mischief-general&rule=CC-430-6-b#meaning-guide",
+    "heading": "When does this provision matter?",
+    "intro": "A work stoppage resulting from the employer and the bargaining agent acting for the worker failing to agree on a matter relating to the worker’s employment comes within the exclusion when it is the sole basis asserted for mischief.",
+    "lesson": "When this matters\n\nThe sole basis is stopping work because the employer and the bargaining agent acting for the worker could not agree on a matter relating to the worker’s employment.\n\nCheck the starting conditions before deciding what follows.\n\nHow the rules fit together\nHow this fits into the wider rule · 430(6)\n\nThe occurrence of a work stoppage within any one of paragraphs (a) to (c) does not by itself constitute mischief under section 430.\n\nConditions in this provision\nSource for 430(6) ↗\nWhen this exception applies · 430(6)(a) (from 430(6))\nWhen this exception applies · 430(6)(c) (from 430(6))\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "How this fits into the wider rule · 430(6)\n\nThe occurrence of a work stoppage within any one of paragraphs (a) to (c) does not by itself constitute mischief under section 430.\n\nConditions in this provision\nThe sole basis asserted for mischief is a work stoppage within one of paragraphs (a) to (c).\nSource for 430(6) ↗",
+      "When this exception applies · 430(6)(a) (from 430(6))\n\nA work stoppage resulting from the worker and employer failing to agree on a matter relating to the worker’s employment comes within the exclusion when it is the sole basis asserted for mischief.\n\nSource for 430(6)(a) ↗",
+      "When this exception applies · 430(6)(c) (from 430(6))\n\nA work stoppage resulting from the worker’s participation in a combination of workers or employees for their reasonable protection as workers or employees comes within the exclusion when it is the sole basis asserted for mischief.\n\nSource for 430(6)(c) ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "When this matters\n\nThe sole basis is stopping work because the employer and the bargaining agent acting for the worker could not agree on a matter relating to the worker’s employment.\n\nCheck the starting conditions before deciding what follows.\n\nHow the rules fit together\nHow this fits into the wider rule · 430(6)\n\nThe occurrence of a work stoppage within any one of paragraphs (a) to (c) does not by itself constitute mischief under section 430.\n\nConditions in this provision\nSource for 430(6) ↗\nWhen this exception applies · 430(6)(a) (from 430(6))\nWhen this exception applies · 430(6)(c) (from 430(6))\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Is the sole basis stopping work because the employer and the bargaining agent acting for the worker could not agree on a matter relating to the worker’s employment?"
+    ],
+    "example": "What this means\nCriminal Code · section 430(6)(b)\n\nA work stoppage resulting from the employer and the bargaining agent acting for the worker failing to agree on a matter relating to the worker’s employment comes within the exclusion when it is the sole basis asserted for mischief.\n\nThese facts fall within the scope checked here.\n\nYes — The sole basis is stopping work because the employer and the bargaining agent acting for the worker could not agree on a matter relating to the worker’s employment",
+    "allNo": "What this means\nCriminal Code · section 430(6)(b)\n\nA work stoppage resulting from the employer and the bargaining agent acting for the worker failing to agree on a matter relating to the worker’s employment comes within the exclusion when it is the sole basis asserted for mischief.\n\nThese facts don’t establish that this provision applies.\n\nNo — The sole basis is stopping work because the employer and the bargaining agent acting for the worker could not agree on a matter relating to the worker’s employment",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-695-1-gate",
+    "rule": "CC-695-1",
+    "url": "http://localhost:3137/library/?block=cc-appeals-supreme-court&rule=CC-695-1#meaning-guide",
+    "heading": "Who gets to decide?",
+    "intro": "On an appeal under Part XXI, the Supreme Court of Canada may make any order that the court of appeal might have made and any rule or order necessary to give effect to its judgment.",
+    "lesson": "Who · The Supreme Court of Canada\n\nWhat the example checks\nAll of these must be true\nPart XXI appeal\nOrder available below\nSee an example\n\nLook for the choice here. Permission alone doesn’t require anyone to use it.\n\nHow the rules fit together\nCourt of appeal · 673\nCourt of appeal · 2 (from 673)\nevery one, person, owner and similar… · 2 (from 673)\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "Court of appeal · 673\n\nFor Part XXI, court of appeal means the court of appeal defined in section 2 for the province or territory where the person was tried by indictment.\n\nSource for 673 ↗",
+      "Court of appeal · 2 (from 673)\n\nIn the Criminal Code, court of appeal means, in all provinces, the Court of Appeal.\n\nSource for 2 ↗",
+      "every one, person, owner and similar… · 2 (from 673)\n\nIn the Criminal Code, every one, person, owner and similar expressions include Her Majesty and an organization.\n\nSource for 2 ↗"
+    ],
+    "hints": [
+      "Check whether an appeal was filed and what happened to it. An intention to appeal doesn’t show it was filed."
+    ],
+    "sources": [],
+    "feedback0": "Part XXI appeal · Yes → No",
+    "changedLesson": "Who · The Supreme Court of Canada\n\nWhat the example checks\nAll of these must be true\nPart XXI appeal\nOrder available below\nSee an example\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nPart XXI appeal · No\nOrder available below · Yes\nRestore the example\n\nPart XXI appeal · Yes → No\n\nLook for the choice here. Permission alone doesn’t require anyone to use it.\n\nHow the rules fit together\nCourt of appeal · 673\nCourt of appeal · 2 (from 673)\nevery one, person, owner and similar… · 2 (from 673)\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Does this describe the example? Part XXI appeal.",
+      "2. Does this describe the example? Order available below."
+    ],
+    "example": "What this means\nCriminal Code · section 695(1)\n\nOn an appeal under Part XXI, the Supreme Court of Canada may make any order that the court of appeal might have made and any rule or order necessary to give effect to its judgment.\n\nAll the listed conditions are present in this example.\n\nYes — Part XXI appeal\nYes — Order available below",
+    "allNo": "What this means\nCriminal Code · section 695(1)\n\nOn an appeal under Part XXI, the Supreme Court of Canada may make any order that the court of appeal might have made and any rule or order necessary to give effect to its judgment.\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — Order available below",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cc-750-6-gate",
+    "rule": "CC-750-6",
+    "url": "http://localhost:3137/library/?block=cc-custody-administration&rule=CC-750-6#meaning-guide",
+    "heading": "What does this provision explain?",
+    "intro": "If competent authority sets aside the conviction, all disabilities imposed by section 750 because of it are removed. The text removes statutory disability; it does not specify automatic reinstatement to a previously vacated office.",
+    "lesson": "Indictable is a category of criminal offence. Check the charge rather than guessing from the incident.\n\nWhen this matters\n\nCompetent authority has set aside the conviction.\n\nHow the rules fit together\nParts of section 750 · 750(1)\n\nCrown office or other public employment held at conviction becomes vacant immediately if its holder is convicted of an indictable offence and sentenced for it to imprisonment for two years or longer.\n\nSource for 750(1) ↗\nParts of section 750 · 750(2)\nParts of section 750 · 750(3)\nParts of section 750 · 750(4)\nParts of section 750 · 750(5)\nevery one, person, owner and similar… · 2 (from 750(2))\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "Parts of section 750 · 750(1)\n\nCrown office or other public employment held at conviction becomes vacant immediately if its holder is convicted of an indictable offence and sentenced for it to imprisonment for two years or longer.\n\nSource for 750(1) ↗",
+      "Parts of section 750 · 750(2)\n\nThe provision states that a person within subsection (1) is incapable of occupying Crown office or other public employment, being elected or sitting or voting as a legislator, or exercising suffrage until the person undergoes the sentence or a punishment substituted by competent authority or receives a free pardon from the Sovereign. Subsection (6) separately removes a disability if the conviction is set aside. Electoral and legislative consequences remain reserved under the Charter, electoral statutes and applicable case law.\n\nSource for 750(2) ↗",
+      "Parts of section 750 · 750(3)\n\nAfter conviction of an offence listed in paragraphs (a) to (c), the person cannot contract with the Sovereign, receive any benefit under a contract between the Sovereign and anyone else, or hold office under the Sovereign. No sentence-length threshold applies to this subsection. See subsections (4) to (6) for restoration and removal.\n\nSource for 750(3) ↗",
+      "Parts of section 750 · 750(4)\n\nBefore a record suspension applied for under the Criminal Records Act is ordered, the person may apply to the Governor in Council to restore one or more capacities lost under subsection (3). S.C. 2012, c. 1, section 163(a) also treats a pardon application still pending on its commencement day, March 13, 2012, as within the record-suspension application reference. Reserve application in cases where no record-suspension application or qualifying pending pardon application was made.\n\nSource for 750(4) ↗",
+      "Parts of section 750 · 750(5)\n\nOn application under subsection (4), the Governor in Council may restore the applicant's subsection (3) capacities in whole or in part and attach conditions considered desirable in the public interest.\n\nSource for 750(5) ↗",
+      "every one, person, owner and similar… · 2 (from 750(2))\n\nIn the Criminal Code, every one, person, owner and similar expressions include Her Majesty and an organization.\n\nSource for 2 ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "Indictable is a category of criminal offence. Check the charge rather than guessing from the incident.\n\nWhen this matters\n\nCompetent authority has set aside the conviction.\n\nHow the rules fit together\nParts of section 750 · 750(1)\n\nCrown office or other public employment held at conviction becomes vacant immediately if its holder is convicted of an indictable offence and sentenced for it to imprisonment for two years or longer.\n\nSource for 750(1) ↗\nParts of section 750 · 750(2)\nParts of section 750 · 750(3)\nParts of section 750 · 750(4)\nParts of section 750 · 750(5)\nevery one, person, owner and similar… · 2 (from 750(2))\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Does this describe the situation? Competent authority has set aside the conviction."
+    ],
+    "example": "What this means\nCriminal Code · section 750(6)\n\nIf competent authority sets aside the conviction, all disabilities imposed by section 750 because of it are removed. The text removes statutory disability; it does not specify automatic reinstatement to a previously vacated office.\n\nThe example fits the definition’s checked conditions.\n\nYes — Competent authority has set aside the conviction",
+    "allNo": "What this means\nCriminal Code · section 750(6)\n\nIf competent authority sets aside the conviction, all disabilities imposed by section 750 because of it are removed. The text removes statutory disability; it does not specify automatic reinstatement to a previously vacated office.\n\nThe example falls outside the conditions checked here.\n\nNo — Competent authority has set aside the conviction",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-oasp-3-5-gate",
+    "rule": "OASP-3-5",
+    "url": "http://localhost:3137/library/?block=oas-pension-eligibility-amount&rule=OASP-3-5#meaning-guide",
+    "heading": "What is restricted?",
+    "intro": "Once a person's application for a partial monthly pension has been approved, the monthly pension payable to that person under Part I may not be increased on the basis of subsequent periods of residence in Canada.",
+    "lesson": "This restriction alone cannot decide guilt or establish that another action is allowed.\n\nHow the rules fit together\nApplication · 2\nPension · 2\nBenefit · 2 (from 2)",
+    "context": [
+      "Application · 2\n\n“application” means an application for a benefit.\n\nSource for 2 ↗",
+      "Pension · 2\n\n“pension” means a monthly pension authorized to be paid under Part I.\n\nSource for 2 ↗",
+      "Benefit · 2 (from 2)\n\n“benefit” means a pension, supplement or allowance.\n\nSource for 2 ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "This restriction alone cannot decide guilt or establish that another action is allowed.\n\nHow the rules fit together\nApplication · 2\nPension · 2\nBenefit · 2 (from 2)",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-oasp-2-minister-gate",
+    "rule": "OASP-2-MINISTER",
+    "url": "http://localhost:3137/library/?block=oas-pension-eligibility-amount&rule=OASP-2-MINISTER#meaning-guide",
+    "heading": "What does “Minister” mean here?",
+    "intro": "“Minister” means the Minister of Employment and Social Development.",
+    "lesson": "What the example checks\nAll of these must be true\nMinister of employment and social development\nAct context\nSee an example\n\nA definition explains the word in this Act. It doesn’t decide anyone’s eligibility.",
+    "context": [],
+    "hints": [],
+    "sources": [],
+    "feedback0": "Minister of employment and social development · Yes → No",
+    "changedLesson": "What the example checks\nAll of these must be true\nMinister of employment and social development\nAct context\nSee an example\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nMinister of employment and social development · No\nAct context · Yes\nRestore the example\n\nMinister of employment and social development · Yes → No\n\nA definition explains the word in this Act. It doesn’t decide anyone’s eligibility.",
+    "questions": [
+      "1. Does this describe the example? Minister of employment and social development.",
+      "2. Does this describe the example? Act context."
+    ],
+    "example": "What this means\nOld Age Security Act · section 2\n\n“Minister” means the Minister of Employment and Social Development.\n\nAll the listed conditions are present in this example.\n\nYes — Minister of employment and social development\nYes — Act context",
+    "allNo": "What this means\nOld Age Security Act · section 2\n\n“Minister” means the Minister of Employment and Social Development.\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — Act context",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-oasp-5-1b-gate",
+    "rule": "OASP-5-1B",
+    "url": "http://localhost:3137/library/?block=oas-pension-eligibility-amount&rule=OASP-5-1B#meaning-guide",
+    "heading": "What is restricted?",
+    "intro": "Except as provided in the Act (such as retroactive approval under section 8(1)–(2) in sibling block oas-pension-payment), no pension may be paid to any person in respect of any period before the day on which that person's application is approved.",
+    "lesson": "This restriction alone cannot decide guilt or establish that another action is allowed.\n\nHow the rules fit together\nPension · 2\nApplication · 2\nBenefit · 2 (from 2)\n\nThis guide doesn’t include the full details of 8(1).",
+    "context": [
+      "Pension · 2\n\n“pension” means a monthly pension authorized to be paid under Part I.\n\nSource for 2 ↗",
+      "Application · 2\n\n“application” means an application for a benefit.\n\nSource for 2 ↗",
+      "Benefit · 2 (from 2)\n\n“benefit” means a pension, supplement or allowance.\n\nSource for 2 ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "This restriction alone cannot decide guilt or establish that another action is allowed.\n\nHow the rules fit together\nPension · 2\nApplication · 2\nBenefit · 2 (from 2)\n\nThis guide doesn’t include the full details of 8(1).",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cwb-122.7-1.3b",
+    "rule": "CWB-122.7-1.3b",
+    "url": "http://localhost:3137/library/?block=ita-cwb&rule=CWB-122.7-1.3b#meaning-guide",
+    "heading": "What does this provision explain?",
+    "intro": "For the purposes of subsections 122.7(2) and (3), if an eligible individual had an eligible spouse for a taxation year and the eligible individual's working income for the year was greater than or equal to the eligible spouse's working income for the year, the eligible spouse's adjusted net income for the year is deemed to be the amount, if any, by which the eligible spouse's adjusted net income for the year (determined without reference to subsection 122.7(1.3)) exceeds the lesser of the eligible spouse's working income for the year and $14,000. This is the secondary earner exemption for the lower- or equal-earning spouse, applied to the spouse rather than to the eligible individual.",
+    "lesson": "“Deemed” means the law treats something as true for a particular purpose.\n\nHow the rules fit together\nParts of section 122.7(1.3) · 122.7(1.3)(a)\n\nFor the purposes of subsections 122.7(2) and (3), if an eligible individual had an eligible spouse for a taxation year and the eligible individual's working income for the year was less than the eligible spouse's working income for the year, the eligible individual's adjusted net income for the year is deemed to be the amount, if any, by which the eligible individual's adjusted net income for the year (determined without reference to subsection 122.7(1.3)) exceeds the lesser of the eligible individual's working income for the year and $14,000. This is the secondary earner exemption for the lower-earning spouse.\n\nSource for 122.7(1.3)(a) ↗\nAdjusted net income · 122.7(1)\nWorking income · 122.7(1)\nEligible spouse of an eligible individual · 122.7(1)\nEligible individual · 122.7(1)\nIneligible individual · 122.7(1) (from 122.7(1))\nCohabiting spouse or common-law partner · 122.7(1) (from 122.7(1))\nParent · 252(2)(a) (from 122.7(1))\nChild · 252(1) (from 122.7(1))\n\nThis guide doesn’t include the full details of 122.7(2), 122.7(3).",
+    "context": [
+      "Parts of section 122.7(1.3) · 122.7(1.3)(a)\n\nFor the purposes of subsections 122.7(2) and (3), if an eligible individual had an eligible spouse for a taxation year and the eligible individual's working income for the year was less than the eligible spouse's working income for the year, the eligible individual's adjusted net income for the year is deemed to be the amount, if any, by which the eligible individual's adjusted net income for the year (determined without reference to subsection 122.7(1.3)) exceeds the lesser of the eligible individual's working income for the year and $14,000. This is the secondary earner exemption for the lower-earning spouse.\n\nSource for 122.7(1.3)(a) ↗",
+      "Adjusted net income · 122.7(1)\n\nAdjusted net income of an individual for a taxation year is the amount that would be the individual's income for the year if, in computing that income, no amount were included under paragraph 56(1)(q.1) or subsection 56(6), in respect of any gain from a disposition of property to which section 79 applies, or in respect of a gain described in subsection 40(3.21), and no amount were deductible under paragraph 20(1)(ww) or 60(y) or (z). Paragraph (a) of the definition is repealed.\n\nSource for 122.7(1) ↗",
+      "Working income · 122.7(1)\n\nWorking income of an individual for a taxation year is the total of: (a) all amounts each of which would, if this Act were read without reference to section 8, be the individual's income for the year from an office or employment; (b) all amounts included because of paragraph 56(1)(n) or (o) or subparagraph 56(1)(r)(v) in computing the individual's income for a period in the year; and (c) all amounts each of which is the individual's income for the year from a business carried on by the individual otherwise than as a specified member of a partnership.\n\nSource for 122.7(1) ↗",
+      "Eligible spouse of an eligible individual · 122.7(1)\n\nAn eligible spouse of an eligible individual for a taxation year is an individual other than an ineligible individual who was resident in Canada throughout the taxation year and who was, at the end of the taxation year, the cohabiting spouse or common-law partner of the eligible individual.\n\nSource for 122.7(1) ↗",
+      "Eligible individual · 122.7(1)\n\nAn eligible individual for a taxation year is an individual other than an ineligible individual who was resident in Canada throughout the taxation year and who was, at the end of the taxation year, 19 years of age or older, or the cohabiting spouse or common-law partner of another individual, or the parent of a child with whom the individual resides. Only one of paragraphs (a), (b) and (c) need be satisfied.\n\nSource for 122.7(1) ↗",
+      "Ineligible individual · 122.7(1) (from 122.7(1))\n\nAn ineligible individual for a taxation year is an individual who is described in paragraph 149(1)(a) or (b) at any time in the year, or who — except where the individual has an eligible dependant for the year — was enrolled as a full-time student at a designated educational institution for a total of more than 13 weeks in the year, or who was confined to a prison or similar institution for a period of at least 90 days during the year. Any one branch suffices.\n\nSource for 122.7(1) ↗",
+      "Cohabiting spouse or common-law partner · 122.7(1) (from 122.7(1))\n\nCohabiting spouse or common-law partner of an individual at any time has the meaning assigned by section 122.6.\n\nSource for 122.7(1) ↗",
+      "Parent · 252(2)(a) (from 122.7(1))\n\nIn this Act, words referring to a parent of a taxpayer include a person whose child the taxpayer is, whose child the taxpayer had previously been within the meaning of paragraph 252(1)(b), or who is a parent of the taxpayer's spouse or common-law partner.\n\nSource for 252(2)(a) ↗",
+      "Child · 252(1) (from 122.7(1))\n\nIn this Act, words referring to a child of a taxpayer include: (a) a person of whom the taxpayer is the legal parent; (b) a person who is wholly dependent on the taxpayer for support and of whom the taxpayer has, or immediately before the person attained the age of 19 years had, in law or in fact, the custody and control; (c) a child of the taxpayer's spouse or common-law partner; and (e) a spouse or common-law partner of a child of the taxpayer. Paragraph (d) is repealed.\n\nSource for 252(1) ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "“Deemed” means the law treats something as true for a particular purpose.\n\nHow the rules fit together\nParts of section 122.7(1.3) · 122.7(1.3)(a)\n\nFor the purposes of subsections 122.7(2) and (3), if an eligible individual had an eligible spouse for a taxation year and the eligible individual's working income for the year was less than the eligible spouse's working income for the year, the eligible individual's adjusted net income for the year is deemed to be the amount, if any, by which the eligible individual's adjusted net income for the year (determined without reference to subsection 122.7(1.3)) exceeds the lesser of the eligible individual's working income for the year and $14,000. This is the secondary earner exemption for the lower-earning spouse.\n\nSource for 122.7(1.3)(a) ↗\nAdjusted net income · 122.7(1)\nWorking income · 122.7(1)\nEligible spouse of an eligible individual · 122.7(1)\nEligible individual · 122.7(1)\nIneligible individual · 122.7(1) (from 122.7(1))\nCohabiting spouse or common-law partner · 122.7(1) (from 122.7(1))\nParent · 252(2)(a) (from 122.7(1))\nChild · 252(1) (from 122.7(1))\n\nThis guide doesn’t include the full details of 122.7(2), 122.7(3).",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cwb-122.7-3c",
+    "rule": "CWB-122.7-3c",
+    "url": "http://localhost:3137/library/?block=ita-cwb&rule=CWB-122.7-3c#meaning-guide",
+    "heading": "How is the amount described?",
+    "intro": "An eligible individual who files a return of income for the taxation year and who may deduct an amount under subsection 118.3(1) in computing tax payable under this Part for the year is deemed to have paid, at the end of the year, on account of that tax, C minus D, where C is the lesser of $720 and 27% of the amount, if any, by which the individual's working income exceeds $1,150, and D — the branch for an eligible spouse entitled to deduct under subsection 118.3(1) — is 7.5% of the amount, if any, by which the total of the adjusted net incomes of the individual and of the eligible spouse exceeds $42,197. The halved 7.5% rate reflects that both spouses may claim the supplement. If the formula yields no positive amount, no amount is deemed paid.",
+    "lesson": "“Deemed” means the law treats something as true for a particular purpose.\n\nThis guide does not calculate a payment.\n\nHow the rules fit together\nEligible individual · 122.7(1)\nReturn of income filed by an individual · 122.7(1)\nWorking income · 122.7(1)\nAdjusted net income · 122.7(1)\nEligible spouse of an eligible individual · 122.7(1)\nif an eligible individual had an… · 122.7(1.3)(a)\nif an eligible individual had an… · 122.7(1.3)(b)\nIneligible individual · 122.7(1) (from 122.7(1))\nCohabiting spouse or common-law partner · 122.7(1) (from 122.7(1))\nParent · 252(2)(a) (from 122.7(1))\nChild · 252(1) (from 122.7(1))\n\nThis guide doesn’t include the full details of 118.3(1), further references.",
+    "context": [
+      "Eligible individual · 122.7(1)\n\nAn eligible individual for a taxation year is an individual other than an ineligible individual who was resident in Canada throughout the taxation year and who was, at the end of the taxation year, 19 years of age or older, or the cohabiting spouse or common-law partner of another individual, or the parent of a child with whom the individual resides. Only one of paragraphs (a), (b) and (c) need be satisfied.\n\nSource for 122.7(1) ↗",
+      "Return of income filed by an individual · 122.7(1)\n\nA return of income filed by an individual for a taxation year means a return of income, other than a return filed under subsection 70(2) or 104(23), paragraph 128(2)(e) or subsection 150(4), that is required to be filed for the year or that would be required to be filed if the individual had tax payable under this Part for the year.\n\nSource for 122.7(1) ↗",
+      "Working income · 122.7(1)\n\nWorking income of an individual for a taxation year is the total of: (a) all amounts each of which would, if this Act were read without reference to section 8, be the individual's income for the year from an office or employment; (b) all amounts included because of paragraph 56(1)(n) or (o) or subparagraph 56(1)(r)(v) in computing the individual's income for a period in the year; and (c) all amounts each of which is the individual's income for the year from a business carried on by the individual otherwise than as a specified member of a partnership.\n\nSource for 122.7(1) ↗",
+      "Adjusted net income · 122.7(1)\n\nAdjusted net income of an individual for a taxation year is the amount that would be the individual's income for the year if, in computing that income, no amount were included under paragraph 56(1)(q.1) or subsection 56(6), in respect of any gain from a disposition of property to which section 79 applies, or in respect of a gain described in subsection 40(3.21), and no amount were deductible under paragraph 20(1)(ww) or 60(y) or (z). Paragraph (a) of the definition is repealed.\n\nSource for 122.7(1) ↗",
+      "Eligible spouse of an eligible individual · 122.7(1)\n\nAn eligible spouse of an eligible individual for a taxation year is an individual other than an ineligible individual who was resident in Canada throughout the taxation year and who was, at the end of the taxation year, the cohabiting spouse or common-law partner of the eligible individual.\n\nSource for 122.7(1) ↗",
+      "if an eligible individual had an… · 122.7(1.3)(a)\n\nFor the purposes of subsections 122.7(2) and (3), if an eligible individual had an eligible spouse for a taxation year and the eligible individual's working income for the year was less than the eligible spouse's working income for the year, the eligible individual's adjusted net income for the year is deemed to be the amount, if any, by which the eligible individual's adjusted net income for the year (determined without reference to subsection 122.7(1.3)) exceeds the lesser of the eligible individual's working income for the year and $14,000. This is the secondary earner exemption for the lower-earning spouse.\n\nSource for 122.7(1.3)(a) ↗",
+      "if an eligible individual had an… · 122.7(1.3)(b)\n\nFor the purposes of subsections 122.7(2) and (3), if an eligible individual had an eligible spouse for a taxation year and the eligible individual's working income for the year was greater than or equal to the eligible spouse's working income for the year, the eligible spouse's adjusted net income for the year is deemed to be the amount, if any, by which the eligible spouse's adjusted net income for the year (determined without reference to subsection 122.7(1.3)) exceeds the lesser of the eligible spouse's working income for the year and $14,000. This is the secondary earner exemption for the lower- or equal-earning spouse, applied to the spouse rather than to the eligible individual.\n\nSource for 122.7(1.3)(b) ↗",
+      "Ineligible individual · 122.7(1) (from 122.7(1))\n\nAn ineligible individual for a taxation year is an individual who is described in paragraph 149(1)(a) or (b) at any time in the year, or who — except where the individual has an eligible dependant for the year — was enrolled as a full-time student at a designated educational institution for a total of more than 13 weeks in the year, or who was confined to a prison or similar institution for a period of at least 90 days during the year. Any one branch suffices.\n\nSource for 122.7(1) ↗",
+      "Cohabiting spouse or common-law partner · 122.7(1) (from 122.7(1))\n\nCohabiting spouse or common-law partner of an individual at any time has the meaning assigned by section 122.6.\n\nSource for 122.7(1) ↗",
+      "Parent · 252(2)(a) (from 122.7(1))\n\nIn this Act, words referring to a parent of a taxpayer include a person whose child the taxpayer is, whose child the taxpayer had previously been within the meaning of paragraph 252(1)(b), or who is a parent of the taxpayer's spouse or common-law partner.\n\nSource for 252(2)(a) ↗",
+      "Child · 252(1) (from 122.7(1))\n\nIn this Act, words referring to a child of a taxpayer include: (a) a person of whom the taxpayer is the legal parent; (b) a person who is wholly dependent on the taxpayer for support and of whom the taxpayer has, or immediately before the person attained the age of 19 years had, in law or in fact, the custody and control; (c) a child of the taxpayer's spouse or common-law partner; and (e) a spouse or common-law partner of a child of the taxpayer. Paragraph (d) is repealed.\n\nSource for 252(1) ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "“Deemed” means the law treats something as true for a particular purpose.\n\nThis guide does not calculate a payment.\n\nHow the rules fit together\nEligible individual · 122.7(1)\nReturn of income filed by an individual · 122.7(1)\nWorking income · 122.7(1)\nAdjusted net income · 122.7(1)\nEligible spouse of an eligible individual · 122.7(1)\nif an eligible individual had an… · 122.7(1.3)(a)\nif an eligible individual had an… · 122.7(1.3)(b)\nIneligible individual · 122.7(1) (from 122.7(1))\nCohabiting spouse or common-law partner · 122.7(1) (from 122.7(1))\nParent · 252(2)(a) (from 122.7(1))\nChild · 252(1) (from 122.7(1))\n\nThis guide doesn’t include the full details of 118.3(1), further references.",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-cwb-122.7-5b",
+    "rule": "CWB-122.7-5b",
+    "url": "http://localhost:3137/library/?block=ita-cwb&rule=CWB-122.7-5b#meaning-guide",
+    "heading": "When does this provision matter?",
+    "intro": "If an eligible individual has an eligible spouse for a taxation year and both individuals would be, but for subsection 122.7(5), eligible individuals for the purposes of subsection 122.7(2) for the year, and the individuals do not agree on which individual is the eligible individual, only the individual that the Minister designates is the eligible individual for the purposes of subsection 122.7(2) for the year.",
+    "lesson": "Check the starting conditions before deciding what follows.\n\nHow the rules fit together\nParts of section 122.7(5) · 122.7(5)(a)\n\nIf an eligible individual has an eligible spouse for a taxation year and both individuals would be, but for subsection 122.7(5), eligible individuals for the purposes of subsection 122.7(2) for the year, and the individuals agree on which individual is the eligible individual for the year, only that agreed individual is an eligible individual for the purposes of subsection 122.7(2) for the year.\n\nSource for 122.7(5)(a) ↗\nEligible individual · 122.7(1)\nEligible spouse of an eligible individual · 122.7(1)\nIneligible individual · 122.7(1) (from 122.7(1))\nCohabiting spouse or common-law partner · 122.7(1) (from 122.7(1))\nParent · 252(2)(a) (from 122.7(1))\nChild · 252(1) (from 122.7(1))\n\nThis guide doesn’t include the full details of 122.7(2).",
+    "context": [
+      "Parts of section 122.7(5) · 122.7(5)(a)\n\nIf an eligible individual has an eligible spouse for a taxation year and both individuals would be, but for subsection 122.7(5), eligible individuals for the purposes of subsection 122.7(2) for the year, and the individuals agree on which individual is the eligible individual for the year, only that agreed individual is an eligible individual for the purposes of subsection 122.7(2) for the year.\n\nSource for 122.7(5)(a) ↗",
+      "Eligible individual · 122.7(1)\n\nAn eligible individual for a taxation year is an individual other than an ineligible individual who was resident in Canada throughout the taxation year and who was, at the end of the taxation year, 19 years of age or older, or the cohabiting spouse or common-law partner of another individual, or the parent of a child with whom the individual resides. Only one of paragraphs (a), (b) and (c) need be satisfied.\n\nSource for 122.7(1) ↗",
+      "Eligible spouse of an eligible individual · 122.7(1)\n\nAn eligible spouse of an eligible individual for a taxation year is an individual other than an ineligible individual who was resident in Canada throughout the taxation year and who was, at the end of the taxation year, the cohabiting spouse or common-law partner of the eligible individual.\n\nSource for 122.7(1) ↗",
+      "Ineligible individual · 122.7(1) (from 122.7(1))\n\nAn ineligible individual for a taxation year is an individual who is described in paragraph 149(1)(a) or (b) at any time in the year, or who — except where the individual has an eligible dependant for the year — was enrolled as a full-time student at a designated educational institution for a total of more than 13 weeks in the year, or who was confined to a prison or similar institution for a period of at least 90 days during the year. Any one branch suffices.\n\nSource for 122.7(1) ↗",
+      "Cohabiting spouse or common-law partner · 122.7(1) (from 122.7(1))\n\nCohabiting spouse or common-law partner of an individual at any time has the meaning assigned by section 122.6.\n\nSource for 122.7(1) ↗",
+      "Parent · 252(2)(a) (from 122.7(1))\n\nIn this Act, words referring to a parent of a taxpayer include a person whose child the taxpayer is, whose child the taxpayer had previously been within the meaning of paragraph 252(1)(b), or who is a parent of the taxpayer's spouse or common-law partner.\n\nSource for 252(2)(a) ↗",
+      "Child · 252(1) (from 122.7(1))\n\nIn this Act, words referring to a child of a taxpayer include: (a) a person of whom the taxpayer is the legal parent; (b) a person who is wholly dependent on the taxpayer for support and of whom the taxpayer has, or immediately before the person attained the age of 19 years had, in law or in fact, the custody and control; (c) a child of the taxpayer's spouse or common-law partner; and (e) a spouse or common-law partner of a child of the taxpayer. Paragraph (d) is repealed.\n\nSource for 252(1) ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "Check the starting conditions before deciding what follows.\n\nHow the rules fit together\nParts of section 122.7(5) · 122.7(5)(a)\n\nIf an eligible individual has an eligible spouse for a taxation year and both individuals would be, but for subsection 122.7(5), eligible individuals for the purposes of subsection 122.7(2) for the year, and the individuals agree on which individual is the eligible individual for the year, only that agreed individual is an eligible individual for the purposes of subsection 122.7(2) for the year.\n\nSource for 122.7(5)(a) ↗\nEligible individual · 122.7(1)\nEligible spouse of an eligible individual · 122.7(1)\nIneligible individual · 122.7(1) (from 122.7(1))\nCohabiting spouse or common-law partner · 122.7(1) (from 122.7(1))\nParent · 252(2)(a) (from 122.7(1))\nChild · 252(1) (from 122.7(1))\n\nThis guide doesn’t include the full details of 122.7(2).",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-apb-707-2-gate",
+    "rule": "APB-707-2",
+    "url": "http://localhost:3137/library/?block=cc-attendance-process-b&rule=APB-707-2#meaning-guide",
+    "heading": "What step is required?",
+    "intro": "Where before expiration of the 30 days in section 707(1) a detained witness applies to be brought before a superior court judge, the judge shall fix a hearing time before expiration of the 30 days and cause notice to be given to the witness, the custodian, and any other specified persons; and at the fixed time the custodian shall cause the witness to be brought before a judge of the court.",
+    "lesson": "When this matters\n\nbefore expiration of the 30-day period in subsection 707(1), a detained witness applies to be brought before a judge of a superior court of criminal jurisdiction.\n\nA duty tells us what someone must do. It doesn’t tell us whether they did it.\n\nHow the rules fit together\nReferenced rule · 707(1)\n\nNo person shall be detained in custody under the authority of any provision of the Criminal Code, for the purpose only of appearing and giving evidence when required as a witness, for any period exceeding 30 days unless before the expiration of those 30 days they have been brought before a judge of a superior court of criminal jurisdiction in the province in which they are being detained.\n\nConditions in this provision\nSource for 707(1) ↗\nThese explanations give context. The example only checks the facts listed in it.",
+    "context": [
+      "Referenced rule · 707(1)\n\nNo person shall be detained in custody under the authority of any provision of the Criminal Code, for the purpose only of appearing and giving evidence when required as a witness, for any period exceeding 30 days unless before the expiration of those 30 days they have been brought before a judge of a superior court of criminal jurisdiction in the province in which they are being detained.\n\nConditions in this provision\nDetention is under the Criminal Code for the purpose only of appearing and giving evidence as a witness\nSource for 707(1) ↗"
+    ],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "When this matters\n\nbefore expiration of the 30-day period in subsection 707(1), a detained witness applies to be brought before a judge of a superior court of criminal jurisdiction.\n\nA duty tells us what someone must do. It doesn’t tell us whether they did it.\n\nHow the rules fit together\nReferenced rule · 707(1)\n\nNo person shall be detained in custody under the authority of any provision of the Criminal Code, for the purpose only of appearing and giving evidence when required as a witness, for any period exceeding 30 days unless before the expiration of those 30 days they have been brought before a judge of a superior court of criminal jurisdiction in the province in which they are being detained.\n\nConditions in this provision\nSource for 707(1) ↗\nThese explanations give context. The example only checks the facts listed in it.",
+    "questions": [
+      "1. Does this describe the situation? Before expiration of the 30-day period in subsection 707(1), a detained witness applies to be brought before a judge of a superior court of criminal jurisdiction."
+    ],
+    "example": "What this means\nCriminal Code · section 707(2)\n\nWhere prior to expiration of the 30 days in s. 707(1) a detained witness applies to be brought before a superior court judge, the judge shall fix a hearing time prior to expiration of the 30 days and cause notice to be given to the witness, the custodian, and any other specified persons; and at the fixed time the custodian shall cause the witness to be brought before a judge of the court.\n\nThe starting condition is present. The duty described above is the next step, even if it has not been carried out.\n\nYes — before expiration of the 30-day period in subsection 707(1), a detained witness applies to be brought before a judge of a superior court of criminal jurisdiction",
+    "allNo": "What this means\nCriminal Code · section 707(2)\n\nWhere prior to expiration of the 30 days in s. 707(1) a detained witness applies to be brought before a superior court judge, the judge shall fix a hearing time prior to expiration of the 30 days and cause notice to be given to the witness, the custodian, and any other specified persons; and at the fixed time the custodian shall cause the witness to be brought before a judge of the court.\n\nThis trigger for the duty is missing.\n\nNo — before expiration of the 30-day period in subsection 707(1), a detained witness applies to be brought before a judge of a superior court of criminal jurisdiction",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-apb-704-1-gate",
+    "rule": "APB-704-1",
+    "url": "http://localhost:3137/library/?block=cc-attendance-process-b&rule=APB-704-1#meaning-guide",
+    "heading": "Who gets to decide?",
+    "intro": "Where a person is bound by recognizance to give evidence in any proceedings and the justice is satisfied on written information under oath that the person is about to abscond or has absconded, may issue a warrant in Form 18 directing a peace officer to arrest that person and bring them before the court, judge, justice, or provincial court judge before whom they are bound to appear.",
+    "lesson": "Who · Justice\n\nA police officer is one example of a peace officer.\n\nWhat the example checks\nAll of these must be true\nPerson is bound by recognizance to give evidence in any proceedings\nJustice is satisfied on information in writing and under oath that the person is about to abscond or has absconded\nSee an example\n\nLook for the choice here. Permission alone doesn’t require anyone to use it.",
+    "context": [],
+    "hints": [
+      "Look for this finding in the decision or reasons. Leave it open if the decision maker hasn’t made the finding."
+    ],
+    "sources": [],
+    "feedback0": "Person is bound by recognizance to give evidence in any proceedings · Yes → No",
+    "changedLesson": "Who · Justice\n\nA police officer is one example of a peace officer.\n\nWhat the example checks\nAll of these must be true\nPerson is bound by recognizance to give evidence in any proceedings\nJustice is satisfied on information in writing and under oath that the person is about to abscond or has absconded\nSee an example\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nPerson is bound by recognizance to give evidence in any proceedings · No\nJustice is satisfied on information in writing and under oath that the person is about to abscond or has absconded · Yes\nRestore the example\n\nPerson is bound by recognizance to give evidence in any proceedings · Yes → No\n\nLook for the choice here. Permission alone doesn’t require anyone to use it.",
+    "questions": [
+      "1. Does this describe the example? Person is bound by recognizance to give evidence in any proceedings.",
+      "2. Does this describe the example? Justice is satisfied on information in writing and under oath that the person is about to abscond or has absconded."
+    ],
+    "example": "What this means\nCriminal Code · section 704(1)\n\nWhere a person is bound by recognizance to give evidence in any proceedings and the justice is satisfied on written information under oath that the person is about to abscond or has absconded, may issue a warrant in Form 18 directing a peace officer to arrest that person and bring them before the court, judge, justice, or provincial court judge before whom they are bound to appear.\n\nAll the listed conditions are present in this example.\n\nYes — Person is bound by recognizance to give evidence in any proceedings\nYes — Justice is satisfied on information in writing and under oath that the person is about to abscond or has absconded",
+    "allNo": "What this means\nCriminal Code · section 704(1)\n\nWhere a person is bound by recognizance to give evidence in any proceedings and the justice is satisfied on written information under oath that the person is about to abscond or has absconded, may issue a warrant in Form 18 directing a peace officer to arrest that person and bring them before the court, judge, justice, or provincial court judge before whom they are bound to appear.\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — Justice is satisfied on information in writing and under oath that the person is about to abscond or has absconded",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-apb-708.1-gate",
+    "rule": "APB-708.1",
+    "url": "http://localhost:3137/library/?block=cc-attendance-process-b&rule=APB-708.1#meaning-guide",
+    "heading": "When does this provision matter?",
+    "intro": "Has the same probative force as the original for the purposes of the Criminal Code.",
+    "lesson": "What the example checks\nAll of these must be true\nQualifying copy\nCode proceeding\nSee an example\n\nCheck the starting conditions before deciding what follows.",
+    "context": [],
+    "hints": [],
+    "sources": [],
+    "feedback0": "Qualifying copy · Yes → No",
+    "changedLesson": "What the example checks\nAll of these must be true\nQualifying copy\nCode proceeding\nSee an example\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nQualifying copy · No\nCode proceeding · Yes\nRestore the example\n\nQualifying copy · Yes → No\n\nCheck the starting conditions before deciding what follows.",
+    "questions": [
+      "1. Does this describe the example? Qualifying copy.",
+      "2. Does this describe the example? Code proceeding."
+    ],
+    "example": "What this means\nCriminal Code · section 708.1\n\nHas the same probative force as the original for the purposes of the Criminal Code.\n\nAll the listed conditions are present in this example.\n\nYes — Qualifying copy\nYes — Code proceeding",
+    "allNo": "What this means\nCriminal Code · section 708.1\n\nHas the same probative force as the original for the purposes of the Criminal Code.\n\nThe conditions must all hold together. Changing just this fact breaks the match.\n\nThe answers below are enough for this example. The other answers can change without changing this result.\n\nNo — Code proceeding",
+    "overflow": 0
+  },
+  {
+    "id": "calaw-clc-230-2.2",
+    "rule": "CLC-230-2.2",
+    "url": "http://localhost:3137/library/?block=clc-termination&rule=CLC-230-2.2#meaning-guide",
+    "heading": "What must employer do?",
+    "intro": "Check the outer deadline for the written benefits statement by route, using the notice day for combined notice shorter than two weeks.",
+    "lesson": "Who · Employer\n\nA duty tells us what someone must do. It doesn’t tell us whether they did it.",
+    "context": [],
+    "hints": [],
+    "sources": [],
+    "changedLesson": "Who · Employer\n\nA duty tells us what someone must do. It doesn’t tell us whether they did it.",
+    "overflow": 0
+  }
+]
