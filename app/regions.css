@@ -892,13 +892,6 @@
 .provinceLayers :is(.seg-unclaimed, .sw-unclaimed) {
   background: var(--red);
 }
-.provinceLayers .text-panel :is(.seg-done, .sw-done) {
-  background: #dcd6ca;
-}
-.provinceLayers .text-panel :is(.btile-done, .btile-done .status.done) {
-  background: #ebe6db;
-  color: var(--ink);
-}
 .provinceLayers #index {
   margin-top: 20px;
   border-top: 1px solid var(--line);

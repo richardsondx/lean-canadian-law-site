@@ -232,7 +232,7 @@ export default function ProvinceLayers({
                               (state === "unclaimed" ? "open" : state)
                             }
                           >
-                            {labels[state]}
+                            {state === "done" && <span aria-hidden="true">✓ </span>}{labels[state]}
                           </span>
                           {accepted?.rules ? (
                             <span className="btile-count">
