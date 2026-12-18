@@ -1,0 +1,44 @@
+{
+  "ontario": {
+    "revision": "d69a23ea02f899251ea47bc66a82e2a173b73604",
+    "sections": 137426,
+    "internal": 8756,
+    "references": 211224
+  },
+  "alberta": {
+    "revision": "f25b7be4d5338ddd01b3074bdc1bace96e704b1c",
+    "sections": 48716,
+    "internal": 2150,
+    "references": 59181
+  },
+  "british-columbia": {
+    "revision": "4c76b2b03e31584369eb68da036a22177b4be8b8",
+    "sections": 56078,
+    "internal": 3060,
+    "references": 87554
+  },
+  "manitoba": {
+    "revision": "c0b81aa9a635321c4056f5f79da08cc61010a64c",
+    "sections": 90713,
+    "internal": 645,
+    "references": 74531
+  },
+  "new-brunswick": {
+    "revision": "8e309c52ccd4b37749bee0775f3d176e7e32163e",
+    "sections": 69732,
+    "internal": 1711,
+    "references": 72391
+  },
+  "nova-scotia": {
+    "revision": "e76188146ead4b824362d9627c806ac79abd985f",
+    "sections": 40370,
+    "internal": 127,
+    "references": 49869
+  },
+  "saskatchewan": {
+    "revision": "4f94b2eca0bb01876400a0ea94a9d00198b50b7f",
+    "sections": 47015,
+    "internal": 329,
+    "references": 31751
+  }
+}

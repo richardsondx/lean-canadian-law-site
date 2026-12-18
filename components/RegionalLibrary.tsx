@@ -1,6 +1,7 @@
 "use client";
 import SourceIndex from "./SourceIndex";
-import { parentOf, cityPath } from "@/lib/city";
+import { PlaceFilters } from "./PlaceFilters";
+import { parentOf, contributionPath } from "@/lib/city";
 import { useEffect, useState } from "react";
 import { Intro, useCivic } from "./Civic";
 import { LibraryNav, cityName } from "./Regions";
@@ -118,7 +119,7 @@ export default function RegionalLibrary() {
     [jur, filter] = useState(""),
     [id, pick] = useState(""),
     [interactive, only] = useState(false);
-  const places = Object.keys(provinceCodes);
+
   const choices = Object.keys(cities).filter((c) => parentOf(c) === jur);
   const municipal = !!city && choices.includes(city);
   const name = (s: string) =>
@@ -208,52 +209,15 @@ export default function RegionalLibrary() {
         )}
       />
       <div className="regionNav places">
-        <label>
-          Province{" "}
-          <select
-            aria-label="Province"
-            value={jur}
-            onChange={(e) =>
-              update(
-                { jur: e.target.value, city: "", law: "", q: "", try: "" },
-                true,
-              )
-            }
-          >
-            <option value="">
-              {tr("All provinces", "Toutes les provinces")}
-            </option>
-            {places.map((s) => (
-              <option key={s} value={s}>
-                {name(s)}
-              </option>
-            ))}
-          </select>
-        </label>
-        {choices.length > 0 && (
-          <label>
-            {tr("Municipality", "Municipalité")}{" "}
-            <select
-              aria-label={tr("Municipality", "Municipalité")}
-              value={municipal ? city : ""}
-              onChange={(e) =>
-                update({ city: e.target.value, q: "", law: "", try: "" }, true)
-              }
-            >
-              <option value="">
-                {tr("Provincial laws", "Lois provinciales")}
-              </option>
-              {choices.map((c) => (
-                <option key={c} value={c}>
-                  {cityName(c)}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-        {jur && (
-          <a href={municipal ? cityPath(city) : "/jurisdictions/" + jur + "/"}>
-            {municipal ? cityName(city) : name(jur)} ·{" "}
+        <PlaceFilters
+          province={jur}
+          city={municipal ? city : ""}
+          change={(jur, city) =>
+            update({ jur, city, q: "", law: "", try: "" }, true)
+          }
+        />
+        {Object.hasOwn(provinceCodes, jur) && (
+          <a className="btn placeAction" href={contributionPath(jur, city)}>
             {tr("Contribute", "Contribuer")} →
           </a>
         )}

@@ -67,13 +67,13 @@ export default function TaskView({
   const repo = "https://github.com/richardsondx/lean-canadian-law";
   const briefUrl = siteConfig.domain + path + (lift ? "lift.txt" : "agent.txt");
   const done = b.status === "done";
-  const blocked = !done;
+  const blocked = !done && !(lift && (liftClaim || liftStage !== "prose-encoded"));
 
-  const lifted = lift && done && liftStage !== "prose-encoded";
+  const lifted = lift && liftStage !== "prose-encoded";
   const proof = lift && done && !lifted ? proofForLift(live, id) : undefined;
   const sources = proof ? proofSources(live, id) : [];
-  const unknown = lift && done && !lifted && !live.generatedAt;
-  const held = lift && done && liftClaim;
+  const unknown = lift && done && !lifted && !liftClaim && !live.generatedAt;
+  const held = lift && liftClaim;
   const status = displayStatus(b, live.claimsByBlock);
   const history = live.judgingHistory[id] ?? [];
   const checks = checksRun(live, b);
@@ -295,7 +295,7 @@ export default function TaskView({
         </aside>
       </header>
       {blocked ? (
-        <p className="taskNotice">{t.notOpenLine}</p>
+        <p className="taskNotice">{t.notOpenLine} <Link href={path}>{tr("Prerequisite · Complete Rules", "Prérequis · Terminer les règles")} →</Link></p>
       ) : unknown ? (
         <p className="taskNotice">
           {tr(

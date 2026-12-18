@@ -3,6 +3,7 @@ import { displayDate, torontoDay } from "@/lib/toronto.mjs";
 import type { Block } from "@/lib/claims";
 import files from "@/data/rule-files.json";
 import { LawHistory } from "@/components/LawHistory";
+import { rulesBlocker } from "@/lib/federal-gates";
 import CopyBox from "@/components/CopyBox";
 import { blockBrief, liftBrief } from "@/lib/briefs";
 import { proofForLift, reuseLabel, integrationLabel } from "@/lib/lift";
@@ -129,6 +130,7 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
     !isDone &&
     (status !== "unclaimed" ||
       leaseState(b, torontoDay(live.generatedAt) || b.updated) === "active");
+  const prerequisite = !taken && rulesBlocker(b, blocks, live.claimsByBlock);
   const briefUrl = pageUrl + (needsLift ? "/lift.txt" : "/agent.txt");
   const prompt = registryBlock
     ? (taken ? "Verify the GitHub claim first. If it is not mine, draft a waitlist request and stop.\n\n" : "") +
@@ -209,7 +211,7 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
         <aside>
           <div>
             <span className={`status ${statusClass(status)}`}>
-              {c.blockStatus[status] ?? status}
+              {prerequisite ? tr("Locked","Verrouillé") : c.blockStatus[status] ?? status}
             </span>
             {pr && <PrBadge n={pr} check={check} />}
           </div>
@@ -261,7 +263,14 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
           )}
         </aside>
       </header>
-      <section id="agent" className="agentStart">
+      {prerequisite ? (
+        <section className="agentStart">
+          <h2>{tr("Prerequisite", "Prérequis")}</h2>
+          {prerequisite === "text" || !deps.some(x => x.id === prerequisite)
+            ? <p>{tr("Waiting for a verified source or required block.", "En attente de la source ou du bloc requis.")}</p>
+            : <Link className="btn" href={"/b/"+prerequisite+"/"}>{deps.find(x=>x.id===prerequisite)?.title} →</Link>}
+        </section>
+      ) : <section id="agent" className="agentStart">
         <div>
           <h2>{tr("Start with your agent", "Démarrer avec votre agent")}</h2>
           <p>
@@ -282,7 +291,7 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
           {!isDone && !taken && <p>{t.pointsWrite}</p>}
         </div>
         <CopyBox text={prompt} />
-      </section>
+      </section>}
       {releaseText && <ReleaseClaim text={releaseText} />}
       {isDone && (
         <div className="blockTasks">

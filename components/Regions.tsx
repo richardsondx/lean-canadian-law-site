@@ -196,6 +196,7 @@ export function CityLinks({ slug }: { slug: string }) {
       <div className="provinceCards">
         {local.map((city) => (
           <Link key={city} href={cityPath(city)}>
+            <img src={"/flags/" + city + ".svg"} width="34" alt="" />
             <div>
               <strong>{cityName(city)}</strong>
               <br />

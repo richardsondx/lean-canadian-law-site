@@ -1,5 +1,6 @@
 "use client";
 import { displayDate } from "@/lib/toronto.mjs";
+import ProvinceProgress from "../ProvinceProgress";
 import ProvinceLayers from "../ProvinceLayers";
 import {provinceCodes} from "@/lib/province-work";
 import {ProvinceWork,CityLinks} from "../Regions";
@@ -28,7 +29,7 @@ export default function JurisdictionView({ slug }: { slug: string }) {
     : <>{b.started ? fill(t.builderStarted, { date: fmtDate(b.started) }) : null}{b.started && b.finished ? " " : null}{b.finished ? fill(t.builderFinished, { date: fmtDate(b.finished) }) : null}</>) : null;
   if(provinceCodes[slug])return <div className="wrap">
     <ProvinceWork slug={slug} />
-    <CityLinks slug={slug}/><ProvinceLayers slug={slug}/>
+    <CityLinks slug={slug}/><ProvinceProgress slug={slug}/><ProvinceLayers slug={slug}/>
     <section className="block"><h2>{lang==="fr"?"Dépôt provincial":"Provincial repository"}</h2>
     <p className="sub">{j.status==="Permission needed"?(lang==="fr"?j.reasonFr:j.reasonEn):jurNote(j.slug,j.note,lang)}</p>
     <JurPeople people={j.people}/><div className="regionNav">{j.repoUrl&&<a href={j.repoUrl}>{j.repoName} ↗</a>}<Link href={"/report/?jur="+slug}>{t.reportProblem}</Link><Link href={"/library/provincial/?jur="+slug}>{lang==="fr"?"Bibliothèque":"Law Library"} →</Link></div></section>

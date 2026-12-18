@@ -40,3 +40,16 @@ Only the Ontario ESA pilot has a local review adapter. One accepted Rules commit
 ## Next registry expansion
 
 Split broad code topics by provision and exception with stable IDs before opening claims. Preserve scope, edition, effective date, amendments and official-language anchors on each record. Replace a parent with child records atomically so the denominator cannot include both. Require a separate local adoption decision for each city. Keep release order independent of Text, Rules, Logic and Meaning. Recheck changed hashes and descendants before republishing evidence.
+
+## Local preview credits
+
+The Text layer credits source indexing at the repository level. The linked evidence and role are in [text-credits.json](../data/text-credits.json). A claimant is credited for the claim only. Indexing does not verify an interpretation or earn points. [Regional weights](../data/regional-scoring.json) mirror the federal scoring v2 file for the Ontario pilot. A reviewed local merge earns 100 plus one per rule for Rules, 75 for Logic or 50 for bilingual Meaning. Pending city proposals accrue no points.
+
+The following SVG files identify municipalities in the local preview. Review each file's reuse terms before publication, especially the two hosted on English Wikipedia.
+
+- [Toronto](https://commons.wikimedia.org/wiki/File:Flag_of_Toronto,_Canada.svg)
+- [Ottawa](https://commons.wikimedia.org/wiki/File:Flag_of_Ottawa,_Ontario.svg)
+- [Montréal](https://commons.wikimedia.org/wiki/File:Flag_of_Montreal.svg)
+- [Vancouver](https://commons.wikimedia.org/wiki/File:Flag_of_Vancouver.svg)
+- [Calgary](https://en.wikipedia.org/wiki/File:Flag_of_Calgary_(1983).svg)
+- [Edmonton](https://en.wikipedia.org/wiki/File:Flag_of_Edmonton.svg)

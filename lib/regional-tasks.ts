@@ -1,11 +1,35 @@
+import toronto from "@/data/toronto-pilot.json";
+export const tree = toronto.id;
 import scopes from "@/data/regional-scopes.json";
 import pilots from "@/data/regional-blocks.json";
 import board from "@/data/building.json";
 export const levels = ["text", "rules", "logic", "meaning"];
 export const esa = "on-esa-20-2";
+export type Account = { id: number; login: string; avatar: string };
+type Review = {
+  account: Account;
+  name: string;
+  layer: string;
+  answer?: string;
+  digest?: string;
+  reviewer?: Account;
+  rules?: number;
+};
 export type Evidence = {
+  gates?: Record<
+    string,
+    {
+      accepted: Review[];
+      work: Review | null;
+      next: string | null;
+      blockers: string[];
+    }
+  >;
+  account?: Account | null;
+  id: string;
   level: string | null;
   work: null | {
+    account?: Account | null;
     name: string;
     status: string;
     sha?: string;
@@ -13,9 +37,11 @@ export type Evidence = {
     answer?: string;
   };
   merged: {
+    account?: Account | null;
     name: string;
     sha: string;
     layer: string;
+    date?: string;
     points: number;
     rules: number;
   }[];
@@ -37,7 +63,7 @@ export const allTasks = (fr: boolean) => [
           ? "Loi de 2000 sur les normes d’emploi · par. 20 (2)"
           : p.title,
     })),
-  ...board.tasks.map((p) => ({
+  ...[toronto, ...board.tasks].map((p) => ({
     ...p,
     scope: p.scope === "ontario" ? "provincial" : p.scope,
     source: null,
@@ -59,10 +85,20 @@ export function status(
   i: number,
   data?: Evidence,
 ): "done" | "claimed" | "unclaimed" | "waiting" {
-  if (t.plan) return "waiting";
+  const gate = data?.gates?.[t.id];
+  if (t.source && !i) return "done";
+  if (t.id !== esa && t.id !== tree) {
+    if (gate?.work?.layer === levels[i]) return "claimed";
+    if (gate?.accepted[i]) return "done";
+    if (gate?.next !== levels[i]) return "waiting";
+    return "unclaimed";
+  }
+  if (t.id === tree && data?.id !== tree) return "waiting";
   if (!i) return "done";
-  if (t.id !== esa || !data) return "waiting";
+  if (data?.id !== t.id || !data) return "waiting";
   if (data.merged.some((m) => m.layer === levels[i])) return "done";
+  if (t.id === tree && !data.work && (!gate || gate.blockers.length))
+    return "waiting";
   return data.level === levels[i]
     ? data.work
       ? "claimed"
@@ -71,3 +107,14 @@ export function status(
 }
 export const taskLink = (t: Task, i = 1, from = "hub") =>
   "/tasks/" + t.id + "/?layer=" + levels[i] + "&from=" + from;
+
+export function writtenRules(tasks: Task[], data?: Evidence) {
+  return tasks.reduce(
+    (sum, t) =>
+      sum +
+      ((t.id === esa || t.id === tree) && t.id === data?.id
+        ? data.merged.reduce((s, m) => s + m.rules, 0)
+        : (data?.gates?.[t.id]?.accepted[1]?.rules ?? 0)),
+    0,
+  );
+}

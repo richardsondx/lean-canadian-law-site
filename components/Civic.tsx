@@ -10,6 +10,7 @@ import { ProvinceCards } from "./Regions";
 import Link from "next/link";
 import { useState } from "react";
 import { useLanguage } from "./LanguageProvider";
+import { rulesBlocker, meaningBlocker } from "@/lib/federal-gates";
 import { layerHistory } from "@/lib/completion";
 import { displayStatus, useSiteData } from "@/lib/site-data";
 import { blockRulesCount, statusClass } from "@/lib/data";
@@ -31,7 +32,7 @@ export function useCivic() {
         items,
         done: items.filter((b) => b.status === "done").length,
         open: items.filter(
-          (b) => displayStatus(b, live.claimsByBlock) === "unclaimed",
+          (b) => displayStatus(b, live.claimsByBlock) === "unclaimed" && !rulesBlocker(b,live.blocks,live.claimsByBlock),
         ).length,
         rules: items.reduce(
           (n, b) => n + (live.rulesByBlock[b.id] ?? blockRulesCount(b) ?? 0),
@@ -195,21 +196,20 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
   );
   const fullyVerified = (b: Block) => {
     const proof = proofs.blocks[b.id];
-    return b.status === "done" && proof?.encoded > 0 && proof.verified === proof.encoded;
+    return proof?.encoded > 0 && proof.verified === proof.encoded;
   };
   const status = (b: Block) => {
     if (semantic) {
-      if (b.status !== "done") return "waiting";
       if (fullyVerified(b)) return "done";
+      if (meaningBlocker(b.status,live.federalPicture.blockStages[b.id],live.meaningClaims?.[b.id],proofs.blocks[b.id]?.verified ?? 0)) return "waiting";
       return live.meaningClaims?.[b.id] ? "claimed" : "unclaimed";
     }
     if (text) return history.get(b.id)?.[0] ? "done" : "waiting";
+    if (!logic && rulesBlocker(b,live.blocks,live.claimsByBlock)) return "waiting";
     if (!logic) return displayStatus(b, live.claimsByBlock);
     if (history.get(b.id)?.[2]) return "done";
-    if (b.status !== "done") return "waiting";
-    return live.federalPicture.blockLiftClaims?.[b.id]?.state === "claimed"
-      ? "claimed"
-      : "unclaimed";
+    if (live.federalPicture.blockLiftClaims?.[b.id]?.state === "claimed") return "claimed";
+    return b.status === "done" ? "unclaimed" : "waiting";
   };
   const count = (items: Block[], state: string) =>
     items.filter((b) => status(b) === state).length;
@@ -220,7 +220,7 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
   ).length : 0;
   const waiting = ledger ? count(live.blocks, "waiting") : 0;
   const TaskLink = semantic ? "a" : Link;
-  const href = (b: Block) => semantic && b.status === "done" ? meaningTaskHref(b.id) :
+  const href = (b: Block) => text ? "/b/"+b.id+"/text/" : semantic ? meaningTaskHref(b.id) :
     "/b/" + b.id + (logic && b.status === "done" ? "/lift" : "");
   const description = (b: Block) => {
     const proof = logic && b.status === "done" && status(b) !== "done" && proofForLift(live, b.id);
@@ -231,7 +231,7 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
     (status(b) === "done"
       ? tr("Complete", "Terminé")
       : status(b) === "waiting"
-        ? semantic ? tr("Awaiting rules", "En attente de règles") : tr("Pending", "En attente")
+        ? semantic ? tr("Prerequisite required", "Prérequis requis") : tr("Pending", "En attente")
         : status(b) === "unclaimed"
           ? tr("Open", "Libre")
           : tr("Active", "En cours"));
@@ -243,7 +243,7 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
       live.counts.sections,
       live.counts.sections,
       0,
-      "/statutes",
+      "#layer1",
     ],
     [
       tr("02 · Rules written", "02 · Règles rédigées"),
@@ -330,7 +330,7 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
                       <>
                         {" "}
                         · {waiting}{" "}
-                        {tr("awaiting rules", "en attente de règles")}
+                        {tr("locked", "verrouillés")}
                       </>
                     )}
                   </>
@@ -348,7 +348,7 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
             </>
           ) : (
             bars.map(([name, n, max, busy, url, gated = 0], i) => (
-              <Link id={i === 0 ? "layer1" : undefined} className="meter" key={name} href={url}>
+              <Link className="meter" key={name} href={url}>
                 <div className="spread">
                   <span className="tip">
                     {name} ⓘ

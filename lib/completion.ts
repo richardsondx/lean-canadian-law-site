@@ -20,19 +20,7 @@ export function completion(block: SiteData["blocks"][number], live: SiteData) {
   return undefined;
 }
 
-// Both language shards for these chapters shipped on Dec 8 (f8b020c5, db1065b9).
-// Text measures source availability for today's scope, not the registry creation date.
-const chapters = new Set([
-  "B-3",
-  "C-46",
-  "C-8",
-  "E-5.6",
-  "E-15",
-  "I-3.3",
-  "O-9",
-  "P-24.501",
-  "S-22.7",
-]);
+import { textLanding, logicComplete } from "./federal-gates";
 const verifiedLogic = new Map(
   Object.entries(lifts).map(([id, [date, pr]]) => [
     id,
@@ -51,13 +39,12 @@ export function layerHistory(live: SiteData, date?: string) {
   return live.blocks.map((block) => {
     const stage = live.federalPicture.blockStages[block.id];
     const lifted =
-      stage === "logic-lifted" || stage === "bilingual-m3-verified";
+      logicComplete(stage);
     const claim = live.federalPicture.blockLiftClaims?.[block.id];
     const pr = verifiedLogic.get(block.id)?.pr ?? claim?.liftPr;
     const rules = block.status === "done";
-    const chapter = block.act.match(/\(([^()]+)\)$/)?.[1] ?? "";
     const dates = [
-      chapters.has(chapter) ? "2026-12-08" : undefined,
+      textLanding(block.act),
       rules ? completion(block, live)?.date : undefined,
       lifted
         ? (verifiedLogic.get(block.id)?.date ??

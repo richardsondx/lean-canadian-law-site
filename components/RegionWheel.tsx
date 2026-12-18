@@ -1,9 +1,15 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useCivic } from "./Civic";
 import { useEvidence } from "./Evidence";
-import { blocks, status, taskLink, levels, esa } from "@/lib/regional-tasks";
-import { cityPath as locationPath } from "@/lib/city";
+import {
+  blocks,
+  status,
+  taskLink,
+  levels,
+  tree,
+  writtenRules,
+} from "@/lib/regional-tasks";
 import { provinceCodes } from "@/lib/province-work";
 export default function RegionWheel({
   scope,
@@ -13,29 +19,11 @@ export default function RegionWheel({
   province?: string;
 }) {
   const { tr, lang } = useCivic(),
-    { data, error } = useEvidence();
+    { data, error } = useEvidence(province === "toronto" ? tree : undefined);
   const rows = blocks(lang === "fr", scope, province);
   const [selected, set] = useState(""),
     [focus, highlight] = useState(-1);
-  const [layer, choose] = useState(1);
-  useEffect(() => {
-    const sync = () => {
-      const value =
-        document.querySelector(".layerPicker")?.getAttribute("data-layer") ||
-        "rules";
-      const i = levels.indexOf(value);
-      choose(i >= 0 ? i : 1);
-    };
-    const target = document.querySelector(".layerPicker");
-    if (!target) return;
-    sync();
-    const observer = new MutationObserver(sync);
-    observer.observe(target, {
-      attributes: true,
-      attributeFilter: ["data-layer"],
-    });
-    return () => observer.disconnect();
-  }, []);
+  const layer = 1;
   const names = [
     tr("Text", "Texte"),
     tr("Rules", "Règles"),
@@ -59,9 +47,7 @@ export default function RegionWheel({
       </p>
     );
   const active = rows.find((t) => t.id === selected) || rows[0];
-  const ruleCount = rows.some((t) => t.id === esa)
-    ? (data?.merged.reduce((sum, m) => sum + m.rules, 0) ?? 0)
-    : 0;
+  const ruleCount = writtenRules(rows, data);
   const step = 360 / rows.length;
   const point = (r: number, a: number) =>
     [
@@ -147,7 +133,7 @@ export default function RegionWheel({
         })}
         <circle r="53" fill="none" stroke="#dbd5c9" />
         <text y="-1" fontSize="17" fontWeight="600">
-          {error && !municipal ? "—" : ruleCount}
+          {error && (!municipal || province === "toronto") ? "—" : ruleCount}
         </text>
         <text y="16">{tr("RULES", "RÈGLES")}</text>
       </svg>
@@ -156,17 +142,9 @@ export default function RegionWheel({
           <a
             key={name}
             href={
-              province && !municipal
+              province
                 ? "#layer-" + levels[i]
-                : (municipal
-                    ? locationPath(province!)
-                    : province
-                      ? "/jurisdictions/" + province + "/"
-                      : "/contribute/?scope=provincial") +
-                  (municipal || province ? "?" : "&") +
-                  "layer=" +
-                  levels[i] +
-                  "#layers"
+                : "/contribute/?scope=provincial&layer=" + levels[i] + "#layers"
             }
             onMouseEnter={() => highlight(i)}
             onMouseLeave={() => highlight(-1)}

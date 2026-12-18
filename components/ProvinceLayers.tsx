@@ -1,17 +1,29 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { blocks, esa, levels, status, taskLink } from "@/lib/regional-tasks";
+import { blocks, tree, levels, status, taskLink } from "@/lib/regional-tasks";
 import { useCivic } from "./Civic";
 import { useEvidence } from "./Evidence";
+import { TaskCredit } from "./TaskCredit";
+import { contributionPath, libraryPath, parentOf } from "@/lib/city";
 import LayerTip from "./LayerTip";
 import SourceIndex from "./SourceIndex";
 
-export default function ProvinceLayers({ slug }: { slug: string }) {
+export default function ProvinceLayers({
+  slug,
+  municipal = false,
+}: {
+  slug: string;
+  municipal?: boolean;
+}) {
   const { lang, tr } = useCivic();
-  const { data, error } = useEvidence();
+  const { data, error } = useEvidence(slug === "toronto" ? tree : undefined);
   const [indexOpen, showIndex] = useState(false);
-  const tasks = blocks(lang === "fr", "provincial", slug);
+  const tasks = blocks(
+    lang === "fr",
+    municipal ? "municipal" : "provincial",
+    slug,
+  );
   useEffect(() => {
     function restore() {
       const url = new URL(location.href);
@@ -29,11 +41,18 @@ export default function ProvinceLayers({ slug }: { slug: string }) {
   const headings = [
     [
       tr("Text", "Texte"),
-      tr("Indexed sources", "Sources indexées"),
-      tr(
-        "Each card opens the source details for one block. Search the full index for other Acts and regulations.",
-        "Ouvrez une fiche pour consulter ses sources. Recherchez les autres lois et règlements dans l’index complet.",
-      ),
+      municipal
+        ? tr("By-law sources", "Sources municipales")
+        : tr("Indexed sources", "Sources indexées"),
+      municipal
+        ? tr(
+            "Confirm the edition and local adoption of each by-law before encoding its rules.",
+            "Vérifiez la version et l’adoption locale de chaque règlement avant de rédiger ses règles.",
+          )
+        : tr(
+            "Text credit covers indexing. Open a card to verify its source and unlock Rules for that block.",
+            "Le texte est crédité dès son indexation. Ouvrez une fiche pour vérifier sa source et débloquer les règles du bloc.",
+          ),
     ],
     [
       tr("Rules block coverage", "Couverture des blocs de règles"),
@@ -62,7 +81,7 @@ export default function ProvinceLayers({ slug }: { slug: string }) {
   ];
   return (
     <div id="layers" className="provinceLayers">
-      {error && slug === "ontario" && (
+      {error && (
         <p role="status">
           {tr(
             "Local review unavailable. Claim and merge status may be incomplete.",
@@ -75,10 +94,10 @@ export default function ProvinceLayers({ slug }: { slug: string }) {
         const cards = tasks.map((t) => ({ t, state: status(t, i, data) }));
         const states = ["done", "claimed", "unclaimed", "waiting"] as const;
         const labels = {
-          done: i === 0 ? tr("Indexed", "Indexé") : tr("Done", "Terminé"),
+          done: tr("Done", "Terminé"),
           claimed: tr("Claimed", "Réservé"),
           unclaimed: tr("Open", "Libre"),
-          waiting: tr("Pending", "En attente"),
+          waiting: tr("Locked", "Verrouillé"),
         };
         const totals = states
           .map((key) => ({
@@ -102,23 +121,27 @@ export default function ProvinceLayers({ slug }: { slug: string }) {
               <div className="rulesHeading">
                 <h3>{title}</h3>
                 {i === 0 ? (
-                  <a
-                    className="btn"
-                    href="#index"
-                    onClick={() => showIndex(true)}
-                  >
-                    {tr("Search index", "Rechercher")} →
-                  </a>
+                  municipal ? (
+                    <a className="btn" href={libraryPath(parentOf(slug), slug)}>
+                      {tr("Law Library", "Bibliothèque")} →
+                    </a>
+                  ) : (
+                    <a
+                      className="btn"
+                      href="#index"
+                      onClick={() => showIndex(true)}
+                    >
+                      {tr("Search index", "Rechercher")} →
+                    </a>
+                  )
                 ) : (
                   <a
                     className="btn"
-                    href={
-                      "/contribute/?scope=provincial&layer=" +
-                      level +
-                      "&filter=" +
-                      slug +
-                      "#layers"
-                    }
+                    href={contributionPath(
+                      municipal ? parentOf(slug) : slug,
+                      municipal ? slug : "",
+                      level,
+                    )}
                   >
                     {tr("Contribute", "Contribuer")} →
                   </a>
@@ -144,7 +167,11 @@ export default function ProvinceLayers({ slug }: { slug: string }) {
               </div>
               <div className="act-group">
                 <div className="act-head">
-                  <h4>{tr("Acts and regulations", "Lois et règlements")}</h4>
+                  <h4>
+                    {municipal
+                      ? tr("Municipal by-laws", "Règlements municipaux")
+                      : tr("Acts and regulations", "Lois et règlements")}
+                  </h4>
                   <p className="act-progress">
                     {cards.length} {tr("blocks", "blocs")}
                   </p>
@@ -152,37 +179,47 @@ export default function ProvinceLayers({ slug }: { slug: string }) {
                 <div className="bt-grid">
                   {cards.map(({ t, state }) => {
                     const accepted =
-                      t.id === esa
+                      t.id === data?.id
                         ? data?.merged.find((m) => m.layer === level)
-                        : undefined;
+                        : data?.gates?.[t.id]?.accepted[i];
                     const holder =
                       accepted?.name ||
-                      (state === "claimed" ? data?.work?.name : undefined);
+                      (state === "claimed" ? data?.gates?.[t.id]?.work?.name ?? data?.work?.name : undefined);
                     const next =
-                      state === "waiting"
-                        ? [
-                            "",
-                            tr("Scope review required", "Périmètre à vérifier"),
-                            tr(
-                              "Requires accepted rules",
-                              "Règles acceptées requises",
-                            ),
-                            tr(
-                              "Requires verified logic",
-                              "Logique vérifiée requise",
-                            ),
-                          ][i]
+                      !i && t.source && data?.gates?.[t.id]?.next === "text"
+                        ? tr("Indexed · Review source", "Indexé · Vérifier la source")
+                        : state === "waiting"
+                        ? municipal && data?.gates?.[t.id]?.blockers.length
+                          ? tr(
+                              "Building prerequisites",
+                              "Prérequis du bâtiment",
+                            )
+                          : [
+                              tr("Source review required", "Source à vérifier"),
+                              tr(
+                                "Scope review required",
+                                "Périmètre à vérifier",
+                              ),
+                              tr(
+                                "Requires accepted rules",
+                                "Règles acceptées requises",
+                              ),
+                              tr(
+                                "Requires verified logic",
+                                "Logique vérifiée requise",
+                              ),
+                            ][i]
                         : state === "unclaimed"
                           ? tr("Ready to claim", "Prêt à réserver")
                           : holder
-                            ? "@" + holder
+                            ? ""
                             : t.source?.languages
                                 .map((l) => l.toUpperCase())
                                 .join(" · ");
                     return (
                       <a
                         className={"btile btile-" + state}
-                        href={taskLink(t, i, "province")}
+                        href={taskLink(t, i, municipal ? "city" : "province")}
                         key={t.id}
                       >
                         <span className="btile-name">{t.title}</span>
@@ -202,6 +239,7 @@ export default function ProvinceLayers({ slug }: { slug: string }) {
                           ) : null}
                         </span>
                         <span className="btile-ready">{next}</span>
+                        <TaskCredit task={t} index={i} data={data} />
                         <span className="cardTarget">
                           {tr("View task", "Voir la tâche")} →
                         </span>
@@ -210,7 +248,7 @@ export default function ProvinceLayers({ slug }: { slug: string }) {
                   })}
                 </div>
               </div>
-              {i === 0 && (
+              {i === 0 && !municipal && (
                 <details
                   id="index"
                   open={indexOpen}

@@ -8,6 +8,7 @@ import type { Block } from "@/lib/claims";
 import { blockRulesCount } from "@/lib/data";
 import { actLabel, blockTitle } from "@/lib/i18n";
 import CoverageStatus from "@/components/CoverageStatus";
+import { meaningBlocker } from "@/lib/federal-gates";
 import { meaning, partialQueue, meaningTaskHref, meaningPrompt, meaningQueueHref, repo } from "@/lib/meaning";
 import { useSiteData } from "@/lib/site-data";
 
@@ -23,10 +24,11 @@ export default function MeaningTaskView({ id, registryBlock }: { id: string; reg
   const verified = proof?.verified ?? 0;
   const rules = proof?.encoded ?? live.rulesByBlock[id] ?? (block ? blockRulesCount(block) : 0);
   const complete = rules > 0 && verified === rules;
-  const eligible = block?.status === "done";
+  const prerequisite = meaningBlocker(block?.status, live.federalPicture.blockStages[id], claim, verified);
+  const eligible = !prerequisite;
   const next = !claim && !verified && eligible ? partialQueue(live.blocks, blocks, live.meaningClaims)[0]?.block : undefined;
   const review = complete || Boolean(claim?.pr);
-  const status = !eligible ? tr("Waiting for rules", "En attente des règles")
+  const status = !eligible ? tr("Locked", "Verrouillé")
     : complete ? tr("Complete", "Terminé")
     : claim?.pr ? tr("In review", "En révision")
     : claim ? tr("Claimed", "Réservé")
@@ -68,7 +70,14 @@ export default function MeaningTaskView({ id, registryBlock }: { id: string; reg
         </aside>
       </header>
       <CoverageStatus />
-      {!live.meaningCoverage ? null : next ? (
+      {prerequisite ? (
+        <section className="agentStart">
+          <h2>{tr("Prerequisite", "Prérequis")}</h2>
+          <a className="btn" href={"/b/" + id + (prerequisite === "logic" ? "/lift/" : "/")}>
+            {prerequisite === "logic" ? tr("Complete Logic", "Terminer la logique") : tr("Complete Rules", "Terminer les règles")} →
+          </a>
+        </section>
+      ) : !live.meaningCoverage ? null : next ? (
         <section className="agentStart">
           <div>
             <h2>{tr("Finish a partial block first", "Terminez d’abord un bloc partiel")}</h2>
@@ -77,7 +86,7 @@ export default function MeaningTaskView({ id, registryBlock }: { id: string; reg
           </div>
           <a className="btn" href={meaningTaskHref(next.id)}>{blockTitle(next.id, next.title, lang)} →</a>
         </section>
-      ) : eligible ? (
+      ) : (
         <>
           <section id="agent" className="agentStart" aria-labelledby="meaning-agent-title">
             <div>
@@ -98,11 +107,6 @@ export default function MeaningTaskView({ id, registryBlock }: { id: string; reg
             </details>
           )}
         </>
-      ) : (
-        <p>{tr(
-          "The rules must be encoded before the Meaning task opens.",
-          "Les règles doivent être encodées avant l’ouverture de la tâche de vérification du sens.",
-        )}</p>
       )}
     </div>
   );

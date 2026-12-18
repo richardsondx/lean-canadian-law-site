@@ -1,5 +1,7 @@
 """Single local integration branch. Accepted Git ancestry is the points ledger."""
 
+from functools import partial
+import toronto
 import hashlib, json, os, re, subprocess, tempfile, time
 from pathlib import Path
 
@@ -8,6 +10,8 @@ repo = ROOT.parent / "provincial-repos/lean-ontario-law"
 branch = "refs/heads/local-reviewed" + os.getenv("REVIEW_SUFFIX", "")
 base = "refs/heads/local-contributions"
 layers = ["rules", "logic", "meaning"]
+weights = json.loads((ROOT / "data/regional-scoring.json").read_text())["weights"]
+awards = [weights["newBlock"] + weights["perRule"], weights["liftBlock"], weights["bilingualProof"]]
 (source,) = [
     row
     for row in json.loads((ROOT / "data/regional-blocks.json").read_text())
@@ -20,10 +24,10 @@ def check(condition, why):
         raise ValueError(why)
 
 
-def git(*args, data=None, env=None):
+def git(*args, data=None, env=None, cwd=repo):
     return subprocess.run(
         ["git", *args],
-        cwd=repo,
+        cwd=cwd,
         env=env,
         input=data,
         text=True,
@@ -33,7 +37,7 @@ def git(*args, data=None, env=None):
     ).stdout.strip()
 
 
-def commit(parent, name, level, body):
+def commit(parent, name, level, body, git, prefix, title):
     with tempfile.TemporaryDirectory() as tmp:
         env = dict(
             os.environ,
@@ -49,12 +53,12 @@ def commit(parent, name, level, body):
             "update-index",
             "--add",
             "--cacheinfo",
-            "100644," + blob + ",OnLaw/ESA20" + level.title() + ".lean",
+            "100644," + blob + "," + prefix + level.title() + ".lean",
             env=env,
         )
         tree = git("write-tree", env=env)
         sha = git(
-            "commit-tree", tree, "-p", parent, "-m", "ESA 20(2) " + level, env=env
+            "commit-tree", tree, "-p", parent, "-m", title + level, env=env
         )
         git("update-ref", "refs/submissions/" + sha, sha)
         return sha
@@ -92,24 +96,41 @@ theorem paired (agreed : Bool) (a b : Nat) : meaning agreed a b ↔ sourceFR agr
     return body
 
 
-def run(db, q):
+def run(db, q, account=None):
+    task = q.get("id", source["id"])
+    check(task in (source["id"], toronto.task), "Unknown task")
+    return review(db, q, task == toronto.task, account)
+
+
+def review(db, q, city, account):
+    cwd = toronto.repo if city else repo
+    command = partial(git, cwd=cwd)
+    prefix = "TorontoLaw/Ch813F" if city else "OnLaw/ESA20"
+    title = "Toronto 813-12F " if city else "ESA 20(2) "
+    record_id = 2 if city else 1
+    task = toronto.task if city else source["id"]
+    points = [awards[0], awards[1], 0] if city else awards
+
     action = q.get("action")
     now = int(time.time())
     db.execute("CREATE TABLE IF NOT EXISTS pilot(id INTEGER PRIMARY KEY,body TEXT)")
     db.execute(
         "CREATE TABLE IF NOT EXISTS accepted(sha TEXT PRIMARY KEY,base TEXT,layer TEXT)"
     )
-    record = db.execute("SELECT body FROM pilot WHERE id=1").fetchone()
+    db.execute("CREATE TABLE IF NOT EXISTS review_accounts(sha TEXT PRIMARY KEY, account TEXT NOT NULL)")
+    record = db.execute("SELECT body FROM pilot WHERE id=?", (record_id,)).fetchone()
     work = json.loads(record[0]) if record else None
-    start = git("rev-parse", base)
-    ref = git("for-each-ref", "--format=%(objectname)", branch)
+    start = command("rev-parse", base)
+    ref = command("for-each-ref", "--format=%(objectname)", branch)
     head = ref or start
+    if city:
+        toronto.verify(head)
     merged = []
     for i, sha in enumerate(
-        git("rev-list", "--reverse", start + ".." + head).splitlines()
+        command("rev-list", "--reverse", start + ".." + head).splitlines()
     ):
         check(
-            i < 3 and git("log", "-1", "--format=%s", sha) == "ESA 20(2) " + layers[i],
+            i < 3 and command("log", "-1", "--format=%s", sha) == title + layers[i],
             "Unexpected integration history",
         )
         check(
@@ -119,39 +140,48 @@ def run(db, q):
             ).fetchone(),
             "Missing local review receipt",
         )
+        identity = db.execute("SELECT account FROM review_accounts WHERE sha=?", (sha,)).fetchone()
         merged.append(
             dict(
-                name=git("log", "-1", "--format=%an", sha),
+                account=json.loads(identity[0]) if identity else None,
+                name=command("log", "-1", "--format=%an", sha),
+                date=command("log", "-1", "--format=%cI", sha),
                 sha=sha,
                 layer=layers[i],
                 rules=int(i == 0),
-                points=[101, 75, 50][i],
+                points=points[i],
             )
         )
     if work and (work["expires"] <= now or work.get("sha") == head):
         work = None
     level = layers[len(merged)] if len(merged) < 3 else None
     if action != "read":
-        name = q.get("name")
+        # Only an explicit @me can use the signed-in host. Ignore client profile fields.
+        identity = account if q.get("name") == "@me" else None
+        if q.get("name") == "@me":
+            check(identity, "GitHub host account unavailable")
+        name = identity["login"] if identity else q.get("name")
         check(
             isinstance(name, str) and re.fullmatch("[a-zA-Z0-9_-]{1,39}", name),
             "Enter a local alias",
         )
         check(
-            level and q.get("layer") == level and q.get("id") == source["id"],
+            level and q.get("layer") == level and q.get("id") == task,
             "Layer unavailable",
         )
-        check(
-            hashlib.sha256(
-                (git("show", head + ":docs/esa-20-2.json") + "\n").encode()
-            ).hexdigest()
-            == source["sha256"],
-            "Source changed",
-        )
+        if not city:
+            check(
+                hashlib.sha256(
+                    (command("show", head + ":docs/esa-20-2.json") + "\n").encode()
+                ).hexdigest()
+                == source["sha256"],
+                "Source changed",
+            )
         if action == "claim":
             check(not work, "Already claimed")
             work = dict(
                 name=name,
+                account=identity,
                 parent=head,
                 start=now,
                 expires=now + 172800,
@@ -159,39 +189,40 @@ def run(db, q):
             )
         else:
             check(
-                work and work["name"] == name and work["parent"] == head,
+                work and work["name"] == name and work["parent"] == head
+                and work.get("account") == identity,
                 "Claim missing, expired or stale",
             )
             if action == "release":
                 work = None
             elif action == "submit":
                 prior = (
-                    git(
+                    command(
                         "show",
-                        head + ":OnLaw/ESA20" + merged[-1]["layer"].title() + ".lean",
+                        head + ":" + prefix + merged[-1]["layer"].title() + ".lean",
                     )
                     + "\n"
                     if merged
                     else ""
                 )
                 check(isinstance(q.get("answer"), str), "Missing answer")
-                body = candidate(level, q.get("answer", "").strip(), prior)
+                body = (toronto.candidate if city else candidate)(level, q.get("answer", "").strip(), prior)
                 work.update(
                     status="submitted",
-                    sha=commit(head, name, level, body),
+                    sha=commit(head, name, level, body, command, prefix, title),
                     feedback="",
                     answer=q["answer"],
                 )
             elif action == "judge":
                 check(work["status"] == "submitted", "Submit first")
                 sha = work["sha"]
-                body = git("show", sha + ":OnLaw/ESA20" + level.title() + ".lean")
+                body = command("show", sha + ":" + prefix + level.title() + ".lean")
                 result = subprocess.run(
                     ["lean", "--stdin"],
                     input=body,
                     text=True,
                     capture_output=True,
-                    cwd=repo,
+                    cwd=cwd,
                     timeout=20,
                 )
                 ok = result.returncode == 0 and "sorry" not in result.stdout
@@ -199,27 +230,30 @@ def run(db, q):
                     status="passed" if ok else "revise",
                     feedback="Lean 4.23 proved equivalence over the scoped inputs."
                     if ok
-                    else "Proof failed. Check agreement and the 29, 30 and 31 minute boundaries.\n"
+                    else "Proof failed. Check A–E, mixed stems and 299/300/301 mm." if city else "Proof failed. Check agreement and the 29, 30 and 31 minute boundaries.\n"
                     + result.stdout[:360],
                 )
             elif action == "merge":
                 check(
                     work["status"] == "passed"
-                    and git("rev-parse", work["sha"] + "^") == head,
+                    and command("rev-parse", work["sha"] + "^") == head,
                     "No passing revision",
                 )
                 db.execute(
                     "INSERT OR IGNORE INTO accepted VALUES(?,?,?)",
                     (work["sha"], start, level),
                 )
-                git("update-ref", branch, work["sha"], ref or "0" * 40)
-                db.execute("DELETE FROM pilot")
-                return run(db, {"action": "read"})
+                if identity:
+                    db.execute("INSERT INTO review_accounts VALUES(?,?)",
+                               (work["sha"], json.dumps(identity)))
+                command("update-ref", branch, work["sha"], ref or "0" * 40)
+                db.execute("DELETE FROM pilot WHERE id=?", (record_id,))
+                return review(db, {"action": "read"}, city, account)
             else:
                 raise ValueError("Unknown action")
             if work:
                 work["expires"] = min(now + 172800, work["start"] + 14 * 86400)
-        db.execute("INSERT OR REPLACE INTO pilot VALUES(1,?)", (json.dumps(work),))
+        db.execute("INSERT OR REPLACE INTO pilot VALUES(?,?)", (record_id, json.dumps(work)))
     return dict(
-        work=work, merged=merged, level=level, head=head, source=source["sha256"]
+        account=account, work=work, merged=merged, level=level, head=head, id=task, source=toronto.digest if city else source["sha256"]
     )

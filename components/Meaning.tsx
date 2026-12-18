@@ -4,13 +4,14 @@ import { useCivic } from "./Civic";
 import BlockCredits from "./BlockCredits";
 import { blockRulesCount, mergeBlockContributors } from "@/lib/data";
 import CoverageStatus from "@/components/CoverageStatus";
+import { meaningBlocker } from "@/lib/federal-gates";
 import { meaning, partialQueue, meaningTaskHref, recommendedModels } from "@/lib/meaning";
 import { blockTitle, dict } from "@/lib/i18n";
 
 export default function Meaning() {
   const { live, groups, tr, lang, fmt } = useCivic();
   const { blocks, url } = live.meaningCoverage ?? meaning();
-  const eligible = live.blocks.filter((b) => b.status === "done");
+  const eligible = live.blocks.filter(b => b.status === "done" || live.meaningClaims?.[b.id] || blocks[b.id]?.verified);
   useEffect(() => {
     if (location.hash !== "#layer4") return;
     const section = document.getElementById("layer4");
@@ -47,12 +48,14 @@ export default function Meaning() {
   const state = (b: Block) => {
     if (full(b.id)) return "done";
     if (live.meaningClaims?.[b.id]) return "claimed";
+    if (meaningBlocker(b.status, live.federalPicture.blockStages[b.id], false, blocks[b.id]?.verified ?? 0)) return "locked";
     return blocks[b.id]?.verified ? "partial" : "open";
   };
   const names = {
     done: tr("Complete", "Terminé"),
     claimed: tr("Claimed", "Réservé"),
     partial: tr("Partial", "Partiel"),
+    locked: tr("Requires Logic", "Logique requise"),
     open: tr("Unclaimed", "Libre"),
   };
   const states = Object.keys(names) as (keyof typeof names)[];
@@ -81,7 +84,7 @@ export default function Meaning() {
           <p style={{ margin: 0 }}>
             <a href={url}>
               {fmt(eligible.filter((b) => full(b.id)).length)} / {fmt(eligible.length)}{" "}
-              {tr("eligible blocks verified", "blocs admissibles vérifiés")} ↗
+              {tr("tracked blocks verified", "blocs suivis vérifiés")} ↗
             </a>
             {" · "}
             {tr(
@@ -130,7 +133,7 @@ export default function Meaning() {
           </div>
         )}
         {groups.map((g) => {
-          const items = g.items.filter((b) => b.status === "done");
+          const items = g.items.filter((b) => eligible.some(x => x.id === b.id));
           if (!items.length) return null;
           return (
             <div className="act-group" key={g.act}>

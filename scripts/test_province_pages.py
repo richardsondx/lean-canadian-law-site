@@ -50,5 +50,28 @@ class ProvincePages(unittest.TestCase):
                     self.assertTrue((root / "out/tasks" / key / "index.html").exists())
 
 
+    def test_city_cards(self):
+        tasks = json.loads((root / "data/building.json").read_text())["tasks"]
+        tasks.append(json.loads((root / "data/toronto-pilot.json").read_text()))
+        levels = ["text", "rules", "logic", "meaning"]
+        pages = list((root / "out/jurisdictions").glob("*/*/index.html"))
+        self.assertEqual({p.parent.name for p in pages},
+                         {t["city"] for t in tasks if t["scope"] == "municipal"})
+        for path in pages:
+            city = path.parent.name
+            with self.subTest(city=city):
+                page = Cards()
+                page.feed(path.read_text())
+                keys = [t["id"] for t in tasks
+                        if t["scope"] == "municipal" and t["city"] == city]
+                self.assertEqual(page.layers, ["layer-" + level for level in levels])
+                self.assertCountEqual(page.links, [
+                    f"/tasks/{key}/?layer={level}&from=city"
+                    for level in levels for key in keys
+                ])
+                for key in keys:
+                    self.assertTrue((root / "out/tasks" / key / "index.html").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

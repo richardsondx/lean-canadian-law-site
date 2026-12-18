@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "adopted": "2026-12-10",
+  "note": "Leaderboard weights for Lean Canadian Law. The site mirrors this file. Work scored under version 1 keeps its points; version 2 adds categories, it never rescores past work. See docs/design-plan.md.",
+  "weights": {
+    "newBlock": 100,
+    "liftBlock": 75,
+    "bilingualProof": 50,
+    "anomalyFinding": 40,
+    "independentCheck": 30,
+    "machinery": 150,
+    "perRule": 1,
+    "perTypedRuleBonus": 1
+  },
+  "tracks": ["Claim: <block-id>", "Lift: <block-id>", "Bilingual: <block-id>", "Finding: <claim>", "Machinery: <name>"]
+}

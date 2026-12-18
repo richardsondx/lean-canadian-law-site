@@ -1,4 +1,5 @@
 import { blocks, challenge as bakedChallenge, findings as bakedFindings, judgeQueue, rulesCount, type ClaimIssue, type Finding, type NamedChallenge } from "./data";
+import { rulesBlocker } from "./federal-gates";
 import config from "@/data/site-config.json";
 const base = config.domain;
 
@@ -54,7 +55,7 @@ export function derivePriority(blocksArg = blocks, queueArg = judgeQueue, inputs
   // a. The current named challenge, when a sponsor has named one and
   // its block has not landed yet. A completed challenge retires itself.
   const challengeBlock = challenge.current?.blockId ? blocks.find(b => b.id === challenge.current!.blockId) : undefined;
-  if (challenge.current && challengeBlock?.status !== "done") {
+  if (challenge.current && challengeBlock?.status !== "done" && (!challengeBlock || !rulesBlocker(challengeBlock, blocks, claimsByBlock))) {
     const c = challenge.current;
     items.push({
       kind: "challenge",
@@ -99,7 +100,7 @@ export function derivePriority(blocksArg = blocks, queueArg = judgeQueue, inputs
   // unclaimed in the registry and no claim issue waiting on it.
   const familyBlocks = MILESTONE_FAMILY_IDS
     .map(id => blocks.find(b => b.id === id))
-    .filter((b): b is NonNullable<typeof b> => !!b && b.status === "unclaimed" && !claimsByBlock[b.id])
+    .filter((b): b is NonNullable<typeof b> => !!b && b.status === "unclaimed" && !claimsByBlock[b.id] && !rulesBlocker(b, blocks, claimsByBlock))
     .sort((a, b) => (rulesCount(a) ?? Number.POSITIVE_INFINITY) - (rulesCount(b) ?? Number.POSITIVE_INFINITY));
   const blockItem = (b: (typeof familyBlocks)[number]): PriorityItem => ({
     kind: "block",

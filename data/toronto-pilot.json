@@ -1,0 +1,16 @@
+{
+  "id": "tor-813-12f",
+  "city": "toronto",
+  "layer": 4,
+  "title": "Tree diameter · § 813-12F",
+  "titleFr": "Diamètre des arbres · § 813-12F",
+  "sourceDoc": "Toronto Municipal Code · Chapter 813 · p. 16 · 2026-09-01",
+  "issuerUrl": "https://www.toronto.ca/legdocs/municode/1184_813.pdf#page=16",
+  "repo": "lean-toronto-law",
+  "code": "813-F",
+  "scope": "municipal",
+  "state": "pilot",
+  "holder": null,
+  "brief": "Local pilot for clause F only. Check whether any of A–E applies and test individual stem diameters in whole millimetres. Assume valid measurements. This does not decide permit requirements or exceptions.",
+  "briefFr": "Essai local de l’alinéa F. Vérifiez si les alinéas A à E s’appliquent, puis le diamètre de chaque tige en millimètres entiers. Les mesures sont présumées valides. Les permis et exceptions sont hors périmètre."
+}

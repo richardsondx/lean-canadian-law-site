@@ -152,6 +152,14 @@ export function Header() {
   }
   return (
     <>
+      <aside className="launchNotice" aria-label={fr ? "Nouveautés" : "New releases"}>
+        <strong>{fr ? "Nouveau" : "New"}</strong>
+        <span>{fr ? "Explorez les " : "Explore the new "}
+          <Link href="/provincial/">{fr ? "pages provinciales" : "provincial pages"}</Link>
+          {fr ? " et le " : " and the "}
+          <Link href="/#event-title">{fr ? "défi du code municipal du bâtiment" : "Municipal Building Code challenge"}</Link> →
+        </span>
+      </aside>
       <header className="nav">
         <Link href="/" className="brand">
           {/* eslint-disable-next-line @next/next/no-img-element */}

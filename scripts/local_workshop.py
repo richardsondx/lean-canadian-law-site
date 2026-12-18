@@ -249,6 +249,13 @@ def update(state, req, now):
 
 
 class Handler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        # Mirror the static host's contributor rewrite for live-only profiles.
+        path = self.path.split("?", 1)[0]
+        if re.fullmatch(r"/a/[a-zA-Z0-9-]{1,39}/?", path) and not (ROOT / "out" / path.strip("/") / "index.html").is_file():
+            self.path = "/a/live/index.html"
+        super().do_GET()
+
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
@@ -282,11 +289,11 @@ class Handler(SimpleHTTPRequestHandler):
                 sys.path.insert(0, str(ROOT / "scripts")) if str(
                     ROOT / "scripts"
                 ) not in sys.path else None
-                import ontario
+                import ontario, building_gates
 
                 with closing(sqlite3.connect(DB, timeout=30)) as db, db:
                     db.execute("BEGIN IMMEDIATE")
-                    result = ontario.run(db, req)
+                    result = building_gates.run(db, req, ACCOUNT, ontario.run)
                 return self.reply(result)
             token = req.get("token")
             guard(isinstance(token, str) and re.fullmatch("[a-f0-9-]{36}", token))
@@ -314,6 +321,10 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from local_identity import host_account
+    ACCOUNT = host_account() if os.getenv("LAW_HOST_ACCOUNT") == "1" else None
     DB.parent.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(DB)) as db:
         db.execute(

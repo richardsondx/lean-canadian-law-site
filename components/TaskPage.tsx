@@ -1,21 +1,22 @@
 "use client";
-import { cityPath } from "@/lib/city";
+import { GateAction } from "./BuildingPath";
+import { TaskCredit } from "./TaskCredit";
+import { cityPath, contributionPath, parentOf } from "@/lib/city";
 import { cities } from "@/lib/building.mjs";
 import { useEffect, useState } from "react";
-import { allTasks, levels, esa, status } from "@/lib/regional-tasks";
+import { allTasks, levels, tree, esa, status } from "@/lib/regional-tasks";
 import { useCivic } from "./Civic";
 import CopyBox from "./CopyBox";
 import { useEvidence } from "./Evidence";
 export default function TaskPage({ id }: { id: string }) {
-  const { lang, tr } = useCivic(),
-    { data, act, error, busy } = useEvidence();
+  const { lang, tr } = useCivic();
   const t = allTasks(lang === "fr").find((x) => x.id === id)!;
+  const evidence = useEvidence(id);
+  const { data, act, error, busy } = evidence;
   const [search, update] = useState(""),
-    [name, set] = useState(""),
     [answer, edit] = useState("");
   useEffect(() => {
     update(location.search);
-    set(localStorage.getItem("review-alias") || "");
   }, []);
   const params = new URLSearchParams(search),
     from = params.get("from"),
@@ -23,7 +24,8 @@ export default function TaskPage({ id }: { id: string }) {
   const i = levels.indexOf(params.get("layer") || "rules"),
     index = i < 0 ? 1 : i,
     level = levels[index],
-    pilot = id === esa;
+    toronto = id === tree,
+    pilot = id === esa || toronto;
   const city =
     t.scope === "municipal"
       ? t.slug
@@ -38,14 +40,19 @@ export default function TaskPage({ id }: { id: string }) {
         ? "/provincial/"
         : "/contribute/?scope=provincial";
   const url =
-    from === "province" && !city
-      ? back + "#layer-" + level
-      : back +
-        (back.includes("?") ? "&" : "?") +
-        "layer=" +
-        level +
-        (filter ? "&filter=" + encodeURIComponent(filter) : "") +
-        "#layers";
+    from === "contribute" && city
+      ? contributionPath(parentOf(city), city, level)
+      : city
+        ? cityPath(city) +
+          (t.scope === "municipal" ? "#layer-" + level : "#dependencies")
+        : from === "province"
+          ? back + "#layer-" + level
+          : back +
+            (back.includes("?") ? "&" : "?") +
+            "layer=" +
+            level +
+            (filter ? "&filter=" + encodeURIComponent(filter) : "") +
+            "#layers";
   const layerUrl = (l: string) => {
     const q = new URLSearchParams(search);
     q.set("layer", l);
@@ -60,22 +67,24 @@ export default function TaskPage({ id }: { id: string }) {
     tr("Logic", "Logique"),
     tr("Meaning", "Sens"),
   ];
-  const scope = pilot
-    ? tr(
-        "Split eating periods · One consecutive five-hour window, a covered employee and two actual breaks. Check agreement and total minutes. This model does not decide general compliance.",
-        "Pauses-repas · Une période de cinq heures consécutives, un employé visé et deux pauses. Vérifiez l’accord et la durée totale.",
-      )
-    : t.plan
-      ? lang === "fr"
-        ? t.plan.briefFr
-        : t.plan.brief
-      : t.source?.review;
-  const prompt = `Work locally in provincial-repos/lean-ontario-law. Inspect docs/esa-20-2.json and verify the English and French sources. Scope: ${scope} Run python3 tools/contribute.py read. Use python3 tools/contribute.py ACTION ALIAS "ANSWER" ${level} for claim, submit, judge and merge in order. Use "" except on submit. Submit agreement or always, then >= or > and a whole minute threshold. Inspect the feedback and approved commit before merging. Do not push or publish.`;
+  const scope =
+    id === esa
+      ? tr(
+          "Split eating periods · One consecutive five-hour window, a covered employee and two actual breaks. Check agreement and total minutes. This model does not decide general compliance.",
+          "Pauses-repas · Une période de cinq heures consécutives, un employé visé et deux pauses. Vérifiez l’accord et la durée totale.",
+        )
+      : t.plan
+        ? lang === "fr"
+          ? t.plan.briefFr
+          : t.plan.brief
+        : t.source?.review;
+  const prompt = toronto
+    ? `Work locally in municipal-repos/lean-toronto-law. Inspect docs/813-12f.json and verify docs/813.pdf page 16 and its SHA-256 against the manifest. ${scope} Run python3 tools/contribute.py read. Check the active layer is ${level}. Use python3 tools/contribute.py ACTION @me "ANSWER" ${level} for claim, submit, judge and merge in order. Use "" except on submit. Submit fallback (none of A–E applies) or always, any or all, >= or > and a whole millimetre threshold. Inspect feedback and git show of the passing revision before merging. Stop if the source differs. Do not push or publish.`
+    : `Work locally in provincial-repos/lean-ontario-law. Inspect docs/esa-20-2.json and verify the English and French sources. Scope: ${scope} Run python3 tools/contribute.py read. Use python3 tools/contribute.py ACTION @me "ANSWER" ${level} for claim, submit, judge and merge in order. Use "" except on submit. Submit agreement or always, then >= or > and a whole minute threshold. Inspect the feedback and approved commit before merging. Do not push or publish.`;
   const run = (action: string) => {
-    localStorage.setItem("review-alias", name);
-    void act(action, name, answer, level);
+    void act(action, "@me", answer, level);
   };
-  const owner = work?.name === name;
+  const owner = !!data?.account && work?.account?.id === data.account.id;
   return (
     <div className="wrap blockPage">
       <header className="blockHero">
@@ -86,7 +95,7 @@ export default function TaskPage({ id }: { id: string }) {
           </p>
           <h1>{t.title}</h1>
           <p className="blockScope">{scope}</p>
-          {pilot ? (
+          {id === esa ? (
             <p>
               <a href="https://www.ontario.ca/laws/statute/00e41">
                 e-Laws EN ↗
@@ -118,17 +127,23 @@ export default function TaskPage({ id }: { id: string }) {
           <h2>{names[index]}</h2>
           <p>
             {stage === "done"
-              ? tr("Recorded", "Enregistré")
+              ? tr("Done", "Terminé")
               : stage === "waiting"
-                ? tr("Pending", "En attente")
+                ? !pilot || t.plan
+                  ? tr("Locked", "Verrouillé")
+                  : tr("Pending", "En attente")
                 : stage === "claimed"
                   ? "@" + work?.name
-                  : tr("Open", "Libre")}
+                  : !pilot
+                    ? tr("Open for review", "Révision ouverte")
+                    : tr("Open", "Libre")}
           </p>
-          {t.plan && (
+          <TaskCredit task={t} index={index} data={data} detail />
+          {t.plan && !pilot && (
             <>
               <p>
-                {tr("Draft status", "État provisoire")} · {t.plan.state}
+                {tr("Original assignment", "Affectation initiale")} ·{" "}
+                {t.plan.state}
               </p>
               {t.plan.holder && (
                 <a href={"https://github.com/" + t.plan.holder}>
@@ -171,53 +186,25 @@ export default function TaskPage({ id }: { id: string }) {
             ][index]
           }
         </h2>
-        {t.plan ? (
-          <>
-            <p>
-              {tr(
-                "Planning record only. No verified layer evidence or new claims.",
-                "Planification seulement. Aucune preuve vérifiée ni nouvelle réservation.",
-              )}
-            </p>
-            <p>
-              {t.plan.layer === 1
-                ? tr(
-                    "Independent source review required.",
-                    "Révision indépendante requise.",
-                  )
-                : t.plan.layer === 2
-                  ? tr(
-                      "Requires both national reviews.",
-                      "Les deux vérifications nationales sont requises.",
-                    )
-                  : tr(
-                      "Requires provincial and city building checks and earlier local reviews.",
-                      "Les contrôles provinciaux et municipaux préalables sont requis.",
-                    )}
-            </p>
-            <a
-              href={
-                city
-                  ? cityPath(city) + "#dependencies"
-                  : "/provincial/#provinces"
-              }
-            >
-              {tr("Building code prerequisites", "Prérequis du code")} →
-            </a>
-          </>
-        ) : !pilot ? (
-          <p>
-            {tr(
-              "The repository identifies this scope. A versioned source and independent review are required before claiming Rules.",
-              "L’article est indexé. Une source datée et une vérification indépendante sont requises.",
-            )}
-          </p>
+        {(!pilot ||
+          (toronto &&
+            stage === "waiting" &&
+            data?.gates?.[id]?.blockers.length)) ? (
+          <GateAction
+            key={level}
+            task={t}
+            index={index}
+            city={city}
+            {...evidence}
+          />
         ) : (
           <>
             <p>
-              Local Git · Lean 4.23 · Model equivalence only. The two reference
-              predicates were prepared together. Independent legal review is
-              pending.
+              Local Git · Lean 4.23 · Model equivalence only.{" "}
+              {toronto
+                ? "The English reading is pinned to page 16. Meaning checks the same reading and earns no bilingual points."
+                : "The two reference predicates were prepared together."}{" "}
+              Independent legal review is pending.
             </p>
             {error && <p role="alert">{error}</p>}
             {merged && (
@@ -233,23 +220,44 @@ export default function TaskPage({ id }: { id: string }) {
             )}
             {data && data.level === level && (
               <>
-                <CopyBox text={prompt} label="Agent brief" />
-                <p>
-                  Or test directly here. Use the same alias in the CLI and
-                  browser.
-                </p>
-                <label>
-                  Local alias
-                  <input
-                    value={name}
-                    onChange={(e) => set(e.target.value)}
-                    placeholder="Your name"
-                  />
-                </label>
+                {data.account ? (
+                  <>
+                    <CopyBox
+                      text={
+                        prompt +
+                        " Confirm @" +
+                        data.account.login +
+                        " in the read response before claiming."
+                      }
+                      label="Agent brief"
+                    />
+                    <p className="contributor-cell">
+                      <img
+                        src={data.account.avatar}
+                        className="avatar"
+                        alt=""
+                        width={34}
+                        height={34}
+                      />
+                      @{data.account.login} ·{" "}
+                      {tr(
+                        "GitHub account on this Mac",
+                        "Compte GitHub sur ce Mac",
+                      )}
+                    </p>
+                  </>
+                ) : (
+                  <p>
+                    {tr(
+                      "GitHub account unavailable. Check the local GitHub CLI sign-in.",
+                      "Compte GitHub indisponible. Vérifiez la connexion locale.",
+                    )}
+                  </p>
+                )}
                 {!work ? (
                   <button
                     className="btn"
-                    disabled={!name || busy}
+                    disabled={!data.account || busy}
                     onClick={() => run("claim")}
                   >
                     Claim task
@@ -267,11 +275,16 @@ export default function TaskPage({ id }: { id: string }) {
                         {["claimed", "revise"].includes(work.status) && (
                           <>
                             <label>
-                              Condition · agreement or always, comparison and
-                              total minutes
+                              {toronto
+                                ? "Condition · fallback (none of A–E) or always, any or all stems, comparison and millimetres"
+                                : "Condition · agreement or always, comparison and total minutes"}
                               <input
                                 value={answer}
-                                placeholder="agreement >= 30"
+                                placeholder={
+                                  toronto
+                                    ? "fallback any >= 300"
+                                    : "agreement >= 30"
+                                }
                                 onChange={(e) => edit(e.target.value)}
                               />
                             </label>
@@ -315,8 +328,18 @@ export default function TaskPage({ id }: { id: string }) {
                 )}
               </>
             )}
-            <a className="blockRow" href="/contributors/#local">
-              Local leaderboard →
+            <a
+              className="blockRow"
+              href={
+                "/contributors/?scope=" +
+                (toronto ? "municipal" : "provincial") +
+                "#local"
+              }
+            >
+              {toronto
+                ? tr("Municipal leaderboard", "Classement municipal")
+                : tr("Provincial leaderboard", "Classement provincial")}{" "}
+              →
             </a>
           </>
         )}

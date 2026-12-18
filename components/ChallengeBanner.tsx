@@ -30,7 +30,7 @@ export default function ChallengeBanner({
   const building = next?.title === config.upcoming.title;
   const sponsor = active?.sponsor || next?.sponsor;
   const partner = supporters.find((x) => x.name === sponsor);
-  const state = active ? "live" : next ? "upcoming" : "available";
+  const state = active || building ? "live" : next ? "upcoming" : "available";
   const open =
     block && displayStatus(block, live.claimsByBlock) === "unclaimed";
   const title =
@@ -43,7 +43,7 @@ export default function ChallengeBanner({
   return (
     <section
       className="eventBanner"
-      data-state={state}
+      data-state={state} data-building={building || undefined}
       aria-labelledby="event-title"
     >
       <div className="eventText">
@@ -52,7 +52,7 @@ export default function ChallengeBanner({
             {active
               ? tr("Live now", "En cours")
               : next
-                ? building ? tr("Preview", "Aperçu") : tr("Coming soon", "À venir")
+                ? building ? tr("LIVE", "EN COURS") : tr("Coming soon", "À venir")
                 : tr("Sponsor wanted", "Commanditaire recherché")}
           </span>
           {tr("Community challenge", "Défi collectif")}

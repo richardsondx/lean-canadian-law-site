@@ -1,0 +1,50 @@
+{
+  "ontario": {
+    "login": "richardsondx",
+    "role": "builder",
+    "url": "https://github.com/richardsondx/lean-ontario-law/commit/11cde6bbd5292860f4ff9369ed968dec2910be22",
+    "verdict": "COMPLETE"
+  },
+  "alberta": {
+    "login": "richardsondx",
+    "role": "builder",
+    "url": "https://github.com/richardsondx/lean-alberta-law/commit/8dd3fb2c4ad4869508be75b5bd407b069d76e77d",
+    "verdict": "PASS"
+  },
+  "british-columbia": {
+    "login": "richardsondx",
+    "role": "builder",
+    "url": "https://github.com/richardsondx/lean-british-columbia-law/commit/64d062f31537a5dd806bbccaf4469925b9a515da",
+    "verdict": "COMPLETE"
+  },
+  "manitoba": {
+    "login": "richardsondx",
+    "role": "builder",
+    "url": "https://github.com/richardsondx/lean-manitoba-law/commit/65b8d006d711ebc8df332631501cdee6916e4cf8",
+    "verdict": "COMPLETE WITH NOTES"
+  },
+  "new-brunswick": {
+    "login": "richardsondx",
+    "role": "claimant",
+    "url": "https://github.com/richardsondx/lean-canadian-law/issues/246",
+    "verdict": "COMPLETE WITH NOTES"
+  },
+  "nova-scotia": {
+    "login": "richardsondx",
+    "role": "builder",
+    "url": "https://github.com/richardsondx/lean-nova-scotia-law/commit/2a718c9f1078c22a4856a474859b7eee3e6385eb",
+    "verdict": "COMPLETE WITH NAMED LIMITS (see VERIFICATION.md; licence basis holds for statutes and for regulations)"
+  },
+  "saskatchewan": {
+    "login": "richardsondx",
+    "role": "builder",
+    "url": "https://github.com/richardsondx/lean-saskatchewan-law/commit/9503f760d1fdb290ce3517129be18bf6e410ba3d",
+    "verdict": "COMPLETE WITH NOTES"
+  },
+  "federal": {
+    "login": "richardsondx",
+    "role": "builder",
+    "url": "https://github.com/richardsondx/lean-canadian-law/commit/9f59543abfad3b2dc99de2328d3d7a6a12dbc921",
+    "verdict": "Indexed"
+  }
+}

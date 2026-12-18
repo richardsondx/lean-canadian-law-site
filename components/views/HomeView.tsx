@@ -1,6 +1,6 @@
 "use client";
 import { proofForLift, reuseLabel, integrationLabel } from "@/lib/lift";
-import Meaning from "../Meaning";
+import FederalText from "../FederalText";import Meaning from "../Meaning";
 import { displayDate, torontoDay } from "@/lib/toronto.mjs";
 import { checksRun, checkProgress } from "@/lib/checks";
 import { useState } from "react";
@@ -16,6 +16,7 @@ import {
   mergeBlockContributors,
   LIFT_TRACK_OPEN,
 } from "@/lib/data";
+import { rulesBlocker } from "@/lib/federal-gates";
 import ChallengeBanner from "../ChallengeBanner";
 import AvatarFaces from "@/components/AvatarFaces";
 import { coveragePr } from "@/lib/coverage-pr";
@@ -131,8 +132,9 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
   };
   const claimed = blocks.filter(taken);
   const unclaimed = blocks.filter(
-    (b) => displayStatus(b, live.claimsByBlock) === "unclaimed",
+    (b) => displayStatus(b, live.claimsByBlock) === "unclaimed" && !rulesBlocker(b, blocks, live.claimsByBlock),
   );
+  const locked = blocks.length - done.length - claimed.length - unclaimed.length;
   const actOrder = ["Income Tax Act (I-3.3)", "Criminal Code (C-46)"];
   const actGroups = [
     ...actOrder,
@@ -170,6 +172,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
             {lang === "fr" ? "Connectez votre agent" : "Connect your agent"} →
           </Link>
         </div>
+        <FederalText/>
         <p className="layer-label layer-label-row">
           <span>{d.layer2}</span>
           <LayerTip layer={2} />
@@ -205,6 +208,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
               className="seg seg-open"
               style={{ width: segW(unclaimed.length) }}
             />
+            {!!locked && <span className="seg seg-locked" style={{ width: segW(locked) }} />}
           </div>
           <div className="legend">
             <span>
@@ -219,6 +223,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
               <i className="sw sw-open" />
               {fill(t.legendOpen, { n: unclaimed.length })}
             </span>
+            {!!locked && <span><i className="sw sw-locked" />{locked} {lang === "fr" ? "verrouillés" : "locked"}</span>}
           </div>
           {actGroups.map((g) => {
             const gDone = g.items.filter((b) => b.status === "done").length;
@@ -229,7 +234,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
               );
             }).length;
             const gOpen = g.items.filter(
-              (b) => displayStatus(b, live.claimsByBlock) === "unclaimed",
+              (b) => displayStatus(b, live.claimsByBlock) === "unclaimed" && !rulesBlocker(b, blocks, live.claimsByBlock),
             ).length;
             const gRules = g.items.reduce(
               (n, b) =>
@@ -366,7 +371,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                     // under the claim); for a claim still waiting on the
                     // registry, the base starts from the claim's filing date,
                     // with lastProgress counting the same way.
-                    const dispSt = displayStatus(b, live.claimsByBlock);
+                    const dispSt = rulesBlocker(b, blocks, live.claimsByBlock) ? "locked" : displayStatus(b, live.claimsByBlock);
                     let clock: string | null = null;
                     if (dispSt === "claimed" || dispSt === "claim-waiting") {
                       const base =
@@ -415,7 +420,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                     return (
                       <article
                         key={b.id}
-                        className={`btile btile-${displayStatus(b, live.claimsByBlock)}`}
+                        className={`btile btile-${dispSt}`}
                       >
                         <Link
                           href={
@@ -430,11 +435,9 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                           </span>
                           <span className="btile-meta">
                             <span
-                              className={`status ${statusClass(displayStatus(b, live.claimsByBlock))}`}
+                              className={`status ${statusClass(dispSt)}`}
                             >
-                              {c.blockStatus[
-                                displayStatus(b, live.claimsByBlock)
-                              ] ?? displayStatus(b, live.claimsByBlock)}
+                              {dispSt === "locked" ? (lang === "fr" ? "Verrouillé" : "Locked") : c.blockStatus[dispSt] ?? dispSt}
                             </span>
                             {prRules !== null && prNum !== null ? (
                               <span className="btile-count">

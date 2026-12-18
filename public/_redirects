@@ -17,6 +17,7 @@
 /b/:id/write/  /b/:id/  301!
 
 # Static exports win. New registry entries use the browser-rendered page.
+/b/:id/text   /live-block/  200
 /b/:id/lift   /live-block/  200
 /b/:id/judge  /live-block/  200
 /b/:id/meaning  /live-block/  200

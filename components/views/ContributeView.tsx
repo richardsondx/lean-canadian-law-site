@@ -292,9 +292,6 @@ export function LayerPicker({
             <Link href={"/" + scope + "/"}>
               {tr("Provinces", "Provinces")} →
             </Link>
-            <Link href="/contributors/#local">
-              {tr("Local leaderboard", "Classement local")} →
-            </Link>
           </div>
         )
       )}

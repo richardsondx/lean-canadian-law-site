@@ -2013,3 +2013,25 @@ table.compactGrid {
 .meaning-queue {padding-inline-start:1.6rem; line-height:1.5}
 .meaning-queue li {margin-block:.4rem; overflow-wrap:anywhere}
 .meaning-queue li::marker {font-weight:700; color:#79499a}
+
+.launchNotice {
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  padding:10px 18px; background:#153956; color:#fffaf1;
+  font-size:15px; line-height:1.45; text-align:center;
+}
+.launchNotice strong, .eventBanner[data-building] .eventLabel span {
+  color:white; background:#c5232d;
+}
+.launchNotice strong {
+  font:600 12px var(--mono); text-transform:uppercase; letter-spacing:.07em;
+  border-radius:4px; padding:4px 8px;
+}
+.launchNotice a {color:inherit; font-weight:600; text-decoration:underline; text-underline-offset:3px}
+.launchNotice a:hover {color:#ffda7c}
+.eventBanner[data-state="live"][data-building] {--blueprint:#173b60}
+#event-title {scroll-margin-top:150px}
+@media(max-width:580px) {
+  .launchNotice {font-size:14px;text-align:left;gap:10px;padding:9px 14px}
+}
+.seg-locked, .sw-locked {background:#dcd6cd}
+.btile-locked {background:#efece5;color:var(--muted)}

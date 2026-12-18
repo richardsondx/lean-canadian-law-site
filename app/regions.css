@@ -912,3 +912,167 @@
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
+.regionNav.places {
+  align-items: center;
+  gap: 16px;
+  margin: 22px 0;
+}
+.regionNav.places select,
+.regionNav.places .placeAction {
+  height: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 13px;
+  font: 500 15px var(--sans);
+}
+.regionNav.places .placeAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  background: var(--red);
+  color: white;
+  border: 0;
+  padding: 0 20px;
+}
+.regionNav.places .placeAction:hover {
+  background: var(--red-dark);
+}
+@media (max-width: 700px) {
+  .regionNav.places {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .regionNav.places label {
+    display: grid;
+    gap: 6px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .regionNav.places select {
+    width: 100%;
+  }
+}
+.taskCredit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font: 500 12px/1.4 var(--sans);
+  margin-block: 6px;
+}
+.taskCredit b {
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+.taskCredit .avatar-faces {
+  display: inline-flex;
+}
+.federalText {
+  scroll-margin-top: 90px;
+  margin-top: 30px;
+}
+.federalText .legend {
+  align-items: center;
+}
+.federalText .legend a {
+  color: inherit;
+}
+.federalText .act-bar {
+  cursor: pointer;
+}
+.federalText summary::-webkit-details-marker {display:none}
+.federalText details[open] .done-chevron {transform:rotate(180deg)}
+.federalText details:not([open]) .hideText,
+.federalText details[open] .showText {
+  display: none;
+}
+.federalText .act-bar,
+.federalText .btile-done,
+.federalText .status.done {
+  background: #ebe6db;
+  color: var(--ink);
+}
+.federalText :is(.seg-done, .sw-done) {
+  background: #dcd6ca;
+}
+.provinceCards img {
+  flex-shrink: 0;
+  max-height: 27px;
+  object-fit: contain;
+}
+
+.rankSection {scroll-margin-top: 80px}
+.rankTabs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:20px 0}
+.rankTabs button {background:transparent;border:1px solid var(--line);border-radius:6px;padding:12px 4px;font:600 15px var(--sans);color:var(--ink);cursor:pointer}
+.rankTabs button:hover {border-color:var(--ink)}
+.rankTabs button[aria-pressed=true] {background:var(--ink);color:white}
+.rankLink {text-decoration:underline}
+@media(max-width:600px){.rankTabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.provinceStats + .provinceProgress {border-top:0}
+.provinceProgress .cityCoverage {grid-template-columns:1fr;margin:20px 0}
+.cityCoverage a {padding:15px 0}
+.cityCoverage small {margin-left:auto;text-align:right}
+.provinceProgress .ledger p {font-size:14px;color:var(--ink-soft);margin:12px 0}
+.provinceProgress .ledger .btn {background:var(--ink);color:var(--paper)}
+.provinceProgress .ledger .btn:hover {background:var(--red)}
+.provinceProgress .meter:focus-visible {outline-offset:4px}
+.provinceProgress {scroll-margin-top:70px}
+
+.contributorProfile .hero {padding:32px 0 22px}
+.contributorProfile .profile-head h1 {overflow-wrap:anywhere;min-width:0}
+.earnedBadges {padding:20px 0 28px;border-block:1px solid var(--line)}
+.earnedBadges h2.kicker {font:700 12px var(--sans);letter-spacing:.14em;margin:0 0 16px}
+.earnedBadges>div {display:flex;flex-wrap:wrap;gap:16px}
+.earnedBadges button {--metal:#bb491c;--wash:#f9e8dc;display:flex;align-items:center;gap:15px;text-align:left;font:inherit;color:var(--ink);background:var(--wash);border:1px solid #0001;border-radius:12px;padding:14px 24px 14px 16px;cursor:pointer;min-width:200px}
+.earnedBadges button[data-scope=provincial]{--metal:#1a634e;--wash:#e1eee7}
+.earnedBadges button[data-scope=municipal]{--metal:#704396;--wash:#eee6f6}
+.earnedBadges button:hover {border-color:var(--metal)}
+.earnedBadges strong,.earnedBadges small {display:block}
+.earnedBadges small {color:var(--metal);font-size:13px;font-weight:600;margin-top:2px}
+.medal {width:44px;height:44px;display:grid;place-items:center;position:relative;isolation:isolate;margin:0 0 6px}
+.medal:before,.medal:after {content:"";position:absolute;z-index:-1}
+.medal:before {background:var(--metal);width:30px;height:23px;bottom:-8px;clip-path:polygon(20% 0,80% 0,100% 100%,70% 82%,55% 100%,50% 58%,45% 100%,30% 82%,0 100%)}
+.medal:after {inset:0;border-radius:50%;background:#fffdf7;border:3px solid var(--metal);box-shadow:inset 0 0 0 2px #fffdf7,inset 0 0 0 3px #0002}
+.medal img {width:26px;max-height:20px;object-fit:contain}
+.profileSummary {padding:8px 0 30px}
+.profileSummary .profile-stats {grid-template-columns:repeat(4,minmax(0,1fr))}
+.profileSummary .stat-num {font-size:clamp(23px,3vw,38px)}
+.profileSummary .card:first-child {color:var(--green)}
+.contributorProfile section.block {padding:28px 0}
+@media(max-width:700px){
+.earnedBadges>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.earnedBadges button{flex-direction:column;text-align:center;min-width:0;padding:12px 2px;gap:8px;font-size:13px}
+.earnedBadges small{font-size:11px;overflow-wrap:anywhere}
+.profileSummary .profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.profileSummary .card{padding:14px}
+.contributorProfile .profile-head {gap:10px;flex-wrap:nowrap}
+.contributorProfile .profile-head h1 {font-size:clamp(20px,6vw,34px)}
+.contributorProfile .avatar-lg {width:55px;height:55px}
+}
+.lawCoverage {margin:18px 0 24px}
+.lawCoverage summary span {max-width:83%;margin-right:auto}
+.lawCoverage details>div {padding:12px 0}
+.lawCoverage nav {display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ledger .lawCoverage nav a {padding:6px 9px;font-size:12px;background:var(--paper);border:1px solid var(--line);border-radius:4px}
+.ledger .lawCoverage nav a[data-state=done] {background:#dfede5;color:var(--green)}
+.buildPath {margin:8px 0 46px;scroll-margin-top:72px}
+.buildPath p {font-size:15px;color:var(--ink-soft);margin:8px 0 16px}
+.buildPath .kicker {font-size:12px;color:var(--red)}
+.buildPath summary,.pathFocus {display:flex;justify-content:space-between;gap:12px;align-items:center;cursor:pointer;font-weight:600;padding:14px 0;border-top:1px solid var(--line)}
+.buildPath summary small {font:12px var(--mono);color:var(--ink-soft)}
+.buildPath summary small::after {content:" ＋"}
+.buildPath details[open] summary small::after {content:" −"}
+.buildPath .active summary,.buildPath .finished summary {color:var(--green)}
+.pathFocus {padding:16px 20px;background:var(--green);color:white;border-radius:6px;text-decoration:none;margin:18px 0}
+.pathFocus:hover {background:var(--ink)}
+.pilot textarea {display:block;width:100%;font:inherit;margin:12px 0;padding:10px}
+.pilot code {overflow-wrap:anywhere}
+@media(max-width:600px){.pathFocus,.buildPath summary{flex-direction:column;align-items:flex-start;gap:4px}}
