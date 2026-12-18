@@ -7,7 +7,7 @@ import { dict, fill } from "@/lib/i18n";
 
 const REPO = "https://github.com/richardsondx/lean-canadian-law";
 
-interface Ev { date: string; order: number; github: string | null; body: ReactNode; key: string }
+export interface ActivityEvent { label?: string; date: string; order: number; github: string | null; body: ReactNode; key: string }
 
 // The block's history, as the record tells it: every claim on the
 // block (who claimed it, and how that claim ended), and every
@@ -16,14 +16,14 @@ interface Ev { date: string; order: number; github: string | null; body: ReactNo
 // full width of the page. The generator builds both histories from
 // the claim issues and the registry's verification records; a block
 // with neither shows a plain empty line.
-export default function BlockActivity({ id }: { id: string }) {
+export default function BlockActivity({ id, extra = [], heading }: { id: string; extra?: ActivityEvent[]; heading?: string }) {
   const { lang } = useLanguage();
   const t = dict[lang].block;
   const live = useSiteData();
   const claims = live.claimHistory[id] ?? [];
   const judgings = live.judgingHistory[id] ?? [];
   const fmtDate = (d: string) => displayDate(d, lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
-  const events: Ev[] = [];
+  const events: ActivityEvent[] = [];
   for (const cl of claims) {
     const name = "@" + cl.claimant;
     events.push({
@@ -63,13 +63,14 @@ export default function BlockActivity({ id }: { id: string }) {
     });
   });
   events.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.order - b.order));
+  events.push(...extra);
   return (
-    <section className="block"><p className="kicker">{t.activityKicker}</p><h2>{t.activityH2}</h2>
+    <section className="block"><p className="kicker">{t.activityKicker}</p><h2>{heading ?? t.activityH2}</h2>
       {events.length > 0 ? (
         <ul className="activity-timeline">
           {events.map(ev => (
             <li className="activity-row" key={ev.key}>
-              <span className="activity-date">{fmtDate(ev.date)}</span>
+              <span className="activity-date">{ev.label ?? fmtDate(ev.date)}</span>
               <span className="activity-main">
                 {ev.github
                   ? <img src={`https://github.com/${ev.github}.png?size=64`} alt={`@${ev.github}`} width={30} height={30} loading="lazy" />

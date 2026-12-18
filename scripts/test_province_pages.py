@@ -13,16 +13,26 @@ class Cards(HTMLParser):
         super().__init__()
         self.links = []
         self.layers = []
+        self.collapsed = []
 
     def handle_starttag(self, tag, attrs):
         attr = dict(attrs)
         if tag == "section" and attr.get("id", "").startswith("layer-"):
             self.layers.append(attr["id"])
+        if tag == "details" and "act-group" in attr.get("class", "").split() and "open" not in attr:
+            self.collapsed.append(self.layers[-1])
         if tag == "a" and "btile" in attr.get("class", "").split():
             self.links.append(attr["href"])
 
 
 class ProvincePages(unittest.TestCase):
+    def test_regional_activity(self):
+        for key in ["nbc-part3-fire-protection", "on-esa-20-2", "tor-813-12f"]:
+            with self.subTest(key=key):
+                html = (root / "out/tasks" / key / "index.html").read_text()
+                self.assertIn('class="blockPeople"', html)
+                self.assertIn('class="activity-row"', html)
+
     def test_cards(self):
         tasks = [
             row
@@ -37,6 +47,7 @@ class ProvincePages(unittest.TestCase):
                     (root / "out/jurisdictions" / slug / "index.html").read_text()
                 )
                 keys = [row["id"] for row in tasks if row["slug"] == slug]
+                self.assertEqual(page.collapsed, ["layer-text"])
                 self.assertEqual(page.layers, ["layer-" + level for level in levels])
                 self.assertEqual(
                     page.links,
@@ -69,6 +80,7 @@ class ProvincePages(unittest.TestCase):
                 page.feed(path.read_text())
                 keys = [t["id"] for t in tasks
                         if t["scope"] == "municipal" and t["city"] == city]
+                self.assertEqual(page.collapsed, [])
                 self.assertEqual(page.layers, ["layer-" + level for level in levels])
                 self.assertCountEqual(page.links, [
                     f"/tasks/{key}/?layer={level}&from=city"

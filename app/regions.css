@@ -981,10 +981,10 @@
 .federalText .act-bar {
   cursor: pointer;
 }
-.federalText summary::-webkit-details-marker {display:none}
-.federalText details[open] .done-chevron {transform:rotate(180deg)}
-.federalText details:not([open]) .hideText,
-.federalText details[open] .showText {
+.provinceLayers .act-bar::-webkit-details-marker, .federalText summary::-webkit-details-marker {display:none}
+:is(.provinceLayers, .federalText) details[open] .done-chevron {transform:rotate(180deg)}
+:is(.provinceLayers, .federalText) details:not([open]) .hideText,
+:is(.provinceLayers, .federalText) details[open] .showText {
   display: none;
 }
 .federalText .act-bar,
@@ -1075,3 +1075,5 @@
 .priorityTask p {margin:0}
 .priorityTask a + p {margin-top:10px;font-size:14px;color:var(--ink-soft)}
 @media(max-width:760px){.priorityTask .pathFocus{flex-direction:column;align-items:flex-start}.priorityTask{padding:16px}}
+
+.provinceLayers .text-panel .act-bar { background: #e5eee9; color: #174f40; }

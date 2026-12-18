@@ -1,4 +1,5 @@
 "use client";
+import RegionalActivity from "./RegionalActivity";
 import NextPriority from "./NextPriority";
 import { GateAction } from "./BuildingPath";
 import { TaskCredit } from "./TaskCredit";
@@ -338,6 +339,7 @@ export default function TaskPage({ id }: { id: string }) {
           )}
         </section>
       )}
+      <RegionalActivity task={t} data={data} names={names} />
     </div>
   );
 }

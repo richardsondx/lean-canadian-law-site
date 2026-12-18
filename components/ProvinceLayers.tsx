@@ -5,7 +5,8 @@ import { blocks, tree, levels, status, taskLink } from "@/lib/regional-tasks";
 import { useCivic } from "./Civic";
 import { useEvidence } from "./Evidence";
 import NextPriority from "./NextPriority";
-import { TaskCredit } from "./TaskCredit";
+import { dict } from "@/lib/i18n";
+import { TextCredit, TaskCredit } from "./TaskCredit";
 import { contributionPath, libraryPath, parentOf } from "@/lib/city";
 import LayerTip from "./LayerTip";
 import SourceIndex from "./SourceIndex";
@@ -94,6 +95,11 @@ export default function ProvinceLayers({
       {levels.map((level, i) => {
         const [label, title, note] = headings[i];
         const cards = tasks.map((t) => ({ t, state: status(t, i, data) }));
+        const complete = cards.length > 0 && cards.every(c => c.state === "done");
+        const Group = complete ? "details" : "div";
+        const groupName = municipal
+          ? tr("Municipal by-laws", "Règlements municipaux")
+          : tr("Acts and regulations", "Lois et règlements");
         const states = ["done", "claimed", "unclaimed", "waiting"] as const;
         const labels = {
           done: tr("Done", "Terminé"),
@@ -167,17 +173,25 @@ export default function ProvinceLayers({
                   </span>
                 ))}
               </div>
-              <div className="act-group">
-                <div className="act-head">
-                  <h4>
-                    {municipal
-                      ? tr("Municipal by-laws", "Règlements municipaux")
-                      : tr("Acts and regulations", "Lois et règlements")}
-                  </h4>
-                  <p className="act-progress">
-                    {cards.length} {tr("blocks", "blocs")}
-                  </p>
-                </div>
+              <Group className="act-group">
+                {complete ? (
+                  <summary className="act-bar">
+                    <span className="act-bar-name">{groupName}</span>
+                    <span className="status done">{tr("Complete", "Terminé")}</span>
+                    <span className="act-progress">{cards.length}/{cards.length} {tr("blocks", "blocs")}</span>
+                    {!municipal && i === 0 && <TextCredit slug={slug} />}
+                    <span className="act-bar-action">
+                      <span className="showText">{dict[lang].design.showBlocks}</span>
+                      <span className="hideText">{dict[lang].design.hideBlocks}</span>
+                      <span aria-hidden="true" className="done-chevron">▾</span>
+                    </span>
+                  </summary>
+                ) : (
+                  <div className="act-head">
+                    <h4>{groupName}</h4>
+                    <p className="act-progress">{cards.length} {tr("blocks", "blocs")}</p>
+                  </div>
+                )}
                 <div className="bt-grid">
                   {cards.map(({ t, state }) => {
                     const accepted =
@@ -249,7 +263,7 @@ export default function ProvinceLayers({
                     );
                   })}
                 </div>
-              </div>
+              </Group>
               {i === 0 && !municipal && (
                 <details
                   id="index"
