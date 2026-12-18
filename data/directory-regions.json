@@ -1,0 +1,42 @@
+{
+  "ontario": {
+    "repoUrl": "https://github.com/richardsondx/lean-ontario-law",
+    "status": "Done"
+  },
+  "alberta": {
+    "repoUrl": "https://github.com/richardsondx/lean-alberta-law",
+    "status": "Done"
+  },
+  "british-columbia": {
+    "repoUrl": "https://github.com/richardsondx/lean-british-columbia-law",
+    "status": "Done"
+  },
+  "manitoba": {
+    "repoUrl": "https://github.com/richardsondx/lean-manitoba-law",
+    "status": "Done"
+  },
+  "saskatchewan": {
+    "repoUrl": "https://github.com/richardsondx/lean-saskatchewan-law",
+    "status": "Done"
+  },
+  "nova-scotia": {
+    "repoUrl": "https://github.com/richardsondx/lean-nova-scotia-law",
+    "status": "Done"
+  },
+  "new-brunswick": {
+    "repoUrl": "https://github.com/richardsondx/lean-new-brunswick-law",
+    "status": "Done"
+  },
+  "yukon": {
+    "repoUrl": "https://github.com/richardsondx/lean-yukon-law",
+    "status": "In progress"
+  },
+  "northwest-territories": {
+    "repoUrl": "https://github.com/richardsondx/lean-northwest-territories-law",
+    "status": "Done"
+  },
+  "nunavut": {
+    "repoUrl": "https://github.com/richardsondx/lean-nunavut-law",
+    "status": "Done"
+  }
+}

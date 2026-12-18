@@ -9,6 +9,7 @@ import {
 } from "@/lib/regional-tasks";
 import { parentOf } from "@/lib/city";
 import { useEvidence } from "./Evidence";
+import CopyBox from "./CopyBox";
 import { useState } from "react";
 
 const order = (t: Task) =>
@@ -41,7 +42,7 @@ export function BuildingPath({ city }: { city: string }) {
   const ready = tasks.filter((t) => gates?.[t.id]?.next);
   const focus =
     ready.find(
-      (t) => !gates?.[t.id].work && t.plan?.holder !== data?.account?.login,
+      (t) => !gates?.[t.id]?.work && (!t.plan?.holder || t.plan.holder !== data?.account?.login),
     ) ?? ready[0];
   const url = (t: Task) =>
     taskLink(t, Math.min(3, gates?.[t.id]?.accepted.length ?? 0), city);
@@ -176,6 +177,8 @@ export function GateAction({
       </p>
     );
   const accepted = gate.accepted[index];
+  if (accepted && data?.publicFeed)
+    return <p>{tr("Accepted", "Accepté")} · {accepted.digest?.slice(0, 10)}</p>;
   if (accepted)
     return (
       <p>
@@ -219,6 +222,10 @@ export function GateAction({
         )}
       </>
     );
+  if (data?.publicFeed && gate.work?.layer === level)
+    return <p>{tr("Reserved by", "Réservé par")} @{gate.work.name}</p>;
+  if (data?.publicFeed && !gate.next)
+    return <p>{tr("Reviews are paused.", "Les révisions sont suspendues.")}</p>;
   if (gate.next !== level && gate.work?.layer !== level)
     return (
       <a
@@ -229,6 +236,11 @@ export function GateAction({
         {task.source && !gate.accepted.length ? tr("source review", "la révision du texte") : [tr("Text","Texte"), tr("Rules","Règles"), tr("Logic","Logique"), tr("Meaning","Sens")][gate.accepted.length]} →
       </a>
     );
+  if (data?.publicFeed) {
+    const central = "https://github.com/richardsondx/lean-canadian-law";
+    return <CopyBox label={tr("Agent brief", "Consignes pour l’agent")}
+      text={`Review ${task.title} (${level}). Verify eligibility in ${central}/tree/main/docs and check for existing reservations. With authorization, open one issue titled "${gate.title}" in ${central}. Stop if blocked, closed or already held. Verify the pinned source and scope. Submit ${gate.path} in richardsondx/${gate.repo} using the same account. Include a separate line "Regional claim: ${central}/issues/NUMBER" in the PR body using the actual issue number. Keep the issue open. Require independent approval of the final revision before merge.`} />;
+  }
   const work = gate.work;
   const send = (action: string) => act(action, "@me", answer, level);
   const owner = work && work.account.id === data?.account?.id;

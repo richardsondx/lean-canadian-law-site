@@ -16,9 +16,13 @@ type Review = {
   rules?: number;
 };
 export type Evidence = {
+  publicFeed?: boolean;
   gates?: Record<
     string,
     {
+      repo?: string;
+      path?: string;
+      title?: string;
       accepted: Review[];
       work: Review | null;
       next: string | null;
@@ -86,8 +90,8 @@ export function status(
   data?: Evidence,
 ): "done" | "claimed" | "unclaimed" | "waiting" {
   const gate = data?.gates?.[t.id];
-  if (t.source && !i) return "done";
-  if (t.id !== esa && t.id !== tree) {
+  if (t.source && !i && !data?.publicFeed) return "done";
+  if (data?.publicFeed || (t.id !== esa && t.id !== tree)) {
     if (gate?.work?.layer === levels[i]) return "claimed";
     if (gate?.accepted[i]) return "done";
     if (gate?.next !== levels[i]) return "waiting";

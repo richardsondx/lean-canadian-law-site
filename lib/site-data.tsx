@@ -46,6 +46,7 @@ export interface ChallengeLift { blockId: string; title: string; act: string; st
 export interface ChallengeCompleted { blockId: string; title: string; act: string; kind: string; finishedOn: string | null; sponsor: string | null; percentComplete: number; blockUrl: string }
 export interface ChallengesData { schemaVersion: number; sponsorNamed: ChallengeSponsor[]; current: ChallengeSponsor | null; write: ChallengeWrite[]; lift: ChallengeLift[]; completed: ChallengeCompleted[]; counts: { writeAvailable: number; writeUnclaimed: number; liftReady: number; sponsorNamed: number; completed: number } }
 export interface SiteData {
+  regionalGates?: import("./regional-tasks").Evidence["gates"];
   generatedAt: string | null;
   counts: typeof bakedCounts;
   ontarioFound: typeof bakedOntario;
@@ -136,6 +137,8 @@ interface LiveJur { slug: string; status: string; repoUrl: string | null; counts
 
 function merge(raw: Record<string, unknown>): SiteData {
   const d: SiteData = { ...bakedSiteData, rulesByBlock: {} };
+  if (raw.regionalGates && typeof raw.regionalGates === "object")
+    d.regionalGates = raw.regionalGates as SiteData["regionalGates"];
   if (typeof raw.generatedAt === "string") d.generatedAt = raw.generatedAt;
   const lc = raw.counts as (LiveCounts & Record<string, number | null>) | undefined;
   if (lc && typeof lc.sections === "number") {

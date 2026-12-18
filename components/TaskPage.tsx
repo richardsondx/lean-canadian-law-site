@@ -133,7 +133,7 @@ export default function TaskPage({ id }: { id: string }) {
                   ? tr("Locked", "Verrouillé")
                   : tr("Pending", "En attente")
                 : stage === "claimed"
-                  ? "@" + work?.name
+                  ? "@" + (data?.gates?.[id]?.work?.name ?? work?.name)
                   : !pilot
                     ? tr("Open for review", "Révision ouverte")
                     : tr("Open", "Libre")}
@@ -186,7 +186,7 @@ export default function TaskPage({ id }: { id: string }) {
             ][index]
           }
         </h2>
-        {(!pilot ||
+        {(data?.publicFeed || !pilot ||
           (toronto &&
             stage === "waiting" &&
             data?.gates?.[id]?.blockers.length)) ? (

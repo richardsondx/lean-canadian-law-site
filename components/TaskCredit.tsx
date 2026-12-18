@@ -70,6 +70,14 @@ export function TaskCredit({
   detail?: boolean;
 }) {
   const fr = useLanguage().lang === "fr";
+  if (data?.publicFeed) {
+    const gate = data.gates?.[task.id];
+    const claim = gate?.work;
+    if (claim?.layer === levels[index])
+      return <span className="taskCredit"><AvatarFaces links={false} people={[{github:claim.name, avatar:claim.account.avatar}]} />@{claim.name}</span>;
+    if (!index && task.source) return <TextCredit slug={task.slug} link={detail} />;
+    return null;
+  }
   if ((task.plan || index) && task.id !== esa && task.id !== tree) {
     const gate = data?.gates?.[task.id];
     const credit =

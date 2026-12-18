@@ -1,11 +1,15 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useSiteData } from "@/lib/site-data";
 import { Evidence, esa } from "@/lib/regional-tasks";
 export function useEvidence(id = esa) {
+  const { regionalGates } = useSiteData();
+  const [publicFeed, setPublic] = useState(false);
   const [data, set] = useState<Evidence>(),
     [error, fail] = useState(""),
     [busy, lock] = useState(false);
   async function act(action = "read", name = "", answer = "", layer = "") {
+    if (!["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) return;
     lock(true);
     try {
       const res = await fetch("/api/blocks", {
@@ -25,6 +29,10 @@ export function useEvidence(id = esa) {
     }
   }
   useEffect(() => {
+    if (!["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+      setPublic(true);
+      return;
+    }
     const read = () => {
       void act();
     };
@@ -40,5 +48,11 @@ export function useEvidence(id = esa) {
       window.removeEventListener("focus", read);
     };
   }, [id]);
+  if (publicFeed) {
+    const gate = regionalGates?.[id];
+    const snapshot: Evidence = { publicFeed: true, id, gates: regionalGates,
+      level: gate?.next ?? null, work: null, merged: [] };
+    return { act, data: snapshot, error: gate ? "" : "GitHub status unavailable", busy: false };
+  }
   return { act, data: data?.id === id ? data : undefined, error, busy };
 }
