@@ -1,12 +1,14 @@
 "use client";
 
 import { cityPath } from "@/lib/city";
+import { TextCredit } from "./TaskCredit";
 import RegionWheel from "./RegionWheel";
 import Link from "next/link";
 import { useState } from "react";
 import { useCivic } from "./Civic";
 import { jurName } from "@/lib/i18n";
 import { flagSrc } from "@/lib/data";
+import metrics from "@/data/province-metrics.json";
 import snapshot from "@/data/building-activity.json";
 import { displayDate } from "@/lib/toronto.mjs";
 import { cities } from "@/lib/building.mjs";
@@ -116,7 +118,7 @@ export function Provinces() {
   const { tr } = useCivic();
   return (
     <div className="wrap">
-      <section className="regionHero">
+      <section className="regionIntro">
         <div>
           <p className="kicker">
             {tr("Contribute · Ten provinces", "Contribuer · Dix provinces")}
@@ -135,7 +137,6 @@ export function Provinces() {
             {tr("See provincial tasks", "Voir les tâches provinciales")} →
           </Link>
         </div>
-        <RegionWheel scope="provincial" />
       </section>
       <ProvinceCards />
       <RegionActivity scope="provincial" />
@@ -145,6 +146,7 @@ export function Provinces() {
 export function ProvinceWork({ slug }: { slug: string }) {
   const { tr, live, lang } = useCivic();
   const j = live.jurisdictions.find((j) => j.slug === slug)!;
+  const sections = j.counts?.sections ?? metrics[slug as keyof typeof metrics]?.sections;
   return (
     <>
       <section className="regionHero" id="province-tasks">
@@ -156,25 +158,18 @@ export function ProvinceWork({ slug }: { slug: string }) {
             <img src={flagSrc(j)} width="54" alt="" />{" "}
             {jurName(slug, j.name, lang)}
           </h1>
-          {j.counts?.sections && (
+          {sections && (
             <p>
-              {j.counts.sections.toLocaleString(lang + "-CA")}{" "}
+              {sections.toLocaleString(lang + "-CA")}{" "}
               {tr(
-                "section entries across all languages. The disk shows scoped work. Search the complete index under Text.",
-                "entrées toutes langues confondues. Consultez l’index complet sous Texte.",
+                "sections indexed across all languages. The disc shows the blocks selected for review.",
+                "articles indexés, toutes langues confondues. Le disque présente les blocs sélectionnés pour vérification.",
               )}
             </p>
           )}
-          {slug === "ontario" && (
-            <p>
-              {tr(
-                "Start with split eating periods under the Employment Standards Act. Local merges update this disk and the provincial total.",
-                "Commencez par les pauses-repas. Les intégrations locales mettent à jour les deux disques.",
-              )}
-            </p>
-          )}
-          {j.counts?.sections && (
-            <a className="btn" href="#layer-rules">
+          <div><TextCredit slug={slug} link /></div>
+          {sections && (
+            <a className="btn" href="#layers">
               {tr("See tasks", "Voir les tâches")} ↓
             </a>
           )}

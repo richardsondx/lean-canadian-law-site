@@ -33,7 +33,7 @@ export default function Building({ city }: { city: string }) {
               "Choisissez un règlement pour lire la source ou un bloc pour examiner le travail.",
             )}
           </p>
-          <a className="btn" href="#dependencies">
+          <a className="btn" href="#layers">
             {tr("See what’s open", "Voir les tâches ouvertes")} →
           </a>
         </div>

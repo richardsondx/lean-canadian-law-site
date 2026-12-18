@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { blocks, tree, levels, status, taskLink } from "@/lib/regional-tasks";
 import { useCivic } from "./Civic";
 import { useEvidence } from "./Evidence";
+import NextPriority from "./NextPriority";
 import { TaskCredit } from "./TaskCredit";
 import { contributionPath, libraryPath, parentOf } from "@/lib/city";
 import LayerTip from "./LayerTip";
@@ -50,8 +51,8 @@ export default function ProvinceLayers({
             "Vérifiez la version et l’adoption locale de chaque règlement avant de rédiger ses règles.",
           )
         : tr(
-            "Text credit covers indexing. Open a card to verify its source and unlock Rules for that block.",
-            "Le texte est crédité dès son indexation. Ouvrez une fiche pour vérifier sa source et débloquer les règles du bloc.",
+            "The source text is indexed. Each block needs a separate source review before Rules can begin.",
+            "Le texte est indexé. Chaque bloc nécessite une vérification distincte de la source avant de passer aux règles.",
           ),
     ],
     [
@@ -84,11 +85,12 @@ export default function ProvinceLayers({
       {error && (
         <p role="status">
           {tr(
-            "Local review unavailable. Claim and merge status may be incomplete.",
-            "Révision locale indisponible. Les états peuvent être incomplets.",
+            "Review status unavailable. Claims and approvals may be incomplete.",
+            "État des révisions indisponible. Les états peuvent être incomplets.",
           )}
         </p>
       )}
+      <NextPriority tasks={tasks} data={data} from={municipal ? slug : "province"} />
       {levels.map((level, i) => {
         const [label, title, note] = headings[i];
         const cards = tasks.map((t) => ({ t, state: status(t, i, data) }));
@@ -186,8 +188,8 @@ export default function ProvinceLayers({
                       accepted?.name ||
                       (state === "claimed" ? data?.gates?.[t.id]?.work?.name ?? data?.work?.name : undefined);
                     const next =
-                      !i && t.source && data?.gates?.[t.id]?.next === "text"
-                        ? tr("Indexed · Review source", "Indexé · Vérifier la source")
+                      !i && t.source
+                        ? tr("Indexed", "Indexé") + " · " + t.source.languages.join(" · ").toUpperCase()
                         : state === "waiting"
                         ? municipal && data?.gates?.[t.id]?.blockers.length
                           ? tr(

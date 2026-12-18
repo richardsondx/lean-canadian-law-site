@@ -1,4 +1,5 @@
 "use client";
+import NextPriority from "./NextPriority";
 import { GateAction } from "./BuildingPath";
 import { TaskCredit } from "./TaskCredit";
 import { cityPath, contributionPath, parentOf } from "@/lib/city";
@@ -53,11 +54,6 @@ export default function TaskPage({ id }: { id: string }) {
             level +
             (filter ? "&filter=" + encodeURIComponent(filter) : "") +
             "#layers";
-  const layerUrl = (l: string) => {
-    const q = new URLSearchParams(search);
-    q.set("layer", l);
-    return "?" + q;
-  };
   const stage = status(t, index, data),
     work = data?.work,
     merged = data?.merged.find((m) => m.layer === level);
@@ -129,7 +125,7 @@ export default function TaskPage({ id }: { id: string }) {
             {stage === "done"
               ? tr("Done", "Terminé")
               : stage === "waiting"
-                ? !pilot || t.plan
+                ? data?.publicFeed || !pilot || t.plan
                   ? tr("Locked", "Verrouillé")
                   : tr("Pending", "En attente")
                 : stage === "claimed"
@@ -159,191 +155,189 @@ export default function TaskPage({ id }: { id: string }) {
           )}
         </aside>
       </header>
-      <section className="layerPicker" data-layer={level}>
-        <div className="layerButtons">
-          {names.map((n, k) => (
-            <button
-              key={n}
-              aria-pressed={k === index}
-              onClick={() => location.assign(layerUrl(levels[k]))}
-            >
-              0{k + 1} {n}
-            </button>
-          ))}
-        </div>
-      </section>
-      <section className="block pilot" id="agent">
-        <p className="kicker">
-          {t.repo} · {names[index]}
-        </p>
-        <h2>
-          {
-            [
-              tr("Check the source", "Vérifier la source"),
-              tr("Encode the rule", "Encoder la règle"),
-              tr("Prove equivalence", "Prouver l’équivalence"),
-              tr("Compare the readings", "Comparer les lectures"),
-            ][index]
-          }
-        </h2>
-        {(data?.publicFeed || !pilot ||
+      <NextPriority
+        tasks={[t]}
+        data={data}
+        current={index}
+        from={city || from || (t.source ? "province" : "hub")}
+      />
+      {!(
+        data?.publicFeed &&
+        stage === "waiting" &&
+        data.gates?.[id]?.next &&
+        !data.gates[id].blockers.length
+      ) && (
+        <section className="block pilot" id="agent">
+          <p className="kicker">
+            {t.repo} · {names[index]}
+          </p>
+          <h2>
+            {
+              [
+                tr("Check the source", "Vérifier la source"),
+                tr("Encode the rule", "Encoder la règle"),
+                tr("Prove equivalence", "Prouver l’équivalence"),
+                tr("Compare the readings", "Comparer les lectures"),
+              ][index]
+            }
+          </h2>
+          {data?.publicFeed ||
+          !pilot ||
           (toronto &&
             stage === "waiting" &&
-            data?.gates?.[id]?.blockers.length)) ? (
-          <GateAction
-            key={level}
-            task={t}
-            index={index}
-            city={city}
-            {...evidence}
-          />
-        ) : (
-          <>
-            <p>
-              Local Git · Lean 4.23 · Model equivalence only.{" "}
-              {toronto
-                ? "The English reading is pinned to page 16. Meaning checks the same reading and earns no bilingual points."
-                : "The two reference predicates were prepared together."}{" "}
-              Independent legal review is pending.
-            </p>
-            {error && <p role="alert">{error}</p>}
-            {merged && (
+            data?.gates?.[id]?.blockers.length) ? (
+            <GateAction
+              key={level}
+              task={t}
+              index={index}
+              city={city}
+              {...evidence}
+            />
+          ) : (
+            <>
               <p>
-                Accepted · @{merged.name} · +{merged.points} ·{" "}
-                <code>{merged.sha.slice(0, 10)}</code>
+                Local Git · Lean 4.23 · Model equivalence only.{" "}
+                {toronto
+                  ? "The English reading is pinned to page 16. Meaning checks the same reading and earns no bilingual points."
+                  : "The two reference predicates were prepared together."}{" "}
+                Independent legal review is pending.
               </p>
-            )}
-            {data && data.level !== level && data.level && (
-              <a className="blockRow" href={layerUrl(data.level)}>
-                Continue to {names[levels.indexOf(data.level)]} →
-              </a>
-            )}
-            {data && data.level === level && (
-              <>
-                {data.account ? (
-                  <>
-                    <CopyBox
-                      text={
-                        prompt +
-                        " Confirm @" +
-                        data.account.login +
-                        " in the read response before claiming."
-                      }
-                      label="Agent brief"
-                    />
-                    <p className="contributor-cell">
-                      <img
-                        src={data.account.avatar}
-                        className="avatar"
-                        alt=""
-                        width={34}
-                        height={34}
+              {error && <p role="alert">{error}</p>}
+              {merged && (
+                <p>
+                  Accepted · @{merged.name} · +{merged.points} ·{" "}
+                  <code>{merged.sha.slice(0, 10)}</code>
+                </p>
+              )}
+              {data && data.level === level && (
+                <>
+                  {data.account ? (
+                    <>
+                      <CopyBox
+                        text={
+                          prompt +
+                          " Confirm @" +
+                          data.account.login +
+                          " in the read response before claiming."
+                        }
+                        label="Agent brief"
                       />
-                      @{data.account.login} ·{" "}
+                      <p className="contributor-cell">
+                        <img
+                          src={data.account.avatar}
+                          className="avatar"
+                          alt=""
+                          width={34}
+                          height={34}
+                        />
+                        @{data.account.login} ·{" "}
+                        {tr(
+                          "GitHub account on this Mac",
+                          "Compte GitHub sur ce Mac",
+                        )}
+                      </p>
+                    </>
+                  ) : (
+                    <p>
                       {tr(
-                        "GitHub account on this Mac",
-                        "Compte GitHub sur ce Mac",
+                        "GitHub account unavailable. Check the local GitHub CLI sign-in.",
+                        "Compte GitHub indisponible. Vérifiez la connexion locale.",
                       )}
                     </p>
-                  </>
-                ) : (
-                  <p>
-                    {tr(
-                      "GitHub account unavailable. Check the local GitHub CLI sign-in.",
-                      "Compte GitHub indisponible. Vérifiez la connexion locale.",
-                    )}
-                  </p>
-                )}
-                {!work ? (
-                  <button
-                    className="btn"
-                    disabled={!data.account || busy}
-                    onClick={() => run("claim")}
-                  >
-                    Claim task
-                  </button>
-                ) : (
-                  <>
-                    <p>
-                      Claimed by @{work.name} · {work.status}{" "}
-                      {work.sha?.slice(0, 10)}
-                    </p>
-                    {work.answer && <code>{work.answer}</code>}
-                    {work.feedback && <pre role="status">{work.feedback}</pre>}
-                    {owner && (
-                      <>
-                        {["claimed", "revise"].includes(work.status) && (
-                          <>
-                            <label>
-                              {toronto
-                                ? "Condition · fallback (none of A–E) or always, any or all stems, comparison and millimetres"
-                                : "Condition · agreement or always, comparison and total minutes"}
-                              <input
-                                value={answer}
-                                placeholder={
-                                  toronto
-                                    ? "fallback any >= 300"
-                                    : "agreement >= 30"
-                                }
-                                onChange={(e) => edit(e.target.value)}
-                              />
-                            </label>
+                  )}
+                  {!work ? (
+                    <button
+                      className="btn"
+                      disabled={!data.account || busy}
+                      onClick={() => run("claim")}
+                    >
+                      Claim task
+                    </button>
+                  ) : (
+                    <>
+                      <p>
+                        Claimed by @{work.name} · {work.status}{" "}
+                        {work.sha?.slice(0, 10)}
+                      </p>
+                      {work.answer && <code>{work.answer}</code>}
+                      {work.feedback && (
+                        <pre role="status">{work.feedback}</pre>
+                      )}
+                      {owner && (
+                        <>
+                          {["claimed", "revise"].includes(work.status) && (
+                            <>
+                              <label>
+                                {toronto
+                                  ? "Condition · fallback (none of A–E) or always, any or all stems, comparison and millimetres"
+                                  : "Condition · agreement or always, comparison and total minutes"}
+                                <input
+                                  value={answer}
+                                  placeholder={
+                                    toronto
+                                      ? "fallback any >= 300"
+                                      : "agreement >= 30"
+                                  }
+                                  onChange={(e) => edit(e.target.value)}
+                                />
+                              </label>
+                              <button
+                                className="btn"
+                                disabled={!answer || busy}
+                                onClick={() => run("submit")}
+                              >
+                                Submit for review
+                              </button>
+                            </>
+                          )}
+                          {work.status === "submitted" && (
                             <button
                               className="btn"
-                              disabled={!answer || busy}
-                              onClick={() => run("submit")}
+                              disabled={busy}
+                              onClick={() => run("judge")}
                             >
-                              Submit for review
+                              Run Lean judge
                             </button>
-                          </>
-                        )}
-                        {work.status === "submitted" && (
+                          )}
+                          {work.status === "passed" && (
+                            <button
+                              className="btn"
+                              disabled={busy}
+                              onClick={() => run("merge")}
+                            >
+                              Merge locally
+                            </button>
+                          )}
                           <button
-                            className="btn"
+                            className="btn secondary"
                             disabled={busy}
-                            onClick={() => run("judge")}
+                            onClick={() => run("release")}
                           >
-                            Run Lean judge
+                            Release claim
                           </button>
-                        )}
-                        {work.status === "passed" && (
-                          <button
-                            className="btn"
-                            disabled={busy}
-                            onClick={() => run("merge")}
-                          >
-                            Merge locally
-                          </button>
-                        )}
-                        <button
-                          className="btn secondary"
-                          disabled={busy}
-                          onClick={() => run("release")}
-                        >
-                          Release claim
-                        </button>
-                      </>
-                    )}
-                  </>
-                )}
-              </>
-            )}
-            <a
-              className="blockRow"
-              href={
-                "/contributors/?scope=" +
-                (toronto ? "municipal" : "provincial") +
-                "#local"
-              }
-            >
-              {toronto
-                ? tr("Municipal leaderboard", "Classement municipal")
-                : tr("Provincial leaderboard", "Classement provincial")}{" "}
-              →
-            </a>
-          </>
-        )}
-      </section>
+                        </>
+                      )}
+                    </>
+                  )}
+                </>
+              )}
+              <a
+                className="blockRow"
+                href={
+                  "/contributors/?scope=" +
+                  (toronto ? "municipal" : "provincial") +
+                  "#local"
+                }
+              >
+                {toronto
+                  ? tr("Municipal leaderboard", "Classement municipal")
+                  : tr("Provincial leaderboard", "Classement provincial")}{" "}
+                →
+              </a>
+            </>
+          )}
+        </section>
+      )}
     </div>
   );
 }

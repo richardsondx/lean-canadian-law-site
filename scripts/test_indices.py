@@ -1,6 +1,6 @@
 """Cross-check reviewed scopes and structural evidence without changing claims."""
 
-import json, runpy, unittest
+import hashlib, json, runpy, subprocess, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,12 +24,23 @@ class IndexTests(unittest.TestCase):
                 self.assertIn("decision required", size(*args))
             self.assertEqual(size(1, None, None), "estimates pending")
             rows = read(ROOT / "public/indices" / (p["slug"] + ".json"))
+            counts = json.loads(subprocess.check_output(
+                ["git", "show", p["revision"] + ":results/counts.json"], cwd=repo
+            ))
+            self.assertEqual(counts["sections"], read(ROOT / "data/province-metrics.json")[p["slug"]]["sections"])
+            self.assertEqual(
+                sum(len(r[lang]["sections"]) for r in rows for lang in ("en", "fr") if lang in r),
+                counts["sections"] + counts.get("groupIdentities", 0) + counts.get("ruleIdentities", 0),
+            )
+            self.assertEqual(hashlib.sha256((repo / p["file"]).read_bytes()).hexdigest(), p["sha256"])
             review = read(repo / "docs/scope-review.json")
             self.assertEqual(
                 {r["id"] for r in review},
                 {r["id"] for r in scopes if r["slug"] == p["slug"]},
             )
             for r in review:
+                expected = next(t["sha256"] for t in scopes if t["id"] == r["id"])
+                self.assertEqual(hashlib.sha256(json.dumps(r, sort_keys=True).encode()).hexdigest(), expected)
                 (source,) = [s for s in rows if s["code"] == r["instrument"]]
                 for lang, ids in r["sections"].items():
                     self.assertTrue(ids)

@@ -50,6 +50,11 @@ class ProvincePages(unittest.TestCase):
                     self.assertTrue((root / "out/tasks" / key / "index.html").exists())
 
 
+    def test_no_overview_disc_or_task_switcher(self):
+        self.assertNotIn('class="wheel"', (root / "out/provincial/index.html").read_text())
+        for page in (root / "out/tasks").glob("*/index.html"):
+            self.assertNotIn('class="layerPicker"', page.read_text(), page.parent.name)
+
     def test_city_cards(self):
         tasks = json.loads((root / "data/building.json").read_text())["tasks"]
         tasks.append(json.loads((root / "data/toronto-pilot.json").read_text()))

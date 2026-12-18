@@ -106,10 +106,13 @@ export default function RegionalProgress({
     claimed: tr("Claimed", "Réservé"),
     unclaimed: tr("Open", "Libre"),
   };
+  const reviewOpen = (t: Row) => !level && t.source && data?.gates?.[t.id]?.next === "text";
   const description = (t: Row) =>
     t.title +
     " · " +
-    labels[status(t)] +
+    (reviewOpen(t) ? (data?.gates?.[t.id]?.work
+      ? tr("Source review","Révision") + " · @" + data.gates[t.id].work?.name
+      : tr("Indexed · Review source","Indexé · Vérifier la source")) : labels[status(t)]) +
     (status(t) === "claimed"
       ? " @" + (data?.gates?.[t.id]?.work?.name ?? data?.work?.name)
       : "");
@@ -185,7 +188,7 @@ export default function RegionalProgress({
           <p>
             {
               [
-                tr(
+                !municipal ? tr("The text is indexed. Source reviews unlock Rules.", "Le texte est indexé. La vérification des sources débloque les règles.") : tr(
                   "Index the source and pin its version.",
                   "Indexer la source et fixer sa version.",
                 ),
@@ -204,8 +207,9 @@ export default function RegionalProgress({
               ][level]
             }
           </p>
+          {filtered.some(reviewOpen) && <h3>{tr("Source reviews", "Vérification des sources")}</h3>}
           {filtered
-            .filter((t) => status(t) === "unclaimed" || status(t) === "claimed")
+            .filter((t) => reviewOpen(t) || status(t) === "unclaimed" || status(t) === "claimed")
             .map((t) => (
               <Link className="blockRow" key={t.id} href={href(t)}>
                 {description(t)} →{" "}

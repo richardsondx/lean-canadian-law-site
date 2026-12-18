@@ -1076,3 +1076,9 @@
 .pilot textarea {display:block;width:100%;font:inherit;margin:12px 0;padding:10px}
 .pilot code {overflow-wrap:anywhere}
 @media(max-width:600px){.pathFocus,.buildPath summary{flex-direction:column;align-items:flex-start;gap:4px}}
+.priorityTask {margin:32px 0;padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.priorityTask .pathFocus {margin:12px 0 0;line-height:1.4}
+.priorityTask .pathFocus span {flex-shrink:0}
+.priorityTask p {margin:0}
+.priorityTask a + p {margin-top:10px;font-size:14px;color:var(--ink-soft)}
+@media(max-width:760px){.priorityTask .pathFocus{flex-direction:column;align-items:flex-start}.priorityTask{padding:16px}}

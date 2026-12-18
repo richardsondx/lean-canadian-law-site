@@ -39,20 +39,11 @@ export function BuildingPath({ city }: { city: string }) {
     tr("Fees and licensing", "Droits et licences"),
   ];
   const gates = data?.gates;
-  const ready = tasks.filter((t) => gates?.[t.id]?.next);
-  const focus =
-    ready.find(
-      (t) => !gates?.[t.id]?.work && (!t.plan?.holder || t.plan.holder !== data?.account?.login),
-    ) ?? ready[0];
   const url = (t: Task) =>
     taskLink(t, Math.min(3, gates?.[t.id]?.accepted.length ?? 0), city);
   const missing = tasks.some((t) =>
     gates?.[t.id]?.blockers.some((b) => b.startsWith("missing-")),
   );
-  const titles =
-    lang === "fr"
-      ? ["Texte", "Règles", "Logique", "Sens"]
-      : ["Text", "Rules", "Logic", "Meaning"];
   return (
     <section id="dependencies" className="buildPath panel">
       <p className="kicker">
@@ -79,18 +70,6 @@ export function BuildingPath({ city }: { city: string }) {
                 "L’essai du paragraphe 813-12F compte dans la couverture municipale. La révision du chapitre entier reste distincte.",
               )}
             </p>
-          )}
-          {focus && (
-            <a href={url(focus)} className="pathFocus">
-              <strong>
-                {tr("Start here", "Commencer ici")} ·{" "}
-                {titles[gates[focus.id].accepted.length]}
-              </strong>
-              <span>
-                {focus.scope === "base" ? "NBC " + focus.code + " · " : ""}
-                {focus.title} →
-              </span>
-            </a>
           )}
           {steps.map((title, i) => {
             const rows = tasks.filter((t) => t.plan?.layer === i + 1);
