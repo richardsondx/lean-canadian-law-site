@@ -38,12 +38,14 @@ export default function TaskPage({ id }: { id: string }) {
         ? "/provincial/"
         : "/contribute/?scope=provincial";
   const url =
-    back +
-    (back.includes("?") ? "&" : "?") +
-    "layer=" +
-    level +
-    (filter ? "&filter=" + encodeURIComponent(filter) : "") +
-    "#layers";
+    from === "province" && !city
+      ? back + "#layer-" + level
+      : back +
+        (back.includes("?") ? "&" : "?") +
+        "layer=" +
+        level +
+        (filter ? "&filter=" + encodeURIComponent(filter) : "") +
+        "#layers";
   const layerUrl = (l: string) => {
     const q = new URLSearchParams(search);
     q.set("layer", l);

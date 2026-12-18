@@ -54,7 +54,11 @@ export const blocks = (fr: boolean, scope: string, province?: string) =>
       !(scope === "provincial" && t.plan) &&
       (!province || province === t.slug),
   );
-export function status(t: Task, i: number, data?: Evidence) {
+export function status(
+  t: Task,
+  i: number,
+  data?: Evidence,
+): "done" | "claimed" | "unclaimed" | "waiting" {
   if (t.plan) return "waiting";
   if (!i) return "done";
   if (t.id !== esa || !data) return "waiting";

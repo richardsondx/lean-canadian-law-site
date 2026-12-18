@@ -174,7 +174,7 @@ export function ProvinceWork({ slug }: { slug: string }) {
             </p>
           )}
           {j.counts?.sections && (
-            <a className="btn" href="#layers">
+            <a className="btn" href="#layer-rules">
               {tr("See tasks", "Voir les tâches")} ↓
             </a>
           )}

@@ -853,3 +853,62 @@
 .sourceIndex input {
   flex: 1;
 }
+.provinceLayers > section,
+.provinceLayers #index {
+  scroll-margin-top: 90px;
+}
+.provinceLayers > section {
+  margin: 42px 0;
+}
+.provinceLayers .rulesHeading h3 {
+  margin: 0;
+}
+.provinceLayers .btile {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.provinceLayers .btile-done {
+  color: var(--green);
+}
+.provinceLayers .btile-unclaimed {
+  border-color: var(--red);
+  background: var(--paper-pure);
+}
+.provinceLayers .btile-waiting .status {
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+.provinceLayers .cardTarget {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.provinceLayers :is(.seg-waiting, .sw-waiting) {
+  background: var(--line);
+}
+.provinceLayers :is(.seg-unclaimed, .sw-unclaimed) {
+  background: var(--red);
+}
+.provinceLayers .text-panel :is(.seg-done, .sw-done) {
+  background: #dcd6ca;
+}
+.provinceLayers .text-panel :is(.btile-done, .btile-done .status.done) {
+  background: #ebe6db;
+  color: var(--ink);
+}
+.provinceLayers #index {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.provinceLayers #index > summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.provinceLayers .btile:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

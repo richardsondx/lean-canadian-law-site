@@ -156,15 +156,17 @@ export default function RegionWheel({
           <a
             key={name}
             href={
-              (municipal
-                ? locationPath(province!)
-                : province
-                  ? "/jurisdictions/" + province + "/"
-                  : "/contribute/?scope=provincial") +
-              (municipal || province ? "?" : "&") +
-              "layer=" +
-              levels[i] +
-              "#layers"
+              province && !municipal
+                ? "#layer-" + levels[i]
+                : (municipal
+                    ? locationPath(province!)
+                    : province
+                      ? "/jurisdictions/" + province + "/"
+                      : "/contribute/?scope=provincial") +
+                  (municipal || province ? "?" : "&") +
+                  "layer=" +
+                  levels[i] +
+                  "#layers"
             }
             onMouseEnter={() => highlight(i)}
             onMouseLeave={() => highlight(-1)}

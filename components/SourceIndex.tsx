@@ -7,9 +7,11 @@ type Law = { review: string; code: string; en?: Entry; fr?: Entry };
 export default function SourceIndex({
   slug,
   search,
+  embedded = false,
 }: {
   slug: string;
   search?: string;
+  embedded?: boolean;
 }) {
   const { lang, tr } = useCivic();
   const [rows, set] = useState<Law[]>([]),
@@ -51,7 +53,7 @@ export default function SourceIndex({
     ).includes(normalize((search ?? q).trim())),
   );
   return (
-    <section className="block sourceIndex" id="index">
+    <section className="block sourceIndex" id={embedded ? undefined : "index"}>
       <p className="kicker">{tr("Layer 01 · Text", "Niveau 01 · Texte")}</p>
       <h2>{tr("Source index", "Index des sources")}</h2>
       <p>
