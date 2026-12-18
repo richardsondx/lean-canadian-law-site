@@ -1,0 +1,159 @@
+{
+  "dates": [
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18"
+  ],
+  "rows": [
+    {
+      "repo": "lean-ontario-law",
+      "scope": "ontario",
+      "days": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repo": "lean-alberta-law",
+      "scope": "alberta",
+      "days": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repo": "lean-british-columbia-law",
+      "scope": "british-columbia",
+      "days": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repo": "lean-quebec-law",
+      "scope": "quebec",
+      "days": null
+    },
+    {
+      "repo": "lean-manitoba-law",
+      "scope": "manitoba",
+      "days": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repo": "lean-saskatchewan-law",
+      "scope": "saskatchewan",
+      "days": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repo": "lean-nova-scotia-law",
+      "scope": "nova-scotia",
+      "days": [
+        0,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repo": "lean-new-brunswick-law",
+      "scope": "new-brunswick",
+      "days": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repo": "lean-newfoundland-law",
+      "scope": "newfoundland-and-labrador",
+      "days": null
+    },
+    {
+      "repo": "lean-pei-law",
+      "scope": "prince-edward-island",
+      "days": null
+    },
+    {
+      "repo": "lean-canada-building-core",
+      "scope": "base",
+      "days": null
+    },
+    {
+      "repo": "lean-obc",
+      "scope": "ontario",
+      "days": null
+    },
+    {
+      "repo": "lean-toronto-law",
+      "scope": "municipal",
+      "days": null
+    },
+    {
+      "repo": "lean-vancouver-law",
+      "scope": "municipal",
+      "days": null
+    },
+    {
+      "repo": "lean-ontario-municipal-law",
+      "scope": "municipal",
+      "days": null
+    },
+    {
+      "repo": "lean-calgary-law",
+      "scope": "municipal",
+      "days": null
+    },
+    {
+      "repo": "lean-montreal-law",
+      "scope": "municipal",
+      "days": null
+    },
+    {
+      "repo": "lean-alberta-municipal-law",
+      "scope": "municipal",
+      "days": null
+    }
+  ]
+}

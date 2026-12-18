@@ -45,6 +45,11 @@ export default function ContributeView() {
         )}
         description={t.lead}
       />
+      <div className="regionNav">
+        <a href="#agent">{tr("Federal tasks", "Tâches fédérales")} ↓</a>
+        <Link href="/provincial/">{tr("Provincial tasks","Tâches provinciales")} →</Link>
+        <Link href="/municipal/">{tr("Municipal tasks","Tâches municipales")} →</Link>
+      </div>
       <section id="agent" className="agentStart" aria-labelledby="agentTitle">
         <div>
           <h2 id="agentTitle">{tr("Connect your agent", "Connecter votre agent")}</h2>

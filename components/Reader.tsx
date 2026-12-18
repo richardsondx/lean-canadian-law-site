@@ -1,4 +1,6 @@
 "use client";
+import { regional } from "@/lib/regional";
+import { LibraryNav } from "./Regions";
 import { ResearchLibrary } from "./ResearchLibrary";
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -64,56 +66,16 @@ function Choices({
     </div>
   );
 }
-const regional = [
-  [
-    "ontario",
-    "Employment Standards Act, 2000",
-    "Loi de 2000 sur les normes d’emploi",
-    "https://www.ontario.ca/laws/statute/00e41",
-  ],
-  [
-    "ontario",
-    "Residential Tenancies Act, 2006",
-    "Loi de 2006 sur la location à usage d’habitation",
-    "https://www.ontario.ca/laws/statute/06r17",
-  ],
-  [
-    "british-columbia",
-    "Residential Tenancy Act",
-    "",
-    "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/02078_01",
-  ],
-  [
-    "british-columbia",
-    "Employment Standards Act",
-    "",
-    "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/00_96113_01",
-  ],
-  [
-    "alberta",
-    "Employment Standards Code",
-    "",
-    "https://www.canlii.org/en/ab/laws/stat/rsa-2000-c-e-9/latest/rsa-2000-c-e-9.html",
-  ],
-  [
-    "manitoba",
-    "The Employment Standards Code",
-    "Code des normes d’emploi",
-    "https://web2.gov.mb.ca/laws/statutes/ccsm/e110.php",
-  ],
-  [
-    "new-brunswick",
-    "Employment Standards Act",
-    "Loi sur les normes d’emploi",
-    "https://laws.gnb.ca/en/document/cs/E-7.2",
-  ],
-];
 export function Statutes() {
   const { tr, lang, groups, live } = useCivic();
   const [q, query] = useState(""),
     [filter, set] = useState(0),
     [id, pick] = useState(""),
     [region, choose] = useState("");
+  useEffect(() => {
+    const slug = new URLSearchParams(location.search).get("jur");
+    if (slug && regional.some(([key]) => key === slug)) choose(slug);
+  }, []);
   const rows = [
     ...historyData.events.filter(e => e.kind === "repeal" && !acts.some(a => a.code === e.code))
       .map(e => ({ code: e.code, ...e.title, slug: "federal", url: "" })),
@@ -178,7 +140,7 @@ export function Statutes() {
           change={set}
         />
         <select
-          aria-label={tr("Jurisdiction", "Territoire")}
+          aria-label={tr("Jurisdiction", "Territoire")} value={region}
           onChange={(e) => choose(e.target.value)}
         >
           <option value="">
@@ -939,6 +901,7 @@ export function Library({ explore = false }: { explore?: boolean }) {
   }, [q, id, selected]);
   return (
     <div className="wrap reader">
+      {!explore && <LibraryNav />}
       <Intro
         tag={
           explore

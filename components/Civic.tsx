@@ -5,6 +5,8 @@ import { meaning, partialQueue, meaningTaskHref } from "@/lib/meaning";
 import AgentActivity from "./AgentActivity";
 import { displayDate } from "@/lib/toronto.mjs";
 import { ResearchLibrary } from "./ResearchLibrary";
+import ChallengeBanner from "./ChallengeBanner";
+import { ProvinceCards } from "./Regions";
 import Link from "next/link";
 import { useState } from "react";
 import { useLanguage } from "./LanguageProvider";
@@ -98,6 +100,12 @@ export function Landing() {
         <FederalWheel />
       </section>
       <ResearchLibrary />
+      <ChallengeBanner />
+      <section className="provinceStrip">
+        <div><p className="kicker">{tr("Contribute by province","Contribuer par province")}</p>
+        <Link href="/provincial/">{tr("Explore provincial law","Explorer le droit provincial")} →</Link></div>
+        <ProvinceCards />
+      </section>
       <div className="metrics">
         {[
           [live.counts.sections, tr("Federal sections", "Articles fédéraux")],

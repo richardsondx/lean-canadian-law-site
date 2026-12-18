@@ -56,7 +56,7 @@ export default function HomeView() {
         </p>
       </section>
 
-      <ChallengeBanner />
+
       <section className="sponsor-band">
         {["Sponsor", "Supporter", "Backer"].map((tier) => {
           const members = supporters.filter(

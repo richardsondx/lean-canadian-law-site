@@ -1,5 +1,6 @@
 "use client";
 import { displayDate } from "@/lib/toronto.mjs";
+import {ProvinceWork} from "../Regions";
 import Link from "next/link";
 import CopyBox from "@/components/CopyBox";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -64,6 +65,7 @@ export default function JurisdictionView({ slug }: { slug: string }) {
       </>
     )}
     <p className="sub" style={{marginTop:20}}><Link href="/report">{fill(t.reportFlaw, { name })}</Link></p></div>
+    <ProvinceWork slug={slug} />
     {j.status === "Permission needed" ? null : (<section className="block"><p className="kicker">{t.openKicker}</p><h2>{fill(t.needsH2, { name })}</h2>
       <p className="sub">{statusText}</p>
       <div className="grid c2">{types.map(x => (<div className="card" key={x.name}><h3>{x.name}</h3><p>{x.detail}</p></div>))}</div>
