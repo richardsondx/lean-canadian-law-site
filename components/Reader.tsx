@@ -8,6 +8,7 @@ import acts from "@/data/acts.json";
 import audit from "@/data/audit.json";
 import files from "@/data/rule-files.json";
 import CopyBox from "./CopyBox";
+import { MeaningLab, useTables } from "./MeaningLab";
 import Scenarios, { featuredLabs, labs } from "./Scenarios";
 import paths from "@/data/paths.json";
 import Coverage from "./Coverage";
@@ -596,6 +597,10 @@ function RulePanel({
     rules.find((x) => x.conditions.length && x.overrides.length) ??
     rules.find((x) => x.conditions.length) ??
     rules[0];
+  if (rules.length && rule && !rules.some(item => item.id === rule)) {
+    return <p>{tr("This provision is missing from the reader. Use the official Act above.",
+      "Cette disposition manque dans le lecteur. Consultez la loi officielle ci-dessus.")}</p>;
+  }
   if (!r)
     return (
       <p>
@@ -885,8 +890,8 @@ function RulePanel({
   );
 }
 export function Library({ explore = false }: { explore?: boolean }) {
-  const { groups, tr, lang } = useCivic(),
-    [id, set] = useState("ita-cwb"),
+  const { tr, lang, live } = useCivic(),
+    [id, set] = useState(explore ? "ita-cwb" : ""),
     [q, query] = useState("");
   const [rule, setRule] = useState("");
   function navigate(block: string, ref = "") {
@@ -901,7 +906,7 @@ export function Library({ explore = false }: { explore?: boolean }) {
   useEffect(() => {
     function restore() {
       const params = new URLSearchParams(location.search);
-      set(params.get("block") || "ita-cwb");
+      set(params.get("block") || (explore ? "ita-cwb" : ""));
       setRule(params.get("rule") || "");
       query("");
     }
@@ -909,15 +914,20 @@ export function Library({ explore = false }: { explore?: boolean }) {
     window.addEventListener("popstate", restore);
     return () => window.removeEventListener("popstate", restore);
   }, []);
-  const options = groups
+  const tables = useTables(!explore);
+  // Count verification independently of editorial approval and custom examples.
+  const verifiedRules = (block: string) => live.meaningCoverage
+    ? live.meaningCoverage.blocks[block]?.verified ?? 0
+    : tables.verified?.[block] ?? 0;
+  const options = tables.groups
     .flatMap((g) =>
       g.items
-        .filter((b) => files.includes(b.id))
+        .filter((b) => files.includes(b.id) || tables.guides.has(b.id))
         .map((b) => ({ b, g, name: blockTitle(b.id, b.title, lang) })),
     )
     .filter((x) =>
       norm(
-        x.name + " " + x.g.title + " " + (labs[x.b.id]?.join(" ") ?? ""),
+        x.name + " " + (tables.guides.get(x.b.id)?.map(r => r.rule).join(" ") ?? "") + " " + x.g.title + " " + (labs[x.b.id]?.join(" ") ?? ""),
       ).includes(norm(q)),
     );
   const order = Object.keys(featuredLabs);
@@ -926,7 +936,8 @@ export function Library({ explore = false }: { explore?: boolean }) {
       (featuredLabs[a.b.id] ? order.indexOf(a.b.id) : 999) -
       (featuredLabs[b.b.id] ? order.indexOf(b.b.id) : 999),
   );
-  const selected = options.find((o) => o.b.id === id) ?? options[0];
+  const selected = options.find((o) => o.b.id === id) ??
+    (!id ? options.find(o => tables.byBlock.has(o.b.id)) : undefined) ?? options[0];
   useEffect(() => {
     if (q && selected && selected.b.id !== id) {
       const url = new URL(location.href);
@@ -966,7 +977,7 @@ export function Library({ explore = false }: { explore?: boolean }) {
       {!explore && <p style={{marginBottom:24}}><Link style={{textDecoration:"underline"}} href="/statutes/">{tr("Find a statute by title or chapter", "Trouver une loi par titre ou chapitre")} →</Link></p>}
       {!explore && <ResearchLibrary />}
       {!explore && (
-        <Coverage
+        <Coverage tables={tables}
           openBlock={(v) => {
             query("");
             navigate(v);
@@ -1006,20 +1017,37 @@ export function Library({ explore = false }: { explore?: boolean }) {
       {selected ? (
         <div className={explore ? "" : "split"}>
           {!explore && (
-            <div className="listing">
-              {options.map((o) => (
-                <button
-                  key={o.b.id}
-                  aria-pressed={o === selected}
-                  onClick={() => navigate(o.b.id)}
-                >
-                  {featuredLabs[o.b.id]?.[lang === "fr" ? 1 : 0] ?? o.name}
-                  <small>
-                    {labs[o.b.id] ? tr("Try it · ", "Essayer · ") : ""}
-                    {o.g.title} {o.b.id === "pilot-cc" && o.name}
-                  </small>
-                </button>
-              ))}
+            <div className="libraryCards">
+              {options.some(o => verifiedRules(o.b.id) > 0) && (
+                <div className="verificationKey">
+                  <span aria-hidden="true">⊨</span>
+                  {tr("Rules checked by Semantica", "Règles vérifiées par Semantica")}
+                </div>
+              )}
+              <div className="listing">
+                {options.map(o => {
+                  const count = verifiedRules(o.b.id);
+                  const description = tr(
+                    `${count} ${count === 1 ? "rule" : "rules"} checked by Semantica in this block. This check does not cover the guide or custom example.`,
+                    `${count} ${count === 1 ? "règle vérifiée" : "règles vérifiées"} par Semantica dans ce bloc. Cette vérification ne couvre ni le guide ni l’exemple.`,
+                  );
+                  return <button key={o.b.id} aria-pressed={o === selected} onClick={() => navigate(o.b.id)}>
+                    <span>
+                      {featuredLabs[o.b.id]?.[lang === "fr" ? 1 : 0] ?? o.name}
+                      <small>
+                        {tables.byBlock.has(o.b.id) || labs[o.b.id] ? tr("Try it · ", "Essayer · ") : ""}
+                        {o.g.title} {o.b.id === "pilot-cc" && o.name}
+                      </small>
+                    </span>
+                    {count > 0 && <span className="semanticaCount" title={description} role="img" aria-label={description}>
+                      <svg aria-hidden="true" width="15" height="16" viewBox="0 0 15 16" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M2 1v14M2 6h12M2 10h12" />
+                      </svg>
+                      {count}
+                    </span>}
+                  </button>;
+                })}
+              </div>
             </div>
           )}
           <article className={explore ? "" : "panel"}>
@@ -1039,16 +1067,36 @@ export function Library({ explore = false }: { explore?: boolean }) {
                 {tr("Report a problem", "Signaler un problème")} ↗
               </Link>
             </div>
-            <Scenarios key={"lab-" + selected.b.id} id={selected.b.id} />
-            <h3>{tr("Read the provisions", "Lire les dispositions")}</h3>
+            <div className="provisionHeading">
+              <h3>{tr("Read the provisions", "Lire les dispositions")}</h3>
+              {tables.guides.has(selected.b.id) && <a href="#meaning-guide">
+                {tr("Jump to the guide", "Aller au guide")} ↓
+              </a>}
+            </div>
             <Source code={selected.g.code} />
-            <RulePanel
-              rule={rule}
+            {files.includes(selected.b.id) && <RulePanel
+              rule={rule || tables.guides.get(selected.b.id)?.[0].rule || ""}
               choose={(v) => navigate(selected.b.id, v)}
               key={selected.b.id}
               id={selected.b.id}
               explore={explore}
-            />
+            />}
+            {tables.guides.has(selected.b.id) && <MeaningLab
+              key={JSON.stringify(["guide",selected.b.id,rule,tables.revision])}
+              rows={tables.guides.get(selected.b.id)!} revision={tables.revision!} initial={rule}
+              choose={v => navigate(selected.b.id, v)}
+            />}
+            {labs[selected.b.id] && (tables.byBlock.has(selected.b.id) ? (
+              <details className="customExample" key={"example-" + selected.b.id}>
+                <summary>{tr("Optional worked example", "Exemple détaillé facultatif")}</summary>
+                <p>{tr("This illustration is separate from the Lean results above.",
+                  "Cette illustration est indépendante des résultats Lean ci-dessus.")}</p>
+                <Scenarios id={selected.b.id} />
+              </details>
+            ) : <>
+              {!explore && <h3>{tr("Illustrative example", "Exemple illustratif")}</h3>}
+              <Scenarios key={"lab-" + selected.b.id} id={selected.b.id} />
+            </>)}
             <Link
               href={
                 explore

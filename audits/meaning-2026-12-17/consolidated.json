@@ -1,0 +1,499 @@
+[
+  {
+    "rule": "CC-7-1",
+    "url": "http://localhost:3137/library/?block=cc-extraterritorial-jurisdiction&rule=CC-7-1",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 360,
+      "result": 1022,
+      "height": 1303
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 503,
+      "result": 1273,
+      "height": 1599
+    },
+    "example": "What this means\n\nFor this example, section 7(1) treats the incident as happening in Canada.\n\nThe conduct would be an indictable offence in Canada.\nThe incident happened during the flight.\nThe plane\u2019s registration or lease is enough here. The incident can be off board and the flight can end outside Canada.",
+    "oneYes": "What this means\n\nThe answer still depends on questions 2, 3, 4, 5."
+  },
+  {
+    "rule": "CC-278.3-3",
+    "url": "http://localhost:3137/library/?block=cc-records-admissibility&rule=CC-278.3-3",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 320,
+      "result": 477,
+      "height": 758
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 421,
+      "result": 578,
+      "height": 881
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes \u00b7 2 \u2014 Yes",
+    "oneYes": "What this means\n\nThe answer still depends on question 2."
+  },
+  {
+    "rule": "CC-222-4",
+    "url": "http://localhost:3137/library/?block=cc-homicide-causation&rule=CC-222-4",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 268,
+      "result": 519,
+      "height": 800
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 316,
+      "result": 567,
+      "height": 870
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes \u00b7 2 \u2014 No \u00b7 3 \u2014 No",
+    "oneYes": "What this means\n\nThe answer still depends on questions 2, 3.",
+    "murderYes": "What this means\n\nYour answers don\u2019t fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 2 \u2014 Yes"
+  },
+  {
+    "rule": "CC-34-2",
+    "url": "http://localhost:3137/library/?block=cc-parties-defences&rule=CC-34-2",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 537,
+      "result": 694,
+      "height": 974
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 875,
+      "result": 1032,
+      "height": 1335
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes \u00b7 2 \u2014 Yes",
+    "oneYes": "What this means\n\nThe answer still depends on question 2."
+  },
+  {
+    "rule": "CC-7-3.73",
+    "url": "http://localhost:3137/library/?block=cc-extraterritorial-jurisdiction&rule=CC-7-3.73",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 380,
+      "result": 1195,
+      "height": 1476
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 540,
+      "result": 1355,
+      "height": 1681
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes \u00b7 2 \u2014 Yes",
+    "oneYes": "What this means\n\nThe answer still depends on questions 2, 3, 4, 5, 6, 7, 8, 9."
+  },
+  {
+    "rule": "CWB-D-ESPOUSE",
+    "url": "http://localhost:3137/library/?block=ita-cwb&rule=CWB-D-ESPOUSE",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 313,
+      "result": 564,
+      "height": 844
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 406,
+      "result": 657,
+      "height": 960
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 No \u00b7 2 \u2014 Yes \u00b7 3 \u2014 Yes",
+    "oneYes": "What this means\n\nYour answers don\u2019t fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes"
+  },
+  {
+    "rule": "CC-715-48-1",
+    "url": "http://localhost:3137/library/?block=cc-alternative-measures-a&rule=CC-715-48-1",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 402,
+      "result": 465,
+      "height": 746
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 584,
+      "result": 647,
+      "height": 950
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes",
+    "oneYes": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes"
+  },
+  {
+    "rule": "CC-445.2-4",
+    "url": "http://localhost:3137/library/?block=cc-animal-offences-orders&rule=CC-445.2-4",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 401,
+      "result": 694,
+      "height": 975
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 582,
+      "result": 938,
+      "height": 1241
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes \u00b7 2 \u2014 Yes \u00b7 3 \u2014 Yes",
+    "oneYes": "What this means\n\nThe answer still depends on questions 2, 3."
+  },
+  {
+    "rule": "CC-682-4",
+    "url": "http://localhost:3137/library/?block=cc-appeals-indictable-procedure&rule=CC-682-4",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 313,
+      "result": 470,
+      "height": 750
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 413,
+      "result": 591,
+      "height": 894
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes \u00b7 2 \u2014 Yes",
+    "oneYes": "What this means\n\nThe answer still depends on question 2."
+  },
+  {
+    "rule": "CC-25.1-8",
+    "url": "http://localhost:3137/library/?block=cc-authority-peace-officers&rule=CC-25.1-8",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 425,
+      "result": 676,
+      "height": 956
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 630,
+      "result": 902,
+      "height": 1205
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes \u00b7 2 \u2014 Yes \u00b7 3 \u2014 Yes",
+    "oneYes": "What this means\n\nThe answer still depends on questions 2, 3."
+  },
+  {
+    "rule": "CC-777-2-a-i",
+    "url": "http://localhost:3137/library/?block=cc-extraordinary-remedies-review&rule=CC-777-2-a-i",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 290,
+      "result": 771,
+      "height": 1052
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 382,
+      "result": 905,
+      "height": 1231
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes \u00b7 2 \u2014 Yes \u00b7 3 \u2014 Yes \u00b7 4 \u2014 Yes \u00b7 5 \u2014 Yes",
+    "oneYes": "What this means\n\nThe answer still depends on questions 2, 3, 4, 5."
+  },
+  {
+    "rule": "CC-672.51-7-b",
+    "url": "http://localhost:3137/library/?block=cc-mental-disorder-hearing-records&rule=CC-672.51-7-b",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 380,
+      "result": 579,
+      "height": 860
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 539,
+      "result": 801,
+      "height": 1104
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes \u00b7 2 \u2014 Yes",
+    "oneYes": "What this means\n\nThe answer still depends on question 2."
+  },
+  {
+    "rule": "CC-278.11-2",
+    "url": "http://localhost:3137/library/?block=cc-records-production&rule=CC-278.11-2",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 290,
+      "result": 447,
+      "height": 728
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 361,
+      "result": 518,
+      "height": 821
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 No \u00b7 2 \u2014 No",
+    "oneYes": "What this means\n\nYour answers don\u2019t fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes"
+  },
+  {
+    "rule": "CC-739.3-AMOUNTS",
+    "url": "http://localhost:3137/library/?block=cc-sentencing-dispositions-restitution&rule=CC-739.3-AMOUNTS",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 290,
+      "result": 541,
+      "height": 822
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 360,
+      "result": 653,
+      "height": 956
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes \u00b7 2 \u2014 Yes \u00b7 3 \u2014 Yes",
+    "oneYes": "What this means\n\nThe answer still depends on questions 2, 3."
+  },
+  {
+    "rule": "CC-346-1_4",
+    "url": "http://localhost:3137/library/?block=cc-theft-robbery&rule=CC-346-1_4",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 335,
+      "result": 492,
+      "height": 773
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 449,
+      "result": 627,
+      "height": 930
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes \u00b7 2 \u2014 Yes",
+    "oneYes": "What this means\n\nThe answer still depends on question 2."
+  },
+  {
+    "rule": "CC-2-MV",
+    "url": "http://localhost:3137/library/?block=pilot-cc&rule=CC-2-MV",
+    "1366": {
+      "overflow": 0,
+      "firstButton": null,
+      "result": null,
+      "height": 406
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": null,
+      "result": null,
+      "height": 500
+    }
+  },
+  {
+    "rule": "CC-241-3",
+    "url": "http://localhost:3137/library/?block=cc-maid-suicide-organs&rule=CC-241-3",
+    "1366": {
+      "overflow": 0,
+      "firstButton": null,
+      "result": null,
+      "height": 429
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": null,
+      "result": null,
+      "height": 544
+    }
+  },
+  {
+    "rule": "CC-343",
+    "url": "http://localhost:3137/library/?block=cc-theft-robbery&rule=CC-343",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 485,
+      "result": 548,
+      "height": 829
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 749,
+      "result": 812,
+      "height": 1115
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes",
+    "oneYes": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes"
+  },
+  {
+    "rule": "CC-672.92-2",
+    "url": "http://localhost:3137/library/?block=cc-mental-disorder-enforcement&rule=CC-672.92-2",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 447,
+      "result": 709,
+      "height": 990
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 703,
+      "result": 1091,
+      "height": 1394
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes \u00b7 2 \u2014 Yes",
+    "oneYes": "What this means\n\nThe answer still depends on question 2."
+  },
+  {
+    "rule": "CC-734.4-2-BELONG",
+    "url": "http://localhost:3137/library/?block=cc-sentencing-dispositions-fines&rule=CC-734.4-2-BELONG",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 444,
+      "result": 706,
+      "height": 987
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 669,
+      "result": 1015,
+      "height": 1318
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes \u00b7 2 \u2014 Yes",
+    "oneYes": "What this means\n\nThe answer still depends on question 2."
+  },
+  {
+    "rule": "CC-714",
+    "url": "http://localhost:3137/library/?block=cc-attendance-evidence-b&rule=CC-714",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 335,
+      "result": 513,
+      "height": 794
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 472,
+      "result": 671,
+      "height": 974
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes \u00b7 2 \u2014 Yes",
+    "oneYes": "What this means\n\nThe answer still depends on question 2."
+  },
+  {
+    "rule": "CC-227-5-MAID",
+    "url": "http://localhost:3137/library/?block=cc-homicide-causation&rule=CC-227-5-MAID",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 313,
+      "result": 470,
+      "height": 750
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 384,
+      "result": 541,
+      "height": 844
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes \u00b7 2 \u2014 Yes",
+    "oneYes": "What this means\n\nThe answer still depends on question 2."
+  },
+  {
+    "rule": "OASP-2-APPLICANT",
+    "url": "http://localhost:3137/library/?block=oas-pension-eligibility-amount&rule=OASP-2-APPLICANT",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 380,
+      "result": 631,
+      "height": 912
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 548,
+      "result": 799,
+      "height": 1102
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes",
+    "oneYes": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes"
+  },
+  {
+    "rule": "OASP-2-CPI",
+    "url": "http://localhost:3137/library/?block=oas-pension-eligibility-amount&rule=OASP-2-CPI",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 387,
+      "result": 732,
+      "height": 1013
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 585,
+      "result": 930,
+      "height": 1256
+    },
+    "example": "What this means\n\nYour answers fit the part of this rule being tested.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes \u00b7 2 \u2014 Yes \u00b7 3 \u2014 Yes \u00b7 4 \u2014 Yes",
+    "oneYes": "What this means\n\nThe answer still depends on questions 2, 3, 4."
+  },
+  {
+    "rule": "CLC-230-1",
+    "url": "http://localhost:3137/library/?block=clc-termination&rule=CLC-230-1",
+    "1366": {
+      "overflow": 0,
+      "firstButton": null,
+      "result": null,
+      "height": 406
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": null,
+      "result": null,
+      "height": 477
+    }
+  },
+  {
+    "rule": "CLC-230-3",
+    "url": "http://localhost:3137/library/?block=clc-termination&rule=CLC-230-3",
+    "1366": {
+      "overflow": 0,
+      "firstButton": null,
+      "result": null,
+      "height": 406
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": null,
+      "result": null,
+      "height": 477
+    }
+  },
+  {
+    "rule": "CC-278.29-1",
+    "url": "http://localhost:3137/library/?block=cc-records-admissibility&rule=CC-278.29-1",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 404,
+      "result": 622,
+      "height": 902
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 569,
+      "result": 829,
+      "height": 1133
+    },
+    "example": "What this means\n\nThe restriction applies in this example. The court can only admit the record under the process in section 278.29.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes \u00b7 2 \u2014 Yes",
+    "oneYes": "What this means\n\nThe answer still depends on question 2."
+  },
+  {
+    "rule": "CWB-D-ANI",
+    "url": "http://localhost:3137/library/?block=ita-cwb&rule=CWB-D-ANI",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 290,
+      "result": 729,
+      "height": 1010
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 390,
+      "result": 913,
+      "height": 1238
+    },
+    "example": "What this means\n\nThis example leaves out the amounts and deductions listed in the definition.\n\nAnswers that explain this result \u00b7 1 \u2014 Yes \u00b7 2 \u2014 No \u00b7 3 \u2014 No \u00b7 4 \u2014 No \u00b7 5 \u2014 No",
+    "oneYes": "What this means\n\nThe answer still depends on questions 2, 3, 4, 5."
+  }
+]

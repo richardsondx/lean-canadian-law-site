@@ -1,4 +1,5 @@
 "use client";
+import SemanticaCredit from "@/components/SemanticaCredit";
 import { displayDate, torontoDay } from "@/lib/toronto.mjs";
 import type { Block } from "@/lib/claims";
 import files from "@/data/rule-files.json";
@@ -329,7 +330,7 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
             )}
           </div>
           <div>
-            <p className="kicker">{tr("Layer 4 · Meaning", "Couche 4 · Sens")}</p>
+            <p className="kicker">{tr("Layer 4 · Meaning", "Couche 4 · Sens")} <SemanticaCredit /></p>
             <h2>
               <a href={meaningTaskHref(id)}>
                 {tr("Verify the meaning", "Vérifier le sens")} →

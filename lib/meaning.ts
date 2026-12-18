@@ -1,6 +1,6 @@
 import reports from "@/data/meaning.json";
 type Proof = { verified: number; encoded: number };
-export type MeaningCoverage = { blocks: Record<string, Proof>; verified: number; url: string };
+export type MeaningCoverage = { checks?: Map<string,string>; blocks: Record<string, Proof>; verified: number; url: string };
 const history: Record<string, { sha: string; blocks: Record<string, Proof> }> =
   reports;
 const days = Object.keys(history).sort();
@@ -35,7 +35,13 @@ export function parseMeaningCoverage(value: unknown): MeaningCoverage | undefine
     if (count) proofs.push([block, { encoded, verified: count }]);
   }
   if (!Number.isSafeInteger(verified) || totals?.verified !== verified) return;
-  return { blocks: Object.fromEntries(proofs), verified, url: repo + "/blob/main/semantic/coverage.md" };
+  const checks = new Map<string,string>();
+  if ("checks" in value && Array.isArray(value.checks)) {
+    for (const c of value.checks) {
+      if (c?.verdict === "VERIFIED") checks.set(c.semantic_id, c.block + "/" + c.rule);
+    }
+  }
+  return { checks, blocks: Object.fromEntries(proofs), verified, url: repo + "/blob/main/semantic/coverage.md" };
 }
 
 export function meaning(date?: string) {

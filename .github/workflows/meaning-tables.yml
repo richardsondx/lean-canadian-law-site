@@ -1,0 +1,74 @@
+name: Interactive Meaning tables
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/meaning-tables.py, scripts/meaning-reading.py, .github/workflows/meaning-tables.yml]
+permissions:
+  contents: read
+concurrency: meaning-tables
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: richardsondx/lean-canadian-law
+          ref: main
+          path: law
+          persist-credentials: false
+      - id: compare
+        run: |
+          revision=$(git -C law rev-parse HEAD)
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_EVENT_NAME" != schedule ]] || ! curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/meaning-data/tables.json" | jq -e --arg rev "$revision" '.revision == $rev'; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: leanprover/lean-action@v1
+        if: steps.compare.outputs.changed == 'true'
+        with:
+          lake-package-directory: law
+          build-args: CaLawSemantics CaLaw.Semantics.CriminalCodeGates
+      - if: steps.compare.outputs.changed == 'true'
+        working-directory: law
+        run: |
+          python3 ../scripts/meaning-tables.py "${{ steps.compare.outputs.revision }}" > ../tables.json
+          python3 ../scripts/meaning-reading.py ../tables.json
+      - if: steps.compare.outputs.changed == 'true'
+        run: |
+          node scripts/check-meaning-tables.mjs tables.json law/semantic/coverage.json
+          node scripts/test-meaning-guide.mjs tables.json
+      - uses: actions/upload-artifact@v4
+        if: steps.compare.outputs.changed == 'true'
+        with:
+          name: tables
+          path: tables.json
+  publish:
+    needs: generate
+    if: needs.generate.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: tables
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions[bot]@users.noreply.github.com
+          if git ls-remote --exit-code origin refs/heads/meaning-data; then
+            git fetch --depth=1 origin meaning-data
+            parent=(-p FETCH_HEAD)
+          fi
+          blob=$(git hash-object -w tables.json)
+          tree=$(printf '100644 blob %s\ttables.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "Refresh Lean evaluator results")
+          git push origin "$commit:refs/heads/meaning-data"

@@ -1,4 +1,5 @@
 "use client";
+import SemanticaCredit from "@/components/SemanticaCredit";
 
 import CopyBox from "@/components/CopyBox";
 import HolderLink from "@/components/HolderLink";
@@ -39,7 +40,7 @@ export default function MeaningTaskView({ id, registryBlock }: { id: string; reg
           <p className="blockCrumb">
             <a href={meaningQueueHref}>← {tr("Layer 4 · Meaning", "Couche 4 · Sens")}</a>
           </p>
-          <h1>{tr("Verify the meaning", "Vérifier le sens")}</h1>
+          <h1>{tr("Verify the meaning", "Vérifier le sens")}</h1> <SemanticaCredit />
           <h2>{title}</h2>
           {block && <p>{actLabel(block.act, lang)}{block.scope && " · " + block.scope}</p>}
           <p>{tr(

@@ -1,4 +1,5 @@
 "use client";
+import SemanticaCredit from "@/components/SemanticaCredit";
 import { useEffect } from "react";
 import { useCivic } from "./Civic";
 import BlockCredits from "./BlockCredits";
@@ -72,7 +73,7 @@ export default function Meaning() {
   return (
     <section id="layer4" className="meaningSection">
       <p className="layer-label">
-        {tr("Layer 4 · Meaning", "Couche 4 · Sens")}
+        {tr("Layer 4 · Meaning", "Couche 4 · Sens")} <SemanticaCredit />
       </p>
       <div className="card map-panel meaning-panel">
         <div className="meaning-heading">

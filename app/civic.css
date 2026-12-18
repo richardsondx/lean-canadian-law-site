@@ -1330,9 +1330,9 @@ button.rankbar:hover {
 }
 .coverToggle {
   display: grid;
-  grid-template-columns: 0.7fr repeat(3, 1fr);
-  gap: 24px;
-  align-items: center;
+  grid-template-columns: auto repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
   text-align: left;
   font: inherit;
   background: none;
@@ -1350,8 +1350,7 @@ button.rankbar:hover {
   color: var(--ink-soft);
 }
 .coverToggle b {
-  float: right;
-  font-family: var(--mono);
+  font: 600 16px/1.4 var(--mono);
   color: var(--green);
 }
 .coverToggle progress {
@@ -2036,3 +2035,111 @@ table.compactGrid {
 @media (max-width: 760px) {
   .logic-notice { flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; }
 }
+
+.coverToggle strong { align-self: center; }
+.coverToggle > span { display: grid; grid-template-rows: 1fr auto auto; min-width: 0; gap: 4px; }
+.coverToggle > span > span { align-self: end; line-height: 1.3; }
+.coverToggle progress { min-width: 0; margin: 0; }
+.coverage .tableNote {
+  display: flex; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap;
+  margin: 0 18px; padding: 12px 0; border-top: 1px solid var(--line);
+  font: 14px/1.5 var(--sans); color: var(--ink-soft);
+}
+.coverage .tableNote a { color: var(--green); }
+@media (max-width: 1050px) {
+  .coverToggle { grid-template-columns: repeat(5, minmax(0,1fr)); }
+  .coverToggle strong { grid-column: 1/-1; }
+  .coverToggle b { font-size: 14px; }
+}
+@media (max-width: 760px) {
+  .coverToggle { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+  .coverToggle > span:last-child { grid-column: 1/-1; }
+}
+@media (max-width: 355px) {
+  .coverToggle { grid-template-columns: minmax(0,1fr); }
+}
+.meaningLab > small { display: block; margin-bottom: 10px; }
+.meaningLab .compareFacts { margin-bottom: 16px; }
+.meaningLab .compareFacts button {
+  font: 600 14px/1.4 var(--sans); color: var(--green); border: 1px solid currentColor;
+  background: transparent; padding: 8px 12px; border-radius: 6px; cursor: pointer;
+}
+.meaningLab .compareFacts button:hover { background: var(--surface); }
+.meaningLab select { display: block; max-width: 100%; width: 100%; margin: 8px 0 16px; padding: 10px; font: inherit; }
+.meaningLab .findingInput { display: flex; align-items: baseline; gap: 10px; cursor: pointer; padding: 9px 0; border-top: 1px solid var(--line); }
+.meaningLab .findingInput input { width: 18px; height: 18px; flex: none; accent-color: var(--green); }
+.meaningLab .answers { margin: 16px 0; }
+.meaningLab .ruleReading {
+  margin: 20px 0;
+  padding: 0 0 0 16px;
+  border-left: 3px solid #cba052;
+  overflow-wrap: anywhere;
+}
+.meaningLab .ruleReading p { font: 400 19px/1.6 var(--display); margin: 10px 0; }
+.meaningLab .ruleReading details p { font: 15px/1.55 var(--sans); }
+.meaningLab .ruleReading summary { font: 500 14px/1.5 var(--sans); color: var(--ink-soft); cursor: pointer; }
+.meaningLab mark { background: #f9e9bd; color: #372908; border-radius: 3px; }
+.meaningLab mark.active { background: #ffcf69; box-shadow: inset 0 -2px #a06915; }
+.meaningLab .findingInput:hover, .meaningLab .findingInput:focus-within { background: #fcf1d7; }
+.meaningLab .findingInput { line-height: 1.45; align-items: flex-start; }
+.meaningLab .findingInput input { margin-top: 3px; }
+.reader .customExample { margin: 20px 0; padding: 14px 0; border-block: 1px solid var(--line); }
+.reader .customExample summary { cursor: pointer; font-weight: 600; color: var(--green); }
+.meaningLab .compareFacts ul { padding-left: 20px; margin: 8px 0 14px; }
+
+a.semanticaCredit, .coverage .tableNote a.semanticaCredit {
+  font: 500 12px/1.5 var(--sans); letter-spacing: 0; text-transform: none;
+  color: var(--ink-soft); text-decoration: none; white-space: nowrap;
+}
+a.semanticaCredit:hover { text-decoration: underline; }
+.guideTop, .guideFact div, .meaningLab .compareFacts {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.guideTop { justify-content: space-between; margin: 0 0 14px; }
+.meaningLab .guideTop small, .meaningLab .guideIntro small, .meaningLab .guideFact p { color: var(--ink-soft); font: 14px/1.55 var(--sans); }
+.meaningLab .guideIntro { margin: 8px 0 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.meaningLab .guideIntro small { display: block; margin-top: 6px; }
+.meaningLab .guideFact { border: 0; padding: 0; min-width: 0; margin: 18px 0 22px; }
+.guideFact legend { padding: 0; line-height: 1.5; font-weight: 600; }
+.guideFact div { margin-top: 10px; }
+.guideFact button { background: var(--surface); color: inherit; border: 1px solid var(--line); padding: 9px 16px; border-radius: 6px; font: inherit; cursor:pointer; }
+.guideFact button[aria-pressed=true] { background: var(--green); color: white; border-color: var(--green); }
+.guideOutcome { background: #e4efe9; color: #153e35; padding: 18px; border-radius: 9px; margin: 18px 0 12px; }
+.guideOutcome strong { font: 600 21px/1.3 var(--display); }
+.meaningLab .guideOutcome p { margin: 6px 0 0; }
+.meaningLab .guideOutcome small { font: 14px/1.5 var(--sans); color: inherit; }
+.meaningLab details { margin: 12px 0; }
+.meaningLab summary { cursor:pointer; }
+.guideReview { border-left: 3px solid var(--line); margin: 16px 0; padding-left: 14px; overflow-wrap: anywhere; }
+
+.libraryCards { min-width: 0; }
+.libraryCards .listing button { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 12px; }
+.libraryCards .listing button > span:first-child { overflow-wrap: anywhere; }
+.verificationKey, .semanticaCount { display: flex; gap: 6px; align-items: center; color: #644186; }
+.verificationKey { justify-content: flex-end; margin: 0 4px 9px; font: 12px/1.4 var(--sans); }
+.verificationKey > span { font: 600 16px/1 var(--mono); }
+.semanticaCount { font: 600 12px/1.4 var(--mono); border-radius: 6px; background: #ede5f4; padding: 5px 7px; }
+button[aria-pressed=true] .semanticaCount { background: #453458; color: #f4ecff; }
+.provisionHeading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; }
+.provisionHeading a { font-size: 14px; color: var(--green); }
+#meaning-guide { scroll-margin-top: 90px; margin-top: 24px; }
+.guideOutcome ul { margin: 10px 0 0; padding-left: 20px; line-height: 1.5; }
+.guideOutcome .resultCitation { font: 600 14px/1.5 var(--sans); margin-top: 12px; }
+.meaningLab .guideOutcome .resultRule { font: 400 17px/1.55 var(--display); border-bottom: 1px solid #bfd7cc; padding-bottom: 12px; margin: 4px 0 12px; }
+.guideOutcome li + li { margin-top: 5px; }
+.lessonType { font: 600 13px/1.5 var(--sans); color: var(--green); margin: 16px 0 6px; }
+.lessonBody ul { padding-left: 20px; line-height: 1.55; margin: 12px 0; }
+.lessonExercise { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 16px 0; }
+.lessonExercise button { display:block; text-align:left; background: var(--paper); border:1px solid var(--line); border-radius:6px; padding: 10px 14px; font: inherit; color:inherit; margin-top:10px; cursor:pointer; }
+.lessonExercise button[aria-pressed=true], .lessonExercise button:hover { background:var(--green);color:white; }
+.lessonExercise [role=status] { padding:12px; border-radius:6px; color:#153e35; background:#e4efe9; }
+.lessonLimit { padding-left:12px; border-left: 3px solid #cba052; }
+.lessonInputs > summary { font-weight:600; color:var(--green); padding:8px 0; }
+.lessonExercise [role=status] { white-space: pre-line; }
+.lessonExercise .changedFinding { background: #f9e9bd; color: #372908; }
+
+.lawContext { margin-block: 1rem; padding: 1rem; background: #fffdf8; border: 1px solid #ded8cc; border-radius: .55rem; overflow-wrap: anywhere; }
+.lawContext details { margin: .55rem 0; border-top: 1px solid #ded8cc; padding-top: .55rem; }
+.lawContext summary { cursor: pointer; font-weight: 600; color: #174e42; line-height: 1.45; }
+.lawContext details p { margin: .5rem 0; line-height: 1.6; }
+.lawContext a, .lawContext small { font-size: .9rem; }

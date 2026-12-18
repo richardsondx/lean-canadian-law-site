@@ -1,4 +1,5 @@
 "use client";
+import SemanticaCredit from "@/components/SemanticaCredit";
 import { meaning, partialQueue, meaningTaskHref } from "@/lib/meaning";
 import AgentActivity from "./AgentActivity";
 import { displayDate } from "@/lib/toronto.mjs";
@@ -326,7 +327,7 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
                 <p>
                   <span className="meaningPartial" aria-hidden="true" />
                   {partial} {tr("partial", "partiels")} ·{" "}
-                  <a href={proofs.url}>{tr("Proof report", "Rapport de vérification")} ↗</a></p>
+                  <a href={proofs.url}>{tr("Proof report", "Rapport de vérification")} ↗</a> <SemanticaCredit /></p>
               )}
               <Link href="#steps" className="btn">
                 {tr("How to contribute", "Comment contribuer")} →
@@ -719,6 +720,7 @@ export function FederalWheel({ date }: { date?: string }) {
         )}
         <strong>{blockTitle(item.id, item.title, lang)} →</strong>
       </Link>
+      {proofs.blocks[item.id] && <SemanticaCredit />}
     </div>
   );
 }

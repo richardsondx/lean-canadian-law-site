@@ -1,0 +1,483 @@
+[
+  {
+    "id": "calaw-cc-222-2-gate",
+    "rule": "CC-222-2",
+    "url": "http://localhost:3137/library/?block=cc-homicide-causation&rule=CC-222-2#meaning-guide",
+    "heading": "Do these facts fit the rule?",
+    "intro": "Homicide is classified as either culpable or not culpable.",
+    "questions": [
+      "1. Is this true? Caused death.",
+      "2. Is this true? Proposed culpable.",
+      "3. Is this true? Culpability found."
+    ],
+    "example": "What this means\nCriminal Code · section 222(2)\n\nHomicide is classified as either culpable or not culpable.\n\nYour answers meet the conditions checked below.\n\nYes — Caused death\nNo — Proposed culpable\nNo — Culpability found",
+    "allNo": "What this means\nCriminal Code · section 222(2)\n\nHomicide is classified as either culpable or not culpable.\n\nYour answers do not meet the conditions checked below.\n\nNo — Caused death"
+  },
+  {
+    "id": "calaw-cc-20-gate",
+    "rule": "CC-20",
+    "url": "http://localhost:3137/library/?block=cc-foundations-general&rule=CC-20#meaning-guide",
+    "heading": "Do these facts fit the rule?",
+    "intro": "A warrant, summons, appearance notice, undertaking, release order or recognizance that is authorized by this Act may be executed, issued, given or entered into, as the case may be, on a holiday. All 3 answers must be yes for this part of the rule to apply.",
+    "questions": [
+      "1. Is this true? Code authorised.",
+      "2. Is this true? Listed instrument.",
+      "3. Is this true? Holiday."
+    ],
+    "example": "What this means\nCriminal Code · section 20\n\nA warrant, summons, appearance notice, undertaking, release order or recognizance that is authorized by this Act may be executed, issued, given or entered into, as the case may be, on a holiday.\n\nYour answers meet the conditions checked below.\n\nYes — Code authorised\nYes — Listed instrument\nYes — Holiday",
+    "allNo": "What this means\nCriminal Code · section 20\n\nA warrant, summons, appearance notice, undertaking, release order or recognizance that is authorized by this Act may be executed, issued, given or entered into, as the case may be, on a holiday.\n\nYour answers do not meet the conditions checked below.\n\nNo — Holiday"
+  },
+  {
+    "id": "calaw-cc-2-ind-gate",
+    "rule": "CC-2-IND",
+    "url": "http://localhost:3137/library/?block=pilot-cc&rule=CC-2-IND#meaning-guide",
+    "heading": "Do these facts fit the rule?",
+    "intro": "In the Criminal Code, “indictment” includes an information or a count in one, a plea, replication or other pleading, and any record. One yes is enough for this part of the rule.",
+    "questions": [
+      "1. Is this true? Information.",
+      "2. Is this true? Count in information.",
+      "3. Is this true? Pleading.",
+      "4. Is this true? Record."
+    ],
+    "example": "What this means\nCriminal Code · section 2\n\nIn the Criminal Code, “indictment” includes an information or a count in one, a plea, replication or other pleading, and any record.\n\nYour answers meet the conditions checked below.\n\nYes — Information",
+    "allNo": "What this means\nCriminal Code · section 2\n\nIn the Criminal Code, “indictment” includes an information or a count in one, a plea, replication or other pleading, and any record.\n\nYour answers do not meet the conditions checked below.\n\nNo — Information\nNo — Count in information\nNo — Pleading\nNo — Record"
+  },
+  {
+    "id": "calaw-oasp-2-allowance-gate",
+    "rule": "OASP-2-ALLOWANCE",
+    "url": "http://localhost:3137/library/?block=oas-pension-eligibility-amount&rule=OASP-2-ALLOWANCE#meaning-guide",
+    "heading": "How does this rule apply to “allowance”?",
+    "intro": "“allowance” means the allowance authorized to be paid under Part III. Part III itself (ss. 19–26, block oas-allowance) is not encoded in this block. Both answers must be yes for this part of the rule to apply.",
+    "questions": [
+      "1. Is this true? Allowance.",
+      "2. Is this true? Authorised under part III."
+    ],
+    "example": "What this means\nOld Age Security Act · section 2\n\n“allowance” means the allowance authorized to be paid under Part III. Part III itself (ss. 19–26, block oas-allowance) is not encoded in this block.\n\nYour answers meet the conditions checked below.\n\nYes — Allowance\nYes — Authorised under part III",
+    "allNo": "What this means\nOld Age Security Act · section 2\n\n“allowance” means the allowance authorized to be paid under Part III. Part III itself (ss. 19–26, block oas-allowance) is not encoded in this block.\n\nYour answers do not meet the conditions checked below.\n\nNo — Authorised under part III"
+  },
+  {
+    "id": "calaw-oasp-2-applicant-gate",
+    "rule": "OASP-2-APPLICANT",
+    "url": "http://localhost:3137/library/?block=oas-pension-eligibility-amount&rule=OASP-2-APPLICANT#meaning-guide",
+    "heading": "How does this rule apply to “applicant”?",
+    "intro": "“applicant” means a person who has applied, or is deemed to have applied, for a benefit, or with respect to whom an application for a benefit has been waived. Bilingual note (R. v. Daoust): EN refers to a person who 'is deemed to have applied', whereas FR ('dont la demande de prestation est réputée reçue') refers to a person whose application is deemed received; both capture persons covered by statutory application-deeming provisions such as ss. 5(2) and 26.1. One yes is enough for this part of the rule.",
+    "questions": [
+      "1. Is this true? Applied.",
+      "2. Is this true? Deemed applied.",
+      "3. Is this true? Application waived."
+    ],
+    "example": "What this means\nOld Age Security Act · section 2\n\n“applicant” means a person who has applied, or is deemed to have applied, for a benefit, or with respect to whom an application for a benefit has been waived.\n\nYour answers meet the conditions checked below.\n\nYes — Applied",
+    "allNo": "What this means\nOld Age Security Act · section 2\n\n“applicant” means a person who has applied, or is deemed to have applied, for a benefit, or with respect to whom an application for a benefit has been waived.\n\nYour answers do not meet the conditions checked below.\n\nNo — Applied\nNo — Deemed applied\nNo — Application waived"
+  },
+  {
+    "id": "calaw-oasp-2-benefit-gate",
+    "rule": "OASP-2-BENEFIT",
+    "url": "http://localhost:3137/library/?block=oas-pension-eligibility-amount&rule=OASP-2-BENEFIT#meaning-guide",
+    "heading": "How does this rule apply to “benefit”?",
+    "intro": "“benefit” means a pension, supplement or allowance. One yes is enough for this part of the rule.",
+    "questions": [
+      "1. Is this true? Pension.",
+      "2. Is this true? Supplement.",
+      "3. Is this true? Allowance."
+    ],
+    "example": "What this means\nOld Age Security Act · section 2\n\n“benefit” means a pension, supplement or allowance.\n\nYour answers meet the conditions checked below.\n\nYes — Pension",
+    "allNo": "What this means\nOld Age Security Act · section 2\n\n“benefit” means a pension, supplement or allowance.\n\nYour answers do not meet the conditions checked below.\n\nNo — Pension\nNo — Supplement\nNo — Allowance"
+  },
+  {
+    "id": "calaw-oasp-2-supplement-gate",
+    "rule": "OASP-2-SUPPLEMENT",
+    "url": "http://localhost:3137/library/?block=oas-pension-eligibility-amount&rule=OASP-2-SUPPLEMENT#meaning-guide",
+    "heading": "How does this rule apply to “supplement”?",
+    "intro": "“supplement” means a monthly guaranteed income supplement authorized to be paid under Part II. Part II itself (ss. 10–18.2, block oas-gis) is not encoded in this block. Both answers must be yes for this part of the rule to apply.",
+    "questions": [
+      "1. Is this true? Monthly guaranteed income supplement.",
+      "2. Is this true? Authorised under part II."
+    ],
+    "example": "What this means\nOld Age Security Act · section 2\n\n“supplement” means a monthly guaranteed income supplement authorized to be paid under Part II. Part II itself (ss. 10–18.2, block oas-gis) is not encoded in this block.\n\nYour answers meet the conditions checked below.\n\nYes — Monthly guaranteed income supplement\nYes — Authorised under part II",
+    "allNo": "What this means\nOld Age Security Act · section 2\n\n“supplement” means a monthly guaranteed income supplement authorized to be paid under Part II. Part II itself (ss. 10–18.2, block oas-gis) is not encoded in this block.\n\nYour answers do not meet the conditions checked below.\n\nNo — Authorised under part II"
+  },
+  {
+    "id": "calaw-cwb-d-espouse-gate",
+    "rule": "CWB-D-ESPOUSE",
+    "url": "http://localhost:3137/library/?block=ita-cwb&rule=CWB-D-ESPOUSE#meaning-guide",
+    "heading": "Do these facts fit the rule?",
+    "intro": "An eligible spouse of an eligible individual for a taxation year is an individual other than an ineligible individual who was resident in Canada throughout the taxation year and who was, at the end of the taxation year, the cohabiting spouse or common-law partner of the eligible individual.",
+    "questions": [
+      "1. Is this true? Ineligible.",
+      "2. Is this true? Resident throughout.",
+      "3. Is this true? Cohabiting at year end."
+    ],
+    "example": "What this means\nIncome Tax Act · section 122.7(1)\n\nAn eligible spouse of an eligible individual for a taxation year is an individual other than an ineligible individual who was resident in Canada throughout the taxation year and who was, at the end of the taxation year, the cohabiting spouse or common-law partner of the eligible individual.\n\nYour answers meet the conditions checked below.\n\nNo — Ineligible\nYes — Resident throughout\nYes — Cohabiting at year end",
+    "allNo": "What this means\nIncome Tax Act · section 122.7(1)\n\nAn eligible spouse of an eligible individual for a taxation year is an individual other than an ineligible individual who was resident in Canada throughout the taxation year and who was, at the end of the taxation year, the cohabiting spouse or common-law partner of the eligible individual.\n\nYour answers do not meet the conditions checked below.\n\nNo — Cohabiting at year end"
+  },
+  {
+    "id": "calaw-cc-715-44-rjp-gate",
+    "rule": "CC-715-44-RJP",
+    "url": "http://localhost:3137/library/?block=cc-alternative-measures-a&rule=CC-715-44-RJP#meaning-guide",
+    "heading": "Do these facts fit the rule?",
+    "intro": "A restorative justice process provides an opportunity for a person alleged to have committed an offence, an offender, a victim or community members, as the case may be, to communicate directly or indirectly about causes, circumstances and impacts of an offence or alleged offence to seek a resolution repairing the harm caused.",
+    "questions": [
+      "1. Is this true? Eligible participant.",
+      "2. Is this true? Direct.",
+      "3. Is this true? Indirect.",
+      "4. Is this true? Seeks repair."
+    ],
+    "example": "What this means\nCriminal Code · section 715.44\n\nA restorative justice process provides an opportunity for a person alleged to have committed an offence, an offender, a victim or community members, as the case may be, to communicate directly or indirectly about causes, circumstances and impacts of an offence or alleged offence to seek a resolution repairing the harm caused.\n\nYour answers meet the conditions checked below.\n\nYes — Eligible participant\nYes — Direct\nYes — Seeks repair",
+    "allNo": "What this means\nCriminal Code · section 715.44\n\nA restorative justice process provides an opportunity for a person alleged to have committed an offence, an offender, a victim or community members, as the case may be, to communicate directly or indirectly about causes, circumstances and impacts of an offence or alleged offence to seek a resolution repairing the harm caused.\n\nYour answers do not meet the conditions checked below.\n\nNo — Seeks repair"
+  },
+  {
+    "id": "calaw-cc-715.59-1-gate",
+    "rule": "CC-715.59-1",
+    "url": "http://localhost:3137/library/?block=cc-alternative-measures-b&rule=CC-715.59-1#meaning-guide",
+    "heading": "How does this rule apply to a department or agency of a government in Canada?",
+    "intro": "A department or agency of a government in Canada may keep records containing information it obtained for an investigation of an offence alleged to have been committed by a person, for proceedings against a person under this Act, or as a result of alternative measures used to deal with a person.",
+    "questions": [
+      "1. Was the information obtained by the department or agency for one of the three purposes listed in subsection 715.59(1)?"
+    ],
+    "example": "What this means\nCriminal Code · section 715.59(1)\n\nA department or agency of a government in Canada may keep records containing information it obtained for an investigation of an offence alleged to have been committed by a person, for proceedings against a person under this Act, or as a result of alternative measures used to deal with a person.\n\nYour answers meet the conditions checked below.\n\nYes — The information was obtained by the department or agency for one of the three purposes listed in subsection 715.59(1)",
+    "allNo": "What this means\nCriminal Code · section 715.59(1)\n\nA department or agency of a government in Canada may keep records containing information it obtained for an investigation of an offence alleged to have been committed by a person, for proceedings against a person under this Act, or as a result of alternative measures used to deal with a person.\n\nYour answers do not meet the conditions checked below.\n\nNo — The information was obtained by the department or agency for one of the three purposes listed in subsection 715.59(1)"
+  },
+  {
+    "id": "calaw-cc-445.2-3-gate",
+    "rule": "CC-445.2-3",
+    "url": "http://localhost:3137/library/?block=cc-animal-offences-orders&rule=CC-445.2-3#meaning-guide",
+    "heading": "Do these facts fit the rule?",
+    "intro": "The offence in paragraph (2)(a) of owning or having custody or control of a cetacean kept in captivity does not apply where any of paragraphs (3)(a), (b) or (c) applies. Both answers must be yes for this part of the rule to apply.",
+    "questions": [
+      "1. Is this true? The issue concerns the ownership, custody or control offence in paragraph 445.2(2)(a).",
+      "2. Is this true? The circumstances satisfy at least one of paragraphs 445.2(3)(a) through (c)."
+    ],
+    "example": "What this means\nCriminal Code · section 445.2(3)\n\nThe offence in paragraph (2)(a) of owning or having custody or control of a cetacean kept in captivity does not apply where any of paragraphs (3)(a), (b) or (c) applies.\n\nYour answers meet the conditions checked below.\n\nYes — The issue concerns the ownership, custody or control offence in paragraph 445.2(2)(a).\nYes — The circumstances satisfy at least one of paragraphs 445.2(3)(a) through (c).",
+    "allNo": "What this means\nCriminal Code · section 445.2(3)\n\nThe offence in paragraph (2)(a) of owning or having custody or control of a cetacean kept in captivity does not apply where any of paragraphs (3)(a), (b) or (c) applies.\n\nYour answers do not meet the conditions checked below.\n\nNo — The circumstances satisfy at least one of paragraphs 445.2(3)(a) through (c)."
+  },
+  {
+    "id": "calaw-cc-689-1-a-gate",
+    "rule": "CC-689-1-a",
+    "url": "http://localhost:3137/library/?block=cc-appeals-indictable-powers&rule=CC-689-1-a#meaning-guide",
+    "heading": "Do these facts fit the rule?",
+    "intro": "If the trial court makes an order for compensation or for the restitution of property under section 738 or 739 or an order of forfeiture of property under section 164.2(1) or 462.37(1) or (2.01), the operation of the order is suspended until the expiration of the period prescribed by rules of court for giving notice of appeal or notice of application for leave to appeal, unless the accused waives an appeal. Both answers must be yes for this part of the rule to apply.",
+    "questions": [
+      "1. Is this true? The trial court makes an order for compensation or for the restitution of property under section 738 or 739, or an order of forfeiture of property under section 164.2(1) or 462.37(1) or (2.01).",
+      "2. Has the accused not waived an appeal?"
+    ],
+    "example": "What this means\nCriminal Code · section 689(1)(a)\n\nIf the trial court makes an order for compensation or for the restitution of property under s. 738 or 739 or an order of forfeiture of property under s. 164.2(1) or 462.37(1) or (2.01), the operation of the order is suspended until the expiration of the period prescribed by rules of court for giving notice of appeal or notice of application for leave to appeal, unless the accused waives an appeal.\n\nYour answers meet the conditions checked below.\n\nYes — the trial court makes an order for compensation or for the restitution of property under s. 738 or 739, or an order of forfeiture of property under s. 164.2(1) or 462.37(1) or (2.01)\nYes — the accused has not waived an appeal",
+    "allNo": "What this means\nCriminal Code · section 689(1)(a)\n\nIf the trial court makes an order for compensation or for the restitution of property under s. 738 or 739 or an order of forfeiture of property under s. 164.2(1) or 462.37(1) or (2.01), the operation of the order is suspended until the expiration of the period prescribed by rules of court for giving notice of appeal or notice of application for leave to appeal, unless the accused waives an appeal.\n\nYour answers do not meet the conditions checked below.\n\nNo — the accused has not waived an appeal"
+  },
+  {
+    "id": "calaw-cc-692-3-b-gate",
+    "rule": "CC-692-3-B",
+    "url": "http://localhost:3137/library/?block=cc-appeals-supreme-court&rule=CC-692-3-B#meaning-guide",
+    "heading": "How does this rule apply to the appeal?",
+    "intro": "The appeal may raise a question of law if the Supreme Court of Canada grants leave.",
+    "questions": [
+      "1. Is the appeal under subsection 692(1) or (2); the ground raises a question of law; the Supreme Court of Canada grants leave?"
+    ],
+    "example": "What this means\nCriminal Code · section 692(3)(b)\n\nThe appeal may raise a question of law if the Supreme Court of Canada grants leave.\n\nYour answers meet the conditions checked below.\n\nYes — The appeal is under subsection 692(1) or (2); the ground raises a question of law; the Supreme Court of Canada grants leave.",
+    "allNo": "What this means\nCriminal Code · section 692(3)(b)\n\nThe appeal may raise a question of law if the Supreme Court of Canada grants leave.\n\nYour answers do not meet the conditions checked below.\n\nNo — The appeal is under subsection 692(1) or (2); the ground raises a question of law; the Supreme Court of Canada grants leave."
+  },
+  {
+    "id": "calaw-cc-701-2-gate",
+    "rule": "CC-701-2",
+    "url": "http://localhost:3137/library/?block=cc-attendance-process-a&rule=CC-701-2#meaning-guide",
+    "heading": "How does this rule apply to a subpoena issued under paragraph 699(2)(b)?",
+    "intro": "A subpoena issued under paragraph 699(2)(b) must be served personally on its addressee.",
+    "questions": [
+      "1. Is the subpoena issued under paragraph 699(2)(b)?"
+    ],
+    "example": "What this means\nCriminal Code · section 701(2)\n\nA subpoena issued under paragraph 699(2)(b) must be served personally on its addressee.\n\nYour answers meet the conditions checked below.\n\nYes — The subpoena is issued under paragraph 699(2)(b)",
+    "allNo": "What this means\nCriminal Code · section 701(2)\n\nA subpoena issued under paragraph 699(2)(b) must be served personally on its addressee.\n\nYour answers do not meet the conditions checked below.\n\nNo — The subpoena is issued under paragraph 699(2)(b)"
+  },
+  {
+    "id": "calaw-cc-742.4-1-gate",
+    "rule": "CC-742.4-1",
+    "url": "http://localhost:3137/library/?block=cc-conditional-sentence-modification-transfer&rule=CC-742.4-1#meaning-guide",
+    "heading": "Do these facts fit the rule?",
+    "intro": "Give the offender, prosecutor and court written notice of the proposed change to optional conditions and the reasons for it.",
+    "questions": [
+      "1. Is this true? The supervisor considers that a change in circumstances makes a change to optional conditions desirable. French describes a change that the supervisor considers justified by changed circumstances. Reserve cases turning on that wording difference."
+    ],
+    "example": "What this means\nCriminal Code · section 742.4(1)\n\nGive the offender, prosecutor and court written notice of the proposed change to optional conditions and the reasons for it.\n\nYour answers meet the conditions checked below.\n\nYes — The supervisor considers that a change in circumstances makes a change to optional conditions desirable. French describes a change that the supervisor considers justified by changed circumstances. Reserve cases turning on that wording difference.",
+    "allNo": "What this means\nCriminal Code · section 742.4(1)\n\nGive the offender, prosecutor and court written notice of the proposed change to optional conditions and the reasons for it.\n\nYour answers do not meet the conditions checked below.\n\nNo — The supervisor considers that a change in circumstances makes a change to optional conditions desirable. French describes a change that the supervisor considers justified by changed circumstances. Reserve cases turning on that wording difference."
+  },
+  {
+    "id": "calaw-cc-215-3-gate",
+    "rule": "CC-215-3",
+    "url": "http://localhost:3137/library/?block=cc-duties-negligence&rule=CC-215-3#meaning-guide",
+    "heading": "Do these facts fit the rule?",
+    "intro": "Every one who commits an offence under section 215(2) is (a) guilty of an indictable offence and liable to imprisonment for a term not exceeding five years, or (b) guilty of an offence punishable on summary conviction.",
+    "questions": [
+      "1. Is this true? Offence under 215 2.",
+      "2. Is this true? Indictment within five years.",
+      "3. Is this true? Summary."
+    ],
+    "example": "What this means\nCriminal Code · section 215(3)\n\nEvery one who commits an offence under s. 215(2) is (a) guilty of an indictable offence and liable to imprisonment for a term not exceeding five years, or (b) guilty of an offence punishable on summary conviction.\n\nYour answers meet the conditions checked below.\n\nYes — Offence under 215 2\nYes — Indictment within five years",
+    "allNo": "What this means\nCriminal Code · section 215(3)\n\nEvery one who commits an offence under s. 215(2) is (a) guilty of an indictable offence and liable to imprisonment for a term not exceeding five years, or (b) guilty of an offence punishable on summary conviction.\n\nYour answers do not meet the conditions checked below.\n\nNo — Indictment within five years\nNo — Summary"
+  },
+  {
+    "id": "calaw-cc-319-3.1-a-gate",
+    "rule": "CC-319-3.1-a",
+    "url": "http://localhost:3137/library/?block=cc-hate-conversion-therapy&rule=CC-319-3.1-a#meaning-guide",
+    "heading": "How does this rule apply to No person?",
+    "intro": "No person shall be convicted under subsection 319(2.1) if they establish that the statements communicated were true. Paragraph 319(3.1)(b) is repealed (2026, c. 15, section 4).",
+    "questions": [
+      "1. Is this true? The accused establishes that the statements communicated were true."
+    ],
+    "example": "What this means\nCriminal Code · section 319(3.1)(a)\n\nNo person shall be convicted under subsection 319(2.1) if they establish that the statements communicated were true. Paragraph 319(3.1)(b) is repealed (2026, c. 15, s. 4).\n\nYour answers meet the conditions checked below.\n\nYes — the accused establishes that the statements communicated were true",
+    "allNo": "What this means\nCriminal Code · section 319(3.1)(a)\n\nNo person shall be convicted under subsection 319(2.1) if they establish that the statements communicated were true. Paragraph 319(3.1)(b) is repealed (2026, c. 15, s. 4).\n\nYour answers do not meet the conditions checked below.\n\nNo — the accused establishes that the statements communicated were true"
+  },
+  {
+    "id": "calaw-cc-672.121-b-i-gate",
+    "rule": "CC-672.121-b-i",
+    "url": "http://localhost:3137/library/?block=cc-mental-disorder-assessment-orders&rule=CC-672.121-b-i#meaning-guide",
+    "heading": "Do these facts fit the rule?",
+    "intro": "An unavailable mental-condition assessment report is one qualifying circumstance for a disposition-purpose Board assessment. All 3 answers must be yes for this part of the rule to apply.",
+    "questions": [
+      "1. Has the Review Board reasonable grounds to believe that evidence about the accused’s mental condition is necessary for this purpose?",
+      "2. Is the purpose to make a disposition under section 672.54?",
+      "3. Is this true? No assessment report on the accused’s mental condition is available."
+    ],
+    "example": "What this means\nCriminal Code · section 672.121(b)(i)\n\nAn unavailable mental-condition assessment report is one qualifying circumstance for a disposition-purpose Board assessment.\n\nYour answers meet the conditions checked below.\n\nYes — The Review Board has reasonable grounds to believe that evidence about the accused’s mental condition is necessary for this purpose.\nYes — The purpose is to make a disposition under section 672.54.\nYes — No assessment report on the accused’s mental condition is available.",
+    "allNo": "What this means\nCriminal Code · section 672.121(b)(i)\n\nAn unavailable mental-condition assessment report is one qualifying circumstance for a disposition-purpose Board assessment.\n\nYour answers do not meet the conditions checked below.\n\nNo — No assessment report on the accused’s mental condition is available."
+  },
+  {
+    "id": "calaw-cc-672.93-2-notice-gate",
+    "rule": "CC-672.93-2-NOTICE",
+    "url": "http://localhost:3137/library/?block=cc-mental-disorder-enforcement&rule=CC-672.93-2-NOTICE#meaning-guide",
+    "heading": "Do these facts fit the rule?",
+    "intro": "If the justice makes an order under subsection (2), notice of the order must be given to the court or Review Board that made the disposition or assessment order. The French text expressly assigns notice to the justice of the peace and uses décision for disposition; cases turning on those differences are reserved.",
+    "questions": [
+      "1. Is this true? The justice makes an order under subsection 672.93(2)."
+    ],
+    "example": "What this means\nCriminal Code · section 672.93(2)\n\nIf the justice makes an order under subsection (2), notice of the order must be given to the court or Review Board that made the disposition or assessment order. The French text expressly assigns notice to the justice of the peace and uses décision for disposition; cases turning on those differences are reserved.\n\nYour answers meet the conditions checked below.\n\nYes — The justice makes an order under subsection 672.93(2).",
+    "allNo": "What this means\nCriminal Code · section 672.93(2)\n\nIf the justice makes an order under subsection (2), notice of the order must be given to the court or Review Board that made the disposition or assessment order. The French text expressly assigns notice to the justice of the peace and uses décision for disposition; cases turning on those differences are reserved.\n\nYour answers do not meet the conditions checked below.\n\nNo — The justice makes an order under subsection 672.93(2)."
+  },
+  {
+    "id": "calaw-cc-672.86-3-b-gate",
+    "rule": "CC-672.86-3-b",
+    "url": "http://localhost:3137/library/?block=cc-mental-disorder-interprovincial-transfers&rule=CC-672.86-3-b#meaning-guide",
+    "heading": "Do these facts fit the rule?",
+    "intro": "In the attendance branch, order the accused to attend at a specified place in Canada subject to any conditions the receiving or sending Review Board considers appropriate. Both answers must be yes for this part of the rule to apply.",
+    "questions": [
+      "1. Is the accused being transferred in accordance with subsection 672.86(2.1)?",
+      "2. Is this true? The Board selects the attendance route."
+    ],
+    "example": "What this means\nCriminal Code · section 672.86(3)(b)\n\nIn the attendance branch, order the accused to attend at a specified place in Canada subject to any conditions the receiving or sending Review Board considers appropriate.\n\nYour answers meet the conditions checked below.\n\nYes — The accused is being transferred in accordance with subsection 672.86(2.1).\nYes — The Board selects the attendance route.",
+    "allNo": "What this means\nCriminal Code · section 672.86(3)(b)\n\nIn the attendance branch, order the accused to attend at a specified place in Canada subject to any conditions the receiving or sending Review Board considers appropriate.\n\nYour answers do not meet the conditions checked below.\n\nNo — The Board selects the attendance route."
+  },
+  {
+    "id": "calaw-cc-430-4-b-gate",
+    "rule": "CC-430-4-b",
+    "url": "http://localhost:3137/library/?block=cc-mischief-general&rule=CC-430-4-b#meaning-guide",
+    "heading": "How does this rule apply to Mischief concerning property outside subsection (3)?",
+    "intro": "Mischief concerning property outside subsection (3) may be prosecuted as a summary conviction offence. Both answers must be yes for this part of the rule to apply.",
+    "questions": [
+      "1. Is this true? The mischief concerns property that is not a testamentary instrument and is worth $5,000 or less.",
+      "2. Is the offence prosecuted by summary conviction?"
+    ],
+    "example": "What this means\nCriminal Code · section 430(4)(b)\n\nMischief concerning property outside subsection (3) may be prosecuted as a summary conviction offence.\n\nYour answers meet the conditions checked below.\n\nYes — The mischief concerns property that is not a testamentary instrument and is worth $5,000 or less.\nYes — The offence is prosecuted by summary conviction.",
+    "allNo": "What this means\nCriminal Code · section 430(4)(b)\n\nMischief concerning property outside subsection (3) may be prosecuted as a summary conviction offence.\n\nYour answers do not meet the conditions checked below.\n\nNo — The offence is prosecuted by summary conviction."
+  },
+  {
+    "id": "calaw-cc-278.35-1-gate",
+    "rule": "CC-278.35-1",
+    "url": "http://localhost:3137/library/?block=cc-records-admissibility&rule=CC-278.35-1#meaning-guide",
+    "heading": "Do these facts fit the rule?",
+    "intro": "The prosecutor and accused, together with the person who made the complaint or witness to whom a record (or part) relates, may jointly apply to the trial judge for an admissibility determination under section 278.29(2) without holding a section 278.31 hearing. All 3 answers must be yes for this part of the rule to apply.",
+    "questions": [
+      "1. Is this true? Prosecutor and accused.",
+      "2. Is this true? Complainant or witness.",
+      "3. Is this true? Joint application."
+    ],
+    "example": "What this means\nCriminal Code · section 278.35(1)\n\nThe prosecutor and accused, together with the complainant or witness to whom a record (or part) relates, may jointly apply to the trial judge for an admissibility determination under s. 278.29(2) without holding a s. 278.31 hearing.\n\nYour answers meet the conditions checked below.\n\nYes — Prosecutor and accused\nYes — Complainant or witness\nYes — Joint application",
+    "allNo": "What this means\nCriminal Code · section 278.35(1)\n\nThe prosecutor and accused, together with the complainant or witness to whom a record (or part) relates, may jointly apply to the trial judge for an admissibility determination under s. 278.29(2) without holding a s. 278.31 hearing.\n\nYour answers do not meet the conditions checked below.\n\nNo — Joint application"
+  },
+  {
+    "id": "calaw-cc-715-37-6-gate",
+    "rule": "CC-715-37-6",
+    "url": "http://localhost:3137/library/?block=cc-remediation-agreements-approval&rule=CC-715-37-6#meaning-guide",
+    "heading": "Do these facts fit the rule?",
+    "intro": "Must by order approve the agreement if satisfied that the organization is charged with a covered offence, the agreement is in the public interest, and its terms are fair, reasonable and proportionate to the gravity of the offence. All 3 answers must be yes for this part of the rule to apply.",
+    "questions": [
+      "1. Is the organization charged with an offence covered by the agreement?",
+      "2. Is the agreement in the public interest?",
+      "3. Are the terms fair, reasonable and proportionate to the gravity of the offence?"
+    ],
+    "example": "What this means\nCriminal Code · section 715.37(6)\n\nMust by order approve the agreement if satisfied that the organization is charged with a covered offence, the agreement is in the public interest, and its terms are fair, reasonable and proportionate to the gravity of the offence.\n\nYour answers meet the conditions checked below.\n\nYes — The organization is charged with an offence covered by the agreement\nYes — The agreement is in the public interest\nYes — The terms are fair, reasonable and proportionate to the gravity of the offence",
+    "allNo": "What this means\nCriminal Code · section 715.37(6)\n\nMust by order approve the agreement if satisfied that the organization is charged with a covered offence, the agreement is in the public interest, and its terms are fair, reasonable and proportionate to the gravity of the offence.\n\nYour answers do not meet the conditions checked below.\n\nNo — The terms are fair, reasonable and proportionate to the gravity of the offence"
+  },
+  {
+    "id": "calaw-cc-732.2-5-d-gate",
+    "rule": "CC-732.2-5-D",
+    "url": "http://localhost:3137/library/?block=cc-sentencing-dispositions-probation-administration&rule=CC-732.2-5-D#meaning-guide",
+    "heading": "Do these facts fit the rule?",
+    "intro": "For an order made under section 731(1)(a), the court may revoke the probation order and impose any sentence that could have been imposed if passing of sentence had not been suspended, in addition to any punishment for the new offence. All 5 answers must be yes for this part of the rule to apply.",
+    "questions": [
+      "1. Is an offender bound by a probation order convicted of an offence, including a possible section 733.1 offence?",
+      "2. Is this true? One of 732.2(5)(a), (b) or (c) is satisfied, subject to the bilingual reservations in (a) and the abandonment limb of (c).",
+      "3. Is this true? The prosecutor applies to the court that made the probation order.",
+      "4. Is this true? The court hears the prosecutor and the offender.",
+      "5. Was the original probation order made under section 731(1)(a)?"
+    ],
+    "example": "What this means\nCriminal Code · section 732.2(5)(d)\n\nFor an order made under s. 731(1)(a), the court may revoke the probation order and impose any sentence that could have been imposed if passing of sentence had not been suspended, in addition to any punishment for the new offence.\n\nYour answers meet the conditions checked below.\n\nYes — An offender bound by a probation order is convicted of an offence, including a possible s. 733.1 offence.\nYes — One of 732.2(5)(a), (b) or (c) is satisfied, subject to the bilingual reservations in (a) and the abandonment limb of (c).\nYes — The prosecutor applies to the court that made the probation order.\nYes — The court hears the prosecutor and the offender.\nYes — The original probation order was made under s. 731(1)(a).",
+    "allNo": "What this means\nCriminal Code · section 732.2(5)(d)\n\nFor an order made under s. 731(1)(a), the court may revoke the probation order and impose any sentence that could have been imposed if passing of sentence had not been suspended, in addition to any punishment for the new offence.\n\nYour answers do not meet the conditions checked below.\n\nNo — The original probation order was made under s. 731(1)(a)."
+  },
+  {
+    "id": "calaw-cc-737-2-a-gate",
+    "rule": "CC-737-2-a",
+    "url": "http://localhost:3137/library/?block=cc-sentencing-dispositions-surcharges&rule=CC-737-2-a#meaning-guide",
+    "heading": "Do these facts fit the rule?",
+    "intro": "The amount of the victim surcharge in respect of an offence for which a fine is imposed on the offender is 30% of that fine (variable fineImposed: the fine imposed on the offender for the offence).",
+    "questions": [
+      "1. Is a fine imposed on the offender for the offence?"
+    ],
+    "example": "What this means\nCriminal Code · section 737(2)(a)\n\nThe amount of the victim surcharge in respect of an offence for which a fine is imposed on the offender is 30% of that fine (variable fineImposed: the fine imposed on the offender for the offence).\n\nYour answers meet the conditions checked below.\n\nYes — a fine is imposed on the offender for the offence",
+    "allNo": "What this means\nCriminal Code · section 737(2)(a)\n\nThe amount of the victim surcharge in respect of an offence for which a fine is imposed on the offender is 30% of that fine (variable fineImposed: the fine imposed on the offender for the offence).\n\nYour answers do not meet the conditions checked below.\n\nNo — a fine is imposed on the offender for the offence"
+  },
+  {
+    "id": "calaw-cc-726.22-endorse-gate",
+    "rule": "CC-726.22-ENDORSE",
+    "url": "http://localhost:3137/library/?block=cc-sentencing-procedure-hearing&rule=CC-726.22-ENDORSE#meaning-guide",
+    "heading": "How does this rule apply to the court?",
+    "intro": "The court must endorse the included offence proved by the evidence on the information or indictment, as the case may be. Both answers must be yes for this part of the rule to apply.",
+    "questions": [
+      "1. Is an offender found guilty under section 320.1001(1)?",
+      "2. Is the coordinated section 726.22 in force from July 18, 2026?"
+    ],
+    "example": "What this means\nCriminal Code · section 726.22\n\nThe court must endorse the included offence proved by the evidence on the information or indictment, as the case may be.\n\nYour answers meet the conditions checked below.\n\nYes — An offender is found guilty under s. 320.1001(1).\nYes — The coordinated s. 726.22 is in force from July 18, 2026.",
+    "allNo": "What this means\nCriminal Code · section 726.22\n\nThe court must endorse the included offence proved by the evidence on the information or indictment, as the case may be.\n\nYour answers do not meet the conditions checked below.\n\nNo — The coordinated s. 726.22 is in force from July 18, 2026."
+  },
+  {
+    "id": "calaw-cc-273-3-gate",
+    "rule": "CC-273-3",
+    "url": "http://localhost:3137/library/?block=cc-sexual-offences&rule=CC-273-3#meaning-guide",
+    "heading": "Do these facts fit the rule?",
+    "intro": "For paragraph (2)(a), an earlier conviction under this section or under ss. 85(1), 85(2), 244 or 244.2 counts as an earlier offence. An earlier conviction under ss. 220, 236, 239, 272, 279(1), 279.1, 344 or 346 counts only if a firearm was used in committing that earlier offence. In either group, exclude time in custody when comparing the two conviction dates. The English text excludes an earlier offence when ten years have elapsed. The French excludes convictions more than ten years earlier. The exact ten-year boundary is unresolved in this encoding. (prose conditions marked debt).",
+    "questions": [
+      "1. Is this true? Determine whether a conviction counts as an earlier offence for paragraph (2)(a)."
+    ],
+    "example": "What this means\nCriminal Code · section 273(3)\n\nFor paragraph (2)(a), an earlier conviction under this section or under ss. 85(1), 85(2), 244 or 244.2 counts as an earlier offence. An earlier conviction under ss. 220, 236, 239, 272, 279(1), 279.1, 344 or 346 counts only if a firearm was used in committing that earlier offence. In either group, exclude time in custody when comparing the two conviction dates. The English text excludes an earlier offence when ten years have elapsed. The French excludes convictions more than ten years earlier. The exact ten-year boundary is unresolved in this encoding. (prose conditions marked debt).\n\nYour answers meet the conditions checked below.\n\nYes — Determine whether a conviction counts as an earlier offence for paragraph (2)(a)",
+    "allNo": "What this means\nCriminal Code · section 273(3)\n\nFor paragraph (2)(a), an earlier conviction under this section or under ss. 85(1), 85(2), 244 or 244.2 counts as an earlier offence. An earlier conviction under ss. 220, 236, 239, 272, 279(1), 279.1, 344 or 346 counts only if a firearm was used in committing that earlier offence. In either group, exclude time in custody when comparing the two conviction dates. The English text excludes an earlier offence when ten years have elapsed. The French excludes convictions more than ten years earlier. The exact ten-year boundary is unresolved in this encoding. (prose conditions marked debt).\n\nYour answers do not meet the conditions checked below.\n\nNo — Determine whether a conviction counts as an earlier offence for paragraph (2)(a)"
+  },
+  {
+    "id": "calaw-cc-333-1-3-gate",
+    "rule": "CC-333_1-3",
+    "url": "http://localhost:3137/library/?block=cc-theft-robbery&rule=CC-333_1-3#meaning-guide",
+    "heading": "Do these facts fit the rule?",
+    "intro": "Everyone who commits theft in the commission of which violence against a person is used, threatened or attempted is, if the property stolen is a motor vehicle, guilty of an indictable offence and liable to imprisonment for a term not exceeding 14 years. Both answers must be yes for this part of the rule to apply.",
+    "questions": [
+      "1. Is this true? The person commits theft of a motor vehicle.",
+      "2. Is this true? In the commission of the theft, violence against a person is used, threatened or attempted."
+    ],
+    "example": "What this means\nCriminal Code · section 333.1(3)\n\nEveryone who commits theft in the commission of which violence against a person is used, threatened or attempted is, if the property stolen is a motor vehicle, guilty of an indictable offence and liable to imprisonment for a term not exceeding 14 years.\n\nYour answers meet the conditions checked below.\n\nYes — the person commits theft of a motor vehicle\nYes — in the commission of the theft, violence against a person is used, threatened or attempted",
+    "allNo": "What this means\nCriminal Code · section 333.1(3)\n\nEveryone who commits theft in the commission of which violence against a person is used, threatened or attempted is, if the property stolen is a motor vehicle, guilty of an indictable offence and liable to imprisonment for a term not exceeding 14 years.\n\nYour answers do not meet the conditions checked below.\n\nNo — in the commission of the theft, violence against a person is used, threatened or attempted"
+  },
+  {
+    "id": "calaw-oas-7-3-floor",
+    "rule": "OASP-7-3",
+    "url": "http://localhost:3137/library/?block=oas-pension-eligibility-amount&rule=OASP-7-3#meaning-guide",
+    "heading": "Can the full monthly pension drop from one quarter to the next?",
+    "intro": "This rule compares the full monthly pension with the previous three months. It keeps the full monthly amount from falling below that earlier level. It does not work out your personal payment.\nReading guide only · No interactive calculation",
+    "questions": []
+  },
+  {
+    "id": "calaw-cwb-d-roi",
+    "rule": "CWB-D-ROI",
+    "url": "http://localhost:3137/library/?block=ita-cwb&rule=CWB-D-ROI#meaning-guide",
+    "heading": "How does this rule apply to a return of income filed by an individual for a taxation year?",
+    "intro": "A return of income filed by an individual for a taxation year means a return of income, other than a return filed under subsection 70(2) or 104(23), paragraph 128(2)(e) or subsection 150(4), that is required to be filed for the year or that would be required to be filed if the individual had tax payable under this Part for the year.\nReading guide only · No interactive calculation",
+    "questions": []
+  },
+  {
+    "id": "calaw-cc-291-2-gate",
+    "rule": "CC-291-2",
+    "url": "http://localhost:3137/library/?block=cc-conjugal-marriage&rule=CC-291-2#meaning-guide",
+    "heading": "What does this rule cover?",
+    "intro": "For section 291, a certificate of marriage issued under the authority of law is evidence of the marriage or form of marriage it relates to, without proof of the signature or official character of the person who purports to sign it.\nReading guide only · No interactive calculation",
+    "questions": []
+  },
+  {
+    "id": "calaw-cc-241.2-3.1-d-gate",
+    "rule": "CC-241.2-3.1-d",
+    "url": "http://localhost:3137/library/?block=cc-maid-suicide-organs&rule=CC-241.2-3.1-d#meaning-guide",
+    "heading": "What does this rule cover?",
+    "intro": "Before providing medical assistance in dying to a person whose natural death is not reasonably foreseeable, the medical practitioner or nurse practitioner must ensure that the person has been informed that they may withdraw their request at any time and in any manner. Gap: natural death reasonably foreseeable (no statutory definition; case law).\nReading guide only · No interactive calculation",
+    "questions": []
+  },
+  {
+    "id": "calaw-cc-776-a-appeal-taken",
+    "rule": "CC-776-a",
+    "url": "http://localhost:3137/library/?block=cc-extraordinary-remedies-entry&rule=CC-776-a#meaning-guide",
+    "heading": "What does this rule cover?",
+    "intro": "The conviction or order cannot be removed by certiorari if an appeal was taken, whether or not it reached a conclusion.\nReading guide only · No interactive calculation",
+    "questions": []
+  },
+  {
+    "id": "calaw-cc-7-1-gate",
+    "rule": "CC-7-1",
+    "url": "http://localhost:3137/library/?block=cc-extraterritorial-jurisdiction&rule=CC-7-1#meaning-guide",
+    "heading": "When can Canada treat an incident involving a plane as happening here?",
+    "intro": "An incident outside Canada can count as happening here because of the plane’s registration, lease or destination. This does not decide guilt.",
+    "questions": [
+      "1. Would the act, or failure to act, be an indictable offence if it happened in Canada?",
+      "2. Was the plane in flight at the time?",
+      "3. Did the incident happen on or involve a plane registered in Canada or covered by the lease described below?",
+      "4. Did the incident happen on board the plane?",
+      "5. Did the flight end in Canada?"
+    ],
+    "example": "What this means\nCriminal Code · section 7(1)\n\nAn indictable offence during a flight can count as happening in Canada if it involves a Canadian-registered plane or a qualifying leased plane. It can also count if it happens on board any plane whose flight ends in Canada.\n\nFor this example, section 7(1) treats the incident as happening in Canada.\n\nThe conduct would be an indictable offence in Canada.\nThe incident happened during the flight.\nThe plane’s registration or lease is enough here. The incident can be off board and the flight can end outside Canada.",
+    "allNo": "What this means\nCriminal Code · section 7(1)\n\nAn indictable offence during a flight can count as happening in Canada if it involves a Canadian-registered plane or a qualifying leased plane. It can also count if it happens on board any plane whose flight ends in Canada.\n\nThese facts do not bring the incident under section 7(1). Other rules could still apply.\n\nThe incident did not involve a plane with the required registration or lease.\nThe flight ended outside Canada."
+  },
+  {
+    "id": "calaw-cc-278.3-3-gate",
+    "rule": "CC-278.3-3",
+    "url": "http://localhost:3137/library/?block=cc-records-admissibility&rule=CC-278.3-3#meaning-guide",
+    "heading": "Who needs a copy of the application and affidavit?",
+    "intro": "Imagine the accused is asking for a hearing about using someone’s records as evidence. Check which documents are involved and where they need to go.",
+    "questions": [
+      "1. Does the example include both the application and the affidavit?",
+      "2. Does the example include both giving copies to the prosecutor and filing them with the court clerk?"
+    ],
+    "example": "What this means\nCriminal Code · section 278.3(3)\n\nA copy of the application and affidavit must be given to the prosecutor and filed with the clerk of the court.\n\nThe example covers both documents and both steps. This check doesn’t decide whether the records can be used as evidence.\n\nThe application and affidavit are both included.\nThe example covers both the prosecutor and the court clerk.",
+    "allNo": "What this means\nCriminal Code · section 278.3(3)\n\nA copy of the application and affidavit must be given to the prosecutor and filed with the clerk of the court.\n\nThe example is missing part of the document or delivery requirement.\n\nCheck both steps, giving copies to the prosecutor and filing them with the court clerk."
+  },
+  {
+    "id": "calaw-clc-230-3",
+    "rule": "CLC-230-3",
+    "url": "http://localhost:3137/library/?block=clc-termination&rule=CLC-230-3#meaning-guide",
+    "heading": "What does this rule cover?",
+    "intro": "A layoff establishes termination for this Division if the prescribed exception is known to be absent. Independent termination remains sufficient.\nReading guide only · No interactive calculation",
+    "questions": []
+  },
+  {
+    "id": "calaw-cc-19-ignorance",
+    "rule": "CC-19",
+    "url": "http://localhost:3137/library/?block=pilot-cc&rule=CC-19#meaning-guide",
+    "heading": "What does this rule cover?",
+    "intro": "Ignorance of the law is not an excuse for committing an offence; the prohibition is on relying on that excuse.\nReading guide only · No interactive calculation",
+    "questions": []
+  },
+  {
+    "id": "calaw-cc-222-1-homicide",
+    "rule": "CC-222-1",
+    "url": "http://localhost:3137/library/?block=cc-homicide-causation&rule=CC-222-1#meaning-guide",
+    "heading": "What does this rule cover?",
+    "intro": "A person commits homicide when, directly or indirectly, by any means, the person causes the death of a human being.\nReading guide only · No interactive calculation",
+    "questions": []
+  },
+  {
+    "id": "calaw-cc-220-b-gate",
+    "rule": "CC-220-b",
+    "url": "http://localhost:3137/library/?block=cc-duties-negligence&rule=CC-220-b#meaning-guide",
+    "heading": "What does this rule cover?",
+    "intro": "In any other case (no firearm used), the offender is liable to imprisonment for life.\nReading guide only · No interactive calculation",
+    "questions": []
+  },
+  {
+    "id": "calaw-cc-231-2-gate",
+    "rule": "CC-231-2",
+    "url": "http://localhost:3137/library/?block=cc-murder-manslaughter&rule=CC-231-2#meaning-guide",
+    "heading": "What does this rule cover?",
+    "intro": "Murder is first degree murder when it is planned and deliberate. Case-law gap: the meaning of 'planned and deliberate'.\nReading guide only · No interactive calculation",
+    "questions": []
+  }
+]

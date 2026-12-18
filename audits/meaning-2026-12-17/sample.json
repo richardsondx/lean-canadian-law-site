@@ -1,0 +1,499 @@
+[
+  {
+    "rule": "CC-7-1",
+    "url": "http://localhost:3137/library/?block=cc-extraterritorial-jurisdiction&rule=CC-7-1",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 360,
+      "result": 1022,
+      "height": 1438
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 503,
+      "result": 1273,
+      "height": 1817
+    },
+    "example": "What this means\nCriminal Code \u00b7 section 7(1)\n\nAn indictable offence during a flight can count as happening in Canada if it involves a Canadian-registered plane or a qualifying leased plane. It can also count if it happens on board any plane whose flight ends in Canada.\n\nFor this example, section 7(1) treats the incident as happening in Canada.\n\nThe conduct would be an indictable offence in Canada.\nThe incident happened during the flight.\nThe plane\u2019s registration or lease is enough here. The incident can be off board and the flight can end outside Canada.",
+    "oneYes": "What this means\nCriminal Code \u00b7 section 7(1)\n\nAn indictable offence during a flight can count as happening in Canada if it involves a Canadian-registered plane or a qualifying leased plane. It can also count if it happens on board any plane whose flight ends in Canada.\n\nThere isn\u2019t enough information yet.\n\nWas the plane in flight at the time?\nDid the incident happen on or involve a plane registered in Canada or covered by the lease described below?\nDid the incident happen on board the plane?\nDid the flight end in Canada?"
+  },
+  {
+    "rule": "CC-278.3-3",
+    "url": "http://localhost:3137/library/?block=cc-records-admissibility&rule=CC-278.3-3",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 330,
+      "result": 548,
+      "height": 937
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 473,
+      "result": 734,
+      "height": 1198
+    },
+    "example": "What this means\nCriminal Code \u00b7 section 278.3(3)\n\nA copy of the application and affidavit must be given to the prosecutor and filed with the clerk of the court.\n\nThe example covers both documents and both steps. This check doesn\u2019t decide whether the records can be used as evidence.\n\nThe application and affidavit are both included.\nThe example covers both the prosecutor and the court clerk.",
+    "oneYes": "What this means\nCriminal Code \u00b7 section 278.3(3)\n\nA copy of the application and affidavit must be given to the prosecutor and filed with the clerk of the court.\n\nThere isn\u2019t enough information yet.\n\nDoes the example include both giving copies to the prosecutor and filing them with the court clerk?"
+  },
+  {
+    "rule": "CC-222-4",
+    "url": "http://localhost:3137/library/?block=cc-homicide-causation&rule=CC-222-4",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 268,
+      "result": 519,
+      "height": 833
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 316,
+      "result": 567,
+      "height": 903
+    },
+    "example": "What this means\nCriminal Code \u00b7 section 222(4)\n\nCulpable homicide is murder, manslaughter, or infanticide.\n\nYour answers meet the conditions checked below.\n\nYes \u2014 Culpable\nNo \u2014 Murder\nNo \u2014 Infanticide",
+    "oneYes": "What this means\nCriminal Code \u00b7 section 222(4)\n\nCulpable homicide is murder, manslaughter, or infanticide.\n\nThere isn\u2019t enough information yet.\n\nIs this true? Murder.\nIs this true? Infanticide.",
+    "murderYes": "What this means\nCriminal Code \u00b7 section 222(4)\n\nCulpable homicide is murder, manslaughter, or infanticide.\n\nYour answers do not meet the conditions checked below.\n\nYes \u2014 Murder"
+  },
+  {
+    "rule": "CC-34-2",
+    "url": "http://localhost:3137/library/?block=cc-parties-defences&rule=CC-34-2",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 537,
+      "result": 694,
+      "height": 1452
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 875,
+      "result": 1032,
+      "height": 2313
+    },
+    "example": "What this means\nCriminal Code \u00b7 section 34(2)\n\nIn determining whether an act committed is reasonable in the circumstances for the s. 34(1) defence (encoded in pilot-cc, CC-34-1), the court shall consider the relevant circumstances of the person, the other parties and the act, including, but not limited to: the nature of the force or threat; the extent to which the use of force was imminent and whether there were other means available to respond to the potential use of force; the person's role in the incident; whether any party to the incident used or threatened to use a weapon; the size, age, gender and physical capabilities of the parties to the incident; the nature, duration and history of any relationship between the parties to the incident, including any prior use or threat of force and the nature of that force or threat; any history of interaction or communication between the parties to the incident; the nature and proportionality of the person's response to the use or threat of force; and whether the act committed was in response to a use or threat of force that the person knew was lawful. The factor list is the provision's whole content; how the factors weigh is case law and is not encoded.\n\nYour answers meet the conditions checked below.\n\nYes \u2014 Assessing defensive reasonableness\nYes \u2014 Relevant circumstance",
+    "oneYes": "What this means\nCriminal Code \u00b7 section 34(2)\n\nIn determining whether an act committed is reasonable in the circumstances for the s. 34(1) defence (encoded in pilot-cc, CC-34-1), the court shall consider the relevant circumstances of the person, the other parties and the act, including, but not limited to: the nature of the force or threat; the extent to which the use of force was imminent and whether there were other means available to respond to the potential use of force; the person's role in the incident; whether any party to the incident used or threatened to use a weapon; the size, age, gender and physical capabilities of the parties to the incident; the nature, duration and history of any relationship between the parties to the incident, including any prior use or threat of force and the nature of that force or threat; any history of interaction or communication between the parties to the incident; the nature and proportionality of the person's response to the use or threat of force; and whether the act committed was in response to a use or threat of force that the person knew was lawful. The factor list is the provision's whole content; how the factors weigh is case law and is not encoded.\n\nThere isn\u2019t enough information yet.\n\nIs this true? Relevant circumstance."
+  },
+  {
+    "rule": "CC-7-3.73",
+    "url": "http://localhost:3137/library/?block=cc-extraterritorial-jurisdiction&rule=CC-7-3.73",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 380,
+      "result": 1195,
+      "height": 1742
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 540,
+      "result": 1355,
+      "height": 2162
+    },
+    "example": "What this means\nCriminal Code \u00b7 section 7(3.73)\n\nNotwithstanding anything in the Criminal Code or any other Act, anyone who commits outside Canada a s. 83.02 financing-of-terrorism offence (or conspiracy, attempt, accessory after the fact, or counselling) is deemed to commit it in Canada if any nexus in paras. (a)-(g) is met (Canadian ship, Canadian aircraft, Canadian citizen or stateless resident, later present in Canada, or purpose of committing a s. 83.02(a)/(b) act to compel Canada/a province, against a Canadian government/public facility abroad, or in Canada / against a Canadian citizen).\n\nYour answers meet the conditions checked below.\n\nYes \u2014 Foreign financing conduct\nYes \u2014 Canadian ship",
+    "oneYes": "What this means\nCriminal Code \u00b7 section 7(3.73)\n\nNotwithstanding anything in the Criminal Code or any other Act, anyone who commits outside Canada a s. 83.02 financing-of-terrorism offence (or conspiracy, attempt, accessory after the fact, or counselling) is deemed to commit it in Canada if any nexus in paras. (a)-(g) is met (Canadian ship, Canadian aircraft, Canadian citizen or stateless resident, later present in Canada, or purpose of committing a s. 83.02(a)/(b) act to compel Canada/a province, against a Canadian government/public facility abroad, or in Canada / against a Canadian citizen).\n\nThere isn\u2019t enough information yet.\n\nIs this true? Canadian ship.\nIs this true? Canadian aircraft.\nIs this true? Citizen.\nIs this true? Stateless resident.\nIs this true? Later present.\nIs this true? Covered compulsion purpose.\nIs this true? Covered facility purpose.\nIs this true? Covered canada or citizen purpose."
+  },
+  {
+    "rule": "CWB-D-ESPOUSE",
+    "url": "http://localhost:3137/library/?block=ita-cwb&rule=CWB-D-ESPOUSE",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 313,
+      "result": 564,
+      "height": 877
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 406,
+      "result": 657,
+      "height": 993
+    },
+    "example": "What this means\nIncome Tax Act \u00b7 section 122.7(1)\n\nAn eligible spouse of an eligible individual for a taxation year is an individual other than an ineligible individual who was resident in Canada throughout the taxation year and who was, at the end of the taxation year, the cohabiting spouse or common-law partner of the eligible individual.\n\nYour answers meet the conditions checked below.\n\nNo \u2014 Ineligible\nYes \u2014 Resident throughout\nYes \u2014 Cohabiting at year end",
+    "oneYes": "What this means\nIncome Tax Act \u00b7 section 122.7(1)\n\nAn eligible spouse of an eligible individual for a taxation year is an individual other than an ineligible individual who was resident in Canada throughout the taxation year and who was, at the end of the taxation year, the cohabiting spouse or common-law partner of the eligible individual.\n\nYour answers do not meet the conditions checked below.\n\nYes \u2014 Ineligible"
+  },
+  {
+    "rule": "CC-715-48-1",
+    "url": "http://localhost:3137/library/?block=cc-alternative-measures-a&rule=CC-715-48-1",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 402,
+      "result": 465,
+      "height": 779
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 584,
+      "result": 647,
+      "height": 983
+    },
+    "example": "What this means\nCriminal Code \u00b7 section 715.48(1)\n\nWhen appropriate in the circumstances and without risk to public safety, before commencing or continuing judicial proceedings, a prosecutor must consider issuing a warning or, with the person's consent, referring them to a program or to an agency or another service provider in the community that may assist them or to an alternative measure. In performing that consideration, the prosecutor takes into account the interests of the victim, society and the person alleged to have committed the offence and has regard to the purpose and principles in sections 715.45 and 715.46.\n\nYour answers meet the conditions checked below.\n\nYes \u2014 It is appropriate in the circumstances and does not pose a risk to the safety of the public",
+    "oneYes": "What this means\nCriminal Code \u00b7 section 715.48(1)\n\nWhen appropriate in the circumstances and without risk to public safety, before commencing or continuing judicial proceedings, a prosecutor must consider issuing a warning or, with the person's consent, referring them to a program or to an agency or another service provider in the community that may assist them or to an alternative measure. In performing that consideration, the prosecutor takes into account the interests of the victim, society and the person alleged to have committed the offence and has regard to the purpose and principles in sections 715.45 and 715.46.\n\nYour answers meet the conditions checked below.\n\nYes \u2014 It is appropriate in the circumstances and does not pose a risk to the safety of the public"
+  },
+  {
+    "rule": "CC-445.2-4",
+    "url": "http://localhost:3137/library/?block=cc-animal-offences-orders&rule=CC-445.2-4",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 401,
+      "result": 694,
+      "height": 1008
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 582,
+      "result": 938,
+      "height": 1274
+    },
+    "example": "What this means\nCriminal Code \u00b7 section 445.2(4)\n\nTaking a role named in subsection (4) in an event in the shared domestic captive-cetacean entertainment case is an offence unless the performance is authorized by the specified provincial licence. English expressly describes captive cetaceans and performance in Canada, and identifies a specified authority as alternate issuer. French locates the conduct in Canada, refers to cetaceans presented in a show, and includes a specified person or authority. Outcome-sensitive cases remain reserved.\n\nYour answers meet the conditions checked below.\n\nYes \u2014 The person promotes, arranges, conducts, assists in, receives money for or takes part in a qualifying event.\nYes \u2014 Captive cetaceans are used in the event for an entertainment performance in the shared domestic case.\nYes \u2014 The performance lacks a licence issued by the Lieutenant Governor in Council of a province or by an authority in the province it specified in the shared case.",
+    "oneYes": "What this means\nCriminal Code \u00b7 section 445.2(4)\n\nTaking a role named in subsection (4) in an event in the shared domestic captive-cetacean entertainment case is an offence unless the performance is authorized by the specified provincial licence. English expressly describes captive cetaceans and performance in Canada, and identifies a specified authority as alternate issuer. French locates the conduct in Canada, refers to cetaceans presented in a show, and includes a specified person or authority. Outcome-sensitive cases remain reserved.\n\nThere isn\u2019t enough information yet.\n\nIs this true? Captive cetaceans are used in the event for an entertainment performance in the shared domestic case.\nIs this true? The performance lacks a licence issued by the Lieutenant Governor in Council of a province or by an authority in the province it specified in the shared case."
+  },
+  {
+    "rule": "CC-682-4",
+    "url": "http://localhost:3137/library/?block=cc-appeals-indictable-procedure&rule=CC-682-4",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 313,
+      "result": 470,
+      "height": 885
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 413,
+      "result": 591,
+      "height": 1082
+    },
+    "example": "What this means\nCriminal Code \u00b7 section 682(4)\n\nA party to an appeal is entitled to receive, on payment of any charges fixed by rules of court, a copy or transcript of any material prepared under s. 682(1) and (2).\n\nYour answers meet the conditions checked below.\n\nYes \u2014 the person is a party to the appeal\nYes \u2014 the person pays any charges that are fixed by rules of court",
+    "oneYes": "What this means\nCriminal Code \u00b7 section 682(4)\n\nA party to an appeal is entitled to receive, on payment of any charges fixed by rules of court, a copy or transcript of any material prepared under s. 682(1) and (2).\n\nThere isn\u2019t enough information yet.\n\nIs this true? The person pays any charges that are fixed by rules of court."
+  },
+  {
+    "rule": "CC-25.1-8",
+    "url": "http://localhost:3137/library/?block=cc-authority-peace-officers&rule=CC-25.1-8",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 425,
+      "result": 676,
+      "height": 1276
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 630,
+      "result": 902,
+      "height": 1788
+    },
+    "example": "What this means\nCriminal Code \u00b7 section 25.1(8)\n\nA public officer is justified in committing an act or omission, or in directing its commission under s. 25.1(10), that would otherwise be an offence, if the officer (a) is engaged in investigating an offence under, or enforcing, an Act of Parliament, or investigating criminal activity, (b) is designated under s. 25.1(3) or (6), and (c) believes on reasonable grounds that the act or omission is reasonable and proportional to the offence or criminal activity investigated, having regard to the nature of the act or omission, the nature of the investigation and the reasonable availability of other means. Cut down by s. 25.1(9), (11) and (14); s. 25.1(12) and (13) save other protections and liabilities.\n\nYour answers meet the conditions checked below.\n\nYes \u2014 Investigation or enforcement\nYes \u2014 Ordinary or emergency designation\nYes \u2014 Reasonable proportional belief",
+    "oneYes": "What this means\nCriminal Code \u00b7 section 25.1(8)\n\nA public officer is justified in committing an act or omission, or in directing its commission under s. 25.1(10), that would otherwise be an offence, if the officer (a) is engaged in investigating an offence under, or enforcing, an Act of Parliament, or investigating criminal activity, (b) is designated under s. 25.1(3) or (6), and (c) believes on reasonable grounds that the act or omission is reasonable and proportional to the offence or criminal activity investigated, having regard to the nature of the act or omission, the nature of the investigation and the reasonable availability of other means. Cut down by s. 25.1(9), (11) and (14); s. 25.1(12) and (13) save other protections and liabilities.\n\nThere isn\u2019t enough information yet.\n\nIs this true? Ordinary or emergency designation.\nIs this true? Reasonable proportional belief."
+  },
+  {
+    "rule": "CC-777-2-a-i",
+    "url": "http://localhost:3137/library/?block=cc-extraordinary-remedies-review&rule=CC-777-2-a-i",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 290,
+      "result": 771,
+      "height": 1085
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 382,
+      "result": 905,
+      "height": 1241
+    },
+    "example": "What this means\nCriminal Code \u00b7 section 777(2)(a)(i)\n\nOn the fine branch of correction, impose a fine that does not exceed the maximum fine that might lawfully have been imposed.\n\nYour answers meet the conditions checked below.\n\nYes \u2014 The proceedings are ones to which subsection 777(1) applies.\nYes \u2014 The court or judge is satisfied that the person was properly convicted of an offence.\nYes \u2014 The court or judge is satisfied that the punishment imposed exceeds the punishment that might lawfully have been imposed.\nYes \u2014 The court or judge selects the correction route under paragraph 777(2)(a).\nYes \u2014 The punishment is a fine.",
+    "oneYes": "What this means\nCriminal Code \u00b7 section 777(2)(a)(i)\n\nOn the fine branch of correction, impose a fine that does not exceed the maximum fine that might lawfully have been imposed.\n\nThere isn\u2019t enough information yet.\n\nIs this true? The court or judge is satisfied that the person was properly convicted of an offence.\nIs this true? The court or judge is satisfied that the punishment imposed exceeds the punishment that might lawfully have been imposed.\nIs this true? The court or judge selects the correction route under paragraph 777(2)(a).\nIs the punishment a fine?"
+  },
+  {
+    "rule": "CC-672.51-7-b",
+    "url": "http://localhost:3137/library/?block=cc-mental-disorder-hearing-records&rule=CC-672.51-7-b",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 380,
+      "result": 579,
+      "height": 893
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 539,
+      "result": 801,
+      "height": 1137
+    },
+    "example": "What this means\nCriminal Code \u00b7 section 672.51(7)(b)\n\nSubject to subsection (9), disposition information must not be available for inspection by or disclosed to a nonparty if the court or Review Board considers disclosure seriously prejudicial to the accused and the accused's protection to take precedence, in the circumstances, over the public interest in disclosure. The French expresses that balance as prejudice outweighing the public interest in disclosure of the whole record.\n\nYour answers meet the conditions checked below.\n\nYes \u2014 The proposed recipient is not a party to the proceeding.\nYes \u2014 The court or Review Board considers disclosure a serious prejudice to the accused and the accused's protection to take precedence over the public interest in disclosure in the circumstances, subject to the exact bilingual wording of the balance.",
+    "oneYes": "What this means\nCriminal Code \u00b7 section 672.51(7)(b)\n\nSubject to subsection (9), disposition information must not be available for inspection by or disclosed to a nonparty if the court or Review Board considers disclosure seriously prejudicial to the accused and the accused's protection to take precedence, in the circumstances, over the public interest in disclosure. The French expresses that balance as prejudice outweighing the public interest in disclosure of the whole record.\n\nThere isn\u2019t enough information yet.\n\nIs this true? The court or Review Board considers disclosure a serious prejudice to the accused and the accused's protection to take precedence over the public interest in disclosure in the circumstances, subject to the exact bilingual wording of the balance."
+  },
+  {
+    "rule": "CC-278.11-2",
+    "url": "http://localhost:3137/library/?block=cc-records-production&rule=CC-278.11-2",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 290,
+      "result": 447,
+      "height": 837
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 361,
+      "result": 518,
+      "height": 956
+    },
+    "example": "What this means\nCriminal Code \u00b7 section 278.11(2)\n\nDefines 'third party' in s. 278.11(1) as a person other than the prosecutor or the accused.\n\nYour answers meet the conditions checked below.\n\nNo \u2014 Prosecutor\nNo \u2014 Accused",
+    "oneYes": "What this means\nCriminal Code \u00b7 section 278.11(2)\n\nDefines 'third party' in s. 278.11(1) as a person other than the prosecutor or the accused.\n\nYour answers do not meet the conditions checked below.\n\nYes \u2014 Prosecutor"
+  },
+  {
+    "rule": "CC-739.3-AMOUNTS",
+    "url": "http://localhost:3137/library/?block=cc-sentencing-dispositions-restitution&rule=CC-739.3-AMOUNTS",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 290,
+      "result": 541,
+      "height": 855
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 360,
+      "result": 653,
+      "height": 989
+    },
+    "example": "What this means\nCriminal Code \u00b7 section 739.3\n\nSpecify the amount payable to each person.\n\nYour answers meet the conditions checked below.\n\nYes \u2014 The court is making an order under s. 738 or 739.\nYes \u2014 The order is made in respect of more than one person.\nYes \u2014 The conduct was engaged in on or after July 23, 2015 under S.C. 2015, c. 13, ss. 44 and 60(1).",
+    "oneYes": "What this means\nCriminal Code \u00b7 section 739.3\n\nSpecify the amount payable to each person.\n\nThere isn\u2019t enough information yet.\n\nIs the order made in respect of more than one person?\nWas the conduct engaged in on or after July 23, 2015 under S.C. 2015, c. 13, ss. 44 and 60(1)?"
+  },
+  {
+    "rule": "CC-346-1_4",
+    "url": "http://localhost:3137/library/?block=cc-theft-robbery&rule=CC-346-1_4",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 335,
+      "result": 492,
+      "height": 934
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 449,
+      "result": 627,
+      "height": 1171
+    },
+    "example": "What this means\nCriminal Code \u00b7 section 346(1.4)\n\nIf a person has been determined by a court to be guilty of an offence under s. 346, the court that imposes the sentence must consider as an aggravating factor the fact that the offence was of a sexual nature or committed for a sexual purpose.\n\nYour answers meet the conditions checked below.\n\nYes \u2014 a person has been determined by a court to be guilty of an offence under s. 346\nYes \u2014 the offence was of a sexual nature or committed for a sexual purpose",
+    "oneYes": "What this means\nCriminal Code \u00b7 section 346(1.4)\n\nIf a person has been determined by a court to be guilty of an offence under s. 346, the court that imposes the sentence must consider as an aggravating factor the fact that the offence was of a sexual nature or committed for a sexual purpose.\n\nThere isn\u2019t enough information yet.\n\nWas the offence of a sexual nature or committed for a sexual purpose?"
+  },
+  {
+    "rule": "CC-2-MV",
+    "url": "http://localhost:3137/library/?block=pilot-cc&rule=CC-2-MV",
+    "1366": {
+      "overflow": 0,
+      "firstButton": null,
+      "result": null,
+      "height": 406
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": null,
+      "result": null,
+      "height": 500
+    }
+  },
+  {
+    "rule": "CC-241-3",
+    "url": "http://localhost:3137/library/?block=cc-maid-suicide-organs&rule=CC-241-3",
+    "1366": {
+      "overflow": 0,
+      "firstButton": null,
+      "result": null,
+      "height": 429
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": null,
+      "result": null,
+      "height": 544
+    }
+  },
+  {
+    "rule": "CC-343",
+    "url": "http://localhost:3137/library/?block=cc-theft-robbery&rule=CC-343",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 485,
+      "result": 548,
+      "height": 1095
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 749,
+      "result": 812,
+      "height": 1592
+    },
+    "example": "What this means\nCriminal Code \u00b7 section 343\n\nEvery one commits robbery who (a) steals, and for the purpose of extorting whatever is stolen or to prevent or overcome resistance to the stealing, uses violence or threats of violence to a person or property; (b) steals from any person and, at the time they steal or immediately before or immediately thereafter, wounds, beats, strikes or uses any personal violence to that person; (c) assaults any person with intent to steal from them; or (d) steals from any person while armed with an offensive weapon or imitation thereof.\n\nYour answers meet the conditions checked below.\n\nYes \u2014 any one of: (a) the person steals and, to extort what is stolen or to prevent or overcome resistance to the stealing, uses violence or threats of violence to a person or property; (b) the person steals from a person and, at the time of stealing or immediately before or immediately thereafter, wounds, beats, strikes or uses personal violence to that person; (c) the person assaults a person with intent to steal from them; or (d) the person steals from a person while armed with an offensive weapon or imitation of one",
+    "oneYes": "What this means\nCriminal Code \u00b7 section 343\n\nEvery one commits robbery who (a) steals, and for the purpose of extorting whatever is stolen or to prevent or overcome resistance to the stealing, uses violence or threats of violence to a person or property; (b) steals from any person and, at the time they steal or immediately before or immediately thereafter, wounds, beats, strikes or uses any personal violence to that person; (c) assaults any person with intent to steal from them; or (d) steals from any person while armed with an offensive weapon or imitation thereof.\n\nYour answers meet the conditions checked below.\n\nYes \u2014 any one of: (a) the person steals and, to extort what is stolen or to prevent or overcome resistance to the stealing, uses violence or threats of violence to a person or property; (b) the person steals from a person and, at the time of stealing or immediately before or immediately thereafter, wounds, beats, strikes or uses personal violence to that person; (c) the person assaults a person with intent to steal from them; or (d) the person steals from a person while armed with an offensive weapon or imitation of one"
+  },
+  {
+    "rule": "CC-672.92-2",
+    "url": "http://localhost:3137/library/?block=cc-mental-disorder-enforcement&rule=CC-672.92-2",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 447,
+      "result": 709,
+      "height": 1023
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 703,
+      "result": 1091,
+      "height": 1427
+    },
+    "example": "What this means\nCriminal Code \u00b7 section 672.92(2)\n\nA peace officer shall not release the accused under subsection (1) if the officer believes on reasonable grounds any of these grounds: detention is necessary in the public interest having regard to all the circumstances, including the need to establish identity, establish the terms and conditions of a disposition made under section 672.54 or of an assessment order, prevent an offence, or prevent non-compliance; the accused is subject to a disposition or assessment order of a court or Review Board of another province; or, if released, the accused will fail to attend before a justice as required. The French text uses d\u00e9cision for disposition and specifies a justice of the peace; cases turning on those differences are reserved.\n\nYour answers meet the conditions checked below.\n\nYes \u2014 The accused is arrested under section 672.91 and is within subsection 672.92(1).\nYes \u2014 The officer believes on reasonable grounds that (a) detention is necessary in the public interest having regard to all circumstances, including the need to establish identity, establish the terms and conditions of a disposition made under section 672.54 or of an assessment order, prevent an offence, or prevent contravention or non-compliance; or (b) the accused is subject to a disposition or assessment order of a court or Review Board of another province; or (c) if released, the accused will fail to attend before a justice as required.",
+    "oneYes": "What this means\nCriminal Code \u00b7 section 672.92(2)\n\nA peace officer shall not release the accused under subsection (1) if the officer believes on reasonable grounds any of these grounds: detention is necessary in the public interest having regard to all the circumstances, including the need to establish identity, establish the terms and conditions of a disposition made under section 672.54 or of an assessment order, prevent an offence, or prevent non-compliance; the accused is subject to a disposition or assessment order of a court or Review Board of another province; or, if released, the accused will fail to attend before a justice as required. The French text uses d\u00e9cision for disposition and specifies a justice of the peace; cases turning on those differences are reserved.\n\nThere isn\u2019t enough information yet.\n\nIs this true? The officer believes on reasonable grounds that (a) detention is necessary in the public interest having regard to all circumstances, including the need to establish identity, establish the terms and conditions of a disposition made under section 672.54 or of an assessment order, prevent an offence, or prevent contravention or non-compliance; or (b) the accused is subject to a disposition or assessment order of a court or Review Board of another province; or (c) if released, the accused will fail to attend before a justice as required."
+  },
+  {
+    "rule": "CC-734.4-2-BELONG",
+    "url": "http://localhost:3137/library/?block=cc-sentencing-dispositions-fines&rule=CC-734.4-2-BELONG",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 444,
+      "result": 706,
+      "height": 1280
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 669,
+      "result": 1015,
+      "height": 1848
+    },
+    "example": "What this means\nCriminal Code \u00b7 section 734.4(2)\n\nThe proceeds described in s. 734.4(1) belong to Her Majesty in right of Canada if (a) the fine or forfeiture is imposed (i) in respect of a contravention of a revenue law of Canada, (ii) in respect of a breach of duty or malfeasance in office by an officer or employee of the Government of Canada, or (iii) in respect of any proceedings instituted at the instance of the Government of Canada in which that government bears the costs of prosecution, or (b) an amount set out in an undertaking, release order or recognizance is forfeited in connection with proceedings mentioned in para. (a).\n\nYour answers meet the conditions checked below.\n\nYes \u2014 a fine or forfeiture is imposed, or an amount set out in an undertaking, release order or recognizance is forfeited, and no provision, other than s. 734.4, is made by law for the application of the proceeds\nYes \u2014 the fine or forfeiture is imposed in respect of a contravention of a revenue law of Canada, a breach of duty or malfeasance in office by an officer or employee of the Government of Canada, or proceedings instituted at the instance of the Government of Canada in which that government bears the costs of prosecution; or the amount set out in an undertaking, release order or recognizance is forfeited in connection with proceedings mentioned in s. 734.4(2)(a)",
+    "oneYes": "What this means\nCriminal Code \u00b7 section 734.4(2)\n\nThe proceeds described in s. 734.4(1) belong to Her Majesty in right of Canada if (a) the fine or forfeiture is imposed (i) in respect of a contravention of a revenue law of Canada, (ii) in respect of a breach of duty or malfeasance in office by an officer or employee of the Government of Canada, or (iii) in respect of any proceedings instituted at the instance of the Government of Canada in which that government bears the costs of prosecution, or (b) an amount set out in an undertaking, release order or recognizance is forfeited in connection with proceedings mentioned in para. (a).\n\nThere isn\u2019t enough information yet.\n\nIs this true? The fine or forfeiture is imposed in respect of a contravention of a revenue law of Canada, a breach of duty or malfeasance in office by an officer or employee of the Government of Canada, or proceedings instituted at the instance of the Government of Canada in which that government bears the costs of prosecution; or the amount set out in an undertaking, release order or recognizance is forfeited in connection with proceedings mentioned in section 734.4(2)(a)."
+  },
+  {
+    "rule": "CC-714",
+    "url": "http://localhost:3137/library/?block=cc-attendance-evidence-b&rule=CC-714",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 335,
+      "result": 513,
+      "height": 827
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 472,
+      "result": 671,
+      "height": 1007
+    },
+    "example": "What this means\nCriminal Code \u00b7 section 714\n\nAs far as possible, use the equivalent civil practice and procedure in the superior court of the province where the proceedings are taken for appointing commissioners under Part XXII, taking evidence by commissioners, certifying and returning that evidence, and using the evidence in the proceedings.\n\nYour answers meet the conditions checked below.\n\nYes \u2014 The matter concerns a commissioner under Part XXII.\nYes \u2014 Equivalent procedure applies as far as possible and where Part XXII or rules of court do not provide otherwise.",
+    "oneYes": "What this means\nCriminal Code \u00b7 section 714\n\nAs far as possible, use the equivalent civil practice and procedure in the superior court of the province where the proceedings are taken for appointing commissioners under Part XXII, taking evidence by commissioners, certifying and returning that evidence, and using the evidence in the proceedings.\n\nThere isn\u2019t enough information yet.\n\nIs this true? Equivalent procedure applies as far as possible and where Part XXII or rules of court do not provide otherwise."
+  },
+  {
+    "rule": "CC-227-5-MAID",
+    "url": "http://localhost:3137/library/?block=cc-homicide-causation&rule=CC-227-5-MAID",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 313,
+      "result": 470,
+      "height": 783
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 384,
+      "result": 541,
+      "height": 877
+    },
+    "example": "What this means\nCriminal Code \u00b7 section 227(5)\n\nIn section 227, 'medical assistance in dying' has the same meaning as in section 241.1 (outside this block, proposed cc-maid-suicide-organs).\n\nYour answers meet the conditions checked below.\n\nYes \u2014 Section 227 context\nYes \u2014 Maid under 241 1",
+    "oneYes": "What this means\nCriminal Code \u00b7 section 227(5)\n\nIn section 227, 'medical assistance in dying' has the same meaning as in section 241.1 (outside this block, proposed cc-maid-suicide-organs).\n\nThere isn\u2019t enough information yet.\n\nIs this true? Maid under 241 1."
+  },
+  {
+    "rule": "OASP-2-APPLICANT",
+    "url": "http://localhost:3137/library/?block=oas-pension-eligibility-amount&rule=OASP-2-APPLICANT",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 380,
+      "result": 631,
+      "height": 1047
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 548,
+      "result": 799,
+      "height": 1290
+    },
+    "example": "What this means\nOld Age Security Act \u00b7 section 2\n\n\u201capplicant\u201d means a person who has applied, or is deemed to have applied, for a benefit, or with respect to whom an application for a benefit has been waived.\n\nYour answers meet the conditions checked below.\n\nYes \u2014 Applied",
+    "oneYes": "What this means\nOld Age Security Act \u00b7 section 2\n\n\u201capplicant\u201d means a person who has applied, or is deemed to have applied, for a benefit, or with respect to whom an application for a benefit has been waived.\n\nYour answers meet the conditions checked below.\n\nYes \u2014 Applied"
+  },
+  {
+    "rule": "OASP-2-CPI",
+    "url": "http://localhost:3137/library/?block=oas-pension-eligibility-amount&rule=OASP-2-CPI",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 387,
+      "result": 732,
+      "height": 1227
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 585,
+      "result": 930,
+      "height": 1605
+    },
+    "example": "What this means\nOld Age Security Act \u00b7 section 2\n\n\u201cConsumer Price Index\u201d, with respect to any adjustment quarter, means the average for that adjustment quarter of the Consumer Price Index for Canada, as published by Statistics Canada under the authority of the Statistics Act, for each month in that adjustment quarter. The Statistics Act publication machinery and s. 34(b) averaging/rounding regulations are outside this block.\n\nYour answers meet the conditions checked below.\n\nYes \u2014 Adjustment quarter\nYes \u2014 Monthly canada indices\nYes \u2014 Published by statistics canada\nYes \u2014 Uses quarter average",
+    "oneYes": "What this means\nOld Age Security Act \u00b7 section 2\n\n\u201cConsumer Price Index\u201d, with respect to any adjustment quarter, means the average for that adjustment quarter of the Consumer Price Index for Canada, as published by Statistics Canada under the authority of the Statistics Act, for each month in that adjustment quarter. The Statistics Act publication machinery and s. 34(b) averaging/rounding regulations are outside this block.\n\nThere isn\u2019t enough information yet.\n\nIs this true? Monthly canada indices.\nIs this true? Published by statistics canada.\nIs this true? Uses quarter average."
+  },
+  {
+    "rule": "CLC-230-1",
+    "url": "http://localhost:3137/library/?block=clc-termination&rule=CLC-230-1",
+    "1366": {
+      "overflow": 0,
+      "firstButton": null,
+      "result": null,
+      "height": 406
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": null,
+      "result": null,
+      "height": 477
+    }
+  },
+  {
+    "rule": "CLC-230-3",
+    "url": "http://localhost:3137/library/?block=clc-termination&rule=CLC-230-3",
+    "1366": {
+      "overflow": 0,
+      "firstButton": null,
+      "result": null,
+      "height": 406
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": null,
+      "result": null,
+      "height": 477
+    }
+  },
+  {
+    "rule": "CC-278.29-1",
+    "url": "http://localhost:3137/library/?block=cc-records-admissibility&rule=CC-278.29-1",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 404,
+      "result": 622,
+      "height": 1143
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 569,
+      "result": 829,
+      "height": 1557
+    },
+    "example": "What this means\nCriminal Code \u00b7 section 278.29(1)\n\nExcept in accordance with s. 278.29, no record or therapeutic record relating to a complainant in the accused's possession or control that the accused intends to adduce shall be admitted in evidence in proceedings for a listed sexual offence, any other offence under the Criminal Code or another Act of Parliament of a sexual nature or committed for a sexual purpose, a historical equivalent, or two or more offences at least one of which is such an offence.\n\nThe restriction applies in this example. The court can only admit the record under the process in section 278.29.\n\nYes \u2014 The proceedings are in respect of a listed sexual offence or any other offence under the Criminal Code or another Act of Parliament of a sexual nature or committed for a sexual purpose (paragraph 278.29(1)(a)), a historical equivalent (paragraph 278.29(1)(b)), or two or more offences at least one of which is such an offence\nYes \u2014 The record or therapeutic record relates to a complainant, is in the possession or control of the accused, and the accused intends to adduce it",
+    "oneYes": "What this means\nCriminal Code \u00b7 section 278.29(1)\n\nExcept in accordance with s. 278.29, no record or therapeutic record relating to a complainant in the accused's possession or control that the accused intends to adduce shall be admitted in evidence in proceedings for a listed sexual offence, any other offence under the Criminal Code or another Act of Parliament of a sexual nature or committed for a sexual purpose, a historical equivalent, or two or more offences at least one of which is such an offence.\n\nThere isn\u2019t enough information yet.\n\nDoes the accused have or control a record about the person who made the complaint and want to use it as evidence?"
+  },
+  {
+    "rule": "CWB-D-ANI",
+    "url": "http://localhost:3137/library/?block=ita-cwb&rule=CWB-D-ANI",
+    "1366": {
+      "overflow": 0,
+      "firstButton": 290,
+      "result": 729,
+      "height": 1250
+    },
+    "390": {
+      "overflow": 0,
+      "firstButton": 390,
+      "result": 913,
+      "height": 1667
+    },
+    "example": "What this means\nIncome Tax Act \u00b7 section 122.7(1)\n\nAdjusted net income of an individual for a taxation year is the amount that would be the individual's income for the year if, in computing that income, no amount were included under paragraph 56(1)(q.1) or subsection 56(6), in respect of any gain from a disposition of property to which section 79 applies, or in respect of a gain described in subsection 40(3.21), and no amount were deductible under paragraph 20(1)(ww) or 60(y) or (z). Paragraph (a) of the definition is repealed.\n\nThis example leaves out the amounts and deductions listed in the definition.\n\nYes \u2014 The calculation starts with the individual\u2019s hypothetical income for the year.\nNo \u2014 It includes an amount under paragraph 56(1)(q.1) or subsection 56(6).\nNo \u2014 It includes a gain from disposing of property covered by section 79.\nNo \u2014 It includes a gain described in subsection 40(3.21).\nNo \u2014 An amount is deductible under paragraph 20(1)(ww), 60(y) or 60(z).",
+    "oneYes": "What this means\nIncome Tax Act \u00b7 section 122.7(1)\n\nAdjusted net income of an individual for a taxation year is the amount that would be the individual's income for the year if, in computing that income, no amount were included under paragraph 56(1)(q.1) or subsection 56(6), in respect of any gain from a disposition of property to which section 79 applies, or in respect of a gain described in subsection 40(3.21), and no amount were deductible under paragraph 20(1)(ww) or 60(y) or (z). Paragraph (a) of the definition is repealed.\n\nThere isn\u2019t enough information yet.\n\nDoes it include an amount under paragraph 56(1)(q.1) or subsection 56(6)?\nDoes it include a gain from disposing of property covered by section 79?\nDoes it include a gain described in subsection 40(3.21)?\nIs a deduction allowed under paragraph 20(1)(ww), 60(y) or 60(z)?"
+  }
+]

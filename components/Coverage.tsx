@@ -1,4 +1,7 @@
 "use client";
+import SemanticaCredit from "@/components/SemanticaCredit";
+import type { useTables } from "./MeaningLab";
+import { meaning } from "@/lib/meaning";
 import { useState } from "react";
 import { useCivic } from "./Civic";
 import { labs } from "./Scenarios";
@@ -8,22 +11,28 @@ import acts from "@/data/acts.json";
 import { blockTitle } from "@/lib/i18n";
 
 export default function Coverage({
-  openBlock,
+  openBlock, tables,
 }: {
+  tables: ReturnType<typeof useTables>;
   openBlock: (id: string) => void;
 }) {
-  const { groups, tr, lang } = useCivic();
+  const { tr, lang, live } = useCivic();
+  const proofs = live.meaningCoverage ?? (tables.verified ? undefined : meaning());
+  const verified = proofs?.verified ?? Object.values(tables.verified ?? {}).reduce((n,v) => n + v, 0);
   const [expanded, toggle] = useState(false),
     [catalog, scope] = useState(false),
     [filter, choose] = useState(0),
     [q, search] = useState("");
-  const blocks = groups.flatMap((g) =>
+  const blocks = tables.groups.flatMap((g) =>
     g.items.map((b) => ({
       code: g.code,
       id: b.id,
       name: blockTitle(b.id, b.title, lang),
       act: g.title,
       ready: files.includes(b.id),
+      count: tables.byBlock.get(b.id)?.length ?? 0,
+      verified: proofs ? proofs.blocks[b.id]?.verified ?? 0 : tables.verified?.[b.id] ?? 0,
+      run: tables.byBlock.has(b.id) ? b.id : "",
       demo: labs[b.id] ? b.id : "",
       story: stories.find((s) => s.block === b.id)?.key,
     })),
@@ -37,6 +46,9 @@ export default function Coverage({
         id: "",
         name: a[lang],
         act: a.code,
+        count: blocks.reduce((n,b) => b.code === a.code ? n + b.count : n, 0),
+        verified: blocks.reduce((n,b) => b.code === a.code ? n + b.verified : n, 0),
+        run: blocks.find(b => b.code === a.code && b.run)?.id,
         ready: ready.some((b) => b.code === a.code),
         demo: ready.find((b) => b.code === a.code && b.demo)?.id,
         story: stories.find((s) => s.act === a.code && s.block)?.key,
@@ -45,7 +57,7 @@ export default function Coverage({
   const filtered = rows.filter(
     (r) =>
       (!filter ||
-        [false, !r.demo, !r.story, !!r.demo && !!r.story, !r.ready][filter]) &&
+        [false, !r.demo, !r.story, !!r.demo && !!r.story, !r.ready, !!r.run][filter]) &&
       (!catalog && filter > 0 && filter < 4 ? r.ready : true) &&
       [r.name, r.act, r.code, r.id]
         .join(" ")
@@ -77,6 +89,8 @@ export default function Coverage({
           {tr("Coverage", "Couverture")} {expanded ? "−" : "+"}
         </strong>
         {[
+          [blocks.filter(b => b.run).length, blocks.length, tr("Runnable blocks", "Blocs exécutables")],
+          [blocks.reduce((n,b) => n + b.count, 0), verified, tr("Verified rules you can run", "Règles vérifiées exécutables")],
           [
             ready.length,
             blocks.length,
@@ -85,7 +99,7 @@ export default function Coverage({
           [
             demos,
             ready.length,
-            tr("Interactive examples", "Exemples interactifs"),
+            tr("Custom examples", "Exemples dédiés"),
           ],
           [
             insights,
@@ -94,14 +108,22 @@ export default function Coverage({
           ],
         ].map(([n, total, name]) => (
           <span key={name}>
-            {name}{" "}
-            <b>
-              {n}/{total}
-            </b>
+            <span>{name}</span>
+            <b>{Number(n).toLocaleString(lang === "fr" ? "fr-CA" : "en-CA")} / {Number(total).toLocaleString(lang === "fr" ? "fr-CA" : "en-CA")}</b>
             <progress value={n} max={Number(total) || 1} />
           </span>
         ))}
       </button>
+      <p className="tableNote" role="status">
+        {tables.status === "loading" ? tr("Loading Lean results…", "Chargement des résultats Lean…") :
+         tables.status === "failed" ? tr("Lean results unavailable.", "Résultats Lean indisponibles.") :
+         !tables.byBlock.size ? tr("Guides will appear after contributors check them for clarity and accuracy.", "Les guides seront publiés après vérification de leur clarté et de leur exactitude.") :
+         tr("Meaning powers the first two counts. Examples and stories are written separately.",
+            "Les deux premiers chiffres proviennent de Sens. Les exemples et récits sont rédigés séparément.")}
+        {!!tables.byBlock.size && <SemanticaCredit />}
+        {tables.revision && <a title={tables.revision} href={"https://github.com/richardsondx/lean-canadian-law/tree/" + tables.revision}>
+          {tables.status === "snapshot" ? tr("Saved Lean results", "Résultats Lean enregistrés") : tr("Lean source", "Source Lean")} ↗</a>}
+      </p>
       {expanded && (
         <div className="coverageBody">
           <div className="choices">
@@ -149,7 +171,8 @@ export default function Coverage({
               tr("Missing example", "Sans exemple"),
               tr("Missing story", "Sans récit"),
               tr("Both available", "Les deux disponibles"),
-              tr("Awaiting rules", "Règles en attente"),
+              tr("No reader text", "Sans texte dans la bibliothèque"),
+              tr("Runnable Meaning", "Sens exécutable"),
             ].map((l, i) => (
               <option value={i} key={l}>
                 {l}
@@ -164,6 +187,7 @@ export default function Coverage({
               <thead>
                 <tr>
                   <th>{catalog ? tr("Act", "Loi") : tr("Block", "Bloc")}</th>
+                  <th>{tr("Run / verified", "Exécuter / vérifiées")}</th>
                   <th>{tr("Example", "Exemple")}</th>
                   <th>{tr("Story", "Récit")}</th>
                 </tr>
@@ -174,15 +198,20 @@ export default function Coverage({
                     <td>
                       {!r.id ? (
                         <a href={"/explore/?act=" + r.code}>{r.name}</a>
-                      ) : r.ready ? (
+                      ) : r.ready || r.run ? (
                         <button onClick={() => read(r.id)}>{r.name}</button>
                       ) : (
                         <a href={"/b/" + r.id + "/"}>{r.name} →</a>
                       )}
                       <small>
                         {r.act}
-                        {!r.ready && tr(" · Awaiting rules", " · En attente")}
+                        {!r.ready && tr(" · No reader text", " · Texte indisponible")}
                       </small>
+                    </td>
+                    <td>
+                      {r.run ? <button onClick={() => read(r.run!)}>
+                        {tr("Run", "Exécuter")} {r.count}/{r.verified} →
+                      </button> : r.verified ? "0/" + r.verified : "—"}
                     </td>
                     <td>
                       {r.demo ? (
