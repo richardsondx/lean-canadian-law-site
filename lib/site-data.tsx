@@ -134,7 +134,8 @@ export const bakedSiteData: SiteData = {
 interface LiveBlock { id: string; status: string; holder: string | null; claimedOn: string | null; landedOn?: string | null; updated: string | null; verifications?: unknown[]; title?: string; act?: string; claimIssue?: number | null; dependsOn?: string[]; pr?: number | null; prRules?: number | null }
 interface LiveJur { slug: string; status: string; repoUrl: string | null; counts: { sections: number | null; subdivisions: number | null; refsChecked?: number; faultsInternal?: number | null; duplicates?: number | null; divergences?: number | null } | null; createdAt: string | null; pushedAt: string | null; reasonEn?: string; reasonFr?: string; claimedBy?: { login: string; avatar: string } | null; people?: { login: string; avatar: string }[]; statusFile?: { claimIssue?: string | null } | null }
 
-function merge(raw: Record<string, unknown>): SiteData {
+// The coverage registry can overwrite generatedAt with an older proof timestamp.
+function merge(raw: Record<string, unknown>, activityAt: string): SiteData {
   const d: SiteData = { ...bakedSiteData, rulesByBlock: {} };
   if (typeof raw.generatedAt === "string") d.generatedAt = raw.generatedAt;
   const lc = raw.counts as (LiveCounts & Record<string, number | null>) | undefined;
@@ -299,7 +300,7 @@ function merge(raw: Record<string, unknown>): SiteData {
   if (ls && ls.counts && Array.isArray(ls.open)) d.submissions = { ...ls, generatedAt: (raw.generatedAt as string) || bakedSubmissions.generatedAt, repo: bakedSubmissions.repo };
   const la = raw.activity as { total: number; days: { date: string; commits: number }[] } | undefined;
   if (la && Array.isArray(la.days) && la.days.length) {
-    d.activity = { ...bakedActivity, total: la.total, days: la.days, from: la.days[0].date, to: la.days[la.days.length - 1].date, generatedOn: torontoDay(d.generatedAt) || bakedActivity.generatedOn };
+    d.activity = { ...bakedActivity, total: la.total, days: la.days, from: la.days[0].date, to: la.days[la.days.length - 1].date, generatedOn: torontoDay(activityAt) || la.days[la.days.length - 1].date };
   }
   const bs = raw.blocksSummary as { rulesWritten?: number } | undefined;
   if (bs && typeof bs.rulesWritten === "number") d.rulesWritten = bs.rulesWritten;
@@ -413,7 +414,7 @@ export function rankedPersons(d: SiteData): RankedPerson[] {
   return [...byName.values()].sort((a, b) => b.points - a.points || (b.checked + b.judge) - (a.checked + a.judge) || b.rules - a.rules || a.github.localeCompare(b.github));
 }
 
-const initial = merge({ ...progress, ...contributorSnapshot, ...snapshot.registry });
+const initial = merge({ ...progress, ...contributorSnapshot, ...snapshot.registry }, progress.generatedAt);
 const Ctx = createContext<SiteData>(initial);
 export function SiteDataProvider({ children }: { children: React.ReactNode }) {
   const [data, setData] = useState<SiteData>(initial);
@@ -459,7 +460,7 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
         const raw = fresh ? j : { ...j, ...contributorSnapshot };
         setData(merge({ ...raw, ...snapshot.registry,
           federalPicture: liftOverlay(snapshot.registry, j),
-        }));
+        }, j.generatedAt));
         return { raw, j };
       });
     const report = fetch(MEANING_COVERAGE_URL, options)
@@ -493,7 +494,7 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
       if (live && coverage && remaining > 0) {
         clearTimeout(retry);
         retry = setTimeout(reload, Math.min(remaining, interval));
-        setData({ ...merge(result.raw), meaningCoverage: coverage });
+        setData({ ...merge(result.raw, result.j.generatedAt), meaningCoverage: coverage });
       }
     }).catch(() => { /* Retain the labelled, internally consistent snapshot. */ })
       .finally(() => clearTimeout(timeout));

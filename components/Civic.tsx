@@ -486,15 +486,21 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
 
 export function Activity() {
   const { live, tr, fmt, lang } = useCivic();
-  const days = live.activity.days.slice(-7),
-    peak = Math.max(1, ...days.map((d) => d.commits));
+  // The feed omits quiet days. Anchor the week to the snapshot's Toronto date.
+  const end = Date.parse(live.activity.generatedOn);
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const date = new Date(end - (6 - i) * 86400000).toISOString().slice(0, 10);
+    return live.activity.days.find(day => day.date === date) ?? { date, commits: 0 };
+  });
+  const peak = Math.max(1, ...days.map((d) => d.commits));
   return (
     <section className="activity-strip" id="day-by-day">
       <div>
         <p className="kicker">{tr("Federal repository", "Dépôt fédéral")}</p>
         <h2>
           {fmt(days.reduce((sum, d) => sum + d.commits, 0))}{" "}
-          {tr("commits", "commits")}
+          {tr("commits", "commits")}{" "}
+          <span className="activity-period">{tr("in the last 7 days", "au cours des 7 derniers jours")}</span>
         </h2>
         <Link href="/about#history">
           {tr("See the project timeline", "Historique du projet")} →
@@ -504,7 +510,7 @@ export function Activity() {
         {days.map((d) => (
           <Link
             className="dayBar"
-            href={"/activity/?date=" + d.date}
+            href={d.commits ? "/activity/?date=" + d.date : "/activity/"}
             key={d.date}
             title={tr("View updates", "Voir les mises à jour")}
           >

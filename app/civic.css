@@ -2013,3 +2013,8 @@ table.compactGrid {
 .meaning-queue {padding-inline-start:1.6rem; line-height:1.5}
 .meaning-queue li {margin-block:.4rem; overflow-wrap:anywhere}
 .meaning-queue li::marker {font-weight:700; color:#79499a}
+
+.activity-strip .activity-period { display:block; font:500 16px/1.5 var(--sans, sans-serif); letter-spacing:normal; margin-top:4px }
+.history-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px }
+.history-total { font-size:14px; color:#c8c6c4 }
+.history-total span { display:block; font:500 36px var(--display); color:#ffb797 }
