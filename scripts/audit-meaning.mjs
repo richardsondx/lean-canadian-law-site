@@ -17,6 +17,11 @@ function selector(r) {
 const names = new Map();
 for (const r of rows) names.set(selector(r), (names.get(selector(r)) ?? 0) + 1);
 const checks = {
+  missingContext: r => r.missing.length > 0,
+  paused: r => r.mode === "limits",
+  outsideJudgment: r => r.facts.some(f => /\b(in force|prescribed|satisfied|eligible|ineligible|in accordance with|reasonable grounds)\b/i.test(f)),
+  shortCondition: r => r.conditions?.some(group=>group.items.some(item=>words(item)<=3)),
+  denseContext: r => r.context.some(c=>!c.via && words(c.wording)>80),
   genericOutcome: r => !!r.bits && r.mode !== "limits" && genericResult(r),
   genericHeading: generic,
   repeatedChoice: r => names.get(selector(r)) > 1,

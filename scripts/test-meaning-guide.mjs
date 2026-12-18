@@ -3,12 +3,33 @@ import { readFileSync } from "node:fs";
 import { approved, evaluate, fingerprint, guide } from "../lib/meaning-guide.mjs";
 import { verifyReviews } from "./verify-meaning-reviews.mjs";
 const data = JSON.parse(readFileSync(process.argv[2] || "public/meaning-tables.json"));
-let cases = 0;
+import { factGroups } from "../lib/public-explanation.mjs";
+assert.equal(factGroups("0110",2),null);
+assert.equal(factGroups("1111",2),null);
+assert.deepEqual(factGroups("0100",2),{required:1,excluded:2,any:0});
+assert.deepEqual(factGroups("0000000000010101",4),{required:9,excluded:0,any:6});
+let cases = 0, grouped = 0;
 for (const row of [...data.rules, ...data.readings]) {
   const draft = guide(row);
   assert(draft.heading && draft.intro && draft.questions.length === row.labels.length, row.id);
   assert(draft.questions.every(q => q.trim() && !q.includes("undefined")), row.id);
   assert(draft.citation && draft.mode && draft.type, row.id);
+  if (draft.conditions) {
+    // Reconstruct the result from exactly the facts shown on screen.
+    const groups = factGroups(row.bits,row.labels.length);
+    assert(groups && draft.mode !== "limits");
+    const presented = [groups.required,groups.excluded,groups.any].filter(Boolean)
+      .map(mask => draft.facts.filter((_,i)=>mask & (1<<i)));
+    assert.deepEqual(draft.conditions.map(group=>group.items),presented);
+    for (let i=0;i<row.bits.length;i++) {
+      const yes = draft.facts.map((_,j)=>!!(i & (1<<j)));
+      const check = mask => yes.filter((_,j)=>!!(mask & (1<<j)));
+      const matches = check(groups.required).every(Boolean) && !check(groups.excluded).some(Boolean)
+        && (!groups.any || check(groups.any).some(Boolean));
+      assert.equal(matches,row.bits[i]==="1",row.id);
+    }
+    grouped++;
+  }
   if (draft.mode === "term") {
     assert.equal(row.bits,"0001");
     assert.equal(draft.options.length,2);
@@ -39,6 +60,12 @@ for (const row of [...data.rules, ...data.readings]) {
   }
 }
 const allRows = [...data.rules,...data.readings];
+console.log(grouped, "guides with exact fact groups");
+const draftFor=rule=>guide(allRows.find(r=>r.rule===rule));
+assert.equal(draftFor("CC-430-4-b").type,"Court procedure");
+assert.match(draftFor("CC-715-44-RJP").intro,/through someone else/);
+assert.equal(draftFor("CC-715.59-1").steps.length,3);
+assert.match(draftFor("CC-291-2").steps[0][1],/signature/);
 const linked = (rule, target, relation) => assert(allRows.some(r=>r.rule===rule &&
   r.context.some(c=>c.rule===target && (!relation || c.relation===relation))),rule+" → "+target);
 linked("CC-445.2-2-a","CC-445.2-3","Possible exception");

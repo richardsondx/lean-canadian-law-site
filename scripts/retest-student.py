@@ -37,13 +37,16 @@ with sync_playwright() as p:
                 entry.locator('summary').click()
             else:
                 record['context'].append(entry.inner_text())
+        exercise=lab.locator('details.lessonExercise')
+        if exercise.count() and not exercise.evaluate('e=>e.open'):
+            exercise.locator('summary').click()
         buttons=lab.locator('.lessonExercise button')
         for i in range(buttons.count()):
             buttons.nth(i).click()
             record['feedback'+str(i)]=lab.locator('.lessonExercise [role=status]').inner_text()
         record['changedLesson']=lab.locator('.lessonBody').inner_text()
         if row['rule'] in ('OASP-2-ALLOWANCE','CC-742.4-1','CC-20','CC-215-3','CC-737-2-a'):
-            lab.screenshot(path=str(directory/(row['rule']+'-context.png')))
+            lab.screenshot(path=str(directory/(row['rule']+'-public.png')))
         panel=lab.locator('.lessonInputs')
         if panel.count():
             if not panel.evaluate('e=>e.open'):
@@ -64,4 +67,4 @@ with sync_playwright() as p:
         out.append(record)
         print(row['rule'],flush=True)
     browser.close()
-(directory/'dependencies.json').write_text(json.dumps(out,indent=2,ensure_ascii=False))
+(directory/'public.json').write_text(json.dumps(out,indent=2,ensure_ascii=False))

@@ -175,19 +175,13 @@ function Guide({row, revision}: {row: Entry; revision: string}) {
     <div className="lessonBody" lang="en">
       {copy.steps.map(([name,value]:string[],i:number) => <p key={i}><b>{name}</b> · {value}</p>)}
       {copy.terms.map((term:string) => <p key={term}>{term}</p>)}
-      {!!copy.context.length && <section className="lawContext">
-        <strong>How the rules fit together</strong>
-        {copy.context.map((c:Reference & {label:string; wording:string}, i:number) =>
-          <details key={c.rule} open={!c.via && (c.relation.includes("exception") || (i===0 && c.relation!=="Definition" && c.relation!=="Related rule"))}>
-            <summary>{c.label} · {c.provision}{c.via && <small> (from {c.via})</small>}</summary>
-            <p>{c.wording}</p>
-            <a href={repo+"/blob/"+revision+"/"+c.source}>Source for {c.provision} ↗</a>
-          </details>)}
-        {available && <small>These explanations give context. The example only checks the facts listed in it.</small>}
+      {copy.conditions && <section className="plainConditions">
+        <strong>What the example checks</strong>
+        {copy.conditions.map(({title,items}:{title:string;items:string[]})=>
+          <div key={title}><b>{title}</b><ul>{items.map((item,i)=><li key={i}>{item}</li>)}</ul></div>)}
       </section>}
-      {!!copy.missing.length && <p className="lessonLimit">This guide doesn’t include the full details of {copy.missing.join(", ")}.</p>}
-      {copy.challenge && <div className="lessonExercise">
-        <b>{copy.challenge}</b>
+      {copy.challenge && <details className="lessonExercise" open={copy.mode!=="compare"}>
+        <summary>{copy.mode==="compare" ? "See an example" : copy.challenge}</summary>
         {copy.mode==="compare" && <p>{show ? copy.no : copy.yes}</p>}
         {copy.mode==="term" || copy.mode==="options" ? <>
           <ul>{(copy.mode==="term" ? copy.options : copy.facts).map((f:string,i:number)=><li key={i}>{f}</li>)}</ul>
@@ -206,8 +200,19 @@ function Guide({row, revision}: {row: Entry; revision: string}) {
             </>}
           </p>}
         </>}
-      </div>}
+      </details>}
       {copy.caution && <p className="lessonLimit">{copy.caution}</p>}
+      {!!copy.context.length && <section className="lawContext">
+        <strong>How the rules fit together</strong>
+        {copy.context.map((c:Reference & {label:string; wording:string}, i:number) =>
+          <details key={c.rule} open={!c.via && (c.relation.includes("exception") || (i===0 && copy.type!=="Court procedure" && c.relation!=="Definition" && c.relation!=="Related rule"))}>
+            <summary>{c.label} · {c.provision}{c.via && <small> (from {c.via})</small>}</summary>
+            <p>{c.wording}</p>
+            <a href={repo+"/blob/"+revision+"/"+c.source}>Source for {c.provision} ↗</a>
+          </details>)}
+        {available && <small>These explanations give context. The example only checks the facts listed in it.</small>}
+      </section>}
+      {!!copy.missing.length && <p className="lessonLimit">This guide doesn’t include the full details of {copy.missing.join(", ")}.</p>}
     </div>
     {available && <details className="lessonInputs" open={guided}>
     <summary>{guided ? tr("Try a situation","Essayer un scénario") : tr("Explore the underlying conditions","Explorer les conditions")}</summary>
