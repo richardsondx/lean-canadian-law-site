@@ -7,7 +7,7 @@ import { dict } from "@/lib/i18n";
 // Compact copy widget for the line a person pastes into their agent for
 // one block or one finding: a short mono preview of the line, then a Copy
 // button. The button copies the full line. Same copy behaviour as CopyBox.
-export default function AgentCopy({ blockId, findingId, briefUrl, issueUrl }: { blockId?: string; findingId?: string; briefUrl?: string; issueUrl?: string }) {
+export default function AgentCopy({ blockId, findingId, briefUrl, issueUrl, label }: { label?: string; blockId?: string; findingId?: string; briefUrl?: string; issueUrl?: string }) {
   const [done, setDone] = useState(false);
   const { lang } = useLanguage();
   const t = dict[lang].common;
@@ -26,8 +26,8 @@ export default function AgentCopy({ blockId, findingId, briefUrl, issueUrl }: { 
   }
   return (
     <span className="agent-copy">
-      <code title={line}>{line}</code>
-      <button type="button" onClick={copy} aria-live="polite">{done ? t.copied : t.copy}</button>
+      {!label && <code title={line}>{line}</code>}
+      <button type="button" title={label ? line : undefined} onClick={copy} aria-live="polite">{done ? t.copied : label ?? t.copy}</button>
     </span>
   );
 }

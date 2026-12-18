@@ -7,6 +7,7 @@ import { findings as builtFindings, findingStatusClass, type FindingStatus } fro
 import { useSiteData } from "@/lib/site-data";
 import { dict } from "@/lib/i18n";
 import AgentCopy from "@/components/AgentCopy";
+import styles from "./FindingsView.module.css";
 import JudgeQueue from "@/components/JudgeQueue";
 
 // The findings board: the public record of every finding and where it
@@ -21,6 +22,12 @@ const reviewReasons: Record<string, [string, string]> = {
   adjudication: ["Adjudication requested", "Arbitrage demandé"],
   pack: ["Independent reviewer needed", "Examen indépendant requis"],
 };
+function inlineCode(text: string) {
+  return text.split(/(`[^`]+`)/g).map((part, i) =>
+    i % 2 ? <code key={i}>{part.slice(1, -1)}</code> : part
+  );
+}
+
 const OPEN: FindingStatus[] = ["filed", "awaiting-validation", "in-review"];
 const ORDER: FindingStatus[] = [...OPEN, "confirmed", "not-reproduced", "already-known", "out-of-scope", "fixed"];
 export default function FindingsView() {
@@ -45,29 +52,47 @@ export default function FindingsView() {
       {shown.length ? (
         <div className="finding-list">
           {shown.map(f => (
-            <article className="card" key={f.issueUrl ?? f.id}>
-              <div className="finding-head">
-                <h3>{lang === "fr" ? f.claim.fr : f.claim.en}</h3>
-                <span className={`status ${findingStatusClass(f.status)}`}>{t.statuses[f.status]}</span>
-              </div>
-              <p className="finding-meta">
-                <a href={f.repoUrl}>{f.repo}</a> · {f.jurisdiction} · {t.filedLabel} {fmtDate(f.filedOn)} · {t.reporterLabel}{" "}
-                {f.reporterGithub ? <Link href={`/a/${f.reporterGithub}`}>@{f.reporterGithub}</Link> : t.reporterAnon}
-              </p>
-              <p><span className="finding-label">{t.sampleLabel}: </span>{lang === "fr" ? f.sample.fr : f.sample.en}</p>
-              <p><span className="finding-label">{t.sourceLabel}: </span>{lang === "fr" ? f.source.fr : f.source.en}</p>
-              <p className="finding-meta">
+            <article className={`card ${styles.finding}`} key={f.issueUrl ?? f.id}>
+              <header className={styles.header}>
+                <div className={styles.byline}>
+                  <div>
+                    {t.reporterLabel} {f.reporterGithub ? (
+                      <Link className={styles.name} href={`/a/${f.reporterGithub}`}>
+                        <span className={styles.avatar} aria-hidden="true">
+                          {f.reporterGithub[0].toUpperCase()}
+                          <img src={`https://github.com/${f.reporterGithub}.png?size=96`} width={44} height={44}
+                            alt="" loading="lazy" onError={e => { e.currentTarget.style.display = "none"; }} />
+                        </span>
+                        @{f.reporterGithub}
+                      </Link>
+                    ) : t.reporterAnon}
+                    <div className={styles.meta}>
+                      <time dateTime={f.filedOn}>{t.filedLabel} {fmtDate(f.filedOn)}</time>
+                      <span>{f.jurisdiction}</span>
+                      <a href={f.repoUrl}>{f.repo}</a>
+                    </div>
+                  </div>
+                </div>
+                <div className={styles.review}>
+                  <span className={`status ${findingStatusClass(f.status)}`}>{t.statuses[f.status]}</span>
+                  {f.reason && reviewReasons[f.reason]?.[lang === "fr" ? 1 : 0]}
+                </div>
+              </header>
+              <h3>{inlineCode(f.claim[lang])}</h3>
+              <details className={styles.details}>
+                <summary>{t.detailsLabel}</summary>
+                <dl>
+                  <div><dt>{t.sampleLabel}</dt><dd>{inlineCode(f.sample[lang])}</dd></div>
+                  <div><dt>{t.sourceLabel}</dt><dd>{inlineCode(f.source[lang])}</dd></div>
+                </dl>
+              </details>
+              <footer className={styles.actions}>
                 {f.issueUrl ? <a href={f.issueUrl}>{t.issueLink}</a> : t.noIssue}
-                {f.reason && reviewReasons[f.reason] && <> · {reviewReasons[f.reason][lang === "fr" ? 1 : 0]}</>}
-                {f.evidenceUrl && <> · <a href={f.evidenceUrl}>{lang === "fr" ? "Dossier de validation" : "Validation record"}</a></>}
-                {f.fixUrl && <> · <a href={f.fixUrl}>{lang === "fr" ? "Correctif intégré" : "Merged fix"}</a></>}
-              </p>
-              <div className="finding-agent">
-                <span className="finding-label">{t.agentLabel}</span>
-                {f.issueUrl && builtStatuses.get(f.id) !== f.status
-                  ? <AgentCopy findingId={f.id} issueUrl={f.issueUrl} />
-                  : <AgentCopy findingId={f.id} />}
-              </div>
+                {f.evidenceUrl && <a href={f.evidenceUrl}>{lang === "fr" ? "Dossier de validation" : "Validation record"}</a>}
+                {f.fixUrl && <a href={f.fixUrl}>{lang === "fr" ? "Correctif intégré" : "Merged fix"}</a>}
+                <AgentCopy findingId={f.id} label={t.agentLabel}
+                  issueUrl={builtStatuses.get(f.id) !== f.status ? f.issueUrl ?? undefined : undefined} />
+              </footer>
             </article>
           ))}
         </div>
