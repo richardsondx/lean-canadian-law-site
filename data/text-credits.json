@@ -41,6 +41,13 @@
     "url": "https://github.com/richardsondx/lean-saskatchewan-law/commit/9503f760d1fdb290ce3517129be18bf6e410ba3d",
     "verdict": "COMPLETE WITH NOTES"
   },
+  "tor-813-12f": {
+    "login": "richardsondx",
+    "role": "publisher",
+    "url": "https://github.com/richardsondx/lean-toronto-law/blob/2b1570b1796a313b9a59b25c2fef03826268e817/docs/813-12f.json",
+    "digest": "24729f808abb6b9a6cae35447fd0b5a53e566578eb40b16e83e507c97848b96d",
+    "verdict": "Source publication"
+  },
   "federal": {
     "login": "richardsondx",
     "role": "builder",

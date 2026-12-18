@@ -70,7 +70,12 @@ export default function ProfileView({
       ...builders.map(([slug]) => slug).filter((s) => s !== "federal"),
     ]),
   ];
-  const municipalities = places(city.data);
+  const publications = tasks.filter((task) => {
+    const credit = credits[task.id as keyof typeof credits];
+    return task.scope === "municipal" && credit?.role === "publisher" && credit.login === username;
+  });
+  const municipalities = [...new Set([...places(city.data), ...publications.map(t => t.slug)])];
+  const visiblePublications = scope === "overall" || scope === "municipal" ? publications : [];
   const hasFederal =
     federal.some((p) => p.github === username && p.landed) ||
     live.contributors?.some(
@@ -237,6 +242,13 @@ export default function ProfileView({
                   : "No points"}
             </li>
           ))}
+          {visiblePublications.map(task => (
+            <li key={task.id}>
+              <a href={credits[task.id as keyof typeof credits].url}>
+                {cityName(task.slug)} · {task.title} · {fr ? "Publication de la source" : "Source publication"} ↗
+              </a>
+            </li>
+          ))}
           {visibleCredits.map(([slug, c]) => (
             <li key={slug}>
               <a href={c.url}>
@@ -247,6 +259,7 @@ export default function ProfileView({
           ))}
           {!person?.local?.length &&
             !visibleCredits.length &&
+            !visiblePublications.length &&
             !(showFederal && e.credits.length) && <li>{t.noActivity}</li>}
           {showFederal &&
             e.credits.map((cr, i) => (

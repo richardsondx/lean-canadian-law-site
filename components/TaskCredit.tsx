@@ -65,6 +65,12 @@ export function TaskCredit({
 }) {
   const fr = useLanguage().lang === "fr";
   if (!index && task.source) return <TextCredit slug={task.slug} link={detail} />;
+  if (!index && task.scope === "municipal") {
+    const credit = credits[task.id as keyof typeof credits];
+    const receipt = data?.gates?.[task.id]?.accepted[0];
+    if (credit?.role === "publisher" && "digest" in credit && (!receipt || receipt.digest === credit.digest))
+      return <TextCredit slug={task.id} link={detail} />;
+  }
   if (data?.publicFeed) {
     const gate = data.gates?.[task.id];
     const claim = gate?.work;
@@ -88,8 +94,6 @@ export function TaskCredit({
       </span>
     );
   }
-  if (task.id === tree && !index)
-    return <span className="taskCredit">PDF · EN · 2026-09-01</span>;
   if ((task.id !== esa && task.id !== tree) || !index || data?.id !== task.id)
     return null;
   const accepted = data?.merged.find((m) => m.layer === levels[index]);
