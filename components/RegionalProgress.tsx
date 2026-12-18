@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useCivic } from "./Civic";
 import { jurName } from "@/lib/i18n";
-import { assignments } from "@/lib/province-work";
-import board from "@/data/building.json";
-import { layerNames, usePractice } from "./Workshop";
+import { blocks, status as stage, taskLink } from "@/lib/regional-tasks";
+import { useEvidence } from "./Evidence";
+
+import { layerNames } from "./Workshop";
 
 export default function RegionalProgress({
   scope,
@@ -17,23 +18,16 @@ export default function RegionalProgress({
   province?: string;
 }) {
   const { tr, lang, live } = useCivic();
-  const { state } = usePractice();
-  const [local, toggle] = useState(false);
+  const { data, error } = useEvidence();
   const [filter, set] = useState("");
-  const names = layerNames(tr),
-    name = names[level];
-  const municipal = scope === "municipal";
-  const rows = municipal
-    ? board.tasks.map((t) => ({
-        id: t.id,
-        title: lang === "fr" ? t.titleFr : t.title,
-        slug: t.scope === "ontario" ? "ontario" : t.city,
-        recorded: false,
-        building: true,
-      }))
-    : assignments(lang === "fr").filter(
-        (t) => !province || t.slug === province,
-      );
+  const name = layerNames(tr)[level],
+    municipal = scope === "municipal";
+  const rows = blocks(lang === "fr", scope, province);
+  useEffect(() => {
+    const c = new URLSearchParams(location.search).get("city");
+    const v = new URLSearchParams(location.search).get("filter") || c;
+    if (v && rows.some((t) => t.slug === v)) set(v);
+  }, [municipal]);
   const group = (s: string) =>
     municipal
       ? s === "nbc"
@@ -46,33 +40,29 @@ export default function RegionalProgress({
           live.jurisdictions.find((j) => j.slug === s)?.name || s,
           lang,
         );
-  const groups = [...new Set(rows.map((t) => t.slug))];
+  const groupId = (t: (typeof rows)[number]) =>
+    province ? (t.plan ? "Ontario Building Code" : t.code) : t.slug;
+  const groups = [...new Set(rows.map(groupId))];
   const filtered = rows.filter((t) => !filter || filter === t.slug);
   type Row = (typeof rows)[number];
-  function status(t: Row) {
-    if (!local) return t.recorded && level === 0 ? "done" : "waiting";
-    const done = state?.merged[t.id]?.length || 0;
-    return done > level
-      ? "done"
-      : done < level
-        ? "waiting"
-        : state?.work[t.id]
-          ? "claimed"
-          : "unclaimed";
-  }
+  const status = (t: Row) => stage(t, level, data);
   const href = (t: Row) =>
-    local
-      ? "/workshop/?task=" + t.id
-      : t.building
-        ? "/municipal/?task=" + t.id + "#" + t.id
-        : "/jurisdictions/" + t.slug + "/?task=" + t.id + "#province-tasks";
+    taskLink(
+      t,
+      level,
+      province
+        ? "province"
+        : typeof window !== "undefined" &&
+            location.pathname.startsWith("/municipal")
+          ? "hub"
+          : "contribute",
+    ) + (filter ? "&filter=" + filter : "");
+  if (!rows.length) return null;
   const count = (items: Row[], s: string) =>
     items.filter((t) => status(t) === s).length;
   const labels: Record<string, string> = {
     done: tr("Recorded", "Enregistré"),
-    waiting: local
-      ? tr("Prerequisite pending", "Prérequis en attente")
-      : tr("No evidence yet", "Sans preuve"),
+    waiting: tr("Pending", "En attente"),
     claimed: tr("Claimed", "Réservé"),
     unclaimed: tr("Open", "Libre"),
   };
@@ -80,7 +70,7 @@ export default function RegionalProgress({
     t.title +
     " · " +
     labels[status(t)] +
-    (local && status(t) === "claimed" ? " @" + state?.work[t.id]?.name : "");
+    (status(t) === "claimed" ? " @" + data?.work?.name : "");
   return (
     <section className="progress-section">
       <div className="regionalControls">
@@ -88,11 +78,18 @@ export default function RegionalProgress({
           <select
             aria-label={municipal ? tr("City", "Ville") : "Province"}
             value={filter}
-            onChange={(e) => set(e.target.value)}
+            onChange={(e) => {
+              const q = new URL(location.href);
+              q.searchParams.delete("city");
+              if (e.target.value) q.searchParams.set("filter", e.target.value);
+              else q.searchParams.delete("filter");
+              history.replaceState(null, "", q);
+              set(e.target.value);
+            }}
           >
             <option value="">
               {municipal
-                ? tr("All cities and base", "Villes et modèle national")
+                ? tr("All cities", "Toutes les villes")
                 : tr("All provinces", "Toutes les provinces")}
             </option>
             {groups.map((s) => (
@@ -102,30 +99,20 @@ export default function RegionalProgress({
             ))}
           </select>
         )}
-        <nav className="diskMode">
-          <button aria-pressed={!local} onClick={() => toggle(false)}>
-            {tr("Recorded coverage", "Couverture enregistrée")}
-          </button>
-          <button aria-pressed={local} onClick={() => toggle(true)}>
-            {tr("Local practice", "Exercice local")}
-          </button>
-        </nav>
       </div>
       <p>
-        {local
+        {municipal
           ? tr(
-              "Practice merges only. Each task starts with Text. Merge it to open Rules, then Logic and Meaning.",
-              "Exercices locaux uniquement. Intégrez le texte pour débloquer les règles, puis la logique et le sens.",
+              "Draft blocks only. No verified municipal evidence yet.",
+              "Blocs provisoires uniquement. Aucune preuve municipale vérifiée.",
             )
-          : municipal
-            ? tr(
-                "Draft claims and completions do not establish verified coverage. Ontario prerequisites are shared with Provincial and credited once.",
-                "Les états provisoires ne prouvent pas la couverture. Les tâches ontariennes figurent aussi sous Provincial et ne comptent qu’une fois.",
-              )
-            : tr(
-                "Text counts indexed source groups. Later layers require separate evidence. Select a tile to inspect the work.",
-                "Texte compte les groupes indexés. Les autres niveaux exigent des preuves distinctes. Sélectionnez une case.",
-              )}
+          : tr(
+              "Text records a pinned source or section index. Later layers count local reviewed merges only.",
+              "Le texte indique une source ou un index fixé. Les autres niveaux comptent les intégrations locales vérifiées.",
+            )}{" "}
+        {error &&
+          !municipal &&
+          tr("Local review offline.", "Révision locale hors ligne.")}
       </p>
       <div className="split">
         <div className="panel">
@@ -133,7 +120,7 @@ export default function RegionalProgress({
             {name}
             <b>
               {count(filtered, "done")}/{filtered.length}{" "}
-              {tr("tasks", "tâches")}
+              {tr("blocks", "blocs")}
             </b>
           </div>
           <div className="matrix">
@@ -150,13 +137,13 @@ export default function RegionalProgress({
           <p>
             {count(filtered, "done")} {labels.done} ·{" "}
             {count(filtered, "waiting")} {labels.waiting}
-            {local && (
+            {
               <>
                 {" "}
                 · {count(filtered, "unclaimed")} {labels.unclaimed} ·{" "}
                 {count(filtered, "claimed")} {labels.claimed}
               </>
-            )}
+            }
           </p>
           <p>
             {
@@ -180,22 +167,19 @@ export default function RegionalProgress({
               ][level]
             }
           </p>
-          <Link
-            className="btn"
-            href={
-              "/workshop/?task=" +
-              (filtered.find((t) => status(t) === "unclaimed") || filtered[0])
-                .id
-            }
-          >
-            {tr("Open local workshop", "Ouvrir l’atelier local")} →
-          </Link>
+          {filtered
+            .filter((t) => status(t) === "unclaimed" || status(t) === "claimed")
+            .map((t) => (
+              <Link className="blockRow" key={t.id} href={href(t)}>
+                {description(t)} →
+              </Link>
+            ))}
         </div>
         <div className="panel ledger">
           <h3>
             {name}
             {province
-              ? tr(" by source", " par source")
+              ? tr(" by law", " par loi")
               : municipal
                 ? tr(" by city", " par ville")
                 : tr(" by province", " par province")}
@@ -203,18 +187,20 @@ export default function RegionalProgress({
           {groups
             .filter((s) => !filter || filter === s)
             .map((s) => {
-              const groupRows = filtered.filter((t) => t.slug === s);
+              const groupRows = filtered.filter((t) => groupId(t) === s);
               return (
-                <details key={s} open={!!province || !!filter}>
+                <details
+                  key={s}
+                  open={!!province || !!filter || s === groups[0]}
+                >
                   <summary>
-                    {group(s)}{" "}
+                    {province ? s : group(s)}{" "}
                     <b>
                       {count(groupRows, "done")}/{groupRows.length}
-                      {local &&
-                        " · " +
-                          count(groupRows, "unclaimed") +
-                          " " +
-                          labels.unclaimed}
+                      {" · " +
+                        count(groupRows, "unclaimed") +
+                        " " +
+                        labels.unclaimed}
                     </b>
                   </summary>
                   {groupRows.map((t) => (

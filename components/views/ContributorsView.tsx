@@ -1,5 +1,5 @@
 "use client";
-import {LocalBoard} from "../Workshop";
+import {LocalBoard} from "../Evidence";
 import PointsGuide from "@/components/PointsGuide";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";

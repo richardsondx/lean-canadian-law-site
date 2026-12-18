@@ -157,8 +157,16 @@ function FederalHelp() {
 }
 
 const layers = ["text", "rules", "logic", "meaning"] as const;
-export function LayerPicker({ province }: { province?: string }) {
-  const [scope, change] = useState(province ? "provincial" : "federal");
+export function LayerPicker({
+  province,
+  municipal = false,
+}: {
+  province?: string;
+  municipal?: boolean;
+}) {
+  const [scope, change] = useState(
+    municipal ? "municipal" : province ? "provincial" : "federal",
+  );
   const { tr } = useCivic();
   const [layer, select] = useState<(typeof layers)[number]>("rules");
   useEffect(() => {
@@ -180,7 +188,7 @@ export function LayerPicker({ province }: { province?: string }) {
       }
       const params = new URLSearchParams(location.search);
       const requested = params.get("layer");
-      if (!province)
+      if (!province && !municipal)
         change(
           ["provincial", "municipal"].includes(params.get("scope") || "")
             ? params.get("scope")!
@@ -207,7 +215,7 @@ export function LayerPicker({ province }: { province?: string }) {
   ];
   return (
     <>
-      {!province && (
+      {!province && !municipal && (
         <div
           className="regionNav scopeNav"
           role="group"
@@ -221,6 +229,8 @@ export function LayerPicker({ province }: { province?: string }) {
                 if (scope === s) return;
                 const url = new URL(location.href);
                 url.searchParams.set("scope", s);
+                url.searchParams.delete("filter");
+                url.searchParams.delete("city");
                 url.searchParams.set("layer", layer);
                 url.hash = "layers";
                 history.pushState(null, "", url);
@@ -277,7 +287,8 @@ export function LayerPicker({ province }: { province?: string }) {
       {scope === "federal" ? (
         <FederalHelp />
       ) : (
-        !province && (
+        !province &&
+        !municipal && (
           <div className="regionNav">
             <Link href={"/" + scope + "/"}>
               {scope === "municipal"

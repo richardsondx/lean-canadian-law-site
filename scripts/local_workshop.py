@@ -265,7 +265,7 @@ class Handler(SimpleHTTPRequestHandler):
         port = self.server.server_port
         host = self.headers.get("Host")
         if (
-            self.path != "/api/workshop"
+            self.path not in ("/api/workshop", "/api/blocks")
             or host not in (f"127.0.0.1:{port}", f"localhost:{port}")
             or self.headers.get("Origin") != "http://" + host
             or self.headers.get_content_type() != "application/json"
@@ -276,6 +276,18 @@ class Handler(SimpleHTTPRequestHandler):
             guard(0 < length < 4096)
             req = json.loads(self.rfile.read(length))
             guard(isinstance(req, dict))
+            if self.path == "/api/blocks":
+                import sys
+
+                sys.path.insert(0, str(ROOT / "scripts")) if str(
+                    ROOT / "scripts"
+                ) not in sys.path else None
+                import ontario
+
+                with closing(sqlite3.connect(DB, timeout=30)) as db, db:
+                    db.execute("BEGIN IMMEDIATE")
+                    result = ontario.run(db, req)
+                return self.reply(result)
             token = req.get("token")
             guard(isinstance(token, str) and re.fullmatch("[a-f0-9-]{36}", token))
             with closing(sqlite3.connect(DB, timeout=30)) as db, db:
@@ -297,7 +309,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.reply(dict(state, sources={k: fixture(k) for k in TOPICS}))
         except (ValueError, TypeError) as exc:
             self.reply({"error": str(exc)}, 409)
-        except (RuntimeError, OSError, subprocess.TimeoutExpired, sqlite3.Error):
+        except (RuntimeError, OSError, subprocess.SubprocessError, sqlite3.Error):
             self.reply({"error": "unavailable"}, 503)
 
 

@@ -12,9 +12,9 @@ The [live homepage](https://law.nshipyard.com/) already had the blueprint and fe
 
 | Route | What a visitor can do |
 | --- | --- |
-| /provincial/ | Select a province on the disk or menu. See public repositories, compiled section counts and recent commits. Open an existing jurisdiction page. |
+| /provincial/ | Open a block from the disk or select a province card. See public repositories, compiled section counts and recent commits. Open an existing jurisdiction page. |
 | /jurisdictions/ontario/ | See Ontario activity and follow the Toronto or Ottawa project. Both include the shared Ontario work. |
-| /municipal/ | Pick a task on the disk or filter by city. Read the five layers, inspect draft holders, copy a national review brief and return from a locked task. |
+| /municipal/ | Pick a task on the disk or filter by city. Use the four evidence layers and open dedicated detail pages. See [disk audit](regional-disks.md). |
 | /library/ | Keep the federal interactive examples and choose a jurisdiction level. |
 | /library/provincial/ | Open the catalogue filtered to a province with indexed titles. Missing titles are explicit. |
 | /library/municipal/ | Search draft source names and identifiers, follow issuer references, and open a task. The index does not certify currency or applicability. |

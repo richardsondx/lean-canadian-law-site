@@ -1,23 +1,34 @@
 # Provincial contribution audit and local test guide
 
-18 December 2026 · Read-only comparison of the ten configured provincial repositories with the [federal contribution guide](https://github.com/richardsondx/lean-canadian-law/blob/718ecf17bab0502119b1297044f659ac1f144a7e/CONTRIBUTING.md). The preview does not change any law repository.
+18 December 2026 · [Disk audit and counts](regional-disks.md)
 
-## Try the flow
+## Local Ontario test
 
-1. On Contribute, select Provincial or Municipal. Choose Text, Rules, Logic or Meaning. The selected layer stays active when switching scope. The recorded view counts available evidence. The local view counts your practice merges.
-2. Choose Local practice, then Text and an open tile. Enter an alias and claim. Use Fill example to see the expected format, submit, run the judge and merge. The claim lasts 48 hours, with progress renewing it up to 14 days. Each alias may hold two Rules claims and two Logic claims independently.
-3. For a failed review on Ontario’s English statutes exercise, submit `n < 12` at Rules. Read the reason, try `n >= 14`, resubmit, judge and merge. At Logic try `n > 13`. Lean can prove that formulation equivalent over natural numbers. At Meaning try `011` for 13, 14 and 15.
-4. Change the alias between claims to test attribution. Use the local leaderboard filters or return to the province and select Local practice. Reset practice clears all attempts and points in that browser profile, including other local aliases.
+The seven local checkouts in `../provincial-repos` contain a scoped pilot registry, a hand-written Lean schema, a checker, review templates and contribution guidance. Original project checkouts and public services are unchanged. All seven checks run in `python3 scripts/test_regional.py`. Each non-Ontario pilot still needs additional evidence and a submission adapter.
 
-The local judge checks the exact source identifier and records its hash. Rules requires faithful transcription. Logic runs Lean 4.23.0 over a generated theorem for all natural numbers. Meaning checks a three-case boundary vector, parses two controlled-language sentences independently and proves equivalence to the merged logic. Only a validated comparison and bounded natural-number literal can reach the proof generator. Submitted code is never executed. A test clause is fictional even when the task name is real.
+Open [Ontario Rules](http://127.0.0.1:4178/tasks/on-esa-20-2/?layer=rules&from=province) and choose an alias. The [English](https://www.ontario.ca/laws/statute/00e41) and [French](https://www.ontario.ca/lois/loi/00e41) records use the consolidation dated 10 December 2026. The local test covers only agreement and summed minutes for two actual breaks in one consecutive five-hour period. Assume a covered employee, no overlapping breaks, positive whole minutes and durations totalling at most 300. It cannot check a schedule. See the [Ontario manual](https://www.ontario.ca/document/employment-standard-act-policy-and-interpretation-manual/part-vii-hours-work-and-eating-periods).
 
-The [federal scoring file](https://github.com/richardsondx/lean-canadian-law/blob/718ecf17bab0502119b1297044f659ac1f144a7e/docs/scoring-v2.json) sets 100 points for a block, one per rule, 75 for a lift and 50 for a bilingual proof. The workshop gives 0 for pinning Text, 101 for one rule, 75 for Logic and 50 for Meaning. It awards once per successful merge. The existing site’s older points guide and public scores are untouched.
+Use the page or the same agent CLI from the Ontario checkout. Replace Maple with the alias you want to test. When switching clients, refresh to see new state.
+
+```sh
+python3 tools/check_esa.py ../../municipal-review/en.json ../../municipal-review/fr.json
+python3 tools/contribute.py read
+python3 tools/contribute.py claim Maple
+python3 tools/contribute.py submit Maple 'agreement > 30'
+python3 tools/contribute.py judge Maple
+python3 tools/contribute.py submit Maple 'agreement >= 30'
+python3 tools/contribute.py judge Maple
+python3 tools/contribute.py merge Maple
+git show local-reviewed
+```
+
+For the next layers, append `"" logic` or `"" meaning` after the alias on claim, judge and merge. Append the layer after the expression on submit. Use release with the same arguments as claim to drop an active lease. Leases run for 48 hours with a hard 14-day limit. All local clients share the same single block. Aliases are unauthenticated. A competing client can impersonate another alias. Keep this on loopback.
+
+The server generates Lean from a restricted grammar. It writes a Git commit using a temporary index and checks that immutable submission with Lean 4.23. Successful merges advance the separate local-reviewed branch. Local points are derived from its history and SQLite receipts. Retain both together. The constants follow [federal scoring v2](https://github.com/richardsondx/lean-canadian-law/blob/718ecf17bab0502119b1297044f659ac1f144a7e/docs/scoring-v2.json). The [local leaderboard](http://127.0.0.1:4178/contributors/#local) awards 101, 75 and 50. No production Steward, GitHub issue or public leaderboard is involved. The old fictional workshop remains isolated at its legacy URL.
 
 ## What is available
 
 Seven public trees were inspected, including root files, tool inventories, templates, workflows, status records, counts, README and contribution instructions where present. Each has a core Basic and Index module, a pinned Lean 4.23.0 toolchain and a Lean workflow. Six workflows smoke-test selected shards. Nova Scotia iterates over all generated shards. Structural checks and build verdicts provide evidence for Text only. None of these seven trees contained the federal block registry, three layer-specific claim templates, semantic review workflow and score publisher as a complete set.
-
-The regional inventory has 26 source groups and two shared Ontario code tasks. Twenty source groups have recorded indexed material. The municipal roadmap has 19 tasks including those same two Ontario tasks. There are 45 distinct practice IDs. A shared task uses one history and one award. Source groups are deliberately coarse until province-specific block registries exist. They are not a measure of the percentage of law formalized.
 
 | Province and inspected revision | Existing workflow | Next adjustment before accepting public work |
 | --- | --- | --- |
@@ -32,16 +43,14 @@ The regional inventory has 26 source groups and two shared Ontario code tasks. T
 | Newfoundland and Labrador | Configured lean-newfoundland-law returned 404 | Resolve the source permission and existing project claim before creating any new public claim. |
 | Prince Edward Island | Configured lean-pei-law returned 404 | Verify source permission, intended repository and maintainer before opening public tasks. |
 
-A 404 does not establish that a private repository does not exist. The last three rows use the site's permission flags and offer only fictional practice. A central build claim is historical evidence, not a lease on every future block.
+A 404 does not establish that a private repository does not exist. The last three rows use the site's permission flags and have no registered contribution blocks. A central build claim is historical evidence, not a lease on every future block.
 
 ## Public integration still required
 
 1. Keep one central claim namespace scoped by jurisdiction, source, block and layer. Register each target repository and stable source key. Preserve local defect templates. Require the exact head revision, evidence and author for each submission.
-2. Add a small hand-written Rules module and registry per repo, outside generated directories. Make golden cases, pinned source versions, exception coverage and an independent second reading prerequisites to acceptance.
+2. Extend the pilot Rules modules and registries outside generated directories. Make golden cases, pinned source versions, exception coverage and an independent second reading prerequisites to acceptance.
 3. Add Logic and Meaning checks tied to the previously merged block revision. Require a named drafter and independent reader. Define single-language review separately wherever official paired texts are missing. Never award bilingual proof credit for a translation alone.
 4. Extend the [federal site-data feed](https://github.com/richardsondx/lean-canadian-law/blob/718ecf17bab0502119b1297044f659ac1f144a7e/.github/workflows/site-data.yml) to consume verified merge events from allowlisted repositories, deduplicate by block and revision and preserve credit on reversals. Test concurrent claims, stale revisions and duplicate event delivery before enabling writes.
-
-Local SQLite is isolated by browser profile. Aliases are for testing and provide no identity assurance. This setup simulates review submission and merge. It does not open GitHub issues, create pull requests, run the production Steward or publish scores.
 
 ## Local reproduction
 

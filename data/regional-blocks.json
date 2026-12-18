@@ -1,0 +1,110 @@
+[
+  {
+    "id": "on-esa-20-2",
+    "slug": "ontario",
+    "repo": "lean-ontario-law",
+    "code": "ESA",
+    "title": "Employment Standards Act, 2000 · s. 20(2)",
+    "anchor": "body:20(2)",
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "file": "docs/esa-20-2.json",
+    "sha256": "205f331daf697e361a8bcd09dbf59e11d9d78e607534f48c39afea5ed48e3075",
+    "revision": "560dff10283443a7f5847fc14bda3a6a9c0ccd5e",
+    "review": "Include schedule context, paired e-Laws versions and exceptions. Changes to generators require maintainer regeneration. Track Building Code differences separately."
+  },
+  {
+    "id": "ab-acts-a14",
+    "slug": "alberta",
+    "repo": "lean-alberta-law",
+    "code": "A-14",
+    "title": "Alberta Bill of Rights · s. 0.1",
+    "anchor": "body:0.1",
+    "languages": [
+      "en"
+    ],
+    "file": "golden/acts-A14.json",
+    "sha256": "4302b2c9a8f564dfc88ff7975d3e921c040265b28441719385734e041d90a2de",
+    "revision": "ee4c35b2bcf7e6cf9535cdfd05c3e559ae0252af",
+    "review": "Test an included and an excluded provision. Review English only."
+  },
+  {
+    "id": "bc-96103",
+    "slug": "british-columbia",
+    "repo": "lean-british-columbia-law",
+    "code": "96103",
+    "title": "CiviX 96103 · s. 1",
+    "anchor": "body:1",
+    "languages": [
+      "en"
+    ],
+    "file": "golden/96103.json",
+    "sha256": "68a74a494dcfd43722fba8d406463d5694577b46d4059366d5050f7845e5a558",
+    "revision": "5bbab5dc55ebac668681df39ab25d678197c7801",
+    "review": "Distinguish XML tags from inferred references. Record Vancouver adoption separately."
+  },
+  {
+    "id": "mb-pair-a7",
+    "slug": "manitoba",
+    "repo": "lean-manitoba-law",
+    "code": "A7",
+    "title": "The Age of Majority Act · s. 1",
+    "anchor": "body:1",
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "file": "golden/pair-a7.json",
+    "sha256": "95f94b00335b115ce82b59a8c3dcfa373a8f35e26d64de9b0d0692c2c86fee0d",
+    "revision": "e8d44477e4a0c51dfd4c1f9ede213bd60588a3d8",
+    "review": "Pair section IDs once, exclude notes and test both languages against independent cases."
+  },
+  {
+    "id": "nb-2011-c-179",
+    "slug": "new-brunswick",
+    "repo": "lean-new-brunswick-law",
+    "code": "179",
+    "title": "International Wills Act · s. 1",
+    "anchor": "body:1",
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "file": "golden/2011_c.179.json",
+    "sha256": "28a8c827e9c1e9c206a35da19423f95eafaa138b64c68d54a07fb6e36737398b",
+    "revision": "daece1a4febfd9f70206113a8d5201479e14ffed",
+    "review": "Pair by kind, chapter and section. Record divergent readings before a joint proof."
+  },
+  {
+    "id": "ns-case1-alexander-graham-bell-day-act",
+    "slug": "nova-scotia",
+    "repo": "lean-nova-scotia-law",
+    "code": "c.1",
+    "title": "Alexander Graham Bell Day Act · s. 1",
+    "anchor": "body:1",
+    "languages": [
+      "en"
+    ],
+    "file": "golden/case1-alexander-graham-bell-day-act.json",
+    "sha256": "46967a6a1b79f8cd8f9442de41060642f73df47da88dbe782fd12e813d37a90c",
+    "revision": "acf0b2ead12139199331de1abb14fc7973cc40cd",
+    "review": "Use central tracking only. Record HTML anchor or PDF page and before/after counts. Never commit raw text. Run shards sequentially."
+  },
+  {
+    "id": "sk-s-10-2",
+    "slug": "saskatchewan",
+    "repo": "lean-saskatchewan-law",
+    "code": "S-10.2",
+    "title": "S-10.2 · s. 1",
+    "anchor": "body:1",
+    "languages": [
+      "en"
+    ],
+    "file": "golden/s-10-2.json",
+    "sha256": "28112342f2125062ebae5fb69a04479ab839527dbce904bd48e4ea4d60cb6238",
+    "revision": "4178ca6ad027e37ec8edf9a8d6e2398a635d4bbd",
+    "review": "Pin catalogue and PDF identifiers. Test tables separately from cross-references."
+  }
+]
