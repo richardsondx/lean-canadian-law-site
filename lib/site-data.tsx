@@ -140,6 +140,10 @@ function readRulesRegistry(value: unknown): RulesRegistry | undefined {
   if (!Array.isArray(value) || !value.length || !value.every(row =>
     row && typeof row.id === "string" && /^[a-z0-9_-]+$/.test(row.id)
     && typeof row.act === "string" && ["unclaimed", "claimed", "in-review", "done"].includes(row.status)
+    && ["title", "holder", "claimedOn", "landedOn", "updated"].every(
+      key => row[key] == null || typeof row[key] === "string",
+    )
+    && (row.claimIssue == null || Number.isSafeInteger(row.claimIssue))
     && (row.rules == null || (Number.isSafeInteger(row.rules) && row.rules >= 0)),
   )) return;
   const rows: LiveBlock[] = value;
