@@ -6,7 +6,7 @@ import { TaskCredit } from "./TaskCredit";
 import { cityPath, contributionPath, parentOf } from "@/lib/city";
 import { cities } from "@/lib/building.mjs";
 import { useEffect, useState } from "react";
-import { allTasks, levels, tree, esa, status } from "@/lib/regional-tasks";
+import { evidenceRevision, allTasks, levels, tree, esa, status } from "@/lib/regional-tasks";
 import { useCivic } from "./Civic";
 import CopyBox from "./CopyBox";
 import { useEvidence } from "./Evidence";
@@ -110,7 +110,7 @@ export default function TaskPage({ id }: { id: string }) {
                 "https://github.com/richardsondx/" +
                 t.repo +
                 "/blob/" +
-                t.source.revision +
+                evidenceRevision(t.source) +
                 "/" +
                 t.source.file
               }
@@ -125,7 +125,12 @@ export default function TaskPage({ id }: { id: string }) {
           </p>
           <h2>{names[index]}</h2>
           <p>
-            {stage === "done"
+            {index === 0 && t.source
+              ? data?.gates?.[id]?.accepted[0] ? tr("Reviewed", "Vérifié")
+                : data?.gates?.[id]?.next === "text" && !data.gates[id].work
+                  ? tr("Indexed · Review open", "Indexé · Révision ouverte")
+                  : tr("Indexed", "Indexé")
+              : stage === "done"
               ? tr("Done", "Terminé")
               : stage === "waiting"
                 ? data?.publicFeed || !pilot || t.plan

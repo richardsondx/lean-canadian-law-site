@@ -1135,3 +1135,20 @@
   .completedLayer > summary {padding:14px;gap:10px 14px}
   .completedLayer .act-bar-name {width:100%}
 }
+
+.sourceButton {display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:8px 12px;cursor:pointer}
+.sourceButton:hover {background:var(--paper-pure)}
+.provinceSources {margin:auto;width:min(740px,94vw);max-height:84vh;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--paper-pure);color:var(--ink)}
+.provinceSources::backdrop {background:#18171366}
+.provinceSources .sourceButton {float:right}
+.sourceRecord {padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sourceRecord div {display:flex;flex-wrap:wrap;gap:14px;margin-top:6px;font-size:13px}
+.sourceRecord a {color:#165b4a}
+.provinceLayers .text-panel .reviewGrid {grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:12px}
+.reviewGrid .btile {display:flex;flex-direction:column;gap:6px}
+.reviewGrid .btile-ready {margin-bottom:auto}
+.reviewGrid .status.pending,.reviewGrid .pendingAction {background:#e1ebfa;color:#245693}
+.reviewGrid .by {display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;overflow-wrap:anywhere}
+.reviewGrid .by .taskCredit {margin:0}
+.provinceLayers .reviewProgress {margin-top:14px}
+.reviewProgress span,.provinceLayers .reviewKey {background:#3467a2}

@@ -10,7 +10,7 @@ import { dict } from "@/lib/i18n";
 import { TextCredit, TaskCredit } from "./TaskCredit";
 import { contributionPath, libraryPath, parentOf } from "@/lib/city";
 import LayerTip from "./LayerTip";
-import SourceIndex from "./SourceIndex";
+import ProvinceSources from "./ProvinceSources";
 
 export default function ProvinceLayers({
   slug,
@@ -97,8 +97,10 @@ export default function ProvinceLayers({
       {levels.map((level, i) => {
         const [label, title, note] = headings[i];
         const cards = tasks.map((t) => ({ t, state: status(t, i, data) }));
-        const complete = cards.length > 0 && cards.every(c => c.state === "done");
-        const Group = complete ? "details" : "div";
+        const indexed = i === 0 && !national && !municipal;
+        const reviewed = cards.filter(({t}) => data?.gates?.[t.id]?.accepted[0]).length;
+        const complete = !indexed && cards.length > 0 && cards.every(c => c.state === "done");
+        const Group = complete || indexed ? "details" : "div";
         const groupName = national ? tr("Division B", "Division B") : municipal
           ? tr("Municipal by-laws", "Règlements municipaux")
           : tr("Acts and regulations", "Lois et règlements");
@@ -127,7 +129,7 @@ export default function ProvinceLayers({
               </span>
               <LayerTip layer={(i + 1) as 1 | 2 | 3 | 4} />
             </h2>
-            <CompletedLayer title={title} done={cards.filter(c => c.state === "done").length} total={cards.length} credit={!national && !municipal && i === 0 && <TextCredit slug={slug} facesOnly />}>
+            <CompletedLayer title={title} done={indexed ? 0 : cards.filter(c => c.state === "done").length} total={cards.length} credit={!national && !municipal && i === 0 && <TextCredit slug={slug} />}>
             <div className={"card map-panel " + level + "-panel"}>
               <div className="rulesHeading">
                 <h3>{title}</h3>
@@ -137,13 +139,12 @@ export default function ProvinceLayers({
                       {tr("Law Library", "Bibliothèque")} →
                     </a>
                   ) : (
-                    <a
-                      className="btn"
-                      href="#index"
-                      onClick={() => showIndex(true)}
-                    >
-                      {tr("Search index", "Rechercher")} →
-                    </a>
+                    <button className="sourceButton" aria-haspopup="dialog" onClick={() => showIndex(true)}>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                        <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" />
+                      </svg>
+                      Sources
+                    </button>
                   )
                 ) : (
                   <a
@@ -172,17 +173,21 @@ export default function ProvinceLayers({
                 {totals.map(({ key, count }) => (
                   <span key={key}>
                     <i className={"sw sw-" + key} />
-                    {count} {labels[key].toLocaleLowerCase()}
+                    {indexed ? cards.length + "/" + cards.length + tr(" indexed", " indexés") : count + " " + labels[key].toLocaleLowerCase()}
                   </span>
                 ))}
               </div>
-              <Group className="act-group">
-                {complete ? (
+              {indexed && (data?.gates ? <>
+                <div className="segbar reviewProgress" aria-hidden="true"><span style={{width: 100 * reviewed / cards.length + "%"}} /></div>
+                <div className="legend"><span><i className="sw reviewKey" />{reviewed}/{cards.length} {tr("reviewed", "vérifiés")}</span></div>
+              </> : <p>{tr("Review status unavailable", "État des révisions indisponible")}</p>)}
+              <Group className="act-group" open={indexed || undefined}>
+                {complete || indexed ? (
                   <summary className="act-bar">
                     <span className="act-bar-name">{groupName}</span>
-                    <span className="status done">{tr("Complete", "Terminé")}</span>
+                    {indexed && reviewed < cards.length ? <span>{data?.gates && (cards.length - reviewed) + tr(" to review", " à vérifier")}</span> : <span className="status done">{tr("Complete", "Terminé")}</span>}
                     <span className="act-progress">{cards.length}/{cards.length} {tr("blocks", "blocs")}</span>
-                    {!national && !municipal && i === 0 && <TextCredit slug={slug} facesOnly />}
+                    {!national && !municipal && i === 0 && <TextCredit slug={slug} />}
                     <span className="act-bar-action">
                       <span className="showText">{dict[lang].design.showBlocks}</span>
                       <span className="hideText">{dict[lang].design.hideBlocks}</span>
@@ -195,12 +200,17 @@ export default function ProvinceLayers({
                     <p className="act-progress">{cards.length} {tr("blocks", "blocs")}</p>
                   </div>
                 )}
-                <div className="bt-grid">
+                <div className={indexed ? "bt-grid reviewGrid" : "bt-grid"}>
                   {cards.map(({ t, state }) => {
                     const accepted =
                       t.id === data?.id
                         ? data?.merged.find((m) => m.layer === level)
                         : data?.gates?.[t.id]?.accepted[i];
+                    const gate = data?.gates?.[t.id];
+                    const receipt = gate?.accepted[0];
+                    const write = indexed && gate?.next === "rules" && !gate.work;
+                    const review = (indexed || i === 1 && !!t.source) && gate?.next === "text" && !gate.work;
+                    const reviewers = receipt?.reviewers ?? (receipt?.reviewer ? [receipt.reviewer] : []);
                     const holder =
                       accepted?.name ||
                       (state === "claimed" ? data?.gates?.[t.id]?.work?.name ?? data?.work?.name : undefined);
@@ -237,8 +247,8 @@ export default function ProvinceLayers({
                                 .join(" · ");
                     return (
                       <a
-                        className={"btile btile-" + state}
-                        href={taskLink(t, i, national ? "nbc" : municipal ? "city" : "province")}
+                        className={indexed && !receipt ? "btile" : "btile btile-" + state}
+                        href={taskLink(t, write ? 1 : review ? 0 : i, national ? "nbc" : municipal ? "city" : "province")}
                         key={t.id}
                       >
                         <span className="btile-name">{national && tr("Part ", "Partie ") + t.code + " · "}{t.title}</span>
@@ -246,10 +256,10 @@ export default function ProvinceLayers({
                           <span
                             className={
                               "status " +
-                              (state === "unclaimed" ? "open" : state)
+                              (indexed && !receipt ? "pending" : state === "unclaimed" ? "open" : state)
                             }
                           >
-                            {state === "done" && <span aria-hidden="true">✓ </span>}{labels[state]}
+                            {indexed ? receipt ? tr("✓ Reviewed", "✓ Vérifié") : review ? tr("Needs review", "À vérifier") : tr("Indexed", "Indexé") : labels[state]}
                           </span>
                           {accepted?.rules ? (
                             <span className="btile-count">
@@ -258,30 +268,21 @@ export default function ProvinceLayers({
                           ) : null}
                         </span>
                         <span className="btile-ready">{next}</span>
-                        <TaskCredit task={t} index={i} data={data} />
+                        {indexed ? <>
+                          <span className="by">{tr("Indexed by", "Indexé par")} <TextCredit slug={slug} /></span>
+                          <span className="by">{tr("Reviewed by", "Vérifié par")} {reviewers.length
+                            ? reviewers.map(r => "@" + r.login).join(", ")
+                            : receipt ? tr("Not recorded", "Non consigné") : gate ? tr("Pending", "En attente") : "—"}</span>
+                        </> : <TaskCredit task={t} index={i} data={data} />}
                         <span className="cardTarget">
-                          {tr("View task", "Voir la tâche")} →
+                          {write ? tr("Write a rule", "Rédiger une règle") : review ? tr("Review source", "Vérifier la source") : tr("View task", "Voir la tâche")} →
                         </span>
                       </a>
                     );
                   })}
                 </div>
               </Group>
-              {i === 0 && !municipal && !national && (
-                <details
-                  id="index"
-                  open={indexOpen}
-                  onToggle={(e) => showIndex(e.currentTarget.open)}
-                >
-                  <summary>
-                    {tr(
-                      "Full provincial source index",
-                      "Index provincial complet",
-                    )}
-                  </summary>
-                  {indexOpen && <SourceIndex slug={slug} embedded />}
-                </details>
-              )}
+              {indexed && indexOpen && <ProvinceSources slug={slug} tasks={tasks} data={data} close={() => showIndex(false)} />}
             </div>
             </CompletedLayer>
           </section>

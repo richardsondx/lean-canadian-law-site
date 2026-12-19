@@ -49,7 +49,9 @@ export default function RegionalActivity({ task, data, names }: {
       record(layer, title, title + tr(" merged locally", " intégré localement"), merge.name, merge.date);
     } else if (review) {
       record(layer, title, title + tr(" accepted", " accepté"), review.name);
-      if (review.reviewer) record(layer + "-review", tr("Reviewer", "Révision"), title, review.reviewer.login);
+      for (const person of review.reviewers ?? (review.reviewer ? [review.reviewer] : [])) {
+        record(layer + "-review-" + person.id, tr("Reviewer", "Révision"), title, person.login);
+      }
     }
   }
   const active = gate?.work || (data?.id === task.id && data.work && data.level ? {name:data.work.name, layer:data.level} : null);

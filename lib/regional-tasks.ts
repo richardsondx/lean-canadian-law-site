@@ -13,6 +13,8 @@ type Review = {
   answer?: string;
   digest?: string;
   reviewer?: Account;
+  reviewers?: (Account & { reviewId: number; date: string })[];
+  pull?: string;
   rules?: number;
 };
 export type Evidence = {
@@ -77,6 +79,13 @@ export const allTasks = (fr: boolean) => [
   })),
 ];
 export type Task = ReturnType<typeof allTasks>[number];
+// The ESA evidence file was added after the indexed corpus was pinned.
+export function evidenceRevision(source: NonNullable<Task["source"]>) {
+  return source.id === esa && source.sha256 === "205f331daf697e361a8bcd09dbf59e11d9d78e607534f48c39afea5ed48e3075"
+    ? "d69a23ea02f899251ea47bc66a82e2a173b73604"
+    : source.revision;
+}
+
 export const blocks = (fr: boolean, scope: string, province?: string) =>
   allTasks(fr).filter(
     (t) =>
