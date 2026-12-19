@@ -139,7 +139,8 @@ interface LiveJur { slug: string; status: string; repoUrl: string | null; counts
 function readRulesRegistry(value: unknown): RulesRegistry | undefined {
   if (!Array.isArray(value) || !value.length || !value.every(row =>
     row && typeof row.id === "string" && /^[a-z0-9_-]+$/.test(row.id)
-    && ["unclaimed", "claimed", "in-review", "done"].includes(row.status),
+    && typeof row.act === "string" && ["unclaimed", "claimed", "in-review", "done"].includes(row.status)
+    && (row.rules == null || (Number.isSafeInteger(row.rules) && row.rules >= 0)),
   )) return;
   const rows: LiveBlock[] = value;
   const byId = new Map(rows.map(b => [b.id, b]));
@@ -455,7 +456,12 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
     const feed = fetch(SITE_DATA_URL, options)
       .then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then(j => {
-        if (!live || !j || !(Date.parse(j.generatedAt) >= Date.parse(snapshot.registry.generatedAt))) return;
+        const published = Date.parse(j?.generatedAt);
+        const age = Date.now() - published;
+        if (!live || !Number.isFinite(age) || age >= maxAge || age < -5 * 60 * 1000
+          || published < Date.parse(snapshot.registry.generatedAt)) return;
+        const liveRules = readRulesRegistry(j.blocks);
+        if (!liveRules || liveRules.blocks.length !== j.blocksSummary?.total) return;
         // A cached feed from before the export must not erase historical checks.
         const fresh = j.generatedAt >= contributorSnapshot.snapshotAt && Array.isArray(j.contributors) && j.contributors.length > 0;
         // Older feeds have PRs but no commit totals during the rollout.
@@ -471,8 +477,8 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
         const raw = fresh ? j : { ...j, ...contributorSnapshot };
         setData({ ...merge({ ...raw, ...snapshot.registry,
           federalPicture: liftOverlay(snapshot.registry, j),
-        }), liveRules: readRulesRegistry(j.blocks) });
-        return { raw, j };
+        }), liveRules });
+        return { raw, j, liveRules };
       });
     const report = fetch(MEANING_COVERAGE_URL, options)
       .then(r => r.ok ? r.json() : undefined);
@@ -505,7 +511,7 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
       if (live && coverage && remaining > 0) {
         clearTimeout(retry);
         retry = setTimeout(reload, Math.min(remaining, interval));
-        setData({ ...merge(result.raw), meaningCoverage: coverage });
+        setData({ ...merge(result.raw), liveRules: result.liveRules, meaningCoverage: coverage });
       }
     }).catch(() => { /* Retain the labelled, internally consistent snapshot. */ })
       .finally(() => clearTimeout(timeout));

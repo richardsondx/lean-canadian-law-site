@@ -138,7 +138,8 @@ export default function TaskView({
       ];
   const issue = held && held.issue ? repo + "/issues/" + held.issue : null;
   const brief = lift ? liftBrief(b) : blockBrief(b);
-  const prompt = <CopyBox text={registryBlock ? brief : `Read ${briefUrl} and follow it.`} />;
+  const inlineBrief = judge || !!registryBlock;
+  const prompt = <CopyBox text={inlineBrief ? brief : `Read ${briefUrl} and follow it.`} />;
   const showBrief = !blocked && !unknown && !lifted;
   return (
     <div className="wrap blockPage taskPage">
@@ -382,7 +383,7 @@ export default function TaskView({
           <aside>
             <h3>{tr("Your agent’s task", "Tâche de votre agent")}</h3>
             <p>{proof ? tr("Check which conditions each proof covers before claiming this lift.", "Vérifiez les conditions couvertes par chaque preuve avant de réserver cette tâche.") : intro}</p>
-            <a href={registryBlock ? "#instructions" : briefUrl}>
+            <a href={inlineBrief ? "#instructions" : briefUrl}>
               {tr("Read the full brief", "Lire les consignes")} ↗
             </a>
           </aside>

@@ -134,7 +134,7 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
       leaseState(b, torontoDay(live.generatedAt) || b.updated) === "active");
   const prerequisite = !taken && rulesBlocker(b, blocks, live.claimsByBlock);
   const briefUrl = pageUrl + (needsLift ? "/lift.txt" : "/agent.txt");
-  const prompt = registryBlock
+  const prompt = registryBlock || (isDone && !needsLift)
     ? (taken ? "Verify the GitHub claim first. If it is not mine, draft a waitlist request and stop.\n\n" : "") +
       (needsLift ? liftBrief(b) : blockBrief(b))
     : taken
