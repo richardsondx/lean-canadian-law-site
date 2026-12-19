@@ -45,12 +45,14 @@ export interface ChallengeWrite { blockId: string; title: string; act: string; s
 export interface ChallengeLift { blockId: string; title: string; act: string; status: string; rules: number; liftingStage: string; rulesWritten: boolean; percentComplete: number; order: number; agentUrl: string; blockUrl: string }
 export interface ChallengeCompleted { blockId: string; title: string; act: string; kind: string; finishedOn: string | null; sponsor: string | null; percentComplete: number; blockUrl: string }
 export interface ChallengesData { schemaVersion: number; sponsorNamed: ChallengeSponsor[]; current: ChallengeSponsor | null; write: ChallengeWrite[]; lift: ChallengeLift[]; completed: ChallengeCompleted[]; counts: { writeAvailable: number; writeUnclaimed: number; liftReady: number; sponsorNamed: number; completed: number } }
-export interface SiteData {
+type RulesRegistry = { blocks: Block[]; rulesByBlock: Record<string, number> };
+
+export interface SiteData extends RulesRegistry {
+  liveRules?: RulesRegistry;
   regionalGates?: import("./regional-tasks").Evidence["gates"];
   generatedAt: string | null;
   counts: typeof bakedCounts;
   ontarioFound: typeof bakedOntario;
-  blocks: Block[];
   jurisdictions: Jurisdiction[];
   submissions: typeof bakedSubmissions;
   activity: typeof bakedActivity;
@@ -63,7 +65,6 @@ export interface SiteData {
   judgeQueue: typeof bakedQueue;
   meaningCoverage?: MeaningCoverage;
   meaningClaims?: Record<string,{claimant:string;issue:number|null;pr:number|null}>;
-  rulesByBlock: Record<string, number>;
   contributorsByBlock: ContributorsByBlock;
   contributors: Contributor[] | null;
   claimsByBlock: Record<string, ClaimIssue>;
@@ -132,11 +133,52 @@ export const bakedSiteData: SiteData = {
   challengesSnapshotAt: (bakedChallengesJson as { generatedAt: string }).generatedAt,
 };
 
-interface LiveBlock { id: string; status: string; holder: string | null; claimedOn: string | null; landedOn?: string | null; updated: string | null; verifications?: unknown[]; title?: string; act?: string; claimIssue?: number | null; dependsOn?: string[]; pr?: number | null; prRules?: number | null }
+interface LiveBlock { id: string; rules?: number | null; status: string; holder: string | null; claimedOn: string | null; landedOn?: string | null; updated: string | null; verifications?: unknown[]; title?: string; act?: string; claimIssue?: number | null; dependsOn?: string[]; pr?: number | null; prRules?: number | null }
 interface LiveJur { slug: string; status: string; repoUrl: string | null; counts: { sections: number | null; subdivisions: number | null; refsChecked?: number; faultsInternal?: number | null; duplicates?: number | null; divergences?: number | null } | null; createdAt: string | null; pushedAt: string | null; reasonEn?: string; reasonFr?: string; claimedBy?: { login: string; avatar: string } | null; people?: { login: string; avatar: string }[]; statusFile?: { claimIssue?: string | null } | null }
 
+function readRulesRegistry(value: unknown): RulesRegistry | undefined {
+  if (!Array.isArray(value) || !value.length || !value.every(row =>
+    row && typeof row.id === "string" && /^[a-z0-9_-]+$/.test(row.id)
+    && ["unclaimed", "claimed", "in-review", "done"].includes(row.status),
+  )) return;
+  const rows: LiveBlock[] = value;
+  const byId = new Map(rows.map(b => [b.id, b]));
+  if (byId.size !== rows.length) return;
+  // The live JSON decides every status field. The baked entry only
+  // supplies the text the JSON does not carry (scope and notes).
+  // Blocks the live list no longer carries are retired (the split
+  // parents: cc-foundations, cc-offences-person, cpp-survivor-death,
+  // csfa-loans, oas-pension) and leave the list; keeping them
+  // resurrected them as ghost tiles and inflated every count.
+  const merged = bakedBlocks.filter(b => byId.has(b.id)).map(b => {
+    const l = byId.get(b.id);
+    return l ? { ...b, title: l.title ?? b.title, act: l.act ?? b.act, claimIssue: l.claimIssue ?? b.claimIssue, status: l.status as Block["status"], holder: l.holder, claimedOn: l.claimedOn ?? b.claimedOn, landedOn: l.landedOn ?? b.landedOn, verifications: Array.isArray(l.verifications) ? l.verifications : b.verifications, updated: l.updated ?? b.updated, dependsOn: Array.isArray(l.dependsOn) ? l.dependsOn : b.dependsOn, pr: typeof l.pr === "number" ? l.pr : null, prRules: typeof l.prRules === "number" ? l.prRules : null } : b;
+  });
+  // Blocks the baked copy predates join the list on the live
+  // fields alone, with empty scope and notes until the next bake.
+  // Mapping over the baked list only dropped every newer block:
+  // the home page grouped 40 finished blocks while the picture on
+  // the same page counted 55 done, and whole Acts read Complete
+  // over the lifted few because their unlifted blocks never
+  // reached a row.
+  const bakedIds = new Set(bakedBlocks.map(b => b.id));
+  const extras: Block[] = rows.filter(l => !bakedIds.has(l.id)).map(l => ({
+    id: l.id, title: l.title ?? l.id, act: l.act ?? "", scope: "", notes: "",
+    status: l.status as Block["status"], holder: l.holder, claimIssue: l.claimIssue ?? null,
+    claimedOn: l.claimedOn ?? null, landedOn: l.landedOn ?? null, updated: l.updated ?? "",
+    verifications: Array.isArray(l.verifications) ? l.verifications : [],
+    dependsOn: Array.isArray(l.dependsOn) ? l.dependsOn : [],
+    pr: typeof l.pr === "number" ? l.pr : null, prRules: typeof l.prRules === "number" ? l.prRules : null,
+  }));
+  const rulesByBlock: Record<string, number> = {};
+  for (const row of rows) {
+    if (typeof row.rules === "number") rulesByBlock[row.id] = row.rules;
+  }
+  return { blocks: [...merged, ...extras], rulesByBlock };
+}
+
 function merge(raw: Record<string, unknown>): SiteData {
-  const d: SiteData = { ...bakedSiteData, rulesByBlock: {} };
+  const d: SiteData = { ...bakedSiteData, ...readRulesRegistry(raw.blocks) };
   if (raw.regionalGates && typeof raw.regionalGates === "object")
     d.regionalGates = raw.regionalGates as SiteData["regionalGates"];
   if (typeof raw.generatedAt === "string") d.generatedAt = raw.generatedAt;
@@ -151,8 +193,6 @@ function merge(raw: Record<string, unknown>): SiteData {
     d.meaningClaims = Object.fromEntries(Object.entries(raw.meaningClaims).filter(([,c]) =>
       c && typeof c.claimant === "string" && (Number.isSafeInteger(c.issue) || Number.isSafeInteger(c.pr))));
   }
-  const lbx = raw.blocks as (LiveBlock & { rules?: number | null })[] | undefined;
-  if (Array.isArray(lbx)) for (const b of lbx) if (typeof b.rules === "number") d.rulesByBlock[b.id] = b.rules;
   const lf = raw.findings as Finding[] | undefined;
   if (Array.isArray(lf)) {
     // Live findings replace baked ones with the same id; baked records
@@ -253,37 +293,6 @@ function merge(raw: Record<string, unknown>): SiteData {
     });
     const alb = ll.find(x => x.slug === "alberta");
     if (alb && typeof alb.externalUnresolved === "number") d.albertaExternal = alb.externalUnresolved;
-  }
-  const lb = raw.blocks as LiveBlock[] | undefined;
-  if (Array.isArray(lb) && lb.length) {
-    const byId = new Map(lb.map(b => [b.id, b]));
-    // The live JSON decides every status field. The baked entry only
-    // supplies the text the JSON does not carry (scope and notes).
-    // Blocks the live list no longer carries are retired (the split
-    // parents: cc-foundations, cc-offences-person, cpp-survivor-death,
-    // csfa-loans, oas-pension) and leave the list; keeping them
-    // resurrected them as ghost tiles and inflated every count.
-    const merged = bakedBlocks.filter(b => byId.has(b.id)).map(b => {
-      const l = byId.get(b.id);
-      return l ? { ...b, title: l.title ?? b.title, act: l.act ?? b.act, claimIssue: l.claimIssue ?? b.claimIssue, status: l.status as Block["status"], holder: l.holder, claimedOn: l.claimedOn ?? b.claimedOn, landedOn: l.landedOn ?? b.landedOn, verifications: Array.isArray(l.verifications) ? l.verifications : b.verifications, updated: l.updated ?? b.updated, dependsOn: Array.isArray(l.dependsOn) ? l.dependsOn : b.dependsOn, pr: typeof l.pr === "number" ? l.pr : null, prRules: typeof l.prRules === "number" ? l.prRules : null } : b;
-    });
-    // Blocks the baked copy predates join the list on the live
-    // fields alone, with empty scope and notes until the next bake.
-    // Mapping over the baked list only dropped every newer block:
-    // the home page grouped 40 finished blocks while the picture on
-    // the same page counted 55 done, and whole Acts read Complete
-    // over the lifted few because their unlifted blocks never
-    // reached a row.
-    const bakedIds = new Set(bakedBlocks.map(b => b.id));
-    const extras: Block[] = lb.filter(l => !bakedIds.has(l.id)).map(l => ({
-      id: l.id, title: l.title ?? l.id, act: l.act ?? "", scope: "", notes: "",
-      status: l.status as Block["status"], holder: l.holder, claimIssue: l.claimIssue ?? null,
-      claimedOn: l.claimedOn ?? null, landedOn: l.landedOn ?? null, updated: l.updated ?? "",
-      verifications: Array.isArray(l.verifications) ? l.verifications : [],
-      dependsOn: Array.isArray(l.dependsOn) ? l.dependsOn : [],
-      pr: typeof l.pr === "number" ? l.pr : null, prRules: typeof l.prRules === "number" ? l.prRules : null,
-    }));
-    d.blocks = [...merged, ...extras];
   }
   const lj = raw.jurisdictions as LiveJur[] | undefined;
   if (Array.isArray(lj) && lj.length) {
@@ -458,11 +467,11 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
               j.contributors.push({ ...c, waiting: { claims: [], openPrs: [] } });
           }
         }
-        // Keep unrelated activity updates even when proofs are unavailable.
+        // Rules and claim activity can advance before the proof report catches up.
         const raw = fresh ? j : { ...j, ...contributorSnapshot };
-        setData(merge({ ...raw, ...snapshot.registry,
+        setData({ ...merge({ ...raw, ...snapshot.registry,
           federalPicture: liftOverlay(snapshot.registry, j),
-        }));
+        }), liveRules: readRulesRegistry(j.blocks) });
         return { raw, j };
       });
     const report = fetch(MEANING_COVERAGE_URL, options)
@@ -505,6 +514,12 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
   return <Ctx.Provider value={data}>{children}</Ctx.Provider>;
 }
 export function useSiteData(): SiteData { return useContext(Ctx); }
+export function liveRulesBlock(live: SiteData, id: string, routeBlock?: Block): Block | undefined {
+  const current = live.liveRules?.blocks.find(block => block.id === id);
+  return current && routeBlock
+    ? { ...current, scope: routeBlock.scope, notes: routeBlock.notes }
+    : current;
+}
 export function updatedLabel(generatedAt: string | null, lang: string): string | null {
   if (!generatedAt) return null;
   const t = new Date(generatedAt).getTime();

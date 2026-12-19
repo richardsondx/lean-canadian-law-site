@@ -18,6 +18,7 @@ import {
 } from "@/lib/data";
 import {
   useSiteData,
+  liveRulesBlock,
   pictureStage,
   liftClaimFor,
   liftRecordFor,
@@ -47,9 +48,11 @@ export default function TaskView({
   const t = dict[lang].block;
   const c = dict[lang].common;
   const live = useSiteData();
-  const blocks = live.blocks;
-  const b =
-    registryBlock ?? blocks.find((x) => x.id === id) ?? bakedBlocks.find((x) => x.id === id)!;
+  const lift = task === "lift";
+  const judge = task === "judge";
+  const { blocks, rulesByBlock } = (judge ? live.liveRules : undefined) ?? live;
+  const b = (judge ? liveRulesBlock(live, id, registryBlock) : undefined)
+    ?? registryBlock ?? blocks.find((x) => x.id === id) ?? bakedBlocks.find((x) => x.id === id)!;
   const title = blockTitle(b.id, b.title, lang);
   const liftStage = pictureStage(live.federalPicture, b.id);
   const liftClaim =
@@ -61,8 +64,6 @@ export default function TaskView({
       ? liftRecordFor(live.federalPicture, b.id)
       : null;
   const tr = (en: string, fr: string) => (lang === "fr" ? fr : en);
-  const lift = task === "lift",
-    judge = task === "judge";
   const path = "/b/" + id + "/";
   const repo = "https://github.com/richardsondx/lean-canadian-law";
   const briefUrl = siteConfig.domain + path + (lift ? "lift.txt" : "agent.txt");
@@ -246,7 +247,7 @@ export default function TaskView({
           </div>
           <div className="blockMetrics">
             <span>
-              <b>{live.rulesByBlock[id] ?? blockRulesCount(b) ?? "—"}</b>
+              <b>{rulesByBlock[id] ?? blockRulesCount(b) ?? "—"}</b>
               {tr("Rules", "Règles")}
             </span>
             {judge && blocked && (

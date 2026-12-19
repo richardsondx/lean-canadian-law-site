@@ -125,7 +125,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
     setOpenGroups((s) => ({ ...s, [key]: !(s[key] ?? !complete) }));
   const live = useSiteData();
   const picture = live.federalPicture;
-  const blocks = live.blocks;
+  const { blocks, rulesByBlock } = live.liveRules ?? live;
   const done = blocks.filter((b) => b.status === "done");
   const taken = (b: (typeof blocks)[number]) => {
     const st = displayStatus(b, live.claimsByBlock);
@@ -146,7 +146,8 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
     .filter((g) => g.items.length > 0);
   const liftGroups = (() => {
     const byAct = new Map<string, (typeof blocks)[number][]>();
-    for (const b of done) {
+    for (const b of live.blocks) {
+      if (b.status !== "done") continue;
       if (!byAct.has(b.act)) byAct.set(b.act, []);
       byAct.get(b.act)!.push(b);
     }
@@ -240,7 +241,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
             ).length;
             const gRules = g.items.reduce(
               (n, b) =>
-                n + (live.rulesByBlock[b.id] ?? blockRulesCount(b) ?? 0),
+                n + (rulesByBlock[b.id] ?? blockRulesCount(b) ?? 0),
               0,
             );
             const gCounts = (
@@ -331,7 +332,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                 <div className="bt-grid">
                   {g.items.map((b) => {
                     const r = blockReadiness(b);
-                    const rules = live.rulesByBlock[b.id] ?? r.rules;
+                    const rules = rulesByBlock[b.id] ?? r.rules;
                     const ready = r.judged
                       ? t.readyJudged
                       : r.secondReader
@@ -521,7 +522,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
             })}
           </p>
           {(() => {
-            const doneCount = blocks.filter((b) => b.status === "done").length;
+            const doneCount = live.blocks.filter((b) => b.status === "done").length;
             const liftedN = picture.layers.lifting.blocksLifted;
             const claimedN =
               picture.layers.lifting.blocksLiftClaimed ??

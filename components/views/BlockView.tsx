@@ -19,6 +19,7 @@ import {
 } from "@/lib/data";
 import {
   useSiteData,
+  liveRulesBlock,
   displayStatus,
   pictureStage,
   liftClaimFor,
@@ -39,9 +40,9 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
   // site-data JSON, the same source the home page cards read. The
   // baked entry is only the starting point before the JSON arrives.
   const live = useSiteData();
-  const blocks = live.blocks;
-  const b =
-    registryBlock ?? blocks.find((x) => x.id === id) ?? bakedBlocks.find((x) => x.id === id)!;
+  const { blocks, rulesByBlock } = live.liveRules ?? live;
+  const b = liveRulesBlock(live, id, registryBlock)
+    ?? registryBlock ?? blocks.find((x) => x.id === id) ?? bakedBlocks.find((x) => x.id === id)!;
   const claimWaiting =
     live.submissions.claims.find((cl) => cl.block === b.id) ?? null;
   const title = blockTitle(b.id, b.title, lang);
@@ -59,7 +60,7 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
           })
       : null;
   const isDone = b.status === "done";
-  const count = live.rulesByBlock[b.id] ?? rulesCount(b);
+  const count = rulesByBlock[b.id] ?? rulesCount(b);
 
   const deps = (b.dependsOn ?? []).flatMap((id) => {
     const x = blocks.find((y) => y.id === id);
@@ -124,8 +125,9 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
   const queued = live.judgeQueue.some(
     (item) => item.kind === "block" && item.id === id,
   );
+  const inLogicRegistry = live.blocks.some((block) => block.id === id && block.status === "done");
   const needsLift =
-    isDone && live.generatedAt && !queued && !lifted && !liftClaim;
+    isDone && inLogicRegistry && live.generatedAt && !queued && !lifted && !liftClaim;
   const taken =
     !isDone &&
     (status !== "unclaimed" ||
