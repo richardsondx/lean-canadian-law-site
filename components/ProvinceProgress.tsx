@@ -19,18 +19,20 @@ export default function ProvinceProgress({ slug }: { slug: string }) {
   const province = useEvidence(),
     municipal = useEvidence(tree);
   const isCity = Object.hasOwn(cities, slug);
+  const national = slug === "nbc";
+  const byDocument = isCity || national;
   const evidence = isCity ? municipal.data : province.data;
   const snapshot = counts[slug as keyof typeof counts];
   const tasks = blocks(
     lang === "fr",
-    isCity ? "municipal" : "provincial",
+    national ? "base" : isCity ? "municipal" : "provincial",
     slug,
   );
   const laws = new Map<string, typeof tasks>();
   for (const task of tasks) {
     const doc = task.plan?.sourceDoc;
     if (!doc) continue;
-    const key =
+    const key = national ? tr("Part ", "Partie ") + task.code + " · " + task.title :
       task.id === tree
         ? "Toronto Municipal Code, Chapter 813, Trees"
         : task.id === "van-energy-step"
@@ -46,9 +48,9 @@ export default function ProvinceProgress({ slug }: { slug: string }) {
     : available
       ? 0
       : undefined;
-  const stats = isCity
+  const stats = byDocument
     ? ([
-        [laws.size, tr("By-laws tracked", "Règlements suivis")],
+        [laws.size, national ? tr("Model code blocks", "Blocs du code modèle") : tr("By-laws tracked", "Règlements suivis")],
         [
           evidence ? writtenRules(tasks, evidence) : null,
           tr("Rules written", "Règles rédigées"),
@@ -83,7 +85,7 @@ export default function ProvinceProgress({ slug }: { slug: string }) {
         ],
       ] as const);
   const labels = [
-    isCity
+    national ? tr("Model code text", "Texte du code modèle") : isCity
       ? tr("Municipal text", "Texte municipal")
       : tr("Provincial text", "Texte provincial"),
     tr("Rules written", "Règles rédigées"),
@@ -128,7 +130,7 @@ export default function ProvinceProgress({ slug }: { slug: string }) {
   const j = live.jurisdictions.find((j) => j.slug === slug);
   return (
     <>
-      {(isCity || snapshot) && (
+      {(byDocument || snapshot) && (
         <div className="metrics provinceStats">
           {stats.map(([n, label]) => (
             <div key={label}>
@@ -161,7 +163,7 @@ export default function ProvinceProgress({ slug }: { slug: string }) {
             ) : (
               rows.map(({ level, done, busy }, i) => {
                 const total = i < 2 ? tasks.length : rows[1].done;
-                const unknown = isCity
+                const unknown = byDocument
                   ? !evidence
                   : i > 0 && pilot && !province.data;
                 const percent =
@@ -218,11 +220,11 @@ export default function ProvinceProgress({ slug }: { slug: string }) {
             )}
           </div>
           <div className="panel ledger">
-            {isCity ? (
+            {byDocument ? (
               <>
-                <h3>{tr("Coverage by by-law", "Couverture par règlement")}</h3>
+                <h3>{national ? tr("Coverage by code part", "Couverture par partie") : tr("Coverage by by-law", "Couverture par règlement")}</h3>
                 <p>
-                  {tr(
+                  {national ? tr("Select a part to see its four layers. Counts show accepted layers.", "Choisissez une partie pour voir ses quatre niveaux. Les chiffres indiquent les niveaux validés.") : tr(
                     "Completed blocks have passed all four layers. Select a by-law to see its tasks.",
                     "Un bloc terminé a franchi les quatre niveaux. Choisissez un règlement pour voir ses tâches.",
                   )}
@@ -237,12 +239,12 @@ export default function ProvinceProgress({ slug }: { slug: string }) {
                         <summary>
                           <span>{law}</span>
                           <b>
-                            {evidence ? complete + "/" + items.length : "—"}
+                            {!evidence ? "—" : national ? (evidence.gates?.[items[0].id]?.accepted.length ?? 0) + "/4" : complete + "/" + items.length}
                           </b>
                         </summary>
                         {items.map((t) => (
                           <div key={t.id}>
-                            <strong>{t.title}</strong>
+                            {!national && <strong>{t.title}</strong>}
                             <nav>
                               {levels.map((level, i) => {
                                 const state = status(t, i, evidence);
@@ -255,7 +257,7 @@ export default function ProvinceProgress({ slug }: { slug: string }) {
                                       t.id +
                                       "/?layer=" +
                                       level +
-                                      "&from=city"
+                                      (national ? "&from=nbc" : "&from=city")
                                     }
                                   >
                                     {state === "done"
@@ -337,7 +339,7 @@ export default function ProvinceProgress({ slug }: { slug: string }) {
                 )}
               </>
             )}
-            {available && (
+            {available && !national && (
               <a
                 className="btn dark"
                 href={

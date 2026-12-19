@@ -982,9 +982,9 @@
   cursor: pointer;
 }
 .provinceLayers .act-bar::-webkit-details-marker, .federalText summary::-webkit-details-marker {display:none}
-:is(.provinceLayers, .federalText) details[open] .done-chevron {transform:rotate(180deg)}
-:is(.provinceLayers, .federalText) details:not([open]) .hideText,
-:is(.provinceLayers, .federalText) details[open] .showText {
+:is(.provinceLayers, .federalText) details.act-group[open] .done-chevron {transform:rotate(180deg)}
+:is(.provinceLayers, .federalText) details.act-group:not([open]) .hideText,
+:is(.provinceLayers, .federalText) details.act-group[open] .showText {
   display: none;
 }
 .federalText .act-bar,
@@ -1077,3 +1077,61 @@
 @media(max-width:760px){.priorityTask .pathFocus{flex-direction:column;align-items:flex-start}.priorityTask{padding:16px}}
 
 .provinceLayers .text-panel .act-bar { background: #e5eee9; color: #174f40; }
+
+.nbcBanner {
+  scroll-margin-top: 84px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 16px 28px;
+  background-color: #173c60;
+  background-image: linear-gradient(#ffffff08 1px,transparent 1px), linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+  background-size: 20px 20px;
+  color: #fffaf1;
+  text-decoration: none;
+  border-radius: 10px;
+}
+.nbcBanner h2 {font: 600 30px/1.12 var(--display); letter-spacing: -.03em; margin: 0}
+.nbcBanner p {margin: 6px 0 0; font: 15px/1.4 var(--sans)}
+.nbcBanner strong {margin-left:auto; white-space: nowrap; color: #ffdc80}
+.nbcBanner:hover strong {text-decoration:underline}
+.nationalCode .bt-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+.nationalCode .wheel svg {max-width: 445px; margin: auto; display: block}
+.nbcNext small {color:var(--ink-soft); display:inline-block; margin-bottom:6px}
+.nbcNext p:not(.kicker) {color:var(--ink-soft); margin-top:12px}
+@media(max-width:760px){
+  .nbcBanner {display:block; padding:18px}
+  .nbcBanner img {display:none}
+  .nbcBanner h2 {font-size:25px}
+  .nbcBanner strong {display:block; margin-top:10px}
+  .nationalCode .bt-grid {grid-template-columns:1fr}
+}
+
+.completedLayer > summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+  padding: 16px 20px;
+  border: 1px solid #c6dcd1;
+  border-radius: 10px;
+  background: #e5eee9;
+  color: #174f40;
+  font: 14px/1.4 var(--sans);
+  cursor: pointer;
+  list-style: none;
+}
+.completedLayer > summary::-webkit-details-marker {display:none}
+.completedLayer > summary:hover {border-color:#174f40}
+.completedLayer > summary:focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+.completedLayer[open] > summary {margin-bottom:12px}
+.layerCompleteLabel,.layerToggle {font-weight:700}
+.layerToggle {margin-left:auto;white-space:nowrap}
+.layerToggle > span:last-child {display:inline-block;margin-left:8px}
+.completedLayer[open] .layerToggle > span:last-child {transform:rotate(180deg)}
+.completedLayer[open] .layerToggle > span:first-child,
+.completedLayer:not([open]) .layerToggle > span:nth-child(2) {display:none}
+@media(max-width:600px){
+  .completedLayer > summary {padding:14px;gap:10px 14px}
+  .completedLayer .act-bar-name {width:100%}
+}

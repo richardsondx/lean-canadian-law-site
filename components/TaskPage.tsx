@@ -39,10 +39,12 @@ export default function TaskPage({ id }: { id: string }) {
     : from === "province" || (t.plan && t.scope === "provincial")
       ? "/jurisdictions/" + t.slug + "/"
       : t.scope === "base"
-        ? "/provincial/"
+        ? "/national-building-code/"
         : "/contribute/?scope=provincial";
   const url =
-    from === "contribute" && city
+    from === "nbc" || (!city && t.scope === "base")
+      ? "/national-building-code/#" + (t.scope === "base" ? "layer-" + level : "downstream")
+      : from === "contribute" && city
       ? contributionPath(parentOf(city), city, level)
       : city
         ? cityPath(city) +
@@ -87,7 +89,7 @@ export default function TaskPage({ id }: { id: string }) {
       <header className="blockHero">
         <div>
           <p className="blockCrumb">
-            <a href={url}>← {tr("Tasks", "Tâches")}</a> / {t.code} ·{" "}
+            <a href={url}>← {from === "nbc" ? tr("National Building Code", "Code national du bâtiment") : tr("Tasks", "Tâches")}</a> / {t.code} ·{" "}
             {names[index]}
           </p>
           <h1>{t.title}</h1>
@@ -130,7 +132,7 @@ export default function TaskPage({ id }: { id: string }) {
                   ? tr("Locked", "Verrouillé")
                   : tr("Pending", "En attente")
                 : stage === "claimed"
-                  ? "@" + (data?.gates?.[id]?.work?.name ?? work?.name)
+                  ? tr("Claimed", "Réservé")
                   : !pilot
                     ? tr("Open for review", "Révision ouverte")
                     : tr("Open", "Libre")}

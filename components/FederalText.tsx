@@ -1,4 +1,5 @@
 "use client";
+import CompletedLayer from "@/components/CompletedLayer";
 import { layerHistory } from "@/lib/completion";
 import { useCivic } from "./Civic";
 import { TextCredit } from "./TaskCredit";
@@ -18,6 +19,7 @@ export default function FederalText() {
         <span>{tr("Layer 1 · Text", "Niveau 1 · Texte")}</span>
         <LayerTip layer={1} />
       </h3>
+      <CompletedLayer title={tr("Federal Acts and regulations", "Lois et règlements fédéraux")} done={indexed.size} total={records.length} credit={<TextCredit slug="federal" facesOnly />}>
       <div className="card map-panel text-panel">
         <div className="rulesHeading">
           <h3>
@@ -48,7 +50,7 @@ export default function FederalText() {
             {indexed.size}/{records.length}{" "}
             {tr("blocks indexed", "blocs indexés")}
           </span>
-          <TextCredit slug="federal" link />
+          <TextCredit slug="federal" link facesOnly />
         </div>
         {groups.map(g => {
           const n = g.items.filter(b => indexed.has(b.id)).length;
@@ -60,7 +62,7 @@ export default function FederalText() {
                   {n === g.items.length ? tr("Complete", "Terminé") : tr("In progress", "En cours")}
                 </span>
                 <span className="act-progress">{n}/{g.items.length} {tr("blocks indexed", "blocs indexés")}</span>
-                {n > 0 && <TextCredit slug="federal" />}
+                {n > 0 && <TextCredit slug="federal" facesOnly />}
                 <span className="act-bar-action">
                   <span className="showText">{dict[lang].design.showBlocks}</span>
                   <span className="hideText">{dict[lang].design.hideBlocks}</span>
@@ -87,6 +89,7 @@ export default function FederalText() {
           );
         })}
       </div>
+      </CompletedLayer>
     </section>
   );
 }

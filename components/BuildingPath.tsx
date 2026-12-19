@@ -104,6 +104,11 @@ export function BuildingPath({ city }: { city: string }) {
                       : tr("Scope needed", "À définir")}
                   </small>
                 </summary>
+                {i === 0 && (
+                  <a className="blockRow" href="/national-building-code/">
+                    {tr("View national progress", "Voir l’avancement national")} →
+                  </a>
+                )}
                 {rows.map((t) => (
                   <a key={t.id} className="blockRow" href={url(t)}>
                     {t.title} · {gates[t.id]?.accepted.length ?? 0}/4 →

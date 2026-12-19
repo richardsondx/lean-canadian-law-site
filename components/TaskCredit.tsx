@@ -20,9 +20,11 @@ export const pointValues = [
 export function TextCredit({
   slug,
   link = false,
+  facesOnly = false,
 }: {
   slug: string;
   link?: boolean;
+  facesOnly?: boolean;
 }) {
   const c = credits[slug as keyof typeof credits];
   const fr = useLanguage().lang === "fr";
@@ -38,10 +40,10 @@ export function TextCredit({
           },
         ]}
       />
-      <span>
+      {!facesOnly && <span>
         {c.role === "claimant" && (fr ? "Réservation · " : "Claimant · ")}
         @{c.login}
-      </span>
+      </span>}
     </span>
   );
   return link ? (

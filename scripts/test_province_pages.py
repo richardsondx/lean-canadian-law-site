@@ -14,11 +14,14 @@ class Cards(HTMLParser):
         self.links = []
         self.layers = []
         self.collapsed = []
+        self.complete_layers = []
 
     def handle_starttag(self, tag, attrs):
         attr = dict(attrs)
         if tag == "section" and attr.get("id", "").startswith("layer-"):
             self.layers.append(attr["id"])
+        if tag == "details" and attr.get("class") == "completedLayer" and "open" not in attr:
+            self.complete_layers.append(self.layers[-1])
         if tag == "details" and "act-group" in attr.get("class", "").split() and "open" not in attr:
             self.collapsed.append(self.layers[-1])
         if tag == "a" and "btile" in attr.get("class", "").split():
@@ -47,6 +50,7 @@ class ProvincePages(unittest.TestCase):
                     (root / "out/jurisdictions" / slug / "index.html").read_text()
                 )
                 keys = [row["id"] for row in tasks if row["slug"] == slug]
+                self.assertEqual(page.complete_layers, ["layer-text"])
                 self.assertEqual(page.collapsed, ["layer-text"])
                 self.assertEqual(page.layers, ["layer-" + level for level in levels])
                 self.assertEqual(
@@ -66,6 +70,18 @@ class ProvincePages(unittest.TestCase):
         for page in (root / "out/tasks").glob("*/index.html"):
             self.assertNotIn('class="layerPicker"', page.read_text(), page.parent.name)
 
+    def test_national_code(self):
+        hub = (root / "out/provincial/index.html").read_text()
+        self.assertLess(hub.index('href="/national-building-code/"'), hub.index('class="provinceCards"'))
+        page = Cards()
+        page.feed((root / "out/national-building-code/index.html").read_text())
+        tasks = json.loads((root / "data/building.json").read_text())["tasks"]
+        self.assertEqual(page.links, [
+            f"/tasks/{t['id']}/?layer={level}&from=nbc"
+            for level in ["text", "rules", "logic", "meaning"]
+            for t in tasks if t["scope"] == "base"
+        ])
+
     def test_city_cards(self):
         tasks = json.loads((root / "data/building.json").read_text())["tasks"]
         tasks.append(json.loads((root / "data/toronto-pilot.json").read_text()))
@@ -80,6 +96,7 @@ class ProvincePages(unittest.TestCase):
                 page.feed(path.read_text())
                 keys = [t["id"] for t in tasks
                         if t["scope"] == "municipal" and t["city"] == city]
+                self.assertEqual(page.complete_layers, [])
                 self.assertEqual(page.collapsed, [])
                 self.assertEqual(page.layers, ["layer-" + level for level in levels])
                 self.assertCountEqual(page.links, [

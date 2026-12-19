@@ -31,10 +31,10 @@ export function LibraryNav({ scope = "federal" }) {
     </nav>
   );
 }
-export function ProvinceCards() {
+export function ProvinceCards({ anchor = true } = {}) {
   const { live, lang } = useCivic();
   return (
-    <div className="provinceCards" id="provinces">
+    <div className="provinceCards" id={anchor ? "provinces" : undefined}>
       {live.jurisdictions
         .filter((j) => codes[j.slug])
         .map((j) => (
@@ -138,7 +138,15 @@ export function Provinces() {
           </Link>
         </div>
       </section>
-      <ProvinceCards />
+      <a id="provinces" className="nbcBanner" href="/national-building-code/">
+        <img src="/building-elevation.svg" alt="" width="152" />
+        <div>
+          <h2>{tr("National Building Code", "Code national du bâtiment")}</h2>
+          <p>{tr("Review the shared model code to unlock provincial and municipal tasks.", "Vérifiez le code modèle commun pour débloquer les tâches provinciales et municipales.")}</p>
+        </div>
+        <strong>{tr("View tasks", "Voir les tâches")} →</strong>
+      </a>
+      <ProvinceCards anchor={false} />
       <RegionActivity scope="provincial" />
     </div>
   );

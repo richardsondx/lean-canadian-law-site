@@ -1,4 +1,5 @@
 "use client";
+import CompletedLayer from "@/components/CompletedLayer";
 import { useEffect } from "react";
 import { useCivic } from "./Civic";
 import BlockCredits from "./BlockCredits";
@@ -78,6 +79,7 @@ export default function Meaning() {
       <p className="layer-label">
         {tr("Layer 4 · Meaning", "Couche 4 · Sens")}
       </p>
+      <CompletedLayer title={tr("Meaning verified", "Sens vérifié")} done={eligible.filter(b => full(b.id)).length} total={live.blocks.length}>
       <div className="card map-panel meaning-panel">
         <CoverageStatus />
         <div className="meaning-heading">
@@ -215,6 +217,7 @@ export default function Meaning() {
           );
         })}
       </div>
+      </CompletedLayer>
     </section>
   );
 }

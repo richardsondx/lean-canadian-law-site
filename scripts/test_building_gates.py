@@ -55,6 +55,25 @@ class Path(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.call(permit,"claim","rules")
 
+    def test_shared_national_prerequisites(self):
+        before = gates.snapshot(self.db)
+        self.call(spatial, "claim")
+        self.finish(fire)
+        halfway = gates.snapshot(self.db)
+        self.assertEqual(halfway[spatial]["work"]["name"], author["login"])
+        self.assertFalse(any(v["next"] and not before[k]["next"] for k, v in halfway.items()))
+        self.call(spatial, "release")
+        self.finish(spatial)
+        after = gates.snapshot(self.db)
+        self.assertEqual(after[fire], halfway[fire])
+        self.assertEqual({k for k, v in after.items() if v["next"] and not before[k]["next"]}, {
+            "tor-obc-part9-spatial-separation", "tor-obc-part3-inherited",
+            permit, "ott-building-permits", "van-vbbl-egress",
+        })
+        for task in gates.PROVINCIAL:
+            key = task["id"]
+            self.assertEqual(before[key], after[key])
+
     def test_unlock(self):
         with self.assertRaises(ValueError):
             self.call(fire,"claim","rules")

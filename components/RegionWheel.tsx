@@ -23,7 +23,8 @@ export default function RegionWheel({
   const rows = blocks(lang === "fr", scope, province);
   const [selected, set] = useState(""),
     [focus, highlight] = useState(-1);
-  const layer = 1;
+  const national = scope === "base";
+  const layer = (id: string) => national ? Math.min(3, data?.gates?.[id]?.accepted.length ?? 0) : 1;
   const names = [
     tr("Text", "Texte"),
     tr("Rules", "Règles"),
@@ -32,7 +33,7 @@ export default function RegionWheel({
   ];
   const colors = ["#dcd6ca", "#286856", "#39789c", "#734998"];
   const municipal = scope === "municipal";
-  const from = municipal ? "city" : province ? "province" : "hub";
+  const from = national ? "nbc" : municipal ? "city" : province ? "province" : "hub";
   const groups = [...new Set(rows.map((t) => (province ? t.code : t.slug)))];
   const counts = levels.map(
     (_, i) => rows.filter((t) => status(t, i, data) === "done").length,
@@ -89,7 +90,7 @@ export default function RegionWheel({
                 return (
                   <a
                     key={t.id}
-                    href={taskLink(t, layer, from)}
+                    href={taskLink(t, layer(t.id), from)}
                     aria-label={desc}
                     onFocus={() => set(t.id)}
                     onMouseEnter={() => set(t.id)}
@@ -107,7 +108,7 @@ export default function RegionWheel({
                           d={`M${point(r, b)}L${point(R, b)}A${R} ${R} 0 ${large} 1 ${point(R, c)}L${point(r, c)}A${r} ${r} 0 ${large} 0 ${point(r, b)}Z`}
                           opacity={focus < 0 || focus === i ? 1 : 0.18}
                           fill={
-                            status(t, i, data) === "done" ? color : "#f0ede7"
+                            status(t, i, data) === "done" ? color : national && status(t, i, data) === "claimed" ? "#d99558" : "#f0ede7"
                           }
                           stroke={t.id === selected ? "var(--ink)" : undefined}
                           strokeWidth=".7"
@@ -118,11 +119,11 @@ export default function RegionWheel({
                 );
               })}
               <text
-                x={Math.sin(mid) * 189}
+                x={Math.sin(mid) * (national ? 194 : 189)}
                 y={-Math.cos(mid) * 189 + 3}
                 fill="#625d54"
               >
-                {province
+                {national ? tr("Part ", "Partie ") + g : province
                   ? g.length > 8
                     ? g.slice(-7)
                     : g
@@ -156,11 +157,11 @@ export default function RegionWheel({
           </a>
         ))}
       </div>
-      <a className="caption" href={taskLink(active, layer, from)}>
+      <a className="caption" href={taskLink(active, layer(active.id), from)}>
         {active.title} →
       </a>
       <p>
-        {tr(
+        {national ? tr("Each half represents one block. Read from Text inside to Meaning outside. Orange marks a claim.", "Chaque moitié représente un bloc, du texte au sens. L’orange indique une réservation.") : tr(
           "One ray per block. Read from Text inside to Meaning outside. The centre counts written rules. Pale cells lack evidence.",
           "Un rayon par bloc, du texte au sens. Le centre compte les règles écrites. Les cases pâles sont en attente.",
         )}

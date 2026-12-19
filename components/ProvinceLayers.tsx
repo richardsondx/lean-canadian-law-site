@@ -1,4 +1,5 @@
 "use client";
+import CompletedLayer from "@/components/CompletedLayer";
 
 import { useEffect, useState } from "react";
 import { blocks, tree, levels, status, taskLink } from "@/lib/regional-tasks";
@@ -21,9 +22,10 @@ export default function ProvinceLayers({
   const { lang, tr } = useCivic();
   const { data, error } = useEvidence(slug === "toronto" ? tree : undefined);
   const [indexOpen, showIndex] = useState(false);
+  const national = slug === "nbc";
   const tasks = blocks(
     lang === "fr",
-    municipal ? "municipal" : "provincial",
+    national ? "base" : municipal ? "municipal" : "provincial",
     slug,
   );
   useEffect(() => {
@@ -43,10 +45,10 @@ export default function ProvinceLayers({
   const headings = [
     [
       tr("Text", "Texte"),
-      municipal
+      national ? tr("Model code sources", "Sources du code modèle") : municipal
         ? tr("By-law sources", "Sources municipales")
         : tr("Indexed sources", "Sources indexées"),
-      municipal
+      national ? tr("Check the edition and the cited provisions before encoding the rules.", "Vérifiez l’édition et les dispositions citées avant d’encoder les règles.") : municipal
         ? tr(
             "Confirm the edition and local adoption of each by-law before encoding its rules.",
             "Vérifiez la version et l’adoption locale de chaque règlement avant de rédiger ses règles.",
@@ -91,13 +93,13 @@ export default function ProvinceLayers({
           )}
         </p>
       )}
-      <NextPriority tasks={tasks} data={data} from={municipal ? slug : "province"} />
+      <NextPriority tasks={tasks} data={data} from={national ? "nbc" : municipal ? slug : "province"} />
       {levels.map((level, i) => {
         const [label, title, note] = headings[i];
         const cards = tasks.map((t) => ({ t, state: status(t, i, data) }));
         const complete = cards.length > 0 && cards.every(c => c.state === "done");
         const Group = complete ? "details" : "div";
-        const groupName = municipal
+        const groupName = national ? tr("Division B", "Division B") : municipal
           ? tr("Municipal by-laws", "Règlements municipaux")
           : tr("Acts and regulations", "Lois et règlements");
         const states = ["done", "claimed", "unclaimed", "waiting"] as const;
@@ -125,10 +127,11 @@ export default function ProvinceLayers({
               </span>
               <LayerTip layer={(i + 1) as 1 | 2 | 3 | 4} />
             </h2>
+            <CompletedLayer title={title} done={cards.filter(c => c.state === "done").length} total={cards.length} credit={!national && !municipal && i === 0 && <TextCredit slug={slug} facesOnly />}>
             <div className={"card map-panel " + level + "-panel"}>
               <div className="rulesHeading">
                 <h3>{title}</h3>
-                {i === 0 ? (
+                {national ? null : i === 0 ? (
                   municipal ? (
                     <a className="btn" href={libraryPath(parentOf(slug), slug)}>
                       {tr("Law Library", "Bibliothèque")} →
@@ -179,7 +182,7 @@ export default function ProvinceLayers({
                     <span className="act-bar-name">{groupName}</span>
                     <span className="status done">{tr("Complete", "Terminé")}</span>
                     <span className="act-progress">{cards.length}/{cards.length} {tr("blocks", "blocs")}</span>
-                    {!municipal && i === 0 && <TextCredit slug={slug} />}
+                    {!national && !municipal && i === 0 && <TextCredit slug={slug} facesOnly />}
                     <span className="act-bar-action">
                       <span className="showText">{dict[lang].design.showBlocks}</span>
                       <span className="hideText">{dict[lang].design.hideBlocks}</span>
@@ -235,10 +238,10 @@ export default function ProvinceLayers({
                     return (
                       <a
                         className={"btile btile-" + state}
-                        href={taskLink(t, i, municipal ? "city" : "province")}
+                        href={taskLink(t, i, national ? "nbc" : municipal ? "city" : "province")}
                         key={t.id}
                       >
-                        <span className="btile-name">{t.title}</span>
+                        <span className="btile-name">{national && tr("Part ", "Partie ") + t.code + " · "}{t.title}</span>
                         <span className="btile-meta">
                           <span
                             className={
@@ -264,7 +267,7 @@ export default function ProvinceLayers({
                   })}
                 </div>
               </Group>
-              {i === 0 && !municipal && (
+              {i === 0 && !municipal && !national && (
                 <details
                   id="index"
                   open={indexOpen}
@@ -280,6 +283,7 @@ export default function ProvinceLayers({
                 </details>
               )}
             </div>
+            </CompletedLayer>
           </section>
         );
       })}

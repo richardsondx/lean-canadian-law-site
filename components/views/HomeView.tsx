@@ -1,4 +1,5 @@
 "use client";
+import CompletedLayer from "@/components/CompletedLayer";
 import { proofForLift, reuseLabel, integrationLabel } from "@/lib/lift";
 import FederalText from "../FederalText";import Meaning from "../Meaning";
 import { displayDate, torontoDay } from "@/lib/toronto.mjs";
@@ -177,6 +178,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
           <span>{d.layer2}</span>
           <LayerTip layer={2} />
         </p>
+        <CompletedLayer title={t.rulesTitle} done={done.length} total={blocks.length}>
         <div className="card map-panel rules-panel">
           <div className="rulesHeading">
             <h3>{t.rulesTitle}</h3>
@@ -504,10 +506,12 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
             );
           })}
         </div>
+        </CompletedLayer>
         <p id="layer3" className="layer-label layer-label-row">
           <span>{d.layer3}</span>
           <LayerTip layer={3} />
         </p>
+        <CompletedLayer title={lang === "fr" ? "Logique formalisée" : "Logic lifted"} done={done.filter(b => pictureStage(picture, b.id) !== "prose-encoded" && !liftClaimFor(picture, b.id)).length} total={blocks.length}>
         <div className="card map-panel logic-panel">
           <p style={{ margin: 0 }}>
             {fill(d.liftingLine, {
@@ -749,6 +753,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
             <Link href="/faq">{d.faqStagesLink}</Link>
           </p>
         </div>
+        </CompletedLayer>
       </section>
       {showContribute && <Meaning />}
     </>
