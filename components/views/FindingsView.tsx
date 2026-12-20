@@ -7,6 +7,7 @@ import { findings as builtFindings, findingStatusClass, type FindingStatus } fro
 import { useSiteData } from "@/lib/site-data";
 import { dict } from "@/lib/i18n";
 import AgentCopy from "@/components/AgentCopy";
+import styles from "./FindingsView.module.css";
 import JudgeQueue from "@/components/JudgeQueue";
 
 // The findings board: the public record of every finding and where it
@@ -21,53 +22,90 @@ const reviewReasons: Record<string, [string, string]> = {
   adjudication: ["Adjudication requested", "Arbitrage demandé"],
   pack: ["Independent reviewer needed", "Examen indépendant requis"],
 };
-const OPEN: FindingStatus[] = ["filed", "awaiting-validation", "in-review"];
-const ORDER: FindingStatus[] = [...OPEN, "confirmed", "not-reproduced", "already-known", "out-of-scope", "fixed"];
+function inlineCode(text: string) {
+  return text.split(/(`[^`]+`)/g).map((part, i) =>
+    i % 2 ? <code key={i}>{part.slice(1, -1)}</code> : part
+  );
+}
+
+const groups = ["open", "inProgress", "fixed", "closed"] as const;
+type Group = typeof groups[number];
+const groupByStatus: Record<FindingStatus, Group> = {
+  filed: "open",
+  "awaiting-validation": "open",
+  "in-review": "inProgress",
+  confirmed: "inProgress",
+  fixed: "fixed",
+  "not-reproduced": "closed",
+  "already-known": "closed",
+  "out-of-scope": "closed",
+};
+
 export default function FindingsView() {
   const { lang } = useLanguage();
   const t = dict[lang].findings;
   const findings = useSiteData().findings;
-  const [filter, setFilter] = useState<FindingStatus | "open">("open");
-  const openFindings = findings.filter(f => OPEN.includes(f.status));
-  const shown = filter === "open" ? openFindings : findings.filter(f => f.status === filter);
+  const [filter, setFilter] = useState<Group>("open");
+  const byGroup: Record<Group, typeof findings> = { open: [], inProgress: [], fixed: [], closed: [] };
+  for (const finding of findings) byGroup[groupByStatus[finding.status] ?? "open"].push(finding);
+  const shown = byGroup[filter];
   const fmtDate = (d: string) => displayDate(d, lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   return (<div className="wrap">
     <div className="hero hero-compact"><p className="eyebrow">{t.eyebrow}</p><h1>{t.h1}</h1>
     <p className="lead">{t.lead}</p></div>
     <section className="block">
-      <div className="filter-row" role="group" aria-label={t.filterLabel}>
-        <button type="button" className={`chipbtn${filter === "open" ? " on" : ""}`} aria-pressed={filter === "open"} onClick={() => setFilter("open")}>{t.openLabel} · {openFindings.length}</button>
-        {ORDER.map(s => {
-          const n = findings.filter(f => f.status === s).length;
-          return <button key={s} type="button" className={`chipbtn${filter === s ? " on" : ""}`} aria-pressed={filter === s} onClick={() => setFilter(s)}>{t.statuses[s]} · {n}</button>;
-        })}
+      <div className={`filter-row ${styles.filters}`} role="group" aria-label={t.filterLabel}>
+        {groups.map(group => (
+          <button key={group} type="button" className={`chipbtn${filter === group ? " on" : ""}`}
+            aria-pressed={filter === group} onClick={() => setFilter(group)}>
+            {t.groups[group]} · {byGroup[group].length}
+          </button>
+        ))}
       </div>
       {shown.length ? (
         <div className="finding-list">
           {shown.map(f => (
-            <article className="card" key={f.issueUrl ?? f.id}>
-              <div className="finding-head">
-                <h3>{lang === "fr" ? f.claim.fr : f.claim.en}</h3>
-                <span className={`status ${findingStatusClass(f.status)}`}>{t.statuses[f.status]}</span>
-              </div>
-              <p className="finding-meta">
-                <a href={f.repoUrl}>{f.repo}</a> · {f.jurisdiction} · {t.filedLabel} {fmtDate(f.filedOn)} · {t.reporterLabel}{" "}
-                {f.reporterGithub ? <Link href={`/a/${f.reporterGithub}`}>@{f.reporterGithub}</Link> : t.reporterAnon}
-              </p>
-              <p><span className="finding-label">{t.sampleLabel}: </span>{lang === "fr" ? f.sample.fr : f.sample.en}</p>
-              <p><span className="finding-label">{t.sourceLabel}: </span>{lang === "fr" ? f.source.fr : f.source.en}</p>
-              <p className="finding-meta">
+            <article className={`card ${styles.finding}`} key={f.issueUrl ?? f.id}>
+              <header className={styles.header}>
+                <div className={styles.byline}>
+                  <div>
+                    {t.reporterLabel} {f.reporterGithub ? (
+                      <Link className={styles.name} href={`/a/${f.reporterGithub}`}>
+                        <span className={styles.avatar} aria-hidden="true">
+                          {f.reporterGithub[0].toUpperCase()}
+                          <img src={`https://github.com/${f.reporterGithub}.png?size=96`} width={44} height={44}
+                            alt="" loading="lazy" onError={e => { e.currentTarget.style.display = "none"; }} />
+                        </span>
+                        @{f.reporterGithub}
+                      </Link>
+                    ) : t.reporterAnon}
+                    <div className={styles.meta}>
+                      <time dateTime={f.filedOn}>{t.filedLabel} {fmtDate(f.filedOn)}</time>
+                      <span>{f.jurisdiction}</span>
+                      <a href={f.repoUrl}>{f.repo}</a>
+                    </div>
+                  </div>
+                </div>
+                <div className={styles.review}>
+                  <span className={`status ${findingStatusClass(f.status)}`}>{t.statuses[f.status]}</span>
+                  {f.reason && reviewReasons[f.reason]?.[lang === "fr" ? 1 : 0]}
+                </div>
+              </header>
+              <h3>{inlineCode(f.claim[lang])}</h3>
+              <details className={styles.details}>
+                <summary>{t.detailsLabel}</summary>
+                <dl>
+                  <div><dt>{t.sampleLabel}</dt><dd>{inlineCode(f.sample[lang])}</dd></div>
+                  <div><dt>{t.sourceLabel}</dt><dd>{inlineCode(f.source[lang])}</dd></div>
+                </dl>
+              </details>
+              <footer className={styles.actions}>
                 {f.issueUrl ? <a href={f.issueUrl}>{t.issueLink}</a> : t.noIssue}
-                {f.reason && reviewReasons[f.reason] && <> · {reviewReasons[f.reason][lang === "fr" ? 1 : 0]}</>}
-                {f.evidenceUrl && <> · <a href={f.evidenceUrl}>{lang === "fr" ? "Dossier de validation" : "Validation record"}</a></>}
-                {f.fixUrl && <> · <a href={f.fixUrl}>{lang === "fr" ? "Correctif intégré" : "Merged fix"}</a></>}
-              </p>
-              <div className="finding-agent">
-                <span className="finding-label">{t.agentLabel}</span>
-                {f.issueUrl && builtStatuses.get(f.id) !== f.status
-                  ? <AgentCopy findingId={f.id} issueUrl={f.issueUrl} />
-                  : <AgentCopy findingId={f.id} />}
-              </div>
+                {f.evidenceUrl && <a href={f.evidenceUrl}>{lang === "fr" ? "Dossier de validation" : "Validation record"}</a>}
+                {f.fixUrl && <a href={f.fixUrl}>{lang === "fr" ? "Correctif intégré" : "Merged fix"}</a>}
+                <AgentCopy findingId={f.id} label={t.agentLabel}
+                  issueUrl={builtStatuses.get(f.id) !== f.status ? f.issueUrl ?? undefined : undefined} />
+              </footer>
             </article>
           ))}
         </div>
