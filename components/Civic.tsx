@@ -16,10 +16,10 @@ import { displayStatus, useSiteData } from "@/lib/site-data";
 import { blockRulesCount, statusClass } from "@/lib/data";
 import { actLabel, blockTitle, jurName } from "@/lib/i18n";
 
-export function useCivic(rulesOnly = false) {
+export function useCivic(rulesOnly = false, logicOnly = false) {
   const { lang } = useLanguage(),
     data = useSiteData(),
-    live = rulesOnly && data.liveRules ? { ...data, ...data.liveRules } : data;
+    live = logicOnly && data.liveLifts && data.liveRules ? { ...data, ...data.liveRules, federalPicture: data.liveLifts } : rulesOnly && data.liveRules ? { ...data, ...data.liveRules } : data;
   const tr = (en: string, fr: string) => (lang === "fr" ? fr : en);
   const fmt = (n: number) =>
     n.toLocaleString(lang === "fr" ? "fr-CA" : "en-CA");
@@ -177,7 +177,7 @@ export function Landing() {
 }
 export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "meaning" }) {
   const ledger = !!layer;
-  const { groups, live, tr, fmt, provinces, built, lang } = useCivic(layer === "rules");
+  const { groups, live, tr, fmt, provinces, built, lang } = useCivic(layer === "rules", layer === "logic");
   const rules = rulesProgress(live);
   const done = groups.reduce((n, g) => n + g.done, 0),
     open = groups.reduce((n, g) => n + g.open, 0),
@@ -238,7 +238,7 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
           ? tr("Open", "Libre")
           : tr("Active", "En cours"));
   };
-  const lift = live.federalPicture.layers.lifting;
+  const lift = (live.liveLifts ?? live.federalPicture).layers.lifting;
   const bars: [string, number, number, number, string, number?][] = [
     [
       tr("01 · Federal text", "01 · Texte fédéral"),
@@ -257,7 +257,7 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
     [
       tr("03 · Logic lifted", "03 · Logique formalisée"),
       lift.blocksLifted,
-      done,
+      live.liveLifts ? rules.done : done,
       lift.blocksLiftClaimed ?? 0,
       "#layer3",
     ],
@@ -383,7 +383,7 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
                   </span>
                   <b>
                     {max
-                      ? (i === 1 && n < max ? Math.min(99, n / max * 100) : n / max * 100).toLocaleString(lang + "-CA", {
+                      ? ((i === 1 || i === 2) && n < max ? Math.min(99, n / max * 100) : n / max * 100).toLocaleString(lang + "-CA", {
                           maximumFractionDigits: i === 3 ? 2 : 0,
                         })
                       : 0}

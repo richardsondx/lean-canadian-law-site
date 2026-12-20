@@ -287,16 +287,16 @@
    "CaLaw.Semantics.EiBenefitRepayment"
   ]
  },
- "sha": "11c4be061f734acebc40f43457d79b673ccaf661",
- "date": "2026-12-20T17:00:51Z",
+ "sha": "aa6a703e38adab71cdb5ec6046cd181ce380a2a9",
+ "date": "2026-12-20T22:51:01Z",
  "registry": {
-  "generatedAt": "2026-12-20T16:53:15.810Z",
+  "generatedAt": "2026-12-20T23:13:34.494Z",
   "blocksSummary": {
-   "total": 212,
-   "done": 211,
-   "claimed": 1,
+   "total": 217,
+   "done": 217,
+   "claimed": 0,
    "unclaimed": 0,
-   "rulesWritten": 10443
+   "rulesWritten": 10595
   },
   "meaningClaims": {
    "ita-gst-credit": {
@@ -423,7 +423,7 @@
     "dependsOn": [],
     "rules": 194,
     "scope": "ss. 118 to 118.95: basic personal amount, spouse or common-law partner amount, age amount, medical expenses (118.2), charitable donations (118.1), tuition (118.5), disability (118.3), and their neighbours",
-    "notes": "194 rules in CaLaw/Rules/NonRefundableCredits.lean (data file tools/rules_ita-non-refundable-credits.py): ss. 118(1)(a), (b), (c), (1.1), (2), (10), (11), 118.02 to 118.07 (not 118.041), 118.1 (gifts), 118.2 (medical expenses), 118.3 (disability amount, supplement, transfer), 118.4, 118.5 (tuition, textbook, education), 118.6, 118.61, 118.62, 118.91 to 118.95 (part-year residents, ordering, separate returns, non-residents, bankruptcy), and the s. 117.1 indexation rule, with 135 definitions. 53 typed formulas; 134 override edges (62 resolved inside the block, 72 marked unencoded); golden cases and combination theorems pass in the slice; generated boundary suite 159 theorems over 53 formula rules, passing; properties proved over the full input range in CaLaw/Rules/NonRefundableCreditsProperties.lean. Named cross-block gaps, held by claim #60 (ita-seniors-families) and not encoded: 118(1)(b.1), (d), (e), the infirm-dependant supplements in 118(1)(a)(ii) and (b)(iv), 118(3), (4), (5), (5.1), (6), (7), (8), (8.1), (9.1), 118.01, 118.041, 118.7, 118.8, 118.81, 118.9, s. 60.03. Coverage audit of every section and subsection from 118 to 118.95: no section is missing; the rest are encoded, held by #60 or repealed. Unencoded for want of spec machinery: the s. 118.92 ordering is carried as an ordered condition list with no sequencing model; the apportionment tests of ss. 118.91 and 118.95 and the all-or-substantially-all test of s. 118.94 are judgments, typed only as caps where the statute states one; Consumer Price Index rounding in s. 117.1(3) and the indexation of s. 117(2) amounts. Layer 1 and comparator accounting have run (verifications/ita-non-refundable-credits/): 101 accounting items and 29 comparator items remain, each adjudicated in pipeline-adjudication-2026-12-10.md (95 are the s. 118.04(1) definition of individual, which applies in that section only); the same-family second reading and its fix passes are recorded in the second-reading entry (verifications/ita-non-refundable-credits/second-reading-2026-12-10.md). Statement hash: stmt-9d9d4f57, from claim issue 63."
+    "notes": "194 rules in CaLaw/Rules/NonRefundableCredits.lean (data file tools/rules_ita-non-refundable-credits.py): ss. 118(1)(a), (b), (c), (1.1), (2), (10), (11), 118.02 to 118.07 (not 118.041), 118.1 (gifts), 118.2 (medical expenses), 118.3 (disability amount, supplement, transfer), 118.4, 118.5 (tuition, textbook, education), 118.6, 118.61, 118.62, 118.91 to 118.95 (part-year residents, ordering, separate returns, non-residents, bankruptcy), and the s. 117.1 indexation rule, with 135 definitions. 53 typed formulas; 134 override edges (62 resolved inside the block, 72 marked unencoded); golden cases and combination theorems pass in the slice; generated boundary suite 1083 theorems over 53 formula rules, passing; properties proved over the full input range in CaLaw/Rules/NonRefundableCreditsProperties.lean. Named cross-block gaps, held by claim #60 (ita-seniors-families) and not encoded: 118(1)(b.1), (d), (e), the infirm-dependant supplements in 118(1)(a)(ii) and (b)(iv), 118(3), (4), (5), (5.1), (6), (7), (8), (8.1), (9.1), 118.01, 118.041, 118.7, 118.8, 118.81, 118.9, s. 60.03. Coverage audit of every section and subsection from 118 to 118.95: no section is missing; the rest are encoded, held by #60 or repealed. Unencoded for want of spec machinery: the s. 118.92 ordering is carried as an ordered condition list with no sequencing model; the apportionment tests of ss. 118.91 and 118.95 and the all-or-substantially-all test of s. 118.94 are judgments, typed only as caps where the statute states one; Consumer Price Index rounding in s. 117.1(3) and the indexation of s. 117(2) amounts. Layer 1 and comparator accounting have run (verifications/ita-non-refundable-credits/): 101 accounting items and 29 comparator items remain, each adjudicated in pipeline-adjudication-2026-12-10.md (95 are the s. 118.04(1) definition of individual, which applies in that section only); the same-family second reading and its fix passes are recorded in the second-reading entry (verifications/ita-non-refundable-credits/second-reading-2026-12-10.md). Statement hash: stmt-9d9d4f57, from claim issue 63."
    },
    {
     "id": "ita-capital-gains-core",
@@ -515,7 +515,7 @@
     "dependsOn": [],
     "rules": 82,
     "scope": "Pension income splitting (ss. 60.03, 118.7), the pension income amount (s. 118(3)), caregiver amounts (s. 118(1) B.1 and neighbours), family provisions not covered by ita-ccb or ita-cwb",
-    "notes": "Income Tax Act (I-3.3) seniors and families rules: pension income splitting (s. 60.03, s. 56(1)(a.2), s. 60(c) — 12 rules), pension income credit and definitions (s. 118(3), (7), (8), (8.1) — 6 rules), Canada caregiver amounts, infirm supplements, and family/support limitations (s. 118(1)(a)/(b)/(b.1)/(d)/(e), s. 118(4)-(6), s. 118(9.1) — 17 rules), EI/QPIP/CPP credit (s. 118.7 — 1 rule), adoption expense tax credit (s. 118.01 — 6 rules), home accessibility tax credit (s. 118.041, reflecting 2026, c. 3, s. 42 repeal of (4) and new para. (k) — 14 rules), and unused credit transfers to spouse/common-law partner or parent/grandparent (ss. 118.8, 118.81, 118.9 — 3 rules), closed over 23 live s. 248(1), s. 252(1)-(2), and s. 257 definitions/reading rules. 82 rules (53 definitions, 12 permissions, 11 prohibitions, 3 powers, 2 applicationGates, 1 duty), 57 override edges (36 resolved inside the block, 21 marked unencoded — including 16 deeming edges unencoded per docs/rule-shape.md), 317 definition links, 45 combination theorems, 18 typed Expr formulas, 18 golden fact patterns, 4 interaction theorems. Data in tools/rules_ita-seniors-families.py, rendered to CaLaw/Rules/SeniorsFamilies.lean; 36 constructive full-range proofs in CaLaw/Rules/SeniorsFamiliesProperties.lean; 49 kernel-proved boundary theorems in tests/boundary/BoundarySeniorsFamilies.lean (boundary.py notes 1 random-sample suite gap on SF-118.01-2 lesser 15000). Accounting scan (tools/accounting.py): accounting: 82 rules, 12 unaccounted items (all 12 D1 mechanical false positives, 0 genuine missing edges or defLinks: 3 sibling-branch 'person' hits in s. 252(2)(e)-(g), 3 substring 'pension income' hits inside 'eligible/qualified pension income' in s. 60.03(1), 2 marginal-note 'Pension income reallocation' hits in s. 56(1)(a.2)/s. 60(c), 3 sibling-branch hits across s. 118(7) on SF-118-7-EPI, and 1 sibling-clause 'Minister' hit on SF-118.01-3-CAP; 1 genuine missing defLink SF-118.01-1-EC on SF-118.01-3-FIX was added during the scan). Comparator scan (tools/comparators.py EN+FR): comparator accounting: 18 formula rules, 8 unaccounted items (all mechanical: SF-257 uses word 'nil'/'zéro' instead of numeral '0'; SF-118-1-A-CARE/B-CARE floor via Act-wide s. 257 rather than inline floor words; SF-118-1-D '16163' verified verbatim in EN 'exceeds $16,163' and FR 'sur 16 163 $'). Writer: Google Gemini (Antigravity); independent cross-family blind second reading (2 sittings, all 76 initial rules, EN and FR) and post-fix re-judgment (all 82 v2 rules) by Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI against EN and FR I-3.3.xml (lims:pit-date 2026-06-18, current-date 2026-10-29), finding and confirming resolution of all 4 HIGH and 25 MEDIUM defects (0 HIGH, 0 MEDIUM remaining). Bilingual parity/divergence points recorded on SF-248-DEATH-BENEFIT (a)(ii), SF-252-1 (b)/(e), SF-257, SF-60.03-2 ('in' vs 'pour'), SF-118-3 (b)(ii) ('qui lui est à verser'), SF-118-7-PI (a)(iii.1) (FR 'paiement périodique'), SF-118-1-B-CARE & SF-118-1-B1 ('significantly more' vs 'dans une mesure plus importante'), SF-118-4-A (FR 'ou'), SF-118-5, SF-118-6, SF-118.01-1-AP, SF-118.01-2, SF-118.041-1-EI (c)(i)(B) (FR 'du particulier déterminé' anomaly, EN followed), and SF-118.041-2B ('personne physique'). Gaps outside this block: base BPA and non-infirm personal/spousal/age/employment/disability/medical/tuition credits (ita-non-refundable-credits, ss. 118(1)(c), 118(1.1), 118(2), 118(10), 118.02-118.07 other than 118.041, 118.2, 118.3, 118.5, 118.61), s. 117(2) rate brackets, s. 117.1 indexation, s. 20(1)(ww) TOSI deduction, s. 56.1(4)/s. 60(b) support rules, s. 60(e)/(g), s. 128(2) bankruptcy, registered plan rules (ss. 146-147.5, ita-registered-plans), s. 149(1), s. 150 filing dates, s. 248(1) SDA/EBP/employee trust/PRPP/SPP definitions, Income Tax Regulations (s. 8500(1), Part LXXXIII), Veterans Well-being Act, Employment Insurance Act, Quebec Act respecting parental insurance, Canada Pension Plan, Old Age Security Act, Judges Act, and Lieutenant Governors Superannuation Act. Statement hash: stmt-6dae7186, from claim issue 60."
+    "notes": "Income Tax Act (I-3.3) seniors and families rules: pension income splitting (s. 60.03, s. 56(1)(a.2), s. 60(c) — 12 rules), pension income credit and definitions (s. 118(3), (7), (8), (8.1) — 6 rules), Canada caregiver amounts, infirm supplements, and family/support limitations (s. 118(1)(a)/(b)/(b.1)/(d)/(e), s. 118(4)-(6), s. 118(9.1) — 17 rules), EI/QPIP/CPP credit (s. 118.7 — 1 rule), adoption expense tax credit (s. 118.01 — 6 rules), home accessibility tax credit (s. 118.041, reflecting 2026, c. 3, s. 42 repeal of (4) and new para. (k) — 14 rules), and unused credit transfers to spouse/common-law partner or parent/grandparent (ss. 118.8, 118.81, 118.9 — 3 rules), closed over 23 live s. 248(1), s. 252(1)-(2), and s. 257 definitions/reading rules. 82 rules (53 definitions, 12 permissions, 11 prohibitions, 3 powers, 2 applicationGates, 1 duty), 57 override edges (36 resolved inside the block, 21 marked unencoded — including 16 deeming edges unencoded per docs/rule-shape.md), 317 definition links, 45 combination theorems, 18 typed Expr formulas, 18 golden fact patterns, 4 interaction theorems. Data in tools/rules_ita-seniors-families.py, rendered to CaLaw/Rules/SeniorsFamilies.lean; 36 constructive full-range proofs in CaLaw/Rules/SeniorsFamiliesProperties.lean; 50 kernel-proved boundary theorems in tests/boundary/BoundarySeniorsFamilies.lean (including the SF-118.01-2 cap shift at 15000). Accounting scan (tools/accounting.py): accounting: 82 rules, 12 unaccounted items (all 12 D1 mechanical false positives, 0 genuine missing edges or defLinks: 3 sibling-branch 'person' hits in s. 252(2)(e)-(g), 3 substring 'pension income' hits inside 'eligible/qualified pension income' in s. 60.03(1), 2 marginal-note 'Pension income reallocation' hits in s. 56(1)(a.2)/s. 60(c), 3 sibling-branch hits across s. 118(7) on SF-118-7-EPI, and 1 sibling-clause 'Minister' hit on SF-118.01-3-CAP; 1 genuine missing defLink SF-118.01-1-EC on SF-118.01-3-FIX was added during the scan). Comparator scan (tools/comparators.py EN+FR): comparator accounting: 18 formula rules, 8 unaccounted items (all mechanical: SF-257 uses word 'nil'/'zéro' instead of numeral '0'; SF-118-1-A-CARE/B-CARE floor via Act-wide s. 257 rather than inline floor words; SF-118-1-D '16163' verified verbatim in EN 'exceeds $16,163' and FR 'sur 16 163 $'). Writer: Google Gemini (Antigravity); independent cross-family blind second reading (2 sittings, all 76 initial rules, EN and FR) and post-fix re-judgment (all 82 v2 rules) by Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI against EN and FR I-3.3.xml (lims:pit-date 2026-06-18, current-date 2026-10-29), finding and confirming resolution of all 4 HIGH and 25 MEDIUM defects (0 HIGH, 0 MEDIUM remaining). Bilingual parity/divergence points recorded on SF-248-DEATH-BENEFIT (a)(ii), SF-252-1 (b)/(e), SF-257, SF-60.03-2 ('in' vs 'pour'), SF-118-3 (b)(ii) ('qui lui est à verser'), SF-118-7-PI (a)(iii.1) (FR 'paiement périodique'), SF-118-1-B-CARE & SF-118-1-B1 ('significantly more' vs 'dans une mesure plus importante'), SF-118-4-A (FR 'ou'), SF-118-5, SF-118-6, SF-118.01-1-AP, SF-118.01-2, SF-118.041-1-EI (c)(i)(B) (FR 'du particulier déterminé' anomaly, EN followed), and SF-118.041-2B ('personne physique'). Gaps outside this block: base BPA and non-infirm personal/spousal/age/employment/disability/medical/tuition credits (ita-non-refundable-credits, ss. 118(1)(c), 118(1.1), 118(2), 118(10), 118.02-118.07 other than 118.041, 118.2, 118.3, 118.5, 118.61), s. 117(2) rate brackets, s. 117.1 indexation, s. 20(1)(ww) TOSI deduction, s. 56.1(4)/s. 60(b) support rules, s. 60(e)/(g), s. 128(2) bankruptcy, registered plan rules (ss. 146-147.5, ita-registered-plans), s. 149(1), s. 150 filing dates, s. 248(1) SDA/EBP/employee trust/PRPP/SPP definitions, Income Tax Regulations (s. 8500(1), Part LXXXIII), Veterans Well-being Act, Employment Insurance Act, Quebec Act respecting parental insurance, Canada Pension Plan, Old Age Security Act, Judges Act, and Lieutenant Governors Superannuation Act. Statement hash: stmt-6dae7186, from claim issue 60."
    },
    {
     "id": "ita-corp-basics",
@@ -609,7 +609,7 @@
     ],
     "rules": 196,
     "scope": "Partnerships (ss. 96-103) and trusts (ss. 104-108, including the 21-year deemed disposition at s. 104(4)); s. 104(2) was encoded in pilot-ita and is extended, not redone",
-    "notes": "196 rules (128 definition, 23 permission, 20 duty, 18 applicationGate, 4 prohibition, 2 penalty, 1 power) over Income Tax Act ss. 96 to 103 (partnerships) and ss. 104 to 108 (trusts, including the 21-year deemed disposition at s. 104(4); extending pilot-ita s. 104(2) without duplicating it). Statement hash: stmt-06a3479a, from claim issue 93. Drafted by Google Gemini (Antigravity); independently audited blind across both English and French I-3.3.xml by Anthropic Claude Fable 5.2 (claude-fable-5-2). 313 override edges (75 resolved inside the block, 238 marked unencoded), 221 definition links, 50 typed formulas, 49 theorems in CaLaw/Rules/PartnershipsTrusts.lean (13 closing/partition, 16 combination-edge, 16 golden, 4 interaction), 21 public theorems in CaLaw/Rules/PartnershipsTrustsProperties.lean, and 106 passing boundary theorems in tests/boundary/BoundaryPartnershipsTrusts.lean (4 disclosed discrimination notes on s. 96(6)(a)-(b) $8,000 cap, directly covered by golden/interaction theorems and late97_2Penalty_le_8000). Tools/accounting.py: 'accounting: 196 rules, 251 unaccounted items' (227 defLinks/D1 false positives from descriptive quotes, 18 overrides/T1 sibling-split/descriptive false positives, 1 formula/T4 sibling-split on ITA-107-2, 5 amounts/N1 fraction-matcher items carried in amounts/formulas). Tools/comparators.py (EN+FR): 'comparator accounting: 50 formula rules, 9 unaccounted items' (all 9 adjudicated phrasing false positives: nil/zéro for 0, FR cap/floor phrases, and EN conditional excess). Named gaps: terms defined outside ss. 96-108 (s. 248(1) general definitions such as personal trust, disposition, cost amount, SIFT partnership/trust, mutual fund trust, graduated rate estate, specified member; s. 110.6(1) gains limits; s. 126(7) foreign taxes; prescribed rules in the Regulations) are referenced rather than re-encoded; Design Plan v2 prose conditions remain in `conditions` as marked debt."
+    "notes": "196 rules (128 definition, 23 permission, 20 duty, 18 applicationGate, 4 prohibition, 2 penalty, 1 power) over Income Tax Act ss. 96 to 103 (partnerships) and ss. 104 to 108 (trusts, including the 21-year deemed disposition at s. 104(4); extending pilot-ita s. 104(2) without duplicating it). Statement hash: stmt-06a3479a, from claim issue 93. Drafted by Google Gemini (Antigravity); independently audited blind across both English and French I-3.3.xml by Anthropic Claude Fable 5.2 (claude-fable-5-2). 313 override edges (75 resolved inside the block, 238 marked unencoded), 221 definition links, 50 typed formulas, 49 theorems in CaLaw/Rules/PartnershipsTrusts.lean (13 closing/partition, 16 combination-edge, 16 golden, 4 interaction), 21 public theorems in CaLaw/Rules/PartnershipsTrustsProperties.lean, and 108 passing boundary theorems in tests/boundary/BoundaryPartnershipsTrusts.lean (including flips and shifts of the s. 96(6)(a)-(b) $8,000 cap). Tools/accounting.py: 'accounting: 196 rules, 251 unaccounted items' (227 defLinks/D1 false positives from descriptive quotes, 18 overrides/T1 sibling-split/descriptive false positives, 1 formula/T4 sibling-split on ITA-107-2, 5 amounts/N1 fraction-matcher items carried in amounts/formulas). Tools/comparators.py (EN+FR): 'comparator accounting: 50 formula rules, 9 unaccounted items' (all 9 adjudicated phrasing false positives: nil/zéro for 0, FR cap/floor phrases, and EN conditional excess). Named gaps: terms defined outside ss. 96-108 (s. 248(1) general definitions such as personal trust, disposition, cost amount, SIFT partnership/trust, mutual fund trust, graduated rate estate, specified member; s. 110.6(1) gains limits; s. 126(7) foreign taxes; prescribed rules in the Regulations) are referenced rather than re-encoded; Design Plan v2 prose conditions remain in `conditions` as marked debt."
    },
    {
     "id": "ita-anti-avoidance",
@@ -1626,17 +1626,21 @@
     "id": "cc-dangerous-offenders",
     "title": "Dangerous offenders",
     "act": "Criminal Code (C-46)",
-    "status": "unclaimed",
-    "holder": null,
-    "claimedOn": null,
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-20",
     "landedOn": null,
-    "updated": "2026-12-13",
+    "updated": "2026-12-20",
     "dependsOn": [
-     "pilot-cc"
+     "pilot-cc",
+     "cc-foundations-general",
+     "cc-appeals-supreme-court",
+     "cc-jury-qualifications-empanelling",
+     "cc-jury-prior-convictions-jurisdiction"
     ],
-    "rules": 0,
+    "rules": 75,
     "scope": "Part XXIV, ss. 752 to 761 (dangerous offenders and long-term offenders). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
-    "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975."
+    "notes": "75 rules in CaLaw/Rules/CcDangerousOffenders.lean covering 17 live sections of Part XXIV plus three s. 2 definitions. Section 756 is repealed. Maintainer recovery of #1793 after IntoTheDerk’s sizing and initial work. Independent same-family reading in contributions/cc-dangerous-offenders found 67/72 clean. Applied one kind, two actor, one conditions and one override correction. All 75 passed rejudgment. Accounting flags concern supervision wording (six), evidentiary absence (one), and eight uses of court in distinct jurisdictions or institutional titles. External parole supervisor definition in CCRA 99(1). Statement hash: stmt-c1a25fc5, from claim issue 1793."
    },
    {
     "id": "cc-preliminary-inquiry-jurisdiction",
@@ -3594,7 +3598,7 @@
     ],
     "rules": 21,
     "scope": "Part IX, Division VIII, Subdivision B (ss. 281–285, including decimal sections). First child approved on #1136 under parent #883.",
-    "notes": "21 rules, 5 override edges and 3 typed formulas in CaLaw/Rules/EtaAdminReliefDirectPenalties.lean. Accounting found zero unaccounted items. Comparator scan identified three French C1 pattern gaps adjudicated in the separate bilingual reading at verifications/eta-admin-relief-direct-penalties/second-reading-2026-12-15.md. Generated boundary suite passes six cases with one cap-shift gap, addressed by targeted cap-edge cases in the slice. Statement hash: stmt-cb1b0747, from claim issue 1136."
+    "notes": "21 rules, 5 override edges and 3 typed formulas in CaLaw/Rules/EtaAdminReliefDirectPenalties.lean. Accounting found zero unaccounted items. Comparator scan identified three French C1 pattern gaps adjudicated in the separate bilingual reading at verifications/eta-admin-relief-direct-penalties/second-reading-2026-12-15.md. Generated boundary suite passes seven cases, including a cap-shift check alongside the targeted cap-edge cases in the slice. Statement hash: stmt-cb1b0747, from claim issue 1136."
    },
    {
     "id": "eta-admin-penalty-special-regimes",
@@ -3985,6 +3989,91 @@
     "rules": 4,
     "scope": "Canada Labour Code s. 230(1), (1.1), (2.2) and (3). Verify alternative performance, service tiers, statement deadlines and layoff deeming.",
     "notes": "Owner-requested pilot. See semantic/labour.md. SHA-256 of scope: stmt-302b8f43."
+   },
+   {
+    "id": "cc-property-sentencing-gates",
+    "title": "Property offence sentencing gates",
+    "act": "Criminal Code (C-46)",
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-20",
+    "landedOn": null,
+    "updated": "2026-12-20",
+    "dependsOn": [
+     "cc-foundations-general",
+     "cc-theft-robbery"
+    ],
+    "rules": 4,
+    "scope": "Part IX, ss. 334.1, 346.1, 348.1; supplemental split approved on #976",
+    "notes": "Four rules in CaLaw/Rules/PropertySentencingGates.lean, generated by tools/rules_cc-property-sentencing-gates.py. Two unencoded references preserving s. 718.2, four definition links to s. 2. The s. 52.1(2) essential infrastructure and s. 2 dwelling-house definitions remain named gaps. The s. 322 theft provision is an external provider for stealing; fraudulently remains a case-law term. Section 346.1 applies to offences committed on or after 2026-07-15 under S.C. 2026, c. 11, s. 58(1), with commencement under s. 84(1). Temporal applicability is prose debt under Design Plan v2. Independent Codex and Gemini 4 Neon readings recorded in verifications/cc-property-sentencing-gates/. Export SHA-256 2a0aa603b398165c5313ec560689710b0c56cb0d92aeb93c0c74e16caf642452. Parent #976, statement hash stmt-6f9f8b01; first supplemental child #1817."
+   },
+   {
+    "id": "cc-mail-property",
+    "title": "Mail property",
+    "act": "Criminal Code (C-46)",
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-20",
+    "landedOn": null,
+    "updated": "2026-12-20",
+    "dependsOn": [
+     "cc-foundations-general",
+     "cc-theft-robbery"
+    ],
+    "rules": 11,
+    "scope": "Part IX, ss. 345, 356; supplemental split approved on #976",
+    "notes": "11 rules cover ss. 345 and 356, including distinct offence routes, proof of value and penalties. The English and French modifier scope in s. 356(1)(a.1) is recorded. The s. 322 theft provider is linked; s. 2 steal and indictment remain named gaps. Independent Codex and Gemini 4 Neon readings are recorded in verifications/cc-mail-property/. Export SHA-256 54ec28d041e433f41fe46dc8b7d170060e45f28c84d226f1b256e45ece6ca083. Supplemental split on #976, statement hash stmt-6f9f8b01."
+   },
+   {
+    "id": "cc-criminal-interest",
+    "title": "Criminal interest",
+    "act": "Criminal Code (C-46)",
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-20",
+    "landedOn": null,
+    "updated": "2026-12-20",
+    "dependsOn": [
+     "cc-foundations-general"
+    ],
+    "rules": 27,
+    "scope": "Part IX, ss. 347, 347.01, 347.1; supplemental split approved on #976",
+    "notes": "27 rules cover ss. 347, 347.01 and 347.1, with eight override edges and 25 definition links. The distinct S.C. 2023, c. 26, ss. 614 and 615 transitions are recorded in the affected Code rules, with commencement under SI/2024-25. External legislation and regulations remain named dependencies. Five lexical accounting flags are adjudicated in verifications/cc-criminal-interest/accounting-adjudication.md. Independent Codex and Gemini 4 Neon readings are recorded in verifications/cc-criminal-interest/. Export SHA-256 45578e37fb5e0a160546a02b85534cc02f406e3a4bb4947a46362ce006d11e88. Supplemental split approved on #976, statement hash stmt-6f9f8b01."
+   },
+   {
+    "id": "cc-property-instruments",
+    "title": "Property instruments",
+    "act": "Criminal Code (C-46)",
+    "status": "done",
+    "holder": "chorlacher",
+    "claimedOn": "2026-12-20",
+    "landedOn": null,
+    "updated": "2026-12-20",
+    "dependsOn": [
+     "cc-foundations-general",
+     "cc-theft-robbery",
+     "cc-assaults"
+    ],
+    "rules": 26,
+    "scope": "Part IX, ss. 351–353.1; supplemental split approved on #976",
+    "notes": "26 rules in CaLaw/Rules/CcPropertyInstruments.lean, generated by tools/rules_cc-property-instruments.py. Covers Criminal Code Part IX, ss. 351-353.1 (break-in instruments, disguise with intent, coin-operated and currency exchange device instruments, automobile master keys, and VIN tampering). 2 encoded override edges (s. 353(1.1) -> 353(1), s. 353.1(3) -> 353.1(1)), 9 definitions (3 local: CC-353-5-KEY, CC-353-5-LICENCE, CC-353.1-2; 6 external: CC-2-PERSON, CC-2-AG, CC-2-PO, CC-4-3, CC-321-BREAK, CC-348-3), 5 statutory imprisonment ceilings, 7 golden cases, and 8 Lean golden assertions. Named external gaps: motor vehicle (s. 2) and general summary penalty ceiling (s. 787). Prose conditions marked debt under Design Plan v2. Export SHA-256 b4882ce17ccf4c589ca2d76b68483b7545b371c993903f13d34a6fbddd2a4ec7. Parent #976, Statement hash: stmt-6f9f8b01; claim #1826. Second reading recorded in verifications/cc-property-instruments/grok-bot-bilingual-reading.md. Drafting family: Grok Bot. Cross-family recheck by OpenAI Codex GPT-6 recorded in the PR #1828 reviews; that record clears the judgement queue."
+   },
+   {
+    "id": "cc-trafficking-stolen-property",
+    "title": "Trafficking in stolen property",
+    "act": "Criminal Code (C-46)",
+    "status": "done",
+    "holder": "chorlacher",
+    "claimedOn": "2026-12-20",
+    "landedOn": null,
+    "updated": "2026-12-20",
+    "dependsOn": [
+     "cc-foundations-general",
+     "cc-theft-robbery"
+    ],
+    "rules": 9,
+    "scope": "Part IX, ss. 355.1–355.5, 357, 358; supplemental split approved on #976",
+    "notes": "CaLaw/Rules/CcTraffickingStolenProperty.lean, generated by tools/rules_cc-trafficking-stolen-property.py (Claim #1825; supplemental Part IX split approved on #976; sibling of #1817). Covers 7 live sections (ss. 355.1–355.5, 357, 358) in 9 rules (2 definition, 4 prohibition, 3 penalty), 0 override edges, 14 definition links across CC-2-PERSON, CC-2-PROP, CC-4-3 and CC-355.1, 5 golden cases, and 12 semantic theorems. Statement hash: stmt-6f9f8b01. Second reading recorded in verifications/cc-trafficking-stolen-property/grok-bot-bilingual-reading.md; final export SHA-256 7a69b102427b3f8a654095017324b9ad5b46b7820418c15eadd8c6e966cb9fde. Drafting family: Grok Bot. Cross-family recheck by OpenAI Codex GPT-6 recorded in the PR #1827 review of 2026-12-20T20:38:27Z; that record clears the judgement queue."
    }
   ],
   "federalPicture": {
@@ -4006,11 +4095,11 @@
      "refsToTombstones": 149
     },
     "coverage": {
-     "blocksDone": 211,
-     "blocksTotal": 212
+     "blocksDone": 217,
+     "blocksTotal": 217
     },
     "lifting": {
-     "blocksLifted": 79,
+     "blocksLifted": 81,
      "blocksLiftClaimed": 2,
      "bilingualVerified": 0
     },
@@ -4165,10 +4254,10 @@
     "cc-summary-conviction-information-defects": "logic-lifted",
     "cc-summary-conviction-trials": "logic-lifted",
     "cc-summary-conviction-adjudication": "logic-lifted",
-    "cc-summary-peace-bond-general": "prose-encoded",
+    "cc-summary-peace-bond-general": "logic-lifted",
     "cc-summary-peace-bond-forced-marriage": "logic-lifted",
     "cc-summary-peace-bond-terrorism": "prose-encoded",
-    "cc-summary-peace-bond-intimate-partner": "prose-encoded",
+    "cc-summary-peace-bond-intimate-partner": "logic-lifted",
     "cc-summary-peace-bond-personal-injury": "prose-encoded",
     "cc-summary-recognizance-administration": "logic-lifted",
     "cc-summary-appeal-initiation-release": "logic-lifted",
@@ -4232,7 +4321,12 @@
     "cc-theft-devices-misappropriation": "prose-encoded",
     "cc-false-pretences": "prose-encoded",
     "cc-forgery-documents": "prose-encoded",
-    "clc-termination": "prose-encoded"
+    "clc-termination": "prose-encoded",
+    "cc-property-sentencing-gates": "prose-encoded",
+    "cc-mail-property": "prose-encoded",
+    "cc-criminal-interest": "prose-encoded",
+    "cc-property-instruments": "prose-encoded",
+    "cc-trafficking-stolen-property": "prose-encoded"
    },
    "blockLiftClaims": {
     "pilot-cc": {
@@ -5149,9 +5243,9 @@
      "lastProgress": null
     },
     "cc-appeals-miscarriages": {
-     "state": "unclaimed",
-     "claimant": null,
-     "issue": null,
+     "state": "claimed",
+     "claimant": "richardsondx",
+     "issue": 1832,
      "pr": null,
      "lastProgress": null
     },
@@ -5330,11 +5424,13 @@
      "liftPr": 1592
     },
     "cc-summary-peace-bond-general": {
-     "state": "claimed",
-     "claimant": "richardsondx",
-     "issue": 1809,
-     "pr": 1810,
-     "lastProgress": "2026-12-20"
+     "state": "lifted",
+     "claimant": null,
+     "issue": null,
+     "pr": null,
+     "lastProgress": null,
+     "lifter": "richardsondx",
+     "liftPr": 1810
     },
     "cc-summary-peace-bond-forced-marriage": {
      "state": "lifted",
@@ -5353,18 +5449,20 @@
      "lastProgress": null
     },
     "cc-summary-peace-bond-intimate-partner": {
-     "state": "claimed",
-     "claimant": "richardsondx",
-     "issue": 1807,
-     "pr": 1808,
-     "lastProgress": "2026-12-20"
-    },
-    "cc-summary-peace-bond-personal-injury": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": "richardsondx",
+     "liftPr": 1808
+    },
+    "cc-summary-peace-bond-personal-injury": {
+     "state": "claimed",
+     "claimant": "richardsondx",
+     "issue": 1830,
+     "pr": 1831,
+     "lastProgress": "2026-12-20"
     },
     "cc-summary-recognizance-administration": {
      "state": "lifted",
@@ -5876,6 +5974,41 @@
      "issue": null,
      "pr": null,
      "lastProgress": null
+    },
+    "cc-property-sentencing-gates": {
+     "state": "unclaimed",
+     "claimant": null,
+     "issue": null,
+     "pr": null,
+     "lastProgress": null
+    },
+    "cc-mail-property": {
+     "state": "unclaimed",
+     "claimant": null,
+     "issue": null,
+     "pr": null,
+     "lastProgress": null
+    },
+    "cc-criminal-interest": {
+     "state": "unclaimed",
+     "claimant": null,
+     "issue": null,
+     "pr": null,
+     "lastProgress": null
+    },
+    "cc-property-instruments": {
+     "state": "unclaimed",
+     "claimant": null,
+     "issue": null,
+     "pr": null,
+     "lastProgress": null
+    },
+    "cc-trafficking-stolen-property": {
+     "state": "unclaimed",
+     "claimant": null,
+     "issue": null,
+     "pr": null,
+     "lastProgress": null
     }
    }
   }
@@ -6045,6 +6178,11 @@
    "block": "cc-custody-sentence-calculation",
    "encoded": 26,
    "verified": 26
+  },
+  {
+   "block": "cc-dangerous-offenders",
+   "encoded": 75,
+   "verified": 0
   },
   {
    "block": "cc-defamatory-libel",
@@ -6934,6 +7072,31 @@
   {
    "block": "pilot-ita",
    "encoded": 31,
+   "verified": 0
+  },
+  {
+   "block": "cc-property-sentencing-gates",
+   "encoded": 4,
+   "verified": 0
+  },
+  {
+   "block": "cc-mail-property",
+   "encoded": 11,
+   "verified": 0
+  },
+  {
+   "block": "cc-criminal-interest",
+   "encoded": 27,
+   "verified": 0
+  },
+  {
+   "block": "cc-property-instruments",
+   "encoded": 26,
+   "verified": 0
+  },
+  {
+   "block": "cc-trafficking-stolen-property",
+   "encoded": 9,
    "verified": 0
   }
  ]

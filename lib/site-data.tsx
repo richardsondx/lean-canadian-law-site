@@ -22,7 +22,7 @@ import type { Block } from "@/lib/claims";
 import { MEANING_COVERAGE_URL, parseMeaningCoverage, type MeaningCoverage } from "@/lib/meaning";
 import contributorSnapshot from "@/data/contributor-snapshot.json";
 import snapshot from "@/data/coverage-snapshot.json";
-import { liftOverlay, validatePair } from "./coverage-pair.mjs";
+import { consistentLifts, liftOverlay, validatePair } from "./coverage-pair.mjs";
 import progress from "@/data/progress.json";
 import bakedChallengesJson from "@/lib/challenges-baked.json";
 
@@ -49,6 +49,7 @@ type RulesRegistry = { blocks: Block[]; rulesByBlock: Record<string, number> };
 
 export interface SiteData extends RulesRegistry {
   liveRules?: RulesRegistry;
+  liveLifts?: FederalPicture;
   regionalGates?: import("./regional-tasks").Evidence["gates"];
   generatedAt: string | null;
   counts: typeof bakedCounts;
@@ -481,7 +482,7 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
         const raw = fresh ? j : { ...j, ...contributorSnapshot };
         setData({ ...merge({ ...raw, ...snapshot.registry,
           federalPicture: liftOverlay(snapshot.registry, j),
-        }), liveRules });
+        }), liveRules, liveLifts: consistentLifts(j) ? merge(raw).federalPicture : undefined });
         return { raw, j, liveRules };
       });
     const report = fetch(MEANING_COVERAGE_URL, options)

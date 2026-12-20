@@ -56,3 +56,19 @@ test("build can include a new untargeted block while live work stays gated", () 
   assert.equal(built.totals.verified,2);
   assert.equal(r.blocks.length,2);
 });
+
+import { consistentLifts } from "../lib/coverage-pair.mjs";
+test("Logic can advance independently only with complete matching stage counts", () => {
+  const picture = {
+    layers: {coverage: {blocksDone: 2}, lifting: {blocksLifted: 1, blocksLiftClaimed: 1, bilingualVerified: 0}},
+    blockStages: {a:"logic-lifted", b:"prose-encoded"},
+    blockLiftClaims: {b:{state:"claimed"}},
+  };
+  const data = {...feed, federalPicture: picture};
+  assert.equal(consistentLifts(data), true);
+  picture.layers.lifting.blocksLifted = 2;
+  assert.equal(consistentLifts(data), false);
+  picture.layers.lifting.blocksLifted = 1;
+  delete picture.blockStages.b;
+  assert.equal(consistentLifts(data), false);
+});
