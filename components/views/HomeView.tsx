@@ -124,7 +124,8 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
   const toggleGroup = (key: string, complete: boolean) =>
     setOpenGroups((s) => ({ ...s, [key]: !(s[key] ?? !complete) }));
   const live = useSiteData();
-  const picture = live.federalPicture;
+  const picture = live.liveLifts ?? live.federalPicture;
+  const liftBlocks = live.liveLifts && live.liveRules ? live.liveRules.blocks : live.blocks;
   const { blocks, rulesByBlock } = live.liveRules ?? live;
   const done = blocks.filter((b) => b.status === "done");
   const taken = (b: (typeof blocks)[number]) => {
@@ -146,7 +147,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
     .filter((g) => g.items.length > 0);
   const liftGroups = (() => {
     const byAct = new Map<string, (typeof blocks)[number][]>();
-    for (const b of live.blocks) {
+    for (const b of liftBlocks) {
       if (b.status !== "done") continue;
       if (!byAct.has(b.act)) byAct.set(b.act, []);
       byAct.get(b.act)!.push(b);
@@ -512,7 +513,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
           <span>{d.layer3}</span>
           <LayerTip layer={3} />
         </p>
-        <CompletedLayer title={lang === "fr" ? "Logique formalisée" : "Logic lifted"} done={done.filter(b => pictureStage(picture, b.id) !== "prose-encoded" && !liftClaimFor(picture, b.id)).length} total={blocks.length}>
+        <CompletedLayer title={lang === "fr" ? "Logique formalisée" : "Logic lifted"} done={liftBlocks.filter(b => b.status === "done" && pictureStage(picture, b.id) !== "prose-encoded" && !liftClaimFor(picture, b.id)).length} total={liftBlocks.length}>
         <div className="card map-panel logic-panel">
           <p style={{ margin: 0 }}>
             {fill(d.liftingLine, {
@@ -522,7 +523,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
             })}
           </p>
           {(() => {
-            const doneCount = live.blocks.filter((b) => b.status === "done").length;
+            const doneCount = liftBlocks.filter((b) => b.status === "done").length;
             const liftedN = picture.layers.lifting.blocksLifted;
             const claimedN =
               picture.layers.lifting.blocksLiftClaimed ??
