@@ -18,3 +18,10 @@ for (const stage of ["logic-lifted","bilingual-m3-verified"]) {
 }
 assert.equal(meaningBlocker("done",undefined,{pr:2},0),undefined);
 assert.equal(meaningBlocker("done",undefined,null,1),undefined);
+
+import { rulesProgress } from "../lib/federal-gates.ts";
+const snapshot = {blocks: [base, block], claimsByBlock: {}};
+assert.deepEqual(rulesProgress(snapshot), {done: 1, total: 2, busy: 0});
+const liveRules = {blocks: [base, {...block, status: "done"}, {id: "new", status: "claimed"}]};
+assert.deepEqual(rulesProgress({...snapshot, liveRules}), {done: 2, total: 3, busy: 1});
+assert.deepEqual(rulesProgress({...snapshot, claimsByBlock: {target: {issue: 1}}}), {done: 1, total: 2, busy: 1});

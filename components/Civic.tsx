@@ -10,15 +10,16 @@ import { ProvinceCards } from "./Regions";
 import Link from "next/link";
 import { useState } from "react";
 import { useLanguage } from "./LanguageProvider";
-import { rulesBlocker, meaningBlocker } from "@/lib/federal-gates";
+import { rulesBlocker, meaningBlocker, rulesProgress } from "@/lib/federal-gates";
 import { layerHistory } from "@/lib/completion";
 import { displayStatus, useSiteData } from "@/lib/site-data";
 import { blockRulesCount, statusClass } from "@/lib/data";
 import { actLabel, blockTitle, jurName } from "@/lib/i18n";
 
-export function useCivic() {
+export function useCivic(rulesOnly = false) {
   const { lang } = useLanguage(),
-    live = useSiteData();
+    data = useSiteData(),
+    live = rulesOnly && data.liveRules ? { ...data, ...data.liveRules } : data;
   const tr = (en: string, fr: string) => (lang === "fr" ? fr : en);
   const fmt = (n: number) =>
     n.toLocaleString(lang === "fr" ? "fr-CA" : "en-CA");
@@ -176,7 +177,8 @@ export function Landing() {
 }
 export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "meaning" }) {
   const ledger = !!layer;
-  const { groups, live, tr, fmt, provinces, built, lang } = useCivic();
+  const { groups, live, tr, fmt, provinces, built, lang } = useCivic(layer === "rules");
+  const rules = rulesProgress(live);
   const done = groups.reduce((n, g) => n + g.done, 0),
     open = groups.reduce((n, g) => n + g.open, 0),
     total = live.blocks.length;
@@ -247,9 +249,9 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
     ],
     [
       tr("02 · Rules written", "02 · Règles rédigées"),
-      done,
-      total,
-      total - open - done,
+      rules.done,
+      rules.total,
+      rules.busy,
       "#federal-map",
     ],
     [
@@ -381,7 +383,7 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
                   </span>
                   <b>
                     {max
-                      ? ((n / max) * 100).toLocaleString(lang + "-CA", {
+                      ? (i === 1 && n < max ? Math.min(99, n / max * 100) : n / max * 100).toLocaleString(lang + "-CA", {
                           maximumFractionDigits: i === 3 ? 2 : 0,
                         })
                       : 0}

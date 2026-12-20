@@ -23,3 +23,12 @@ export function meaningBlocker(status: string | undefined, stage: string | undef
   if (status !== "done") return "rules";
   if (!logicComplete(stage)) return "logic";
 }
+
+// Rules may land before the corresponding Meaning replay is published.
+export function rulesProgress(data: { blocks: Block[]; liveRules?: { blocks: Block[] }; claimsByBlock: Record<string, unknown> }) {
+  const blocks = data.liveRules?.blocks ?? data.blocks;
+  const done = blocks.filter(b => b.status === "done").length;
+  const busy = blocks.filter(b => b.status !== "done" &&
+    (b.status !== "unclaimed" || data.claimsByBlock[b.id] || b.holder || b.pr)).length;
+  return { done, busy, total: blocks.length };
+}
