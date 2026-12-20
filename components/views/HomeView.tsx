@@ -1,5 +1,5 @@
 "use client";
-import CompletedLayer from "@/components/CompletedLayer";
+import CompletedLayer, { LayerFaces } from "@/components/CompletedLayer";
 import { proofForLift, reuseLabel, integrationLabel } from "@/lib/lift";
 import FederalText from "../FederalText";import Meaning from "../Meaning";
 import { displayDate, torontoDay } from "@/lib/toronto.mjs";
@@ -127,6 +127,10 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
   const picture = live.federalPicture;
   const { blocks, rulesByBlock } = live.liveRules ?? live;
   const done = blocks.filter((b) => b.status === "done");
+  const rulesPeople = new Map(blocks.map(b => [
+    b.id,
+    mergeBlockContributors(b, live.contributorsByBlock[b.id] ?? []),
+  ]));
   const taken = (b: (typeof blocks)[number]) => {
     const st = displayStatus(b, live.claimsByBlock);
     return st === "claimed" || st === "in-review" || st === "claim-waiting";
@@ -179,7 +183,15 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
           <span>{d.layer2}</span>
           <LayerTip layer={2} />
         </p>
-        <CompletedLayer title={t.rulesTitle} done={done.length} total={blocks.length}>
+        <CompletedLayer
+          title={t.rulesTitle}
+          done={done.length}
+          total={blocks.length}
+          credit={<LayerFaces getNames={() => done.flatMap(b => [
+            ...rulesPeople.get(b.id)!.map(p => p.github),
+            ...(live.judgingHistory[b.id] ?? []).map(record => record.judge),
+          ])} />}
+        >
         <div className="card map-panel rules-panel">
           <div className="rulesHeading">
             <h3>{t.rulesTitle}</h3>
@@ -266,12 +278,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
             const gPeople = [
               ...new Map(
                 g.items
-                  .flatMap((b) =>
-                    mergeBlockContributors(
-                      b,
-                      live.contributorsByBlock[b.id] ?? [],
-                    ),
-                  )
+                  .flatMap(b => rulesPeople.get(b.id)!)
                   .map((p) => [p.github, p] as const),
               ).values(),
             ];
@@ -340,10 +347,7 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
                         : rules !== null && rules > 0
                           ? t.readyWrittenOnly
                           : null;
-                    const people = mergeBlockContributors(
-                      b,
-                      live.contributorsByBlock[b.id] ?? [],
-                    );
+                    const people = rulesPeople.get(b.id)!;
                     const claim = live.claimsByBlock[b.id] ?? null;
                     // The one person the card names: the writer on a done
                     // block, the claimant on a claimed one. The rest of
@@ -512,7 +516,12 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
           <span>{d.layer3}</span>
           <LayerTip layer={3} />
         </p>
-        <CompletedLayer title={lang === "fr" ? "Logique formalisée" : "Logic lifted"} done={done.filter(b => pictureStage(picture, b.id) !== "prose-encoded" && !liftClaimFor(picture, b.id)).length} total={blocks.length}>
+        <CompletedLayer
+          title={lang === "fr" ? "Logique formalisée" : "Logic lifted"}
+          done={done.filter(b => pictureStage(picture, b.id) !== "prose-encoded" && !liftClaimFor(picture, b.id)).length}
+          total={blocks.length}
+          credit={<LayerFaces getNames={() => done.map(b => liftRecordFor(picture, b.id)?.lifter)} />}
+        >
         <div className="card map-panel logic-panel">
           <p style={{ margin: 0 }}>
             {fill(d.liftingLine, {

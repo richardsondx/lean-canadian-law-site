@@ -1,5 +1,5 @@
 "use client";
-import CompletedLayer from "@/components/CompletedLayer";
+import CompletedLayer, { LayerFaces } from "@/components/CompletedLayer";
 import { useEffect } from "react";
 import { useCivic } from "./Civic";
 import BlockCredits from "./BlockCredits";
@@ -74,12 +74,25 @@ export default function Meaning() {
       .map((pr) => [pr.block, pr] as const)
       .reverse(),
   );
+  const creditNames = (b: Block, contributors: { github: string }[]) => [
+    live.meaningClaims?.[b.id]?.claimant,
+    mergedProofs.get(b.id)?.author,
+    ...contributors.map(person => person.github),
+    ...(live.judgingHistory[b.id] ?? []).map(record => record.judge),
+  ];
   return (
     <section id="layer4" className="meaningSection">
       <p className="layer-label">
         {tr("Layer 4 · Meaning", "Couche 4 · Sens")}
       </p>
-      <CompletedLayer title={tr("Meaning verified", "Sens vérifié")} done={eligible.filter(b => full(b.id)).length} total={live.blocks.length}>
+      <CompletedLayer
+        title={tr("Meaning verified", "Sens vérifié")}
+        done={eligible.filter(b => full(b.id)).length}
+        total={live.blocks.length}
+        credit={<LayerFaces getNames={() => eligible.flatMap(b =>
+          creditNames(b, mergeBlockContributors(b, live.contributorsByBlock[b.id] ?? []))
+        )} />}
+      >
       <div className="card map-panel meaning-panel">
         <CoverageStatus />
         <div className="meaning-heading">
@@ -200,12 +213,7 @@ export default function Meaning() {
                         </span>
                       </a>
                       <BlockCredits
-                        names={[
-                          held?.claimant,
-                          mergedProof?.author,
-                          ...contributors.map((person) => person.github),
-                          ...(live.judgingHistory[b.id] ?? []).map((record) => record.judge),
-                        ]}
+                        names={creditNames(b, contributors)}
                         pr={held ? held.pr : mergedProof?.number}
                         role={role}
                       />

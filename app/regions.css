@@ -1121,6 +1121,18 @@
   cursor: pointer;
   list-style: none;
 }
+.completedLayer > summary .taskCredit {margin:0}
+.completedLayer > summary .avatar-faces {
+  --overlap: 8px;
+  margin: 0;
+  padding-left: var(--overlap);
+  max-width: 100%;
+  flex-wrap: wrap;
+  row-gap: 4px;
+  isolation: isolate;
+}
+.completedLayer > summary .avatar-face {margin-left:calc(-1 * var(--overlap))}
+.completedLayer > summary .avatar-face-more {margin-left:-3px;min-width:26px;width:auto;padding:0 3px}
 .completedLayer > summary::-webkit-details-marker {display:none}
 .completedLayer > summary:hover {border-color:#174f40}
 .completedLayer > summary:focus-visible {outline:2px solid var(--ink);outline-offset:3px}
@@ -1133,5 +1145,6 @@
 .completedLayer:not([open]) .layerToggle > span:nth-child(2) {display:none}
 @media(max-width:600px){
   .completedLayer > summary {padding:14px;gap:10px 14px}
+  .completedLayer > summary .avatar-faces {--overlap:10px}
   .completedLayer .act-bar-name {width:100%}
 }

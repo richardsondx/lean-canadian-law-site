@@ -1,6 +1,19 @@
 "use client";
+import AvatarFaces from "./AvatarFaces";
 import type { ReactNode } from "react";
 import { useLanguage } from "./LanguageProvider";
+
+export function LayerFaces({ getNames }: { getNames: () => (string | null | undefined)[] }) {
+  const logins = new Map<string, string>();
+  for (const name of getNames()) {
+    if (name) logins.set(name.toLowerCase(), name);
+  }
+  const people = Array.from(logins.values(), github => ({
+    github,
+    avatar: `https://github.com/${github}.png?size=64`,
+  }));
+  return <AvatarFaces people={people} max={10} links={false} />;
+}
 
 export default function CompletedLayer({ title, done, total, credit, children }: {
   title: string;
