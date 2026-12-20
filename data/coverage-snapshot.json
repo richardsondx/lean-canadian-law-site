@@ -287,16 +287,16 @@
    "CaLaw.Semantics.EiBenefitRepayment"
   ]
  },
- "sha": "cd6ef3976f589531de1b58bc0c52f7591c221e80",
- "date": "2026-12-19T22:24:34Z",
+ "sha": "11c4be061f734acebc40f43457d79b673ccaf661",
+ "date": "2026-12-20T17:00:51Z",
  "registry": {
-  "generatedAt": "2026-12-19T22:23:58.161Z",
+  "generatedAt": "2026-12-20T16:53:15.810Z",
   "blocksSummary": {
-   "total": 209,
-   "done": 196,
-   "claimed": 4,
-   "unclaimed": 9,
-   "rulesWritten": 9968
+   "total": 212,
+   "done": 211,
+   "claimed": 1,
+   "unclaimed": 0,
+   "rulesWritten": 10443
   },
   "meaningClaims": {
    "ita-gst-credit": {
@@ -587,13 +587,13 @@
     "holder": "muzammilrahimi",
     "claimedOn": "2026-12-10",
     "landedOn": null,
-    "updated": "2026-12-10",
+    "updated": "2026-12-20",
     "dependsOn": [
      "ita-corp-basics"
     ],
     "rules": 223,
     "scope": "Dividends (ss. 82, 112, 121), refundable taxes (Part IV, s. 129), the capital dividend account (s. 89(1)), GRIP and LRIP, and the provisions they point to",
-    "notes": "Roadmap: Businesses 5. Depends on ita-corp-basics (merged). Covers taxable dividends and gross-up (s. 82: 10 rules), capital dividends and late elections (s. 83: 15 rules), Subdivision h corporate and dividend definitions including CDA, GRIP, LRIP, eligible dividend, EEDD, PUC, private/public/Canadian/TCC status, status-change/amalgamation/winding-up pool additions, non-CCPC elections, and eligible dividend designations (s. 89: 40 rules), inter-corporate dividend deduction, anti-avoidance denials, and all live dividend stop-loss rules (s. 112: 55 rules, excluding repealed ss. 112(2.31)-(2.34) [2026, c. 3, s. 40] and 112(4.3)), dividend tax credit (s. 121: 2 rules), dividend refund and ERDTOH/NERDTOH/AII/loss allocation/2019 transition/associated active income deeming (s. 129: 25 rules), Part III excessive capital dividend election tax (s. 184: 5 rules), Part III.1 excessive eligible dividend designation tax (s. 185.1: 5 rules), and Part IV refundable tax on assessable dividends, connected corporations, exemptions, and returns (ss. 186, 186.1, 186.2, 187: 14 rules), closed over 52 live s. 248(1) definitions. 223 rules (128 definitions, 32 duties, 24 applicationGates, 13 exemptions, 12 permissions, 7 prohibitions, 6 powers, 1 penalty), 228 override edges (127 resolved inside the block, 101 marked unencoded incl. 84 deeming edges per docs/rule-shape.md), 816 definition links, 67 combination theorems, 37 typed Expr formulas, 22 golden cases, 4 interaction theorems. Data in tools/rules_ita-dividends-integration.py, rendered to CaLaw/Rules/DividendsIntegration.lean; 44 constructive full-range proofs in CaLaw/Rules/DividendsIntegrationProperties.lean; 81 kernel-proved boundary theorems over all 37 formulas in tests/boundary/BoundaryDividendsIntegration.lean. Accounting scan (tools/accounting.py): accounting: 223 rules, 510 unaccounted items (492 defLinks/D1 lexical/ordinary-language/self-referential/out-of-block terms, 9 overrides/T1 internal/external triggers, 1 formula/T4, 8 amounts/N1 fractional sub-parts of 38 1/3% & 30 2/3% and historical rates — 0 genuine omissions). Comparator scan (tools/comparators.py, EN+FR): comparator accounting: 37 formula rules, 8 unaccounted items (recorded nil-floor and comparator phrase findings, including nil/zéro wordings). Writer: Google Gemini (Antigravity); independent cross-family blind second reading (3 sittings, EN+FR I-3.3.xml pit-date 2026-06-18 / current-date 2026-10-29) and post-fix re-judgments by Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI: PASS (0 HIGH, 0 MEDIUM remaining across all 3 sittings). Bilingual statutory discrepancies recorded in conditions: s. 83(5) (EN assessed penalty vs FR montant estimatif), s. 89(1) CDA (FR stray duplicate subtraction clause after para (e)), s. 129(2.2)(a) (EN recomputed interest vs FR dividend refund itself), s. 129(4) FII (FR repealed perte/revenu), s. 112(2.4)(b)(i) (EN 251(5)(b) vs FR 251(1)b)), and s. 112(4)(c)(i) (FR omits s. 113); spent dangling cross-reference recorded on s. 129(3.1) (former s. 129(3)(a), repealed 2018, c. 12, s. 22). Statement hash: stmt-fd3633c8, from claim issue 70."
+    "notes": "Roadmap: Businesses 5. Depends on ita-corp-basics (merged). Covers taxable dividends and gross-up (s. 82: 10 rules), capital dividends and late elections (s. 83: 15 rules), Subdivision h corporate and dividend definitions including CDA, GRIP, LRIP, eligible dividend, EEDD, PUC, private/public/Canadian/TCC status, status-change/amalgamation/winding-up pool additions, non-CCPC elections, and eligible dividend designations (s. 89: 40 rules), inter-corporate dividend deduction, anti-avoidance denials, and all live dividend stop-loss rules (s. 112: 55 rules, excluding repealed ss. 112(2.31)-(2.34) [2026, c. 3, s. 40] and 112(4.3)), dividend tax credit (s. 121: 2 rules), dividend refund and ERDTOH/NERDTOH/AII/loss allocation/2019 transition/associated active income deeming (s. 129: 25 rules), Part III excessive capital dividend election tax (s. 184: 5 rules), Part III.1 excessive eligible dividend designation tax (s. 185.1: 5 rules), and Part IV refundable tax on assessable dividends, connected corporations, exemptions, and returns (ss. 186, 186.1, 186.2, 187: 14 rules), closed over 52 live s. 248(1) definitions. 223 rules (128 definitions, 32 duties, 24 applicationGates, 13 exemptions, 12 permissions, 7 prohibitions, 6 powers, 1 penalty), 231 override edges (130 resolved inside the block, 101 marked unencoded incl. 84 deeming edges per docs/rule-shape.md), 816 definition links, 70 combination theorems, 37 typed Expr formulas, 22 golden cases, 4 interaction theorems. Data in tools/rules_ita-dividends-integration.py, rendered to CaLaw/Rules/DividendsIntegration.lean; 44 constructive full-range proofs in CaLaw/Rules/DividendsIntegrationProperties.lean; 81 kernel-proved boundary theorems over all 37 formulas in tests/boundary/BoundaryDividendsIntegration.lean. Accounting scan (tools/accounting.py): accounting: 223 rules, 510 unaccounted items (492 defLinks/D1 lexical/ordinary-language/self-referential/out-of-block terms, 9 overrides/T1 internal/external triggers, 1 formula/T4, 8 amounts/N1 fractional sub-parts of 38 1/3% & 30 2/3% and historical rates — 0 genuine omissions). Comparator scan (tools/comparators.py, EN+FR): comparator accounting: 37 formula rules, 8 unaccounted items (recorded nil-floor and comparator phrase findings, including nil/zéro wordings). Writer: Google Gemini (Antigravity); independent cross-family blind second reading (3 sittings, EN+FR I-3.3.xml pit-date 2026-06-18 / current-date 2026-10-29) and post-fix re-judgments by Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI: PASS (0 HIGH, 0 MEDIUM remaining across all 3 sittings). Bilingual statutory discrepancies recorded in conditions: s. 83(5) (EN assessed penalty vs FR montant estimatif), s. 89(1) CDA (FR stray duplicate subtraction clause after para (e)), s. 129(2.2)(a) (EN recomputed interest vs FR dividend refund itself), s. 129(4) FII (FR repealed perte/revenu), s. 112(2.4)(b)(i) (EN 251(5)(b) vs FR 251(1)b)), and s. 112(4)(c)(i) (FR omits s. 113); spent dangling cross-reference recorded on s. 129(3.1) (former s. 129(3)(a), repealed 2018, c. 12, s. 22). Statement hash: stmt-fd3633c8, from claim issue 70."
    },
    {
     "id": "ita-partnerships-trusts",
@@ -1015,93 +1015,100 @@
     "id": "cc-title-receipt-creditor-fare-frauds",
     "title": "Title, receipt, creditor and fare frauds",
     "act": "Criminal Code (C-46)",
-    "status": "unclaimed",
-    "holder": null,
-    "claimedOn": null,
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-20",
     "landedOn": null,
-    "updated": "2026-12-18",
+    "updated": "2026-12-20",
     "dependsOn": [
      "pilot-cc",
-     "cc-fraud-sentencing-orders"
+     "cc-foundations-general",
+     "cc-appeals-supreme-court"
     ],
-    "rules": 0,
+    "rules": 42,
     "scope": "Part X, ss. 385–390, 392 and 393 (8 live section labels); Steward-approved split on retained claim #1671, Ref #976",
-    "notes": "Unclaimed child of Steward-approved eight-way split on retained claim #1671, Ref #976, from cc-fraud-trade (published parent statement hash stmt-464bad8c)."
+    "notes": "42 rules, 2 override edges, 37 definition links, 48 prose conditions and 9 amount entries. Eleven scenario cases and sixteen selected Lean assertions. Scope is the approved child of #1671 under #976. The source record documents bilingual reservations and Bank Act scope. Final export SHA-256 a018154004ef9eaceb3d2b207ffde1777ff4d8fd9b777b197f29a80287e29501. Statement hash stmt-464bad8c."
    },
    {
     "id": "cc-securities-market-trade-secrets",
     "title": "Securities, market manipulation and trade secrets",
     "act": "Criminal Code (C-46)",
-    "status": "unclaimed",
-    "holder": null,
-    "claimedOn": null,
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-19",
     "landedOn": null,
-    "updated": "2026-12-18",
+    "updated": "2026-12-19",
     "dependsOn": [
      "pilot-cc",
+     "cc-appeals-supreme-court",
      "cc-fraud-sentencing-orders"
     ],
-    "rules": 0,
+    "rules": 35,
     "scope": "Part X, ss. 382, 382.1, 383, 384 and 391 (5 live section labels); Steward-approved split on retained claim #1671, Ref #976",
-    "notes": "Unclaimed child of Steward-approved eight-way split on retained claim #1671, Ref #976, from cc-fraud-trade (published parent statement hash stmt-464bad8c)."
+    "notes": "35 rules, 6 override edges, 30 definition links, 35 prose conditions and 6 amount entries. Nine scenario cases and ten selected Lean assertions. Scope is the approved child of #1671 under #976. Section 391 took effect July 1, 2020. The source record describes bilingual reservations and the full-subsection accounting links and edges. Final export SHA-256 b51ed4ab10fa2ff4f9371520b4b6baa9c61e0a47a2682a46f1d6ecd4298578ce. Statement hash stmt-464bad8c from claim #1779."
    },
    {
     "id": "cc-minerals-books-prospectus",
     "title": "Valuable minerals, falsifying books and false prospectus",
     "act": "Criminal Code (C-46)",
-    "status": "unclaimed",
-    "holder": null,
-    "claimedOn": null,
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-19",
     "landedOn": null,
-    "updated": "2026-12-18",
+    "updated": "2026-12-19",
     "dependsOn": [
      "pilot-cc",
-     "cc-fraud-sentencing-orders"
+     "cc-foundations-general",
+     "cc-assaults",
+     "cc-jury-trial-evidence",
+     "cc-jury-prior-convictions-jurisdiction",
+     "cc-appeals-supreme-court"
     ],
-    "rules": 0,
+    "rules": 55,
     "scope": "Part X, ss. 394, 394.1, 395–401, with s. 402 repeal history (9 live section labels); Steward-approved split on retained claim #1671, Ref #976",
-    "notes": "Unclaimed child of Steward-approved eight-way split on retained claim #1671, Ref #976, from cc-fraud-trade (published parent statement hash stmt-464bad8c)."
+    "notes": "55 rules, 2 override edges, 59 definition links, 69 prose conditions and 7 amount entries. Twelve scenario cases and seventeen selected Lean assertions. Scope is the approved child of #1671 under #976. Source record explains the evidentiary convention and one T1 scanner false positive. Final export SHA-256 001ace127370c8e3b5c566ef84f5417e98a42c82955064eb38030ddccd27ba52. Statement hash stmt-464bad8c."
    },
    {
     "id": "cc-identity-personation",
     "title": "Identity theft, identity fraud and personation",
     "act": "Criminal Code (C-46)",
-    "status": "unclaimed",
-    "holder": null,
-    "claimedOn": null,
+    "status": "done",
+    "holder": "IntoTheDerk",
+    "claimedOn": "2026-12-19",
     "landedOn": null,
-    "updated": "2026-12-18",
+    "updated": "2026-12-19",
     "dependsOn": [
      "pilot-cc",
-     "cc-fraud-sentencing-orders"
+     "cc-fraud-sentencing-orders",
+     "cc-summary-appeal-procedure"
     ],
-    "rules": 0,
+    "rules": 17,
     "scope": "Part X, ss. 402.1, 402.2, 403 and 405, with s. 404 repeal history (4 live section labels); Steward-approved split on retained claim #1671, Ref #976",
-    "notes": "Unclaimed child of Steward-approved eight-way split on retained claim #1671, Ref #976, from cc-fraud-trade (published parent statement hash stmt-464bad8c)."
+    "notes": "CaLaw/Rules/CcIdentityPersonation.lean, generated by tools/rules_cc-identity-personation.py. Completes the whole registry scope: Criminal Code ss. 402.1, 402.2, 403 and 405 (4 live sections), with s. 404 repeal history. 17 rules (3 definition, 7 prohibition, 1 applicationGate, 6 penalty), 0 override edges, 22 definition links across 8 definition records (2 local defined terms, one local statutory inclusion clarification, and 5 links to earlier definitions), 0 combinations, 5 golden cases, 29 prose conditions recorded as marked debt; 0 formulas. Definition closure estimate from claim issue #1763: about 20 terms. Encoded: identity information (s. 402.1), the inclusive indictable-offence list for ss. 402.2(1)-(2) (s. 402.2(3)), personating a person (s. 403(2)); person, property, Attorney General, recognizance and release order definitions linked from earlier slices; §405 resolves to definitions from cc-summary-appeal-procedure (#1631), and all four §403(1) branches link to the local §403(2) personating definition. Named gaps: fraudulently/personating mental elements and case-law meaning; knowledge/recklessness application; indictable-offence characterization beyond s. 402.2(3)'s list; intent, advantage, disadvantage, arrest, prosecution and course of justice; lawful authority or excuse; court jurisdiction and authorized-recipient status; the Criminal Code s. 2 definition of undertaking (French: promesse), for which this slice has no provider rule; and meanings supplied by referenced offences outside scope. Section 402.2(2)'s English/French mental-state phrasing difference is stated and outcomes affected by it are reserved. s. 404 is repealed and has no operative rule. Independent blind second reading: initial 14 of 17 right on every field and 3 statement corrections sustained; all 3 applied and cleared on correction-only reread. Independent blind reread after Steward feedback found 14/17 right on every field, with 3 further corrections (s. 402.2(2) bilingual condition, s. 402.2(4) actor, s. 405 bilingual list); all 3 applied and cleared on correction-only reread, final 17/17 right on every field. Six findings across both reads were applied; none remain unresolved. See verifications/cc-identity-personation/second-reading-2026-12-19.md and steward-reread-2026-12-19.md. Temporal source notes are in verifications/cc-identity-personation/source-history.md. No formulas: comparator, boundary and combination-property layers are not applicable. Reviewer-of-record, source version and date are recorded in the verification files. Parent statement hash stmt-464bad8c is retained separately; child statement hash stmt-eda754fd is computed from the exact child registry scope and matches claim #1763, PR #1765 and this completion row. Additional Gemini 4 Neon corrective review covers the four §403(1) branches and §405. The §405 undertaking term remains an unencoded section 2 definition gap. See verifications/cc-identity-personation/google-gemini-4-neon.md."
    },
    {
     "id": "cc-trademarks-wreck",
     "title": "Trademarks, trade descriptions and wreck offences",
     "act": "Criminal Code (C-46)",
-    "status": "unclaimed",
-    "holder": null,
-    "claimedOn": null,
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-20",
     "landedOn": null,
-    "updated": "2026-12-18",
+    "updated": "2026-12-20",
     "dependsOn": [
      "pilot-cc",
      "cc-fraud-sentencing-orders"
     ],
-    "rules": 0,
+    "rules": 21,
     "scope": "Part X, ss. 406–412, 414 and 415, with s. 413 repeal history (9 live section labels); Steward-approved split on retained claim #1671, Ref #976",
-    "notes": "Unclaimed child of Steward-approved eight-way split on retained claim #1671, Ref #976, from cc-fraud-trade (published parent statement hash stmt-464bad8c)."
+    "notes": "21 rules covering Criminal Code Part X ss. 406–412, 414 and 415, with s. 413 repeal history. Two local trademark-forging definition limbs, five override edges (one internal good-faith bar, four unencoded exceptions), two imprisonment maxima and one 48-hour reporting deadline. CC-2-PERSON is linked to CcAppealsSupremeCourt. Section 2 wreck and external trademark terminology remain named gaps. Section 414 is a rebuttable evidentiary rule, represented by applicationGate because no evidence kind exists. Accounting reports one T1 false positive on its internal absence-of-contrary-evidence qualifier, which is not an override. Comparator scan: zero formula rules and zero unaccounted items. Independent Gemini 4 Neon and Codex bilingual readings and correction records are in verifications/cc-trademarks-wreck/. Export SHA-256 b6d7ec644ad616ff9bfe1990a8edaba3ea2018439200351f0f3d5c237afe4fbe. Statement hash: stmt-464bad8c, from claim issue 1789."
    },
    {
     "id": "cc-public-military-stores",
     "title": "Public stores and military uniforms",
     "act": "Criminal Code (C-46)",
-    "status": "unclaimed",
-    "holder": null,
+    "status": "done",
+    "holder": "djennings016",
     "claimedOn": null,
     "landedOn": null,
     "updated": "2026-12-18",
@@ -1109,26 +1116,45 @@
      "pilot-cc",
      "cc-fraud-sentencing-orders"
     ],
-    "rules": 0,
+    "rules": 15,
     "scope": "Part X, ss. 416–421 (6 live section labels); Steward-approved split on retained claim #1671, Ref #976",
-    "notes": "Unclaimed child of Steward-approved eight-way split on retained claim #1671, Ref #976, from cc-fraud-trade (published parent statement hash stmt-464bad8c)."
+    "notes": "15 rules across Criminal Code Part X ss. 416-421 (pinned XML 2026-07-18 / current-date 2026-07-21; EN LF sha256:acfbc183b0281f0e, FR LF sha256:b55a7f16c667b5fb; generator validates both hashes and all quotes/anchors), 9 body-anchored override edges (6 lawful-authority exceptions on ss. 417(1)(a), 417(2), 419(a)-(d); 1 internal encoded s. 420(2)->420(1) statutory defence exception; 2 evidentiary deeming edges on ss. 421(1)-(2)), 6 exact Amount imprisonment caps (2 yr x3, 14 yr x2, 5 yr x1), 5 wired definition providers (CC-2-PERSON via CcAppealsSupremeCourt; CC-2-ORG and CC-2-REP via PartiesDefences; CC-2-PROP via FoundationsGeneral; local CC-417-3), and 3 Lean combination theorems. External closure gaps noted for s. 2 public stores, military, and Canadian Forces. Records amendments (S.C. 2003, c. 21, s. 6.1; S.C. 2018, c. 29, ss. 48-49; S.C. 2019, c. 25, s. 158) and EN/FR drafting nuance in s. 419(b). Standard top-level rule array exported to results/cc-public-military-stores-rules.json (LF sha256:9bb6fd5c80cb236b). Independent blind bilingual second reading (google/gemini-4-neon) passed 15/15 rules and 120/120 core fields (180 total) with 0 defects. Statement hash: stmt-464bad8c (Steward-approved eight-way split on #1671, Ref #976; closes #1774). A separate OpenAI Codex GPT-6 bilingual reading of the 15-rule export is recorded in verifications/cc-public-military-stores/codex-bilingual-reading.md."
    },
    {
-    "id": "cc-contract-intimidation-secret-commissions",
-    "title": "Breach of contract, intimidation and secret commissions",
+    "id": "cc-contract-intimidation",
+    "title": "Breach of contract and intimidation",
     "act": "Criminal Code (C-46)",
-    "status": "unclaimed",
-    "holder": null,
-    "claimedOn": null,
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-20",
     "landedOn": null,
-    "updated": "2026-12-18",
+    "updated": "2026-12-20",
     "dependsOn": [
      "pilot-cc",
      "cc-fraud-sentencing-orders"
     ],
-    "rules": 0,
-    "scope": "Part X, ss. 422, 423, 423.1–423.3, 424, 424.1, 425, 425.1 and 426, with s. 427 repeal history (10 live section labels); Steward-approved split on retained claim #1671, Ref #976",
-    "notes": "Unclaimed child of Steward-approved eight-way split on retained claim #1671, Ref #976, from cc-fraud-trade (published parent statement hash stmt-464bad8c)."
+    "rules": 42,
+    "scope": "Part X, ss. 422, 423 and 423.1–423.3 (5 live sections), approved split on #1800, Ref #1671 / #976",
+    "notes": "42 rules cover ss. 422, 423 and 423.1–423.3, with s. 423.1(2) repeal history. Thirteen internal exception edges preserve the work-stoppage saving and information-purpose defences. Five imprisonment maxima are encoded. The s. 2 person, property and Attorney General, s. 318(4) identifiable group and s. 467.1(1) criminal organization providers are linked. Section 423.2(5) and 423.1(4) definitions are local; intimate partner, highway, dwelling-house and justice system participant remain named Code definition gaps. Independent Codex and Gemini 4 Neon bilingual readings and corrections are recorded in verifications/cc-contract-intimidation/. Export SHA-256 0301ef5a7a65eab55e3a28abf73d9e13050b0c06aeaa72800c3f1064f78577c8. Approved split on #1800, retained #1671 / #976. Statement hash: stmt-464bad8c, from claim issue 1800."
+   },
+   {
+    "id": "cc-secret-commissions-related-offences",
+    "title": "Protection of persons and property, employment and secret commissions",
+    "act": "Criminal Code (C-46)",
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-20",
+    "landedOn": null,
+    "updated": "2026-12-20",
+    "dependsOn": [
+     "pilot-cc",
+     "cc-fraud-sentencing-orders",
+     "cc-appeals-supreme-court",
+     "cc-part-xi-protected-premises-recording"
+    ],
+    "rules": 25,
+    "scope": "Part X, ss. 424, 424.1, 425, 425.1 and 426 (5 live sections), with s. 427 repeal history; approved split on #1800",
+    "notes": "25 rules cover ss. 424, 424.1, 425, 425.1 and 426, with s. 427 repeal history. Four imprisonment maxima and summary branches are encoded, with local s. 426(4) agent and principal definitions and s. 2 person and organization links. Sections 431 and 431.1 are external offence references, not definitions. Section 2 internationally protected person, United Nations personnel and associated personnel remain named definition gaps. Two lexical D1 flags for employer’s agent in s. 425 are outside the scope of s. 426(4). Independent bilingual and Gemini 4 Neon reviews are recorded in verifications/cc-secret-commissions-related-offences/. Export SHA-256 4df4a1ea6eccd800b76e5d22b1d7086920eefb7407d698df7cc6f4611d834e55. Approved split on #1800, retained #1671 / #976. Statement hash: stmt-464bad8c, from claim issue 1800."
    },
    {
     "id": "cc-mischief-general",
@@ -1670,7 +1696,7 @@
     ],
     "rules": 46,
     "scope": "Part XVIII §§ 540, 541, 542, 543, 544, 545, 546, 547 and 547.1",
-    "notes": "Encoded the entire registry scope, Part XVIII ss. 540, 541, 542, 543, 544, 545, 546, 547 and 547.1, in CaLaw/Rules/CcPreliminaryInquiryEvidenceRemand.lean from tools/rules_cc-preliminary-inquiry-evidence-remand.py. 46 rules; 24 override edges (0 resolved inside the slice, 24 marked unencoded); 53 definition links; 85 prose conditions, all retained as Design Plan v2 debt; no typed formulas or monetary computations. The pre-draft closure sizing estimate was 32 semantic terms. The s. 543(2) amendment history is recorded separately: under S.C. 2019, c. 25, s. 245(2), the French-only opening and interim paragraph (b) changes took effect on 2019-09-19; a bilateral replacement of paragraph (b) followed on 2019-12-18. See the [official annual statute](https://laws-lois.justice.gc.ca/eng/annualstatutes/2019_25/FullText.html). Section 545(1) “clear days” is subject to Interpretation Act, R.S.C. 1985, c. I-21, s. 27(1); this is named as external interpretive context, not a definition encoded in the block. The counted statutory definition closure is 13 C-46 s. 2 terms: Act, appearance notice, court of criminal jurisdiction, counsel, day, justice, person/every one, prison, prosecutor, release order, undertaking, writing and summons. Five are linked to earlier completed rules (counsel, justice, person/every one, prosecutor, release order); zero are encoded in this block because s. 2 is outside scope; eight are named gaps (Act, appearance notice, court of criminal jurisdiction, day/clear days, prison, summons, undertaking and writing). Other unencoded context includes the preliminary-inquiry procedure, admissibility under other law, provincial sound-recording legislation, Forms 15/20/31, Part XVI release/remand procedures, and the Youth Criminal Justice Act where it applies. Section 542(3) is repealed and has no current rule. The block imports completed source definitions from pilot-cc and the appeals/jury definition slices; §536.5 and §548 context comes from the completed preliminary-inquiry preparation/conclusion slices. Section 543(2) parent rule carries the three child deeming edges also attached to paragraphs (a)/(b) and the second effect in paragraph (b), because accounting.py selects the full subsection XML packet for the parent rule and requires every trigger in that packet to be recorded; paragraph rules separately state each legal deeming effect. Layer 1 accounting: 46 rules, 0 unaccounted items. Earlier independent blind bilingual second reading (OpenAI Codex GPT-6 Luna, 2026-12-19; earlier 42-rule export, both pinned XMLs and rule-shape only): 42 rules checked. Initial findings were three missing CC-2 definition links on CC-543-2-RELEASE (release order now linked to the landed #1631 provider; appearance notice and undertaking are named external definition gaps), and two contestable representations: CC-541-1 omitted its subject-to-this-section edge, now added and split from the 537(1.01) edge; the duplicated 543(2) parent deeming edges are validated by a fresh corrective blind read as required for the subsection accounting packet and remain separately present on (a)/(b). The corrective read also approved the bilingual actor/kind reservation on CC-544-5. Full reading artifact: verifications/cc-preliminary-inquiry-evidence-remand/second-reading-final.md (SHA-256 56830b0ddcb710dcb2088b8aec3af8fa47a4e7da89ae7d649f648dc9090fd6fb). Comparator scan: 0 formula rules, 0 unaccounted items; not applicable. Combination properties and boundary checks are not applicable without typed formulas. Bilingual escalations retained and affected current-law conclusions withheld for s. 540(7) (credible or trustworthy / plausibles ou dignes de foi), s. 540(9) (appropriate / relevant testimony), s. 542(2) publication modes, ss. 544(1)(a) charged-offence scope and 544(1)(b)(ii) resumption threshold, and s. 544(5) opportunity/counsel phrasing. For s. 544(1)(a), English limits absconding to an inquiry into an offence the accused is charged with while French omits that qualifier; no harmonized scope is asserted. For s. 544(5), English requires counsel be given an opportunity but does not name the bearer; French separately permits counsel to call witnesses even in the accused’s absence. The English duty and French permission are separate rules; no single current-law actor/kind conclusion is asserted. Sections 546(a)-(c) use saving to preserve proceeding validity against listed defects/variances; this category strain is explained in each rule. Legal applicability: encoded text is the bilingual Criminal Code point-in-time consolidation at 2026-07-18 (XML current-date 2026-07-21). Source XML marks ss. 540, 541, 543 and 544 in force, last amended 2019; s. 542 last amended 2006; ss. 545-547.1 in force from 2003. Justice Canada records the preliminary-inquiry amendments enacted by S.C. 2019, c. 25 as coming into force 2019-09-19 ([official Justice Canada legislative background](https://www.justice.gc.ca/eng/rp-pr/csj-sjc/jsp-sjp/c75/p3.html); [enacted Bill C-75](https://www.parl.ca/DocumentViewer/en/42-1/bill/C-75/royal-assent)). Proceedings based on preliminary-inquiry requests made before that date may be governed by transition rules and are not resolved by this slice; historical versions, Interpretation Act s. 43 savings, external commencement instruments and case law are not encoded. No single retrospective applicable interval is asserted. Reviewer of record (drafting): block-contributor agent, OpenAI Codex GPT-6 Luna, 2026-12-19; source version and EN/FR hashes above. Reviewer of record (second reading): independent blind second-reader agent, OpenAI Codex GPT-6 Luna, 2026-12-19; same source version. Statement hash: stmt-b828f8ea, from claim issue 1711. Maintainer Richardson Dackam corrected the separate §540(5) exemption and §544(1)(b)(ii) resumption power, §541(2) address content and the printed §543(1)(a) reference after review. Google Gemini 4 Neon independently reviewed initial and targeted exports, ending at SHA-256 20ea5f99c52d1d82b0aab552a74727bf533a1ba256b4b3def1fc4b0c7d46907f. That pass is historical for this later corrected export. Reviewer of record (latest blind second reading): OpenAI Codex GPT-6 Luna, independent agent, 2026-12-19, pinned source as above; see corrective-reread-2026-12-19.md and latest verification record. Steward corrections separated the 543(2)(b) local issuance and appearance effects and the bilingual 544(5) formulations. The 543(2) parent retains the three child deeming edges for full-subsection XML accounting. Gemini 4 Neon reread 15 affected rules; 14 passed all fields and one structural reservation was resolved by the accounting requirement. Final export SHA-256 20ea5f99c52d1d82b0aab552a74727bf533a1ba256b4b3def1fc4b0c7d46907f. See verifications/cc-preliminary-inquiry-evidence-remand/google-gemini-4-neon-2026-12-19-steward.md. Latest final corrected export SHA-256 b8fe72ec28d2ec535c0a8ea462ecbabd3eb7978520898d3796aa3115d028c744. Independent blind reread by OpenAI Codex GPT-6 Luna, 2026-12-19, assessed 14 correction records with 0 errors: 13 English quote anchors and 11/11 English edge-word anchors exact; the French rule carries its exact French operative wording in its statement and explicitly discloses the project-required English XML quote/edge anchor convention. Reread report SHA-256 568e24246468912dd9d80f57e460216d07490d9a080a1c6e6c95487e49ba2ecc. No CBCA or provincial Securities Act intersection identified. The CC-2-RELEASE-ORDER link resolves to the landed provider block cc-summary-appeal-procedure. A final cross-family Gemini 4 Neon targeted reread of the two source-refined rules covered export 5bfa642f; it is preserved at google-gemini-4-neon-2026-12-19-steward-v2.md and is historical relative to the current digest."
+    "notes": "Encoded the entire registry scope, Part XVIII ss. 540, 541, 542, 543, 544, 545, 546, 547 and 547.1, in CaLaw/Rules/CcPreliminaryInquiryEvidenceRemand.lean from tools/rules_cc-preliminary-inquiry-evidence-remand.py. 46 rules; 24 override edges (0 resolved inside the slice, 24 marked unencoded); 52 definition links; 85 prose conditions, all retained as Design Plan v2 debt; no typed formulas or monetary computations. The pre-draft closure sizing estimate was 32 semantic terms. The s. 543(2) amendment history is recorded separately. S.C. 2019, c. 25, s. 245(2) replaced the French chapeau and s. 245(3) replaced the interim French paragraph (b), both on 2019-09-19 under s. 406. Section 245(4) replaced paragraph (b) in both languages on 2019-12-18 under s. 407. See the [official annual statute](https://laws-lois.justice.gc.ca/eng/annualstatutes/2019_25/FullText.html). Section 545(1) “clear days” is subject to Interpretation Act, R.S.C. 1985, c. I-21, s. 27(1); this is named as external interpretive context, not a definition encoded in the block. The counted statutory definition closure is 13 C-46 s. 2 terms: Act, appearance notice, court of criminal jurisdiction, counsel, day, justice, person/every one, prison, prosecutor, release order, undertaking, writing and summons. Five are linked to earlier completed rules (counsel, justice, person/every one, prosecutor, release order); zero are encoded in this block because s. 2 is outside scope; eight are named gaps (Act, appearance notice, court of criminal jurisdiction, day/clear days, prison, summons, undertaking and writing). Other unencoded context includes the preliminary-inquiry procedure, admissibility under other law, provincial sound-recording legislation, Forms 15/20/31, Part XVI release/remand procedures, and the Youth Criminal Justice Act where it applies. Section 542(3) is repealed and has no current rule. The block imports completed source definitions from pilot-cc and the appeals/jury definition slices; §536.5 and §548 context comes from the completed preliminary-inquiry preparation/conclusion slices. Section 543(2) parent rule carries the three child deeming edges also attached to paragraphs (a)/(b) and the second effect in paragraph (b), because accounting.py selects the full subsection XML packet for the parent rule and requires every trigger in that packet to be recorded; paragraph rules separately state each legal deeming effect. Layer 1 accounting: 46 rules, 0 unaccounted items. Earlier independent blind bilingual second reading (OpenAI Codex GPT-6 Luna, 2026-12-19; earlier 42-rule export, both pinned XMLs and rule-shape only): 42 rules checked. Initial findings were three missing CC-2 definition links on CC-543-2-RELEASE (release order now linked to the landed #1631 provider; appearance notice and undertaking are named external definition gaps), and two contestable representations: CC-541-1 omitted its subject-to-this-section edge, now added and split from the 537(1.01) edge; the duplicated 543(2) parent deeming edges are validated by a fresh corrective blind read as required for the subsection accounting packet and remain separately present on (a)/(b). The corrective read also approved the bilingual actor/kind reservation on CC-544-5. Full reading artifact: verifications/cc-preliminary-inquiry-evidence-remand/second-reading-final.md (SHA-256 56830b0ddcb710dcb2088b8aec3af8fa47a4e7da89ae7d649f648dc9090fd6fb). Comparator scan: 0 formula rules, 0 unaccounted items; not applicable. Combination properties and boundary checks are not applicable without typed formulas. Bilingual escalations retained and affected current-law conclusions withheld for s. 540(7) (credible or trustworthy / plausibles ou dignes de foi), s. 540(9) (appropriate / relevant testimony), s. 542(2) publication modes, ss. 544(1)(a) charged-offence scope and 544(1)(b)(ii) resumption threshold, and s. 544(5) opportunity/counsel phrasing. For s. 544(1)(a), English limits absconding to an inquiry into an offence the accused is charged with while French omits that qualifier; no harmonized scope is asserted. For s. 544(5), English requires counsel be given an opportunity but does not name the bearer; French separately permits counsel to call witnesses even in the accused’s absence. The English duty and French permission are separate rules; no single current-law actor/kind conclusion is asserted. Sections 546(a)-(c) use saving to preserve proceeding validity against listed defects/variances; this category strain is explained in each rule. Legal applicability: encoded text is the bilingual Criminal Code point-in-time consolidation at 2026-07-18 (XML current-date 2026-07-21). Source XML marks ss. 540, 541, 543 and 544 in force, last amended 2019; s. 542 last amended 2006; ss. 545-547.1 in force from 2003. Justice Canada records the preliminary-inquiry amendments enacted by S.C. 2019, c. 25 as coming into force 2019-09-19 ([official Justice Canada legislative background](https://www.justice.gc.ca/eng/rp-pr/csj-sjc/jsp-sjp/c75/p3.html); [enacted Bill C-75](https://www.parl.ca/DocumentViewer/en/42-1/bill/C-75/royal-assent)). Proceedings based on preliminary-inquiry requests made before that date may be governed by transition rules and are not resolved by this slice; historical versions, Interpretation Act s. 43 savings, external commencement instruments and case law are not encoded. No single retrospective applicable interval is asserted. Reviewer of record (drafting): block-contributor agent, OpenAI Codex GPT-6 Luna, 2026-12-19; source version and EN/FR hashes above. Reviewer of record (second reading): independent blind second-reader agent, OpenAI Codex GPT-6 Luna, 2026-12-19; same source version. Statement hash: stmt-b828f8ea, from claim issue 1711. Maintainer Richardson Dackam corrected the separate §540(5) exemption and §544(1)(b)(ii) resumption power, §541(2) address content and the printed §543(1)(a) reference after review. Google Gemini 4 Neon independently reviewed initial and targeted exports, ending at SHA-256 20ea5f99c52d1d82b0aab552a74727bf533a1ba256b4b3def1fc4b0c7d46907f. That pass is historical for this later corrected export. Reviewer of record (latest blind second reading): OpenAI Codex GPT-6 Luna, independent agent, 2026-12-19, pinned source as above; see corrective-reread-2026-12-19.md and latest verification record. Steward corrections separated the 543(2)(b) local issuance and appearance effects and the bilingual 544(5) formulations. The 543(2) parent retains the three child deeming edges for full-subsection XML accounting. Gemini 4 Neon reread 15 affected rules; 14 passed all fields and one structural reservation was resolved by the accounting requirement. Final export SHA-256 20ea5f99c52d1d82b0aab552a74727bf533a1ba256b4b3def1fc4b0c7d46907f. See verifications/cc-preliminary-inquiry-evidence-remand/google-gemini-4-neon-2026-12-19-steward.md. Previously landed corrected export SHA-256 b8fe72ec28d2ec535c0a8ea462ecbabd3eb7978520898d3796aa3115d028c744. Its separate Codex receipt is historical for the later §543/544 maintenance. The earlier Gemini receipts retain their recorded export scope. Independent blind reread by OpenAI Codex GPT-6 Luna, 2026-12-19, assessed 14 correction records with 0 errors: 13 English quote anchors and 11/11 English edge-word anchors exact; the French rule carries its exact French operative wording in its statement and explicitly discloses the project-required English XML quote/edge anchor convention. Reread report SHA-256 568e24246468912dd9d80f57e460216d07490d9a080a1c6e6c95487e49ba2ecc. No CBCA or provincial Securities Act intersection identified. The CC-2-RELEASE-ORDER link resolves to the landed provider block cc-summary-appeal-procedure. A final cross-family Gemini 4 Neon targeted reread of the two source-refined rules covered export 5bfa642f; it is preserved at google-gemini-4-neon-2026-12-19-steward-v2.md and is historical relative to the current digest. Final correction export 6fc99d8c0e91cb412141153bd5f7a6896cc4e2a0cf724124202fe8394cb7224b removes an unsupported person link and names the section 2 gaps on CC-543-2-APPEAR. Gemini 4 Neon confirmed all eight fields on the corrected rule."
    },
    {
     "id": "cc-preliminary-inquiry-conclusion",
@@ -1731,17 +1757,22 @@
     "id": "cc-trial-election-re-election",
     "title": "Trial election and re-election",
     "act": "Criminal Code (C-46)",
-    "status": "unclaimed",
-    "holder": null,
-    "claimedOn": null,
+    "status": "done",
+    "holder": "IntoTheDerk",
+    "claimedOn": "2026-12-19",
     "landedOn": null,
-    "updated": "2026-12-17",
+    "updated": "2026-12-19",
     "dependsOn": [
-     "pilot-cc"
+     "pilot-cc",
+     "cc-appeals-supreme-court",
+     "cc-jury-prior-convictions-jurisdiction",
+     "cc-jury-qualifications-empanelling",
+     "cc-summary-appeal-procedure",
+     "cc-trial-jurisdiction"
     ],
-    "rules": 0,
+    "rules": 40,
     "scope": "Part XIX §§ 560, 561, 561.1, 562 and 562.1",
-    "notes": "Unclaimed child registered under the Steward-approved ten-child split recorded on claim issue #1342. Statement hash stmt-42468a94 is computed from this exact child registry scope; no claim or draft is recorded."
+    "notes": "Complete scope in the Steward-approved ten-child split recorded on #1342. 40 rules; 17 override edges (all resolved inside the slice); 5 combination theorems; 0 definition rules. Definition closure estimate: 32 terms, with 8 linked to earlier Criminal Code slices and 24 named as gaps. All 40 rules retain prose conditions as marked debt; no typed formulas, so comparator, boundary, and combination-property checks are not applicable. Four pre-draft golden scenarios recorded. Independent blind second reading initially reviewed 38 rules and recorded 15 corrected rules / 17 field corrections: 6 actor, 1 statement, 4 conditions, and 6 definition links; all applied and rechecked, none not sustained. The second reading of the Steward-directed bilingual records reviewed 4 additional rules and 28 fields with no remaining corrections; Independent blind second reading of all 40 rules is recorded; the isolated gpt-6.2-sol reviewer was unavailable, so the required fallback reader used OpenAI Codex GPT-6 Luna (same model family as the drafter). Two French quote findings were sustained, fixed and source-rechecked; no findings remain. This does not claim cross-family credit. No CBCA or provincial Securities Act intersection. Reviewer of record: rules-block drafter OpenAI Codex GPT-6 Luna and independent blind second reader OpenAI Codex GPT-6; 2026-12-19; Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18. Reviewer of record: rules-block drafter and independent blind second reader; OpenAI Codex GPT-6 Luna; 2026-12-20; Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, Criminal Code C-46 EN/FR, point-in-time 2026-07-18. No CBCA or provincial Securities Act intersection. Statement hash: stmt-42468a94, from claim issue 1772. Final source adjudication removed three status-reference deeming edges, corrected the French actor and removed unsupported definition links. The English T1 scanner flags three lexical status references, adjudicated in verifications/cc-trial-election-re-election/source-adjudication-2026-12-20.md. Revised export SHA-256 e1103139d8110456cf59e55a3ea8c06c90f597580fc031a9440e0e84fcb17a22."
    },
    {
     "id": "cc-trial-re-election-consequences",
@@ -2000,19 +2031,19 @@
     "id": "cc-jury-trial-evidence",
     "title": "Jury trial evidence",
     "act": "Criminal Code (C-46)",
-    "status": "in-review",
-    "holder": null,
-    "claimedOn": null,
+    "status": "done",
+    "holder": "IntoTheDerk",
+    "claimedOn": "2026-12-17",
     "landedOn": null,
-    "updated": "2026-12-17",
+    "updated": "2026-12-19",
     "dependsOn": [
-     "pilot-cc"
+     "pilot-cc",
+     "cc-theft-robbery",
+     "cc-appeals-supreme-court"
     ],
-    "rules": 0,
-    "pr": 1695,
-    "prRules": 40,
+    "rules": 40,
     "scope": "Part XX: ss. 655 to 659, including 657.1 to 657.4. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
-    "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975."
+    "notes": "40 rules: 39 records across the nine scoped sections plus linked s. 2 definition CC-2-VALUABLE-MINERAL; 4 definition-kind records, 13 permissions, 15 duties, 4 powers, 4 prohibitions. Four override edges (3 internal, 1 external), 4 combination theorems, 8 Lean golden assertions, 25 definition links and 65 prose conditions. No typed formulas. Definition closure: CC-2-PERSON and CC-2-PROSECUTOR from cc-appeals-supreme-court; CC-321-FALSE-DOCUMENT and CC-321-CREDIT-CARD from cc-theft-robbery. The credit-card definition is used for the s. 342 referral, distinct from the express s. 321 false-document cross-reference. Identity information is encoded locally by reference to s. 402.1; its full definition and other gaps are named in the closure record. The legal effect of bilingual differences remains reserved. Section 656 creates a rebuttable evidentiary presumption; the kind and deeming-edge classification remain documented taxonomy limitations. Full and targeted Google Gemini 4 Neon review evidence and dispositions are in verifications/cc-jury-trial-evidence/independent-gemini-review-2026-12-19.json and independent-gemini-c1-review-2026-12-19.json; the prior Codex receipt applies to its historical export. Comparator scan clean with no typed formulas; boundary and properties are not applicable. No CBCA or provincial securities-statute intersection. Canonical statement hash stmt-098ae638, claim #1556. Source Justice Canada paired Criminal Code XML commit 855cdfc65207a6906c414e09a77d7f93267c5356, EN/FR point-in-time 2026-07-18."
    },
    {
     "id": "cc-jury-verdicts",
@@ -2166,18 +2197,21 @@
     "id": "cc-mental-disorder-hearing-procedure",
     "title": "Disposition hearing procedure",
     "act": "Criminal Code (C-46)",
-    "status": "unclaimed",
-    "holder": null,
-    "claimedOn": null,
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-19",
     "landedOn": null,
-    "updated": "2026-12-16",
+    "updated": "2026-12-19",
     "dependsOn": [
      "pilot-cc",
-     "cc-mental-disorder-definitions"
+     "cc-mental-disorder-definitions",
+     "cc-foundations-general",
+     "cc-appeals-supreme-court",
+     "cc-jury-qualifications-empanelling"
     ],
-    "rules": 0,
+    "rules": 39,
     "scope": "Part XX.1, s. 672.5 only. Split approved by Steward on claim issue #1404",
-    "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975). Recheck sizing on this single dense section before drafting."
+    "notes": "39 rules covering the operative §672.5 subsections, 3 priority edges, 148 links to 16 landed definition records and 39 prose conditions. Scope excludes repealed subsection (16). Both sources place amended subsections (13)–(13.04) at July 15, 2026. Three lexical English accounting notices are addressed in the source record; French accounting is clear. The historical same-family bilingual reread confirmed the prior export. The subsequent correction links the landed section 2 counsel definition on eight rules and records the 2015 filing-date saving and later archive comparison in the source record. A subsequent correction states both informality benchmarks and closes the transferred-accused and participating-parties definition links. Statement hash: stmt-a312f53e from claim #1755. Retains split parent #1404 and predecessor #975. Gemini 4 Neon historical and targeted reviews are recorded in verifications/cc-mental-disorder-hearing-procedure/google-gemini-4-neon-2026-12-19.md."
    },
    {
     "id": "cc-mental-disorder-publication-orders",
@@ -2613,17 +2647,18 @@
     "id": "cc-remediation-agreements-a",
     "title": "Remediation agreements A",
     "act": "Criminal Code (C-46)",
-    "status": "unclaimed",
-    "holder": null,
-    "claimedOn": null,
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-19",
     "landedOn": null,
-    "updated": "2026-12-16",
+    "updated": "2026-12-19",
     "dependsOn": [
-     "pilot-cc"
+     "pilot-cc",
+     "cc-remediation-agreements-approval"
     ],
-    "rules": 0,
+    "rules": 33,
     "scope": "Part XXII.1, ss. 715.3 to 715.33; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
-    "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII.1, ss. 715.3 to 715.33. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding."
+    "notes": "33 rules in CaLaw/Rules/CcRemediationAgreementsA.lean, generated by tools/rules_cc-remediation-agreements-a.py from the paired pinned Code. Four override edges, 71 definition links and 6 prose conditions. No typed formulas. Section 715.3 definitions and third-party authorization are already encoded in cc-remediation-agreements-approval and reused. Section 715.34 is referenced for the admissibility exception. Section 406 of S.C. 2018, c. 12 permits agreements for offences alleged before commencement and applies the Part definitions. Section 409 provides commencement on the 90th day after assent, September 19, 2018. The source pin governs current text. Accounting reports zero unaccounted items. Statement hash: stmt-4b3d5212, from claim issue #1778 and the approved parent split #1221. Section 2 representative remains an unencoded definition gap. Paragraph 715.32(2)(g) records the bilingual difference and reserves the reach of convictions elsewhere."
    },
    {
     "id": "cc-remediation-agreements-approval",
@@ -2862,21 +2897,67 @@
     "notes": "42 rules cover both sections and all 24 subsection units. 1 local exception edge, 70 definition links and 55 prose conditions. Independent bilingual source-first reading and corrected recheck passed. The corrective reread passed all 64 revised fields. The Steward record explains the youth forum, non-entry, sampling and statutory change boundaries. The cross-family verification remains open. References retained #1512 and #975. Statement hash: stmt-1c42026e, from claim issue 1591."
    },
    {
-    "id": "cc-summary-peace-bond-special",
-    "title": "Summary peace bonds for special proceedings",
+    "id": "cc-summary-peace-bond-forced-marriage",
+    "title": "Summary peace bond for forced or underage marriage",
     "act": "Criminal Code (C-46)",
-    "status": "unclaimed",
-    "holder": null,
-    "claimedOn": null,
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-19",
     "landedOn": null,
-    "updated": "2026-12-17",
+    "updated": "2026-12-19",
     "dependsOn": [
      "pilot-cc",
-     "cc-summary-conviction-commencement"
+     "cc-summary-conviction-commencement",
+     "cc-appeals-supreme-court",
+     "cc-sexual-offences",
+     "cc-conjugal-marriage",
+     "cc-summary-recognizance-administration"
     ],
-    "rules": 0,
-    "scope": "Part XXVII, ss. 810.011, 810.02 and 810.03; Steward-approved split on retained #1512, Ref #975.",
-    "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6)."
+    "rules": 21,
+    "scope": "Part XXVII, s. 810.02.",
+    "notes": "21 rules cover §810.02, all nine live subsections and all seven lettered paragraphs. Four edges, one internal, 53 definition links, 37 prose conditions marked as debt, three duration amount entries, two combination theorems and seventeen Lean golden checks. English and French accounting each report zero unaccounted items; comparator scan covers zero formula rules. The source packet preserves adult non-entry, the separate youth forum and sanctions, and the Penunsi reservation on Part XVI. The first approved child was split from cc-summary-peace-bond-special; references retained #1754, #1512 and #975. Exact child brief returned HTTP 404 in preflight. Separately computed child fingerprint stmt-b9916a25. Separate same-family source-first reread applied and cleared two statement findings, with the other 19 records unchanged. Separate Moonshot Kimi K3 initial and two corrective phases closed all 15 findings on the final disposition and rechecked the last shared passport predicate. Statement hash: stmt-34039b28, from claim issue 1754. An additional independent Gemini review of the exact export is recorded in google-gemini-4-neon-2026-12-19.md."
+   },
+   {
+    "id": "cc-summary-peace-bond-terrorism",
+    "title": "Summary peace bond for fear of a terrorism offence",
+    "act": "Criminal Code (C-46)",
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-19",
+    "landedOn": null,
+    "updated": "2026-12-19",
+    "dependsOn": [
+     "pilot-cc",
+     "cc-summary-conviction-commencement",
+     "cc-appeals-supreme-court",
+     "cc-foundations-general",
+     "cc-summary-recognizance-administration",
+     "cc-summary-peace-bond-general"
+    ],
+    "rules": 25,
+    "scope": "Part XXVII, s. 810.011.",
+    "notes": "25 rules cover all 15 subsections and six lettered paragraphs of §810.011. One internal override edge, 58 definition links, 38 prose conditions, three duration amounts, one combination theorem and 11 golden checks. The §2 terrorism offence definition and instrument classifications are named external gaps. §810.3(2)(a)/(b) powers and §810(4)/(5) are referenced, with YCJA 14(2) jurisdiction recorded in prose. English accounting reports one adjudicated D1 false positive at §810.011(15), matching the explicit federal office as a bare Attorney General term. French accounting reports zero. The §6 parent link reflects the full subsection including paragraph (b). Separate bilingual reading and Gemini full and targeted reviews are recorded. Statement hash: stmt-34039b28, from claim issue 1785."
+   },
+   {
+    "id": "cc-summary-peace-bond-intimate-partner",
+    "title": "Summary peace bond for fear of domestic violence",
+    "act": "Criminal Code (C-46)",
+    "status": "done",
+    "holder": "richardsondx",
+    "claimedOn": "2026-12-19",
+    "landedOn": null,
+    "updated": "2026-12-19",
+    "dependsOn": [
+     "pilot-cc",
+     "cc-summary-conviction-commencement",
+     "cc-appeals-supreme-court",
+     "cc-foundations-general",
+     "cc-jury-prior-convictions-jurisdiction",
+     "cc-summary-recognizance-administration"
+    ],
+    "rules": 24,
+    "scope": "Part XXVII, s. 810.03.",
+    "notes": "24 rules cover all 14 subsections and eight lettered paragraphs of §810.03. Five override edges, one internal, 55 definition links, 39 prose conditions, three duration amounts, two combination theorems and 13 Lean golden checks. English and French accounting each report zero unaccounted items. The §2 intimate partner definition, instrument classifications, Forms 23/51 and YCJA jurisdiction remain external. The §810.3 references to §810.03(7)(g)/(h) are stale against current (6)(g)/(h); their effect is reserved. The 2026 amendment and ongoing-matter transition in S.C. 2026 c.19 s.117 are documented with commencement evidence. Separate bilingual reading and Gemini full and targeted reviews are recorded. Statement hash: stmt-34039b28, from claim issue 1790."
    },
    {
     "id": "cc-summary-peace-bond-personal-injury",
@@ -3791,7 +3872,7 @@
     "landedOn": null,
     "updated": "2026-12-10",
     "dependsOn": [],
-    "rules": 166,
+    "rules": 167,
     "scope": "Part V (ss. 102-157): proof of claims (s. 124), the scheme of distribution and its priorities (s. 136), secured and preferred creditors, and the payment of dividends",
     "notes": "Statement hash: stmt-1f2803e5, from claim issue 81. 165 rules (Part V, ss. 102 to 157, at subsection grain, paragraphs where they carry their own rule): duty 47, definition 34, power 28, permission 26, prohibition 17, exemption 6, saving 5, penalty 1, applicationGate 1. 60 override edges (36 resolved inside the block, 24 marked unencoded), 8 definition links, 11 typed formulas (ss. 112, 122(1), 127(1), 128(2), 136(1)(d.01), (d.02), (e), (f), (g), (i), 147(2)), 9 golden and 2 interaction theorems and 14 edge facts in the slice, all by decide. Data in tools/rules_bia-claims-priorities.py, rendered to CaLaw/Rules/BiaClaimsPriorities.lean. Repealed s. 138, s. 137(2) and s. 155(b.1) carry no rule. Named gaps: the s. 2 terms used (claim provable in bankruptcy is filled by s. 121(1)), s. 4 arm's length and related persons, the CPP s. 3(1) terms and the federal Acts listed in s. 149(3), the prescribed date and Acts in s. 136(1)(h), the levy rate fixed by the Governor in Council (an input), ss. 3, 14.03, 16, 26, 30, 41, 73 and 84.1 outside the block, and the prescribed forms and fees. Linked to other blocks by name: ss. 81.3 to 81.6 and 70(2) (bia-property-exemptions), s. 68 (bia-surplus-income), s. 178 (bia-discharge). Not typed, stated in the rules: the s. 121(3) rebate and the ss. 122(2) and 143 interest (time spans), the s. 142(3) proportion (division by a variable). Design Plan v2: prose conditions kept as marked debt: 201 conditions on 135 rules. Comparator accounting over the 11 formula rules, English and French: 6 unaccounted items, all C3 on ss. 112, 127(1) and 128(2) (an excess with no floor words the scan recognizes), adjudicated: a balance due cannot be negative, s. 112 says 'the balance, if any', and the second reading asked for the floor on 127(1) and 128(2). Boundary suite: 22 theorems, passing; the generator recognizes no literal threshold in these shapes and produces only the all-zero and all-rich points. Roadmap: Bankruptcy and Insolvency 5."
    },
@@ -3925,11 +4006,11 @@
      "refsToTombstones": 149
     },
     "coverage": {
-     "blocksDone": 196,
-     "blocksTotal": 209
+     "blocksDone": 211,
+     "blocksTotal": 212
     },
     "lifting": {
-     "blocksLifted": 73,
+     "blocksLifted": 79,
      "blocksLiftClaimed": 2,
      "bilingualVerified": 0
     },
@@ -3989,7 +4070,8 @@
     "cc-identity-personation": "prose-encoded",
     "cc-trademarks-wreck": "prose-encoded",
     "cc-public-military-stores": "prose-encoded",
-    "cc-contract-intimidation-secret-commissions": "prose-encoded",
+    "cc-contract-intimidation": "prose-encoded",
+    "cc-secret-commissions-related-offences": "prose-encoded",
     "cc-mischief-general": "prose-encoded",
     "cc-part-xi-protected-premises-recording": "prose-encoded",
     "cc-arson-false-alarms": "prose-encoded",
@@ -4081,16 +4163,18 @@
     "cc-extraordinary-remedies-review": "prose-encoded",
     "cc-summary-conviction-commencement": "logic-lifted",
     "cc-summary-conviction-information-defects": "logic-lifted",
-    "cc-summary-conviction-trials": "prose-encoded",
+    "cc-summary-conviction-trials": "logic-lifted",
     "cc-summary-conviction-adjudication": "logic-lifted",
     "cc-summary-peace-bond-general": "prose-encoded",
-    "cc-summary-peace-bond-special": "prose-encoded",
+    "cc-summary-peace-bond-forced-marriage": "logic-lifted",
+    "cc-summary-peace-bond-terrorism": "prose-encoded",
+    "cc-summary-peace-bond-intimate-partner": "prose-encoded",
     "cc-summary-peace-bond-personal-injury": "prose-encoded",
     "cc-summary-recognizance-administration": "logic-lifted",
-    "cc-summary-appeal-initiation-release": "prose-encoded",
-    "cc-summary-appeal-procedure": "prose-encoded",
-    "cc-summary-appeal-transcript": "prose-encoded",
-    "cc-summary-appeal-law-fees": "prose-encoded",
+    "cc-summary-appeal-initiation-release": "logic-lifted",
+    "cc-summary-appeal-procedure": "logic-lifted",
+    "cc-summary-appeal-transcript": "logic-lifted",
+    "cc-summary-appeal-law-fees": "logic-lifted",
     "ei-regular-benefits": "logic-lifted",
     "ei-special-benefits": "logic-lifted",
     "ei-self-employed-benefits": "prose-encoded",
@@ -4560,7 +4644,14 @@
      "pr": null,
      "lastProgress": null
     },
-    "cc-contract-intimidation-secret-commissions": {
+    "cc-contract-intimidation": {
+     "state": "unclaimed",
+     "claimant": null,
+     "issue": null,
+     "pr": null,
+     "lastProgress": null
+    },
+    "cc-secret-commissions-related-offences": {
      "state": "unclaimed",
      "claimant": null,
      "issue": null,
@@ -5221,11 +5312,13 @@
      "liftPr": null
     },
     "cc-summary-conviction-trials": {
-     "state": "claimed",
-     "claimant": "richardsondx",
-     "issue": 1663,
-     "pr": 1664,
-     "lastProgress": "2026-12-19"
+     "state": "lifted",
+     "claimant": null,
+     "issue": null,
+     "pr": null,
+     "lastProgress": null,
+     "lifter": "richardsondx",
+     "liftPr": 1664
     },
     "cc-summary-conviction-adjudication": {
      "state": "lifted",
@@ -5237,18 +5330,34 @@
      "liftPr": 1592
     },
     "cc-summary-peace-bond-general": {
+     "state": "claimed",
+     "claimant": "richardsondx",
+     "issue": 1809,
+     "pr": 1810,
+     "lastProgress": "2026-12-20"
+    },
+    "cc-summary-peace-bond-forced-marriage": {
+     "state": "lifted",
+     "claimant": null,
+     "issue": null,
+     "pr": null,
+     "lastProgress": null,
+     "lifter": "richardsondx",
+     "liftPr": 1803
+    },
+    "cc-summary-peace-bond-terrorism": {
      "state": "unclaimed",
      "claimant": null,
      "issue": null,
      "pr": null,
      "lastProgress": null
     },
-    "cc-summary-peace-bond-special": {
-     "state": "unclaimed",
-     "claimant": null,
-     "issue": null,
-     "pr": null,
-     "lastProgress": null
+    "cc-summary-peace-bond-intimate-partner": {
+     "state": "claimed",
+     "claimant": "richardsondx",
+     "issue": 1807,
+     "pr": 1808,
+     "lastProgress": "2026-12-20"
     },
     "cc-summary-peace-bond-personal-injury": {
      "state": "unclaimed",
@@ -5267,32 +5376,40 @@
      "liftPr": 1732
     },
     "cc-summary-appeal-initiation-release": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": "richardsondx",
+     "liftPr": 1797
     },
     "cc-summary-appeal-procedure": {
-     "state": "claimed",
-     "claimant": "richardsondx",
-     "issue": 1748,
-     "pr": 1750,
-     "lastProgress": "2026-12-19"
+     "state": "lifted",
+     "claimant": null,
+     "issue": null,
+     "pr": null,
+     "lastProgress": null,
+     "lifter": "richardsondx",
+     "liftPr": 1750
     },
     "cc-summary-appeal-transcript": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": "richardsondx",
+     "liftPr": 1777
     },
     "cc-summary-appeal-law-fees": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": "richardsondx",
+     "liftPr": 1799
     },
     "ei-regular-benefits": {
      "state": "lifted",
@@ -5766,7 +5883,7 @@
  "coverage": [
   {
    "block": "bia-claims-priorities",
-   "encoded": 166,
+   "encoded": 167,
    "verified": 0
   },
   {
@@ -5915,6 +6032,11 @@
    "verified": 23
   },
   {
+   "block": "cc-contract-intimidation",
+   "encoded": 42,
+   "verified": 0
+  },
+  {
    "block": "cc-custody-administration",
    "encoded": 32,
    "verified": 32
@@ -5980,6 +6102,11 @@
    "verified": 19
   },
   {
+   "block": "cc-identity-personation",
+   "encoded": 17,
+   "verified": 0
+  },
+  {
    "block": "cc-jury-challenges-replacement",
    "encoded": 37,
    "verified": 0
@@ -6022,6 +6149,11 @@
   {
    "block": "cc-jury-trial-continuity-publication",
    "encoded": 22,
+   "verified": 0
+  },
+  {
+   "block": "cc-jury-trial-evidence",
+   "encoded": 40,
    "verified": 0
   },
   {
@@ -6090,6 +6222,11 @@
    "verified": 27
   },
   {
+   "block": "cc-mental-disorder-hearing-procedure",
+   "encoded": 39,
+   "verified": 0
+  },
+  {
    "block": "cc-mental-disorder-hearing-records",
    "encoded": 22,
    "verified": 22
@@ -6133,6 +6270,11 @@
    "block": "cc-mental-disorder-verdicts-boards",
    "encoded": 26,
    "verified": 26
+  },
+  {
+   "block": "cc-minerals-books-prospectus",
+   "encoded": 55,
+   "verified": 0
   },
   {
    "block": "cc-mischief-general",
@@ -6195,6 +6337,11 @@
    "verified": 0
   },
   {
+   "block": "cc-public-military-stores",
+   "encoded": 15,
+   "verified": 0
+  },
+  {
    "block": "cc-recognizances-default-enforcement",
    "encoded": 23,
    "verified": 23
@@ -6208,6 +6355,11 @@
    "block": "cc-records-production",
    "encoded": 65,
    "verified": 65
+  },
+  {
+   "block": "cc-remediation-agreements-a",
+   "encoded": 33,
+   "verified": 0
   },
   {
    "block": "cc-remediation-agreements-approval",
@@ -6227,6 +6379,16 @@
   {
    "block": "cc-remote-attendance-b",
    "encoded": 18,
+   "verified": 0
+  },
+  {
+   "block": "cc-secret-commissions-related-offences",
+   "encoded": 25,
+   "verified": 0
+  },
+  {
+   "block": "cc-securities-market-trade-secrets",
+   "encoded": 35,
    "verified": 0
   },
   {
@@ -6345,13 +6507,28 @@
    "verified": 0
   },
   {
+   "block": "cc-summary-peace-bond-forced-marriage",
+   "encoded": 21,
+   "verified": 0
+  },
+  {
    "block": "cc-summary-peace-bond-general",
    "encoded": 42,
    "verified": 0
   },
   {
+   "block": "cc-summary-peace-bond-intimate-partner",
+   "encoded": 24,
+   "verified": 0
+  },
+  {
    "block": "cc-summary-peace-bond-personal-injury",
    "encoded": 49,
+   "verified": 0
+  },
+  {
+   "block": "cc-summary-peace-bond-terrorism",
+   "encoded": 25,
    "verified": 0
   },
   {
@@ -6368,6 +6545,21 @@
    "block": "cc-theft-robbery",
    "encoded": 43,
    "verified": 43
+  },
+  {
+   "block": "cc-title-receipt-creditor-fare-frauds",
+   "encoded": 42,
+   "verified": 0
+  },
+  {
+   "block": "cc-trademarks-wreck",
+   "encoded": 21,
+   "verified": 0
+  },
+  {
+   "block": "cc-trial-election-re-election",
+   "encoded": 40,
+   "verified": 0
   },
   {
    "block": "cc-trial-indictment-records",
