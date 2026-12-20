@@ -130,12 +130,16 @@ export default function About() {
         </article>
       </div>
       <section id="history">
-        <p className="kicker">
-          {tr("Project history", "Historique du projet")}
-        </p>
-        <h2>
-          {tr("The people behind the rules", "Les visages derrière les règles")}
-        </h2>
+        <div className="history-heading">
+          <div>
+            <p className="kicker">{tr("Project history", "Historique du projet")}</p>
+            <h2>{tr("The people behind the rules", "Les visages derrière les règles")}</h2>
+          </div>
+          <div className="history-total">
+            <span>{fmt(live.activity.total)}</span>{" "}
+            {tr("total commits to the federal repository", "commits au total dans le dépôt fédéral")}
+          </div>
+        </div>
         <p>
           {tr(
             "Growth bars count blocks by landing date or completed claim date. Work without either date appears separately.",
