@@ -2039,3 +2039,47 @@ table.compactGrid {
 .history-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px }
 .history-total { font-size:14px; color:#c8c6c4 }
 .history-total span { display:block; font:500 36px var(--display); color:#ffb797 }
+
+/* Home page building code progress */
+.panel.codeProgress {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  padding: 0;
+  overflow: hidden;
+  margin-bottom: 38px;
+  scroll-margin-top: 24px;
+}
+.codeDrawing {
+  background: url(/building-elevation.svg) center / 96% auto no-repeat,
+    linear-gradient(#ffffff0b 1px, transparent 1px) center / 20px 20px,
+    linear-gradient(90deg, #ffffff0b 1px, transparent 1px) center / 20px 20px,
+    #183d64;
+}
+.codeDetails { padding: 26px 32px; }
+.codeDetails .kicker { margin: 0; }
+.codeDetails h2 { margin: 8px 0 20px; }
+.codeTopic {
+  display: block;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+}
+.codeName { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; }
+.codeName strong { color: var(--ink); font-weight: 600; }
+.codeTopic:hover strong { text-decoration: underline; }
+.codeName span, .codeStages { font: 12px/1.5 var(--mono); }
+.codeName span { white-space: nowrap; color: var(--green); }
+.codeStages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 10px; }
+.codeStages span { border-top: 8px solid #e3ddd3; padding-top: 5px; }
+.codeStages .done { border-color: var(--green); color: var(--green); }
+.codeStages .next { border-color: #3978a4; color: #245e87; }
+.codeDetails .btn { margin-top: 6px; }
+@media (max-width: 860px) {
+  .panel.codeProgress { grid-template-columns: 1fr; }
+  .codeDrawing { height: 146px; background-size: auto 96%, 20px 20px, 20px 20px, auto; }
+  .codeDetails { padding: 20px; }
+}
+@media (max-width: 580px) {
+  .codeName { display: grid; gap: 4px; }
+  .codeStages { font-size: 11px; }
+}

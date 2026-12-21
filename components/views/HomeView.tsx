@@ -1,4 +1,5 @@
 "use client";
+import BuildingProgress from "../BuildingProgress";
 import CompletedLayer from "@/components/CompletedLayer";
 import { proofForLift, reuseLabel, integrationLabel } from "@/lib/lift";
 import FederalText from "../FederalText";import Meaning from "../Meaning";
@@ -45,6 +46,7 @@ export default function HomeView() {
     <div className="wrap">
       <Landing />
       <Progress />
+      <BuildingProgress />
       <Activity />
       <section className="block">
         <p className="kicker">{t.boardKicker}</p>
