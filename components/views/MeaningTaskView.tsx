@@ -1,5 +1,6 @@
 "use client";
 
+import inventory from "@/data/review-1821.json";
 import CopyBox from "@/components/CopyBox";
 import HolderLink from "@/components/HolderLink";
 import PrBadge from "@/components/PrBadge";
@@ -19,6 +20,7 @@ export default function MeaningTaskView({ id, registryBlock }: { id: string; reg
   const tr = (en: string, fr: string) => lang === "fr" ? fr : en;
   const title = blockTitle(id, block?.title ?? id, lang);
   const claim = live.meaningClaims?.[id];
+  const pending = live.pendingReview && inventory.meaning.includes(id);
   const { blocks, url } = live.meaningCoverage ?? meaning();
   const proof = blocks[id];
   const verified = proof?.verified ?? 0;
@@ -70,7 +72,12 @@ export default function MeaningTaskView({ id, registryBlock }: { id: string; reg
         </aside>
       </header>
       <CoverageStatus />
-      {prerequisite ? (
+      {pending && !complete ? (
+        <section className="agentStart">
+          <p>{tr("This task is reserved while its pull request is open.", "Cette tâche est réservée tant que sa demande de fusion est ouverte.")}</p>
+          <a className="btn" href={`${repo}/pull/1821`}>{tr("View pull request", "Voir la demande de fusion")} ↗</a>
+        </section>
+      ) : prerequisite ? (
         <section className="agentStart">
           <h2>{tr("Prerequisite", "Prérequis")}</h2>
           <a className="btn" href={"/b/" + id + (prerequisite === "logic" ? "/lift/" : "/")}>

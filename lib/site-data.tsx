@@ -1,4 +1,5 @@
 "use client";
+import review1821 from "../data/review-1821.json";
 import { torontoDay, timeZone } from "@/lib/toronto.mjs";
 import { score } from "./points";
 // Live site data. The federal repo publishes the public progress and
@@ -48,6 +49,7 @@ export interface ChallengesData { schemaVersion: number; sponsorNamed: Challenge
 type RulesRegistry = { blocks: Block[]; rulesByBlock: Record<string, number> };
 
 export interface SiteData extends RulesRegistry {
+  pendingReview?: {logic: number; meaning: number; pr: number};
   liveRules?: RulesRegistry;
   liveLifts?: FederalPicture;
   regionalGates?: import("./regional-tasks").Evidence["gates"];
@@ -337,6 +339,28 @@ function merge(raw: Record<string, unknown>, activityAt: string): SiteData {
   d.contributorsByBlock = buildContributors(d.blocks, d.submissions, d.finishedEvents);
   d.claimsByBlock = Object.fromEntries(d.submissions.claims.filter(c => c.block).map(c => [c.block as string, c]));
   d.prsByBlock = buildPrsByBlock(d.submissions);
+  // Show the explicit inventory of this multi-block PR while it remains open.
+  const review = ls?.open?.find(p => p.number === 1821 && p.author === "richardsondx");
+  if (review) {
+    const picture = d.federalPicture;
+    const claims = { ...picture.blockLiftClaims };
+    const meaning = { ...d.meaningClaims };
+    const pending = { claimant: review.author, issue: null, pr: review.number };
+    const held = new Set(review1821.logic.filter(id => picture.blockStages[id] === "prose-encoded"));
+    for (const id of held) {
+      if (claims[id]?.state !== "claimed") claims[id] = { ...pending, state: "claimed" };
+    }
+    for (const id of review1821.meaning) meaning[id] ??= pending;
+    d.meaningClaims = meaning;
+    const blocksLiftClaimed = Object.keys(claims).filter(id =>
+      claims[id].state === "claimed" && picture.blockStages[id] === "prose-encoded").length;
+    d.federalPicture = { ...picture, blockLiftClaims: claims, layers: {
+      ...picture.layers, lifting: { ...picture.layers.lifting, blocksLiftClaimed },
+    } };
+    const lift = d.challenges.lift.filter(task => !held.has(task.blockId));
+    d.challenges = { ...d.challenges, lift, counts: { ...d.challenges.counts, liftReady: lift.length } };
+    d.pendingReview = { logic: held.size, meaning: review1821.meaning.length, pr: review.number };
+  }
   return d;
 }
 

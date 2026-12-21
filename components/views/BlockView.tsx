@@ -338,6 +338,7 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
                 {liftClaim
                   ? fill(t.rowLiftClaimed, { name: "@" + liftClaim.claimant })
                   : t.rowLiftOpen}
+                {liftClaim?.pr === 1821 && <>{" "}<PrBadge n={liftClaim.pr} /></>}
               </p>
             )}
           </div>
@@ -355,7 +356,7 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
           </div>
         </div>
       )}
-      {isDone && liftClaim && (
+      {isDone && liftClaim && liftClaim.pr !== 1821 && (
         <ReleaseClaim
           text={
             liftClaim.issue

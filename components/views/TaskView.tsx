@@ -75,6 +75,7 @@ export default function TaskView({
   const sources = proof ? proofSources(live, id) : [];
   const unknown = lift && done && !lifted && !liftClaim && !live.generatedAt;
   const held = lift && liftClaim;
+  const pendingPr = held && held.pr === 1821 ? held.pr : null;
   const status = displayStatus(b, live.claimsByBlock);
   const history = live.judgingHistory[id] ?? [];
   const checks = checksRun(live, b);
@@ -140,7 +141,7 @@ export default function TaskView({
   const brief = lift ? liftBrief(b) : blockBrief(b);
   const inlineBrief = judge || !!registryBlock;
   const prompt = <CopyBox text={inlineBrief ? brief : `Read ${briefUrl} and follow it.`} />;
-  const showBrief = !blocked && !unknown && !lifted;
+  const showBrief = !blocked && !unknown && !lifted && !pendingPr;
   return (
     <div className="wrap blockPage taskPage">
       <header className="blockHero">
@@ -193,6 +194,10 @@ export default function TaskView({
               >
                 {tr("View code changes", "Voir les modifications")} ↗
               </a>
+            ) : pendingPr ? (
+              <a className="btn" href={repo + "/pull/" + pendingPr}>
+                {tr("View pull request", "Voir la demande de fusion")} ↗
+              </a>
             ) : held || lifted ? (
               <Link className="btn" href="/#layer3">
                 {tr("Find another lift", "Trouver un autre bloc")} →
@@ -221,6 +226,8 @@ export default function TaskView({
               <strong className={held ? "status progress" : lifted ? "taskState logic-complete" : "taskState"}>
                 {unknown
                   ? tr("Awaiting live status", "En attente du statut")
+                  : pendingPr
+                    ? tr("In review", "En révision")
                   : held
                     ? t.claimedPill
                     : lifted
@@ -311,6 +318,10 @@ export default function TaskView({
           <p>{intro}</p>
           <Link href="/#layer3">{t.liftOpenList} →</Link>
         </div>
+      ) : pendingPr ? (
+        <p className="taskNotice">
+          {tr("This lift is reserved while its pull request is open.", "Cette formalisation est réservée tant que sa demande de fusion est ouverte.")}
+        </p>
       ) : held ? (
         <div className="taskNotice">
           <p>{t.liftTakenLine}</p>
