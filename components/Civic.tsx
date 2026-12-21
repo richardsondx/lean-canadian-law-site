@@ -258,14 +258,14 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
       tr("03 · Logic lifted", "03 · Logique formalisée"),
       lift.blocksLifted,
       live.liveLifts ? rules.done : done,
-      lift.blocksLiftClaimed ?? 0,
+      Math.max(lift.blocksLiftClaimed ?? 0, live.pendingReview?.logic ?? 0),
       "#layer3",
     ],
     [
       tr("04 · Meaning", "04 · Sens"),
       live.blocks.filter(fullyVerified).length,
       done,
-      0,
+      live.pendingReview?.meaning ?? 0,
       "#layer4",
     ],
     [
@@ -289,6 +289,17 @@ export function Progress({ layer }: { layer?: "text" | "rules" | "logic" | "mean
           <h2>
             {tr("How much of the law is ready?", "Où en est le projet ?")}
           </h2>
+          {live.pendingReview && (
+            <p>
+              {tr("Already in review. Please choose another task.", "En révision. Veuillez choisir une autre tâche.")}
+              {" · "}{fmt(live.pendingReview.logic)} {tr("logic blocks", "blocs de logique")}
+              {" · "}{fmt(live.pendingReview.meaning)} {tr("meaning blocks", "blocs de sens")}
+              {" · "}<a href={`https://github.com/richardsondx/lean-canadian-law/pull/${live.pendingReview.pr}`}>
+                {tr("Review pull request", "Consulter la demande de fusion")}
+              </a>
+              {". "}<Link href="/contribute">{tr("Find available work", "Trouver du travail disponible")}</Link>
+            </p>
+          )}
         </>
       )}
       <div className="split">
