@@ -2035,3 +2035,6 @@ table.compactGrid {
 }
 .seg-locked, .sw-locked {background:#dcd6cd}
 .btile-locked {background:#efece5;color:var(--muted)}
+.history-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px }
+.history-total { font-size:14px; color:#c8c6c4 }
+.history-total span { display:block; font:500 36px var(--display); color:#ffb797 }
