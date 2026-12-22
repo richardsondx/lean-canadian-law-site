@@ -15,7 +15,7 @@ const points = [
 
 export default function CityProgress() {
   const { live, lang, tr } = useCivic();
-  const [chosen, choose] = useState<string>();
+  const [chosen, choose] = useState<string>("toronto");
   const cities = points.map(([slug, name, x, y, lx, ly]) => {
     const tasks = blocks(lang === "fr", "municipal", slug);
     const gates = tasks.map((t) => live.regionalGates?.[t.id]);
@@ -59,10 +59,7 @@ export default function CityProgress() {
       gate,
     };
   });
-  const city =
-    cities.find((c) => c.slug === chosen) ??
-    cities.find((c) => c.index >= 0) ??
-    cities[0];
+  const city = cities.find((c) => c.slug === chosen) ?? cities[0];
   const labels = [
     tr("Text", "Texte"),
     tr("Rules", "Règles"),
