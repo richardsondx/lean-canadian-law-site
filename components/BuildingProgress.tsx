@@ -1,3 +1,4 @@
+import CityProgress from "./CityProgress";
 import Link from "next/link";
 import { blocks, levels, taskLink } from "@/lib/regional-tasks";
 import { useCivic } from "./Civic";
@@ -10,7 +11,7 @@ export default function BuildingProgress() {
   const labels = [tr("Text", "Texte"), tr("Rules", "Règles"), tr("Logic", "Logique"), tr("Meaning", "Sens")];
   const hub = "/national-building-code/";
   return (
-    <section id="building-codes" className="codeProgress panel" aria-labelledby="code-title">
+    <><section id="building-codes" className="codeProgress panel" aria-labelledby="code-title">
       <div className="codeDrawing" aria-hidden="true" />
       <div className="codeDetails">
         <p className="kicker">{tr("Building codes", "Codes du bâtiment")}</p>
@@ -43,6 +44,6 @@ export default function BuildingProgress() {
         })}
         <Link className="btn" href={hub}>{tr("View building code tasks", "Voir les tâches du code")} →</Link>
       </div>
-    </section>
+    </section><CityProgress /></>
   );
 }
