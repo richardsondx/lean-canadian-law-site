@@ -1,4 +1,5 @@
 "use client";
+import { Showcase } from "@/app/side-by-side/Comparison";
 import CityProgress from "../CityProgress";
 import BuildingProgress from "../BuildingProgress";
 import CompletedLayer from "@/components/CompletedLayer";
@@ -45,6 +46,7 @@ export default function HomeView() {
   return (
     <div className="wrap">
       <Landing />
+      <Showcase />
       <CityProgress />
       <BuildingProgress />
       <PriorityWork />

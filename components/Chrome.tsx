@@ -57,6 +57,7 @@ export function Header() {
       label: fr ? "Explorer" : "Explore",
       items: [
         ["/explore", fr ? "Explorer" : "Explore"],
+        ["/side-by-side", fr ? "La loi côte à côte" : "Law side by side"],
         ["/audit", fr ? "Audit des lois" : "Law Audit"],
         ["/bills", fr ? "Projets de loi" : "Bills"],
         ["/library", fr ? "Bibliothèque" : "Law Library"],

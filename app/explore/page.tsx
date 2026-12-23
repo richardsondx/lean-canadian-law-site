@@ -1,4 +1,5 @@
 "use client";
+import { Showcase } from "@/app/side-by-side/Comparison";
 import progress from "@/data/progress.json";
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -231,6 +232,7 @@ export default function Explore() {
           )}
         </p>
       </header>
+      <Showcase />
       <div className="toolrow">
         <input
           type="search"
