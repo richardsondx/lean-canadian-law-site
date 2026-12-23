@@ -79,6 +79,28 @@ export default function JurisdictionView({ slug }: { slug: string }) {
       <p className="sub">{statusText}</p>
       <div className="grid c2">{types.map(x => (<div className="card" key={x.name}><h3>{x.name}</h3><p>{x.detail}</p></div>))}</div>
     </section>)}
+    {["newfoundland-and-labrador", "quebec"].includes(slug) && j.status === "Permission needed" ? (
+      <section className="block" aria-label={lang === "fr" ? "Autorisation de publication" : "Publication permission"}>
+        <div className="card" style={{borderLeft:"5px solid #b7791f", padding:"24px"}}>
+          <p className="kicker">{lang === "fr" ? "État de la publication" : "Publication status"}</p>
+          <h2 style={{marginTop:8}}>{lang === "fr" ? "Autorisation en attente" : "Awaiting permission"}</h2>
+          <p>{slug === "quebec"
+            ? (lang === "fr" ? "Les Publications du Québec ont accusé réception de la demande. Une décision écrite est attendue." : "Publications du Québec acknowledged the request. A written decision is pending.")
+            : (lang === "fr" ? "Une demande écrite a été envoyée au greffe de la Chambre d’assemblée. La publication attend une réponse." : "A written request has been sent to the Clerk of the House of Assembly. Publication awaits a response.")}</p>
+          <div style={{display:"grid", gap:12, marginTop:20}}>
+            {(lang === "fr" ? ["Source officielle examinée", "Demande d’autorisation envoyée", "Indexation et vérification en attente"] : ["Official source reviewed", "Permission request sent", "Indexing and verification pending"]).map((step, i) => (
+              <div key={step} style={{display:"flex", alignItems:"center", gap:12}}>
+                <span aria-hidden="true" style={{width:26, height:26, borderRadius:"50%", display:"grid", placeItems:"center", background:i < 2 ? "#166534" : "#e5e7eb", color:i < 2 ? "white" : "#374151"}}>{i < 2 ? "✓" : "3"}</span>
+                <span>{step}</span>
+              </div>
+            ))}
+          </div>
+          <p className="sub" style={{marginTop:20}}>{slug === "quebec"
+            ? <><a href="https://www.publicationsduquebec.gouv.qc.ca/droits-auteur/">{lang === "fr" ? "Droits d’auteur des Publications du Québec" : "Publications du Québec copyright guidance"}</a>{" · "}<a href="https://www.quebec.ca/en/copyright">{lang === "fr" ? "Politique du gouvernement" : "Government copyright guidance"}</a></>
+            : <><a href="https://www.assembly.nl.ca/CopyrightPrivacyStatement.aspx">{lang === "fr" ? "Énoncé officiel du droit d’auteur" : "Official copyright statement"}</a>{" · "}<a href="https://github.com/richardsondx/lean-canadian-law/issues/247">{lang === "fr" ? "Dossier de suivi" : "Tracking issue"}</a></>}</p>
+        </div>
+      </section>
+    ) : null}
     <section className="block"><h2>{t.allH2}</h2>
       <div className="grid c3">{jurisdictions.map(x => (<div className="card jur-card" key={x.slug}><div className="jur-head">{/* eslint-disable-next-line @next/next/no-img-element */}<img className="flag" src={flagSrc(x)} alt={flagAlt(x.slug, x.name, lang)} /><h3><Link className="jur-card-link" href={`/jurisdictions/${x.slug}`}>{jurName(x.slug, x.name, lang)}</Link></h3></div><p>{x.repoName}</p><p style={{marginTop:10}}><JurStatusPill status={x.status} /><JurPeople people={x.people} /></p></div>))}</div>
     </section>
