@@ -1,57 +1,46 @@
 "use client";
-import { displayDate } from "@/lib/toronto.mjs";
 import Link from "next/link";
-import { useLanguage } from "@/components/LanguageProvider";
-import { derivePriority, type PriorityItem } from "@/lib/priority";
-import { useSiteData } from "@/lib/site-data";
-import { dict, fill, blockTitle } from "@/lib/i18n";
-import AgentCopy from "@/components/AgentCopy";
+import { allTasks, levels, taskLink } from "@/lib/regional-tasks";
+import { useCivic } from "./Civic";
 
-// Start here: the work that matters most, derived from the site's data
-// by lib/priority.ts in a fixed order (named challenge, longest-waiting
-// judgement, milestone blocks, a finding awaiting validation). Each row
-// carries the copy widget for that item's own agent brief, so a visitor
-// can put their agent on the first item in one copy.
 export default function PriorityWork() {
-  const { lang } = useLanguage();
-  const t = dict[lang].home;
-  const live = useSiteData();
-  const priorityItems = derivePriority(live.blocks, live.judgeQueue, { findings: live.findings, challenge: live.challenge, claimsByBlock: live.claimsByBlock });
-  const fmtDate = (d: string) => displayDate(d, lang === "fr" ? "fr-CA" : "en-US", { year: "numeric", month: "long", day: "numeric" });
-  const title = (item: PriorityItem) => {
-    if (item.kind === "finding") return lang === "fr" ? item.claim?.fr ?? item.id : item.claim?.en ?? item.id;
-    if (item.blockTitleId) return blockTitle(item.blockTitleId, item.blockTitleText ?? item.blockTitleId, lang);
-    return item.blockTitleText ?? item.id;
-  };
-  const why = (item: PriorityItem) => {
-    switch (item.kind) {
-      case "challenge": return fill(t.priorityWhyChallenge, { sponsor: item.sponsor ?? "" });
-      case "judgement": return item.sinceDate ? fill(t.priorityWhyJudgement, { date: fmtDate(item.sinceDate) }) : t.priorityWhyJudgementNoDate;
-      case "block": return t.priorityWhyBlock;
-      case "finding": return item.sampleSize ? fill(t.priorityWhyFinding, { n: item.sampleSize }) : t.priorityWhyFindingNoSample;
-    }
-  };
+  const { lang, tr, live } = useCivic();
+  const gates = live.regionalGates;
+  const tasks = allTasks(lang === "fr");
+  const actions = [
+    tr("Check the source", "Vérifier la source"),
+    tr("Encode the rule", "Encoder la règle"),
+    tr("Prove equivalence", "Prouver l’équivalence"),
+    tr("Compare the readings", "Comparer les lectures"),
+  ];
   return (
     <section className="block discreet">
-      <p className="kicker">{t.priorityKicker}</p>
-      <h3>{t.priorityH2}</h3>
-      <p className="sub">{t.priorityIntro}</p>
-      {priorityItems.length ? (
-        <div className="priority-list">
-          {priorityItems.map(item => (
-            <div className="priority-row" key={`${item.kind}-${item.id}`}>
+      <p className="kicker">{tr("Start here", "Commencez ici")}</p>
+      <h3>{tr("Choose a provincial or municipal task", "Choisissez une tâche provinciale ou municipale")}</h3>
+      <div className="priority-list">
+        {["provincial", "municipal"].map(scope => {
+          const label = scope === "provincial" ? tr("Provincial", "Provincial") : tr("Municipal", "Municipal");
+          const available = tasks.filter(task => {
+            if (task.scope !== scope) return false;
+            const gate = gates?.[task.id];
+            return gate?.next && levels.includes(gate.next) && !gate.work && !gate.blockers.length;
+          });
+          const task = available[0];
+          const index = task ? levels.indexOf(gates![task.id].next!) : -1;
+          const hub = "/" + scope + "/";
+          const href = task ? taskLink(task, index, scope === "municipal" ? task.slug : "province") : hub;
+          return (
+            <div className="priority-row" key={scope}>
               <div className="priority-main">
-                <p className="priority-kind">{t.priorityKind[item.kind]}</p>
-                <p className="priority-title"><Link href={item.href}>{title(item)}</Link></p>
-                <p className="priority-why">{why(item)}</p>
+                <p className="priority-kind"><Link href={hub}>{label}</Link> {task && " · " + task.slug.replace(/-/g, " ")}</p>
+                <p className="priority-title"><Link href={href}>{task?.title ?? tr("Browse projects", "Explorer les projets")}</Link></p>
+                <p className="priority-why">{task ? actions[index] : gates ? tr("No open tasks right now.", "Aucune tâche libre pour le moment.") : tr("Check the project page for availability.", "Consultez la page du projet pour voir les disponibilités.")}</p>
               </div>
-              <AgentCopy {...item.agent} />
+              <Link className="btn" href={href}>{task ? tr("Open task", "Voir la tâche") : tr("View projects", "Voir les projets")} →</Link>
             </div>
-          ))}
-        </div>
-      ) : (
-        <div className="card"><p style={{ margin: 0 }}>{t.priorityEmpty}</p></div>
-      )}
+          );
+        })}
+      </div>
     </section>
   );
 }

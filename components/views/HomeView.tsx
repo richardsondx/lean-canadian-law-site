@@ -10,7 +10,6 @@ import Link from "next/link";
 
 import { useLanguage } from "@/components/LanguageProvider";
 import {
-  leaderboard,
   supporters,
   statusClass,
   blockRulesCount,
@@ -32,12 +31,12 @@ import {
   liftClaimFor,
   liftRecordFor,
 } from "@/lib/site-data";
-import { dict, fill, blockTitle, actLabel, rankingRuleFr } from "@/lib/i18n";
+import { dict, fill, blockTitle, actLabel } from "@/lib/i18n";
 import { latestDay } from "@/lib/claims";
-import BoardTable from "@/components/BoardTable";
+
 import PriorityWork from "@/components/PriorityWork";
 
-import { Landing, Progress, Activity } from "../Civic";
+import { useCivic, Landing, Progress, Activity } from "../Civic";
 export default function HomeView() {
   const { lang } = useLanguage();
   const t = dict[lang].home;
@@ -48,19 +47,6 @@ export default function HomeView() {
       <Progress />
       <BuildingProgress />
       <Activity />
-      <section className="block">
-        <p className="kicker">{t.boardKicker}</p>
-        <h2>{t.boardH2}</h2>
-        <p className="sub">
-          {lang === "fr" ? rankingRuleFr : leaderboard.rankingRule}
-        </p>
-        <BoardTable limit={10} showHolding={false} />
-        <p className="sub" style={{ marginTop: 24 }}>
-          <Link href="/contributors">{t.boardFull}</Link>
-        </p>
-      </section>
-
-
       <section className="sponsor-band">
         {["Sponsor", "Supporter", "Backer"].map((tier) => {
           const members = supporters.filter(
@@ -111,10 +97,39 @@ export default function HomeView() {
 
       <PriorityWork />
 
-      <DetailsBoard showContribute />
+      <FederalMilestone />
     </div>
   );
 }
+function FederalMilestone() {
+  const { tr, fmt, live } = useCivic();
+  const { acts, regs, sections } = live.counts;
+  return (
+    <>
+      <section className="federalFinish" aria-labelledby="federal-title">
+        <p className="kicker">✓ {tr("Federal · Library release complete", "Fédéral · Publication terminée")}</p>
+        <h2 id="federal-title">{tr("We built the Federal Law Library!", "Ensemble, nous avons créé la bibliothèque de droit fédéral !")}</h2>
+        <p>{tr("Thank you to everyone who indexed the law, wrote rules and checked proofs. Your work is now searchable in one place.", "Merci à toutes les personnes qui ont indexé les textes, rédigé les règles et vérifié les preuves. Votre travail est maintenant accessible au même endroit.")}</p>
+        <dl>
+          {[
+            [tr("Acts", "Lois"), acts],
+            [tr("Regulations", "Règlements"), regs],
+            [tr("Sections indexed", "Articles indexés"), sections],
+            [tr("Rules written", "Règles rédigées"), live.rulesWritten ?? 10595],
+          ].map(([label, count]) => (
+            <div key={label}><dt>{label}</dt><dd>{fmt(Number(count))}</dd></div>
+          ))}
+        </dl>
+        <Link className="btn" href="/library/">{tr("Explore the Law Library", "Explorer la bibliothèque juridique")} →</Link>
+      </section>
+      <details className="federalRecord">
+        <summary>{tr("Federal verification progress by Act", "Suivi des vérifications fédérales par loi")}</summary>
+        <DetailsBoard showContribute />
+      </details>
+    </>
+  );
+}
+
 export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
   // Minimize state for Act groups in the Layer 2 and Layer 3 sections:
   // a group whose every block is complete for that layer starts
@@ -170,13 +185,6 @@ export function DetailsBoard({showContribute=false}:{showContribute?:boolean}) {
   return (
     <>
       <section className="block" id="federal-map">
-        <p className="kicker">{t.mapKicker}</p>
-        <div className="task-heading">
-          <h2>{lang === "fr" ? "Tâches par loi" : "Tasks by Act"}</h2>
-          <Link className="btn" href="/contribute#agent">
-            {lang === "fr" ? "Connectez votre agent" : "Connect your agent"} →
-          </Link>
-        </div>
         <FederalText/>
         <p className="layer-label layer-label-row">
           <span>{d.layer2}</span>

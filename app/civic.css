@@ -2123,3 +2123,43 @@ table.compactGrid {
   border-radius: 4px;
   padding: 7px 10px;
 }
+
+.federalFinish {
+  padding: clamp(24px, 5vw, 64px);
+  background: linear-gradient(110deg, #88270f, #b33817);
+  color: #fff9ee;
+  border-radius: 22px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.federalFinish::before {
+  content: "";
+  position: absolute;
+  inset: -8% -3% 0 58%;
+  background: url(/maple-leaf.svg) no-repeat top right / contain;
+  filter: brightness(0) invert(1);
+  opacity: .11;
+  transform: rotate(12deg);
+  z-index: -1;
+}
+.federalFinish .kicker { color: inherit; }
+.federalFinish h2 { max-width: 20ch; text-wrap: balance; }
+.federalFinish p { max-width: 58ch; }
+.federalFinish dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 30px 0;
+  padding-top: 24px;
+  border-top: 1px solid #ffffff66;
+}
+.federalFinish dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.federalFinish dd { margin: 0; font: 500 clamp(26px, 4vw, 52px)/1.2 var(--display); }
+.federalFinish .btn { background: #fff9ee; color: #88270f; border: none; }
+.federalFinish .btn:hover { text-decoration: underline; }
+.federalRecord { margin: 20px 0 48px; }
+.federalRecord summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+@media (max-width: 760px) {
+  .federalFinish dl { grid-template-columns: repeat(2, 1fr); font-size: 14px; }
+}
