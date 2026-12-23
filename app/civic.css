@@ -2108,3 +2108,18 @@ table.compactGrid {
 .mapTarget .btn {flex:none}
 @media(max-width:940px){.mapBody.panel{grid-template-columns:1fr}.mapTarget{align-items:start;flex-direction:column}.mapPaper svg{max-height:350px}.mapList{padding:10px}.mapTarget{padding:18px}}
 @media(max-width:500px){.mapList button{font-size:13px}.mapList span{font-size:11px}.mapList>*{padding:10px 5px;gap:5px}.municipalMap h2{font-size:27px}}
+
+.wheelHint {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.wheelHint span {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 4px;
+  padding: 7px 10px;
+}

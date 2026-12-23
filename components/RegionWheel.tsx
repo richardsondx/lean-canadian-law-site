@@ -1,5 +1,7 @@
 "use client";
+import { useWheelHint } from "./WheelHint";
 import { useState } from "react";
+import { jurName } from "@/lib/i18n";
 import { useCivic } from "./Civic";
 import { useEvidence } from "./Evidence";
 import {
@@ -18,7 +20,8 @@ export default function RegionWheel({
   scope: string;
   province?: string;
 }) {
-  const { tr, lang } = useCivic(),
+  const wheel = useWheelHint();
+  const { tr, lang, live } = useCivic(),
     { data, error } = useEvidence(province === "toronto" ? tree : undefined);
   const rows = blocks(lang === "fr", scope, province);
   const [selected, set] = useState(""),
@@ -73,13 +76,22 @@ export default function RegionWheel({
       >
         {groups.map((g) => {
           const items = rows.filter((t) => (province ? t.code : t.slug) === g);
+          const first = items[0];
+          const title = !province
+            ? jurName(g, live.jurisdictions.find((j) => j.slug === g)?.name || g, lang)
+            : first.plan
+              ? lang === "fr" ? first.title : first.plan.sourceDoc
+              : g === "96103" ? "Ecological Reserve Act"
+              : g === "S-10.2" ? "The Saskatchewan Commercial Innovation Incentive (Patent Box) Act"
+              : first.title.split(" · ")[0];
+          const hint = title.includes(g) || !province ? title : title + " (" + g + ")";
           const mid = ((start + items.length / 2) * step * Math.PI) / 180;
           return (
             <g key={g}>
               {items.map((t) => {
                 const a = start++ * step;
                 const desc =
-                  t.title +
+                  (t.title.startsWith(title) ? "" : title + " — ") + t.title +
                   " · " +
                   names
                     .map(
@@ -121,7 +133,7 @@ export default function RegionWheel({
               <text
                 x={Math.sin(mid) * (national ? 194 : 189)}
                 y={-Math.cos(mid) * 189 + 3}
-                fill="#625d54"
+                {...wheel.label(hint)}
               >
                 {national ? tr("Part ", "Partie ") + g : province
                   ? g.length > 8
@@ -133,10 +145,11 @@ export default function RegionWheel({
           );
         })}
         <circle r="53" fill="none" stroke="#dbd5c9" />
-        <text y="-1" fontSize="17" fontWeight="600">
+        <text opacity={wheel.overlay ? 0 : 1} y="-1" fontSize="17" fontWeight="600">
           {error && (!municipal || province === "toronto") ? "—" : ruleCount}
         </text>
-        <text y="16">{tr("RULES", "RÈGLES")}</text>
+        <text opacity={wheel.overlay ? 0 : 1} y="16">{tr("RULES", "RÈGLES")}</text>
+        {wheel.overlay}
       </svg>
       <div className="wheelKey">
         {names.map((name, i) => (

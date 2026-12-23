@@ -1,4 +1,5 @@
 "use client";
+import { useWheelHint } from "./WheelHint";
 import { proofForLift, reuseLabel, integrationLabel } from "@/lib/lift";
 import CoverageStatus from "@/components/CoverageStatus";
 import { meaning, partialQueue, meaningTaskHref } from "@/lib/meaning";
@@ -587,6 +588,7 @@ export function FederalWheel({ date }: { date?: string }) {
       )
     : undefined;
   const [selected, set] = useState("");
+  const wheel = useWheelHint();
   const [activeLayer, setActiveLayer] = useState<number | null>(null);
   const targets = ["#layer1", "#federal-map", "#layer3", "#layer4"];
   const group =
@@ -646,7 +648,7 @@ export function FederalWheel({ date }: { date?: string }) {
                     key={b.id}
                     href={"/b/" + b.id}
                     aria-label={
-                      blockTitle(b.id, b.title, lang) + " — " + description
+                      g.title + " — " + blockTitle(b.id, b.title, lang) + " — " + description
                     }
                     onMouseEnter={() => set(b.id)}
                     onFocus={() => set(b.id)}
@@ -655,7 +657,7 @@ export function FederalWheel({ date }: { date?: string }) {
                     }}
                   >
                     <title>
-                      {`${blockTitle(b.id, b.title, lang)} — ${description}`}
+                      {`${g.title} — ${blockTitle(b.id, b.title, lang)} — ${description}`}
                     </title>
                     {colors.map((color, k) => {
                       const inner = 57 + k * 29,
@@ -686,9 +688,9 @@ export function FederalWheel({ date }: { date?: string }) {
                 );
               })}
               <text
+                {...wheel.label(g.title, g === group)}
                 x={Math.sin(a) * (g.code === "L-2" ? 206 : 190)}
                 y={-Math.cos(a) * (g.code === "L-2" ? 206 : 190) + 3}
-                fill={g === group ? "#b83716" : "#625d54"}
               >
                 {g.code}
               </text>
@@ -696,12 +698,13 @@ export function FederalWheel({ date }: { date?: string }) {
           );
         })}
         <circle r="53" fill="none" stroke="#dbd5c9" />
-        <text y="-1" fontSize={date ? 14 : 17} fontWeight="600">
+        <text opacity={wheel.overlay ? 0 : 1} y="-1" fontSize={date ? 14 : 17} fontWeight="600">
           {date ? fmt(counts[1]) + "/" + fmt(rows.length) : fmt(total)}
         </text>
-        <text y="16">
+        <text opacity={wheel.overlay ? 0 : 1} y="16">
           {date ? tr("RULE BLOCKS", "BLOCS RÈGLES") : tr("RULES", "RÈGLES")}
         </text>
+        {wheel.overlay}
       </svg>
       <div className="wheelKey">
         {labels.map((label, i) => (
