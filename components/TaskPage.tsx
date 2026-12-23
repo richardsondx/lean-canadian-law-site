@@ -11,7 +11,7 @@ import { useCivic } from "./Civic";
 import CopyBox from "./CopyBox";
 import { useEvidence } from "./Evidence";
 export default function TaskPage({ id }: { id: string }) {
-  const { lang, tr } = useCivic();
+  const { lang, live, tr } = useCivic();
   const t = allTasks(lang === "fr").find((x) => x.id === id)!;
   const evidence = useEvidence(id);
   const { data, act, error, busy } = evidence;
@@ -60,6 +60,14 @@ export default function TaskPage({ id }: { id: string }) {
   const stage = status(t, index, data),
     work = data?.work,
     merged = data?.merged.find((m) => m.layer === level);
+  const submission = stage === "done"
+    ? undefined
+    : live.submissions.open.find(
+        (pr) =>
+          !pr.draft &&
+          pr.block === id &&
+          pr.title.toLowerCase() === `${level}: ${id}`,
+      );
   const names = [
     tr("Text", "Texte"),
     tr("Rules", "Règles"),
@@ -124,21 +132,36 @@ export default function TaskPage({ id }: { id: string }) {
             {tr("Layer", "Niveau")} 0{index + 1}
           </p>
           <h2>{names[index]}</h2>
-          <p>
-            {stage === "done"
-              ? tr("Done", "Terminé")
-              : stage === "waiting"
-                ? data?.publicFeed || !pilot || t.plan
-                  ? tr("Locked", "Verrouillé")
-                  : tr("Pending", "En attente")
-                : stage === "claimed"
-                  ? tr("Claimed", "Réservé")
-                  : !pilot
-                    ? tr("Open for review", "Révision ouverte")
-                    : tr("Open", "Libre")}
+          <p aria-live="polite">
+            {submission
+              ? tr("Submitted", "Soumis")
+              : stage === "done"
+                ? tr("Done", "Terminé")
+                : stage === "waiting"
+                  ? data?.publicFeed || !pilot || t.plan
+                    ? tr("Locked", "Verrouillé")
+                    : tr("Pending", "En attente")
+                  : stage === "claimed"
+                    ? tr("Claimed", "Réservé")
+                    : !pilot
+                      ? tr("Open for review", "Révision ouverte")
+                      : tr("Open", "Libre")}
           </p>
+          {submission && (
+            <p>
+              {submission.checks === "failed" && (
+                <>
+                  {tr(
+                    "Merge blocked by failing CI checks.",
+                    "Fusion bloquée par l’échec des vérifications CI.",
+                  )}{" "}
+                </>
+              )}
+              <a href={submission.url}>PR #{submission.number} ↗</a>
+            </p>
+          )}
           <TaskCredit task={t} index={index} data={data} detail />
-          {t.plan && !pilot && (
+          {t.plan && !pilot && !submission && (
             <>
               <p>
                 {tr("Original assignment", "Affectation initiale")} ·{" "}
@@ -164,7 +187,7 @@ export default function TaskPage({ id }: { id: string }) {
         current={index}
         from={city || from || (t.source ? "province" : "hub")}
       />
-      {!(
+      {!submission && !(
         data?.publicFeed &&
         stage === "waiting" &&
         data.gates?.[id]?.next &&
