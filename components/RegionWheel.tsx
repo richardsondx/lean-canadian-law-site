@@ -10,7 +10,7 @@ import {
   taskLink,
   levels,
   tree,
-  writtenRules,
+  writtenRuleBlocks,
 } from "@/lib/regional-tasks";
 import { provinceCodes } from "@/lib/province-work";
 export default function RegionWheel({
@@ -51,7 +51,7 @@ export default function RegionWheel({
       </p>
     );
   const active = rows.find((t) => t.id === selected) || rows[0];
-  const ruleCount = writtenRules(rows, data);
+  const ruleCount = writtenRuleBlocks(rows, data);
   const step = 360 / rows.length;
   const point = (r: number, a: number) =>
     [
@@ -148,7 +148,7 @@ export default function RegionWheel({
         <text opacity={wheel.overlay ? 0 : 1} y="-1" fontSize="17" fontWeight="600">
           {error && (!municipal || province === "toronto") ? "—" : ruleCount}
         </text>
-        <text opacity={wheel.overlay ? 0 : 1} y="16">{tr("RULES", "RÈGLES")}</text>
+        <text opacity={wheel.overlay ? 0 : 1} y="16">{tr("RULE BLOCKS", "BLOCS DE RÈGLES")}</text>
         {wheel.overlay}
       </svg>
       <div className="wheelKey">

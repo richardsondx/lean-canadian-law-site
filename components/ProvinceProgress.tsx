@@ -7,8 +7,7 @@ import {
   levels,
   status,
   tree,
-  esa,
-  writtenRules,
+  writtenRuleBlocks,
 } from "@/lib/regional-tasks";
 import { useCivic } from "./Civic";
 import { useEvidence } from "./Evidence";
@@ -42,18 +41,13 @@ export default function ProvinceProgress({ slug }: { slug: string }) {
   }
   const tracked = Object.keys(cities).filter((c) => parentOf(c) === slug);
   const available = !!tasks.length;
-  const pilot = tasks.some((t) => t.id === esa);
-  const rules = pilot
-    ? province.data?.merged.reduce((n, m) => n + m.rules, 0)
-    : available
-      ? 0
-      : undefined;
+  const rules = evidence ? writtenRuleBlocks(tasks, evidence) : undefined;
   const stats = byDocument
     ? ([
         [laws.size, national ? tr("Model code blocks", "Blocs du code modèle") : tr("By-laws tracked", "Règlements suivis")],
         [
-          evidence ? writtenRules(tasks, evidence) : null,
-          tr("Rules written", "Règles rédigées"),
+          rules,
+          tr("Rules written · blocks", "Règles rédigées · blocs"),
         ],
         [
           evidence
@@ -72,7 +66,7 @@ export default function ProvinceProgress({ slug }: { slug: string }) {
       ] as const)
     : ([
         [snapshot?.sections, tr("Provincial sections", "Articles provinciaux")],
-        [rules, tr("Rules written", "Règles rédigées")],
+        [rules, tr("Rules written · blocks", "Règles rédigées · blocs")],
         [
           snapshot?.internal,
           tr("Broken internal references", "Renvois internes rompus"),
@@ -165,7 +159,7 @@ export default function ProvinceProgress({ slug }: { slug: string }) {
                 const total = i < 2 ? tasks.length : rows[1].done;
                 const unknown = byDocument
                   ? !evidence
-                  : i > 0 && pilot && !province.data;
+                  : i > 0 && !province.data;
                 const percent =
                   total && !unknown ? Math.round((done * 100) / total) : null;
                 return (
