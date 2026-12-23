@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useCivic } from "./Civic";
 import { labs } from "./Scenarios";
-import files from "@/data/rule-files.json";
+import { readable, sourceOnly } from "@/lib/readable";
 import { storyRegistry as stories } from "@/lib/coverage-content";
 import acts from "@/data/acts.json";
 import { blockTitle } from "@/lib/i18n";
@@ -23,7 +23,7 @@ export default function Coverage({
       id: b.id,
       name: blockTitle(b.id, b.title, lang),
       act: g.title,
-      ready: files.includes(b.id),
+      ready: readable(b.id),
       demo: labs[b.id] ? b.id : "",
       story: stories.find((s) => s.block === b.id)?.key,
     })),
@@ -102,6 +102,9 @@ export default function Coverage({
           </span>
         ))}
       </button>
+      {ready.some(b => sourceOnly(b.id)) && (
+        <p><small>{tr("Published rules", "Règles publiées")} · {ready.filter(b => !sourceOnly(b.id)).length}/{blocks.length} · <button type="button" onClick={() => read("pcmltfr-compliance-program")}>{tr("FINTRAC §§ 156–157 · source text only", "CANAFE art. 156 et 157 · texte source uniquement")}</button></small></p>
+      )}
       {expanded && (
         <div className="coverageBody">
           <div className="choices">

@@ -8,7 +8,8 @@ import { Intro, useCivic } from "./Civic";
 import { blockTitle, jurName } from "@/lib/i18n";
 import acts from "@/data/acts.json";
 import audit from "@/data/audit.json";
-import files from "@/data/rule-files.json";
+import Fintrac from "./Fintrac";
+import { readable, sourceOnly } from "@/lib/readable";
 import CopyBox from "./CopyBox";
 import Scenarios, { featuredLabs, labs } from "./Scenarios";
 import paths from "@/data/paths.json";
@@ -36,8 +37,9 @@ function Source({ code }: { code: string }) {
           key={l}
           href={
             "https://laws-lois.justice.gc.ca/" +
-            (l === "EN" ? "eng/acts/" : "fra/lois/") +
-            encodeURIComponent(code) +
+            (code === "SOR-2002-184"
+              ? (l === "EN" ? "eng/regulations/SOR-2002-184" : "fra/reglements/DORS-2002-184")
+              : (l === "EN" ? "eng/acts/" : "fra/lois/") + encodeURIComponent(code)) +
             "/"
           }
         >
@@ -208,7 +210,7 @@ export function Statutes() {
                 className="entry"
                 key={b.id}
                 href={
-                  files.includes(b.id) ? "/library?block=" + b.id : "/b/" + b.id
+                  readable(b.id) ? "/library?block=" + b.id : "/b/" + b.id
                 }
               >
                 {blockTitle(b.id, b.title, lang)} →
@@ -874,7 +876,7 @@ export function Library({ explore = false }: { explore?: boolean }) {
   const options = groups
     .flatMap((g) =>
       g.items
-        .filter((b) => files.includes(b.id))
+        .filter((b) => readable(b.id))
         .map((b) => ({ b, g, name: blockTitle(b.id, b.title, lang) })),
     )
     .filter((x) =>
@@ -978,7 +980,7 @@ export function Library({ explore = false }: { explore?: boolean }) {
                 >
                   {featuredLabs[o.b.id]?.[lang === "fr" ? 1 : 0] ?? o.name}
                   <small>
-                    {labs[o.b.id] ? tr("Try it · ", "Essayer · ") : ""}
+                    {sourceOnly(o.b.id) ? tr("Source text · ", "Texte source · ") : labs[o.b.id] ? tr("Try it · ", "Essayer · ") : ""}
                     {o.g.title} {o.b.id === "pilot-cc" && o.name}
                   </small>
                 </button>
@@ -1006,7 +1008,8 @@ export function Library({ explore = false }: { explore?: boolean }) {
               <Scenarios key={"lab-" + selected.b.id} id={selected.b.id} />
             )}
             <h3>{tr("Read the provisions", "Lire les dispositions")}</h3>
-            <Source code={selected.g.code} />
+            {sourceOnly(selected.b.id) ? <Fintrac /> : <>
+            <Source code={selected.b.id.startsWith("pcmltfr-") ? "SOR-2002-184" : selected.g.code} />
             <RulePanel
               rule={rule}
               choose={(v) => navigate(selected.b.id, v)}
@@ -1014,6 +1017,7 @@ export function Library({ explore = false }: { explore?: boolean }) {
               id={selected.b.id}
               explore={explore}
             />
+            </>}
             <Link
               href={
                 explore

@@ -1,7 +1,7 @@
 "use client";
 import { displayDate, torontoDay } from "@/lib/toronto.mjs";
 import type { Block } from "@/lib/claims";
-import files from "@/data/rule-files.json";
+import { readable } from "@/lib/readable";
 import { LawHistory } from "@/components/LawHistory";
 import { rulesBlocker } from "@/lib/federal-gates";
 import CopyBox from "@/components/CopyBox";
@@ -192,7 +192,7 @@ export default function BlockView({ id, registryBlock }: { id: string; registryB
             </div>
           )}
           <div className="blockActions">
-            {isDone && files.includes(id) ? (
+            {readable(id) ? (
               <Link className="btn" href={"/library/?block=" + id}>
                 {tr(
                   "Open in Interactive Library",

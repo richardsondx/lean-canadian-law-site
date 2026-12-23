@@ -26,7 +26,15 @@ export default function CoverageExample({ id }: { id: string }) {
       <div className="answers" aria-live="polite">
         <p>{example.outcome[lang]}</p>
       </div>
-      <a href={provisionUrl(entry.act, entry.provision, lang)}>Justice Canada ↗</a>
+      <small>{lang === "fr"
+        ? "Cas fictifs à réponses prédéfinies. Ces exemples ne constituent pas une vérification formelle."
+        : "These fictional cases use preset answers. They do not run a formal verification."}</small>
+      <div className="choices">
+        <a href={"/explore/?story=" + encodeURIComponent(id) + "#stories"}>
+          {lang === "fr" ? "Lire le récit" : "Read the Explorer story"} →
+        </a>
+        <a href={provisionUrl(entry.act, entry.provision, lang)}>Justice Canada ↗</a>
+      </div>
     </section>
   );
 }

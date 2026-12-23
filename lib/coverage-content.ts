@@ -37,6 +37,10 @@ export const storyRegistry = [
 
 export function provisionUrl(act: string, provision: string, lang: "en" | "fr") {
   const section = provision.split("(")[0];
+  if (act === "SOR-2002-184") {
+    return "https://laws-lois.justice.gc.ca/" +
+      (lang === "fr" ? "fra/reglements/DORS-2002-184/article-" : "eng/regulations/SOR-2002-184/section-") + section + ".html";
+  }
   return (
     "https://laws-lois.justice.gc.ca/" +
     (lang === "fr" ? "fra/lois/" + act + "/article-" : "eng/acts/" + act + "/section-") +
