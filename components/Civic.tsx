@@ -65,8 +65,7 @@ export function Intro({
   );
 }
 export function Landing() {
-  const { live, groups, tr, fmt, lang, built } = useCivic();
-  const total = live.rulesWritten ?? groups.reduce((n, g) => n + g.rules, 0);
+  const { live, tr, fmt, built } = useCivic();
   return (
     <>
       <div className="strap">
@@ -87,21 +86,30 @@ export function Landing() {
           </h1>
           <p>
             {tr(
-              "We turn Canadian statutes into rules that Lean can check. Follow a cross-reference, compare English and French texts, or see which parts of a law still need review.",
-              "Nous traduisons les lois canadiennes en règles vérifiables par Lean. Suivez un renvoi, comparez les versions anglaise et française ou repérez les dispositions à vérifier.",
+              "Our next focus is municipal law. Choose a city and help turn local rules on building permits, fire safety and zoning into code that Lean can check.",
+              "Notre priorité est le droit municipal. Choisissez une ville et aidez-nous à traduire les règles sur les permis de construire, la sécurité incendie et le zonage en code vérifiable par Lean.",
             )}
           </p>
           <div className="cta-row">
-            <Link className="btn" href="/library">
+            <a className="btn" href="#project-progress">
+              {tr("Choose a city", "Choisir une ville")} ↓
+            </a>
+            <Link className="btn secondary" href="/library">
               {tr("Open Interactive Library", "Ouvrir la bibliothèque")}　→
-            </Link>
-            <Link className="btn secondary" href="/audit">
-              {tr("Open Law Audit", "Audit des lois")}
             </Link>
           </div>
         </div>
         <FederalWheel />
       </section>
+    </>
+  );
+}
+
+export function ResearchAndCoverage() {
+  const { live, groups, tr, fmt } = useCivic();
+  const total = live.rulesWritten ?? groups.reduce((n, g) => n + g.rules, 0);
+  return (
+    <>
       <ResearchLibrary />
       <ChallengeBanner />
       <section className="provinceStrip">

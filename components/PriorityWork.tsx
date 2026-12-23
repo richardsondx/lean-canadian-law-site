@@ -16,9 +16,9 @@ export default function PriorityWork() {
   return (
     <section className="block discreet">
       <p className="kicker">{tr("Start here", "Commencez ici")}</p>
-      <h3>{tr("Choose a provincial or municipal task", "Choisissez une tâche provinciale ou municipale")}</h3>
+      <h3>{tr("Choose a municipal or provincial task", "Choisissez une tâche municipale ou provinciale")}</h3>
       <div className="priority-list">
-        {["provincial", "municipal"].map(scope => {
+        {["municipal", "provincial"].map(scope => {
           const label = scope === "provincial" ? tr("Provincial", "Provincial") : tr("Municipal", "Municipal");
           const available = tasks.filter(task => {
             if (task.scope !== scope) return false;

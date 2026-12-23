@@ -15,7 +15,7 @@ const points = [
 
 export default function CityProgress() {
   const { live, lang, tr } = useCivic();
-  const [chosen, choose] = useState<string>("toronto");
+  const [chosen, choose] = useState<string | null>(null);
   const cities = points.map(([slug, name, x, y, lx, ly]) => {
     const tasks = blocks(lang === "fr", "municipal", slug);
     const gates = tasks.map((t) => live.regionalGates?.[t.id]);
@@ -24,18 +24,23 @@ export default function CityProgress() {
       (g) => g?.accepted.length === levels.length,
     ).length;
     const next =
+      tasks.find((t) => {
+        const gate = live.regionalGates?.[t.id];
+        return gate?.next && !gate.work && !gate.blockers.length;
+      }) ??
       tasks.find((t) => live.regionalGates?.[t.id]?.work) ??
-      tasks.find((t) => live.regionalGates?.[t.id]?.next) ??
       tasks.find(
         (t) => live.regionalGates?.[t.id]?.accepted.length !== levels.length,
       );
     const gate = next && live.regionalGates?.[next.id];
-    const layer = gate?.work?.layer ?? gate?.next;
+    const layer = gate?.work?.layer ?? (gate?.blockers.length ? null : gate?.next);
     const index = layer ? levels.indexOf(layer) : -1;
-    const state = !known
+    const state = !live.regionalGates
       ? tr("Loading", "Chargement")
       : !next
         ? tr("Complete", "Terminé")
+        : !gate
+          ? tr("Unavailable", "Indisponible")
         : gate?.work
           ? tr("Active", "En cours")
           : layer
@@ -59,7 +64,10 @@ export default function CityProgress() {
       gate,
     };
   });
-  const city = cities.find((c) => c.slug === chosen) ?? cities[0];
+  const city = cities.find((c) => c.slug === chosen)
+    ?? cities.find((c) => c.index >= 0 && !c.gate?.work)
+    ?? cities.find((c) => c.gate?.work)
+    ?? cities[0];
   const labels = [
     tr("Text", "Texte"),
     tr("Rules", "Règles"),
@@ -67,12 +75,12 @@ export default function CityProgress() {
     tr("Meaning", "Sens"),
   ];
   return (
-    <section className="municipalMap" aria-labelledby="municipal-title">
+    <section id="project-progress" className="municipalMap" aria-labelledby="municipal-title">
       <p className="kicker">
-        {tr("Municipal progress", "Avancement municipal")}
+        {tr("Municipal law", "Droit municipal")}
       </p>
       <h2 id="municipal-title">
-        {tr("Building codes by city", "Codes du bâtiment par ville")}
+        {tr("Building rules by city", "Règlements de construction par ville")}
       </h2>
       <div className="mapBody panel">
         <div className="mapPaper">
@@ -133,8 +141,8 @@ export default function CityProgress() {
           <div>
             <p className="kicker">
               {city.name} ·{" "}
-              {city.index >= 0
-                ? tr("Next task", "Prochaine tâche")
+              {city.index >= 0 && !city.gate?.work
+                ? tr("Open task", "Tâche libre")
                 : city.state}
             </p>
             <h3>

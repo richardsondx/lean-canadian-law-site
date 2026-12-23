@@ -1,4 +1,5 @@
 "use client";
+import CityProgress from "../CityProgress";
 import BuildingProgress from "../BuildingProgress";
 import CompletedLayer from "@/components/CompletedLayer";
 import { proofForLift, reuseLabel, integrationLabel } from "@/lib/lift";
@@ -36,7 +37,7 @@ import { latestDay } from "@/lib/claims";
 
 import PriorityWork from "@/components/PriorityWork";
 
-import { useCivic, Landing, Progress, Activity } from "../Civic";
+import { useCivic, Landing, ResearchAndCoverage, Activity } from "../Civic";
 export default function HomeView() {
   const { lang } = useLanguage();
   const t = dict[lang].home;
@@ -44,8 +45,10 @@ export default function HomeView() {
   return (
     <div className="wrap">
       <Landing />
-      <Progress />
+      <CityProgress />
       <BuildingProgress />
+      <PriorityWork />
+      <ResearchAndCoverage />
       <Activity />
       <section className="sponsor-band">
         {["Sponsor", "Supporter", "Backer"].map((tier) => {
@@ -94,8 +97,6 @@ export default function HomeView() {
           {t.logoPill}
         </Link>
       </section>
-
-      <PriorityWork />
 
       <FederalMilestone />
     </div>
