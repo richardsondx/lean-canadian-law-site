@@ -113,13 +113,8 @@ export function status(
 export const taskLink = (t: Task, i = 1, from = "hub") =>
   "/tasks/" + t.id + "/?layer=" + levels[i] + "&from=" + from;
 
-export function writtenRules(tasks: Task[], data?: Evidence) {
-  return tasks.reduce(
-    (sum, t) =>
-      sum +
-      ((t.id === esa || t.id === tree) && t.id === data?.id
-        ? data.merged.reduce((s, m) => s + m.rules, 0)
-        : (data?.gates?.[t.id]?.accepted[1]?.rules ?? 0)),
-    0,
-  );
+// Count accepted Rules blocks. Public receipts do not contain a count of
+// individual rules, so this metric must use blocks consistently.
+export function writtenRuleBlocks(tasks: Task[], data?: Evidence) {
+  return tasks.filter((task) => status(task, 1, data) === "done").length;
 }
