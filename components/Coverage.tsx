@@ -85,7 +85,7 @@ export default function Coverage({
           [
             demos,
             ready.length,
-            tr("Interactive examples", "Exemples interactifs"),
+            tr("Interactive models", "Modèles interactifs"),
           ],
           [
             insights,

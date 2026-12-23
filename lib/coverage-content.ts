@@ -18,14 +18,6 @@ type CoverageEntry = {
 const entries: Record<string, CoverageEntry> = content;
 export const coverageContent: Record<string, CoverageEntry | undefined> = entries;
 
-export const coverageExamples = Object.fromEntries(
-  Object.entries(entries).flatMap(([id, entry]) =>
-    entry.cases
-      ? [[id, [entry.question.en, entry.question.fr, entry.rule, entry.provision]]]
-      : [],
-  ),
-);
-
 export const storyRegistry = [
   ...legacyStories,
   ...Object.entries(entries).map(([block, entry]) => ({

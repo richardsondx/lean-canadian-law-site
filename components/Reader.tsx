@@ -1,6 +1,7 @@
 "use client";
 import { regional } from "@/lib/regional";
 import { LibraryNav } from "./Regions";
+import playgroundRules from "@/data/research-playground-rules.json";
 import { ResearchLibrary } from "./ResearchLibrary";
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -528,7 +529,7 @@ function RulePanel({
   rule: string;
   choose: (v: string) => void;
 }) {
-  const { tr } = useCivic(),
+  const { tr, lang } = useCivic(),
     [rules, save] = useState<Rule[]>([]),
     [term, search] = useState(""),
     [copied, copy] = useState(false),
@@ -786,6 +787,13 @@ function RulePanel({
       <h3>
         § {r.provision} · {r.id}
       </h3>
+      {(playgroundRules as Record<string, string[]>)[id]?.includes(r.id) && (
+        <a className="btn secondary" href={"/research-library/?" + new URLSearchParams({
+          block: id, rule: r.id, lang,
+        })}>
+          {tr("Open Semantica playground", "Ouvrir l’espace d’expérimentation Semantica")} →
+        </a>
+      )}
       <div className="outcome">
         <small>
           {tr(

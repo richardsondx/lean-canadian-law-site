@@ -116,5 +116,14 @@ $('#lang').onclick=async()=>{
   if(!tab&&mode>0)detail(view[index],mode)
   $('#list').scrollTop=target.offsetTop-$('#list').firstChild.offsetTop
  }
-};$('#prev').onclick=()=>{page--;render()};$('#next').onclick=()=>{page++;render()};$('#filter').onchange=e=>go(tab,e.target.value);$('#reset').onclick=()=>go(tab);$('#q').oninput=()=>{clearTimeout(timer);timer=setTimeout(search,180)};init()
+};$('#prev').onclick=()=>{page--;render()};$('#next').onclick=()=>{page++;render()};$('#filter').onchange=e=>go(tab,e.target.value);$('#reset').onclick=()=>go(tab);$('#q').oninput=()=>{clearTimeout(timer);timer=setTimeout(search,180)};
+async function openFromLibrary(){
+ await init()
+ const params=new URLSearchParams(location.search)
+ const block=params.get('block'),rule=params.get('rule')
+ if(!block||!rule)return
+ const record=rules.find(r=>r.block===block&&r.id===rule)
+ if(record)await openRecord(record,playable(record)?4:0)
+}
+openFromLibrary()
 </script></html>
