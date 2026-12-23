@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useCivic } from "./Civic";
+import playgroundRules from "@/data/research-playground-rules.json";
 import { labs } from "./Scenarios";
 import { readable, sourceOnly } from "@/lib/readable";
 import { storyRegistry as stories } from "@/lib/coverage-content";
@@ -85,7 +86,12 @@ export default function Coverage({
           [
             demos,
             ready.length,
-            tr("Interactive models", "Modèles interactifs"),
+            tr("Dedicated models", "Modèles dédiés"),
+          ],
+          [
+            blocks.filter(b => sourceOnly(b.id) || Object.prototype.hasOwnProperty.call(playgroundRules, b.id)).length,
+            blocks.length,
+            tr("Semantica comparisons", "Comparaisons Semantica"),
           ],
           [
             insights,

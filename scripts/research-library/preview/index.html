@@ -123,7 +123,13 @@ async function openFromLibrary(){
  const block=params.get('block'),rule=params.get('rule')
  if(!block||!rule)return
  const record=rules.find(r=>r.block===block&&r.id===rule)
- if(record)await openRecord(record,playable(record)?4:0)
+ if(record&&params.get('embed')==='playground'&&playable(record)){
+  const article=$('article')
+  article.replaceChildren()
+  playground(article,record)
+  document.body.replaceChildren(article)
+  article.style.cssText='border:0;margin:0;padding:1rem;min-height:0'
+ }else if(record)await openRecord(record,playable(record)?4:0)
 }
 openFromLibrary()
 </script></html>

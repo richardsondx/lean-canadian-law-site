@@ -788,12 +788,26 @@ function RulePanel({
         § {r.provision} · {r.id}
       </h3>
       {(playgroundRules as Record<string, string[]>)[id]?.includes(r.id) && (
-        <a className="btn secondary" href={"/research-library/?" + new URLSearchParams({
-          block: id, rule: r.id, lang,
-        })}>
-          {tr("Open Semantica playground", "Ouvrir l’espace d’expérimentation Semantica")} →
-        </a>
+        <details className="panel">
+          <summary>{tr("Run a Semantica comparison", "Lancer une comparaison Semantica")}</summary>
+          <iframe
+            title={tr("Semantica playground", "Espace d’expérimentation Semantica")}
+            loading="lazy"
+            width="100%"
+            height={620}
+            style={{ border: 0 }}
+            src={"/research-library/?" + new URLSearchParams({
+              block: id, rule: r.id, lang, embed: "playground",
+            })}
+          />
+        </details>
       )}
+      {!(playgroundRules as Record<string, string[]>)[id]?.includes(r.id) &&
+        (playgroundRules as Record<string, string[]>)[id]?.[0] && (
+          <button type="button" onClick={() => choose((playgroundRules as Record<string, string[]>)[id][0])}>
+            {tr("Open a modeled rule in this block", "Ouvrir une règle modélisée dans ce bloc")}
+          </button>
+        )}
       <div className="outcome">
         <small>
           {tr(

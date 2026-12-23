@@ -1,3 +1,4 @@
+import FintracDeadline from "./FintracDeadline";
 import source from "@/data/fintrac-source.json";
 import { provisionUrl } from "@/lib/coverage-content";
 import { useLanguage } from "./LanguageProvider";
@@ -5,6 +6,7 @@ import { useLanguage } from "./LanguageProvider";
 export default function Fintrac() {
   const { lang } = useLanguage();
   return <section>
+    <FintracDeadline />
     <p><strong>{lang === "fr" ? "Texte réglementaire · règles en préparation" : "Regulation text · rules pending"}</strong></p>
     <a href={`https://github.com/justicecanada/laws-lois-xml/blob/${source.commit}/${lang === "fr" ? "fra/reglements/DORS-2002-184" : "eng/regulations/SOR-2002-184"}.xml`}>
       {lang === "fr" ? "Source XML · DORS/2002-184" : "Source XML · SOR/2002-184"} ↗

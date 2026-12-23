@@ -629,18 +629,21 @@ function playground(a,r,selected){
  el('h3',tr('Original reading','Lecture originale'),a);el('p',r.statement,a)
 }
 async function liveCheck(parent,key,expected){
- if(location.protocol!=='http:'||location.hostname!=='127.0.0.1')return
+ const endpoint=location.origin==='https://law.nshipyard.com'
+  ? 'https://lean-law-semantica.vercel.app/api/compare'
+  : location.protocol==='http:'&&location.hostname==='127.0.0.1'?'/compare':null
+ if(!endpoint)return
  const status=el('small',tr('Running Semantica…','Calcul Semantica…'),parent)
  status.className='live'
  try{
-  const response=await fetch('/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(key),signal:AbortSignal.timeout(5000)})
+  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(key),signal:AbortSignal.timeout(5000)})
   if(!response.ok)throw Error()
   const actual=await response.json()
   if(JSON.stringify(actual)!==JSON.stringify(expected)){
    if(status.isConnected){parent.replaceChildren();note(parent,tr('Verdict withheld','Résultat suspendu'),tr('Live Semantica differs from the saved result.','Le résultat direct diffère du résultat enregistré.'))}
    return
   }
-  status.textContent=tr('✓ Live Semantica check matched','✓ Résultat Semantica confirmé en direct')
+  status.textContent=tr('✓ Fresh Semantica verification','✓ Nouvelle vérification Semantica')
  }catch{status.textContent=tr('Live engine unavailable · showing saved results','Moteur indisponible · résultats enregistrés')}
 }
 function logicLab(panel,r,item){
@@ -711,7 +714,13 @@ async function openFromLibrary(){
  const block=params.get('block'),rule=params.get('rule')
  if(!block||!rule)return
  const record=rules.find(r=>r.block===block&&r.id===rule)
- if(record)await openRecord(record,playable(record)?4:0)
+ if(record&&params.get('embed')==='playground'&&playable(record)){
+  const article=$('article')
+  article.replaceChildren()
+  playground(article,record)
+  document.body.replaceChildren(article)
+  article.style.cssText='border:0;margin:0;padding:1rem;min-height:0'
+ }else if(record)await openRecord(record,playable(record)?4:0)
 }
 openFromLibrary()
 </script><!--
