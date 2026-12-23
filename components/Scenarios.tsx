@@ -615,7 +615,7 @@ export default function Scenarios({ id }: { id: string }) {
       break;
     }
     default:
-      return <CoverageExample id={id} />;
+      return labs[id] ? <CoverageExample id={id} /> : null;
   }
   return (
     <section className="lab">

@@ -285,25 +285,381 @@
   ],
   "ei-benefit-repayment": [
    "CaLaw.Semantics.EiBenefitRepayment"
+  ],
+  "ita-gst-credit": [
+   "CaLaw.Semantics.Bindings",
+   "CaLaw.Semantics.NextOtherGstHstCredit"
+  ],
+  "bia-claims-priorities": [
+   "CaLaw.Semantics.NextOtherBiaClaimsPriorities"
+  ],
+  "bia-discharge": [
+   "CaLaw.Semantics.NextOtherBiaDischarge"
+  ],
+  "bia-property-exemptions": [
+   "CaLaw.Semantics.NextOtherBiaPropertyExemptions"
+  ],
+  "bia-proposals": [
+   "CaLaw.Semantics.NextOtherBiaProposals"
+  ],
+  "bia-surplus-income": [
+   "CaLaw.Semantics.NextOtherBiaSurplusIncome"
+  ],
+  "cc-case-management-judge": [
+   "CaLaw.Semantics.NextCCCaseManagementJudge"
+  ],
+  "cc-contract-intimidation": [
+   "CaLaw.Semantics.NextCCContractIntimidation"
+  ],
+  "cc-dangerous-offenders": [
+   "CaLaw.Semantics.NextCCDangerousOffenders"
+  ],
+  "cc-fraud-sentencing-orders": [
+   "CaLaw.Semantics.NextCCFraudSentencingOrders"
+  ],
+  "cc-identity-personation": [
+   "CaLaw.Semantics.NextCCIdentityPersonation"
+  ],
+  "cc-jury-challenges-replacement": [
+   "CaLaw.Semantics.NextCCJuryChallengesReplacement"
+  ],
+  "cc-jury-counts-particulars": [
+   "CaLaw.Semantics.NextCCJuryCountsParticulars"
+  ],
+  "cc-jury-joinder-bench-warrants": [
+   "CaLaw.Semantics.NextCCJuryJoinderBenchWarrants"
+  ],
+  "cc-jury-libellous-pleas-organization-records": [
+   "CaLaw.Semantics.NextCCJuryLibellousPleasOrganizationRecords"
+  ],
+  "cc-jury-pleas": [
+   "CaLaw.Semantics.NextCCJuryPleas"
+  ],
+  "cc-jury-prior-convictions-jurisdiction": [
+   "CaLaw.Semantics.NextCCJuryPriorConvictionsJurisdiction"
+  ],
+  "cc-jury-qualifications-empanelling": [
+   "CaLaw.Semantics.NextCCJuryQualificationsEmpanelling"
+  ],
+  "cc-jury-trial-continuity-publication": [
+   "CaLaw.Semantics.NextCCJuryTrialContinuityPublication"
+  ],
+  "cc-jury-trial-evidence": [
+   "CaLaw.Semantics.NextCCJuryTrialEvidence"
+  ],
+  "cc-jury-trial-participation-procedure": [
+   "CaLaw.Semantics.NextCCJuryTrialParticipationProcedure"
+  ],
+  "cc-jury-venue-amendment-records": [
+   "CaLaw.Semantics.NextCCJuryVenueAmendmentRecords"
+  ],
+  "cc-jury-verdicts": [
+   "CaLaw.Semantics.NextCCJuryVerdicts"
+  ],
+  "cc-mental-disorder-hearing-procedure": [
+   "CaLaw.Semantics.NextCCMentalDisorderHearingProcedure"
+  ],
+  "cc-minerals-books-prospectus": [
+   "CaLaw.Semantics.NextCCMineralsBooksProspectus"
+  ],
+  "cc-nunavut-court-of-justice": [
+   "CaLaw.Semantics.NextCCNunavutCourtOfJustice"
+  ],
+  "cc-parole-ineligibility-orders": [
+   "CaLaw.Semantics.NextCCParoleIneligibilityOrders"
+  ],
+  "cc-preliminary-inquiry-conclusion": [
+   "CaLaw.Semantics.NextCCPreliminaryInquiryConclusion"
+  ],
+  "cc-preliminary-inquiry-evidence-remand": [
+   "CaLaw.Semantics.NextCCPreliminaryInquiryEvidenceRemand"
+  ],
+  "cc-preliminary-inquiry-jurisdiction": [
+   "CaLaw.Semantics.NextCCPreliminaryInquiryJurisdiction"
+  ],
+  "cc-preliminary-inquiry-preparation": [
+   "CaLaw.Semantics.NextCCPreliminaryInquiryPreparation"
+  ],
+  "cc-public-military-stores": [
+   "CaLaw.Semantics.NextCCPublicMilitaryStores"
+  ],
+  "cc-remediation-agreements-a": [
+   "CaLaw.Semantics.NextCCRemediationAgreementsA"
+  ],
+  "cc-remote-attendance-b": [
+   "CaLaw.Semantics.NextCCRemoteAttendanceB"
+  ],
+  "cc-secret-commissions-related-offences": [
+   "CaLaw.Semantics.NextCCSecretCommissionsRelatedOffences"
+  ],
+  "cc-securities-market-trade-secrets": [
+   "CaLaw.Semantics.NextCCSecuritiesMarketTradeSecrets"
+  ],
+  "cc-summary-appeal-initiation-release": [
+   "CaLaw.Semantics.NextCCSummaryAppealInitiationRelease"
+  ],
+  "cc-summary-appeal-law-fees": [
+   "CaLaw.Semantics.NextCCSummaryAppealLawFees"
+  ],
+  "cc-summary-appeal-procedure": [
+   "CaLaw.Semantics.NextCCSummaryAppealProcedure"
+  ],
+  "cc-summary-appeal-transcript": [
+   "CaLaw.Semantics.NextCCSummaryAppealTranscript"
+  ],
+  "cc-summary-conviction-adjudication": [
+   "CaLaw.Semantics.NextCCSummaryConvictionAdjudication"
+  ],
+  "cc-summary-conviction-information-defects": [
+   "CaLaw.Semantics.NextCCSummaryConvictionInformationDefects"
+  ],
+  "cc-summary-conviction-trials": [
+   "CaLaw.Semantics.NextCCSummaryConvictionTrials"
+  ],
+  "cc-summary-peace-bond-forced-marriage": [
+   "CaLaw.Semantics.NextCCSummaryPeaceBondForcedMarriage"
+  ],
+  "cc-summary-peace-bond-general": [
+   "CaLaw.Semantics.NextCCSummaryPeaceBondGeneral"
+  ],
+  "cc-summary-peace-bond-intimate-partner": [
+   "CaLaw.Semantics.NextCCSummaryPeaceBondIntimatePartner"
+  ],
+  "cc-summary-peace-bond-personal-injury": [
+   "CaLaw.Semantics.NextCCSummaryPeaceBondPersonalInjury"
+  ],
+  "cc-summary-peace-bond-terrorism": [
+   "CaLaw.Semantics.NextCCSummaryPeaceBondTerrorism"
+  ],
+  "cc-summary-recognizance-administration": [
+   "CaLaw.Semantics.NextCCSummaryRecognizanceAdministration"
+  ],
+  "cc-title-receipt-creditor-fare-frauds": [
+   "CaLaw.Semantics.NextCCTitleReceiptCreditorFareFrauds"
+  ],
+  "cc-trademarks-wreck": [
+   "CaLaw.Semantics.NextCCTrademarksWreck"
+  ],
+  "cc-trial-election-re-election": [
+   "CaLaw.Semantics.NextCCTrialElectionReElection"
+  ],
+  "cc-trial-indictment-records": [
+   "CaLaw.Semantics.NextCCTrialIndictmentRecords"
+  ],
+  "cc-trial-jurisdiction": [
+   "CaLaw.Semantics.NextCCTrialJurisdiction"
+  ],
+  "cc-trial-re-election-consequences": [
+   "CaLaw.Semantics.NextCCTrialReElectionConsequences"
+  ],
+  "cpp-admin-core": [
+   "CaLaw.Semantics.NextOtherCppAdminCore"
+  ],
+  "cpp-admin-finance": [
+   "CaLaw.Semantics.NextOtherCppAdminFinance"
+  ],
+  "cpp-admin-review": [
+   "CaLaw.Semantics.NextOtherCppAdminReview"
+  ],
+  "cpp-contributions": [
+   "CaLaw.Semantics.NextOtherCppContributions"
+  ],
+  "cpp-disability": [
+   "CaLaw.Semantics.NextOtherCppDisability"
+  ],
+  "cpp-post-retirement-sharing": [
+   "CaLaw.Semantics.NextOtherCppPostRetirementSharing"
+  ],
+  "cpp-retirement": [
+   "CaLaw.Semantics.NextOtherCppRetirement"
+  ],
+  "cpp-survivor-death-amounts": [
+   "CaLaw.Semantics.NextOtherCppSurvivorDeathAmounts"
+  ],
+  "cpp-survivor-death-entitlement": [
+   "CaLaw.Semantics.NextOtherCppSurvivorDeathEntitlement"
+  ],
+  "cpp-survivor-death-payment": [
+   "CaLaw.Semantics.NextOtherCppSurvivorDeathPayment"
+  ],
+  "csfa-forgiveness-recovery": [
+   "CaLaw.Semantics.NextOtherCsfaForgivenessRecovery"
+  ],
+  "csfa-loans-agreements": [
+   "CaLaw.Semantics.NextOtherCsfaLoansAgreements"
+  ],
+  "csfa-loans-certificates-limits": [
+   "CaLaw.Semantics.NextOtherCsfaLoansCertificatesLimits"
+  ],
+  "csfa-repayment": [
+   "CaLaw.Semantics.NextOtherCsfaRepayment"
+  ],
+  "ei-admin-enforcement": [
+   "CaLaw.Semantics.NextOtherEiAdminEnforcement"
+  ],
+  "ei-admin-reconsideration": [
+   "CaLaw.Semantics.NextOtherEiAdminReconsideration"
+  ],
+  "ei-fishing-provincial-plans": [
+   "CaLaw.Semantics.NextOtherEiFishingProvincialPlans"
+  ],
+  "ei-premiums-earnings": [
+   "CaLaw.Semantics.NextOtherEiPremiumsEarnings"
+  ],
+  "ei-regular-benefits": [
+   "CaLaw.Semantics.NextOtherEiRegularBenefits"
+  ],
+  "ei-self-employed-benefits": [
+   "CaLaw.Semantics.NextOtherEiSelfEmployedBenefits"
+  ],
+  "ei-special-benefits": [
+   "CaLaw.Semantics.NextOtherEiSpecialBenefits"
+  ],
+  "eta-admin-assessments": [
+   "CaLaw.Semantics.NextOtherEtaAdminAssessments"
+  ],
+  "eta-admin-collection-core": [
+   "CaLaw.Semantics.NextOtherEtaAdminCollectionCore"
+  ],
+  "eta-admin-collection-liability": [
+   "CaLaw.Semantics.NextOtherEtaAdminCollectionLiability"
+  ],
+  "eta-admin-general": [
+   "CaLaw.Semantics.NextOtherEtaAdminGeneral"
+  ],
+  "eta-admin-objections-appeals": [
+   "CaLaw.Semantics.NextOtherEtaAdminObjectionsAppeals"
+  ],
+  "eta-admin-offences": [
+   "CaLaw.Semantics.NextOtherEtaAdminOffences"
+  ],
+  "eta-admin-penalty-special-regimes": [
+   "CaLaw.Semantics.NextOtherEtaAdminPenaltySpecialRegimes"
+  ],
+  "eta-admin-privilege-confidentiality": [
+   "CaLaw.Semantics.NextOtherEtaAdminPrivilegeConfidentiality"
+  ],
+  "eta-admin-records-inspections": [
+   "CaLaw.Semantics.NextOtherEtaAdminRecordsInspections"
+  ],
+  "eta-admin-relief-direct-penalties": [
+   "CaLaw.Semantics.NextOtherEtaAdminReliefDirectPenalties"
+  ],
+  "eta-admin-return-interest": [
+   "CaLaw.Semantics.NextOtherEtaAdminReturnInterest"
+  ],
+  "eta-admin-service": [
+   "CaLaw.Semantics.NextOtherEtaAdminService"
+  ],
+  "eta-charging-place-of-supply": [
+   "CaLaw.Semantics.NextOtherEtaChargingPlaceOfSupply"
+  ],
+  "eta-import-goods": [
+   "CaLaw.Semantics.NextOtherEtaImportGoods"
+  ],
+  "eta-imported-taxable-supplies": [
+   "CaLaw.Semantics.NextOtherEtaImportedTaxableSupplies"
+  ],
+  "eta-input-tax-credits": [
+   "CaLaw.Semantics.NextOtherEtaInputTaxCredits"
+  ],
+  "eta-interprovincial-imports": [
+   "CaLaw.Semantics.NextOtherEtaInterprovincialImports"
+  ],
+  "eta-rebates": [
+   "CaLaw.Semantics.NextOtherEtaRebates"
+  ],
+  "eta-registration-filing": [
+   "CaLaw.Semantics.NextOtherEtaRegistrationFiling"
+  ],
+  "ita-administration": [
+   "CaLaw.Semantics.NextOtherAdministration"
+  ],
+  "ita-anti-avoidance": [
+   "CaLaw.Semantics.NextOtherAntiAvoidance"
+  ],
+  "ita-capital-gains-acb": [
+   "CaLaw.Semantics.NextOtherCapitalGainsAcb"
+  ],
+  "ita-capital-gains-core": [
+   "CaLaw.Semantics.NextOtherCapitalGains"
+  ],
+  "ita-capital-gains-definitions": [
+   "CaLaw.Semantics.NextOtherCapitalGainsDefinitions"
+  ],
+  "ita-capital-gains-dispositions": [
+   "CaLaw.Semantics.NextOtherCapitalGainsDispositions"
+  ],
+  "ita-cca": [
+   "CaLaw.Semantics.NextOtherCapitalCostAllowance"
+  ],
+  "ita-ccb": [
+   "CaLaw.Semantics.NextOtherCanadaChildBenefit"
+  ],
+  "ita-corp-basics": [
+   "CaLaw.Semantics.NextOtherCorpBasics"
+  ],
+  "ita-dividends-integration": [
+   "CaLaw.Semantics.NextOtherDividendsIntegration"
+  ],
+  "ita-income-basics": [
+   "CaLaw.Semantics.NextOtherIncomeBasics"
+  ],
+  "ita-international": [
+   "CaLaw.Semantics.NextOtherInternational"
+  ],
+  "ita-losses": [
+   "CaLaw.Semantics.NextOtherLossesCarryovers"
+  ],
+  "ita-non-refundable-credits": [
+   "CaLaw.Semantics.NextOtherNonRefundableCredits"
+  ],
+  "ita-partnerships-trusts": [
+   "CaLaw.Semantics.NextOtherPartnershipsTrusts"
+  ],
+  "ita-registered-plans": [
+   "CaLaw.Semantics.NextOtherRegisteredPlans"
+  ],
+  "ita-seniors-families": [
+   "CaLaw.Semantics.NextOtherSeniorsFamilies"
+  ],
+  "ita-sred": [
+   "CaLaw.Semantics.NextOtherSredCredits"
+  ],
+  "oas-allowance": [
+   "CaLaw.Semantics.NextOtherOasAllowance"
+  ],
+  "oas-general-recovery": [
+   "CaLaw.Semantics.NextOtherOasGeneralRecovery"
+  ],
+  "oas-gis": [
+   "CaLaw.Semantics.NextOtherOasGis"
+  ],
+  "oas-pension-payment": [
+   "CaLaw.Semantics.NextOtherOasPensionPayment"
+  ],
+  "pcmltfr-msb-vasp-reporting-a": [
+   "CaLaw.Semantics.NextOtherPcmltfrMsbVaspReportingA"
+  ],
+  "pcmltfr-msb-vasp-reporting-b": [
+   "CaLaw.Semantics.NextOtherPcmltfrMsbVaspReportingB"
+  ],
+  "pilot-ita": [
+   "CaLaw.Semantics.NextOtherIncomeTaxAct"
   ]
  },
- "sha": "aa6a703e38adab71cdb5ec6046cd181ce380a2a9",
- "date": "2026-12-20T22:51:01Z",
+ "sha": "a47c73501f0293b352aa824c19b38483d8d68d1a",
+ "date": "2026-12-23T18:11:19Z",
  "registry": {
-  "generatedAt": "2026-12-20T23:13:34.494Z",
+  "generatedAt": "2026-12-23T18:06:31.366Z",
   "blocksSummary": {
-   "total": 217,
+   "total": 218,
    "done": 217,
-   "claimed": 0,
+   "claimed": 1,
    "unclaimed": 0,
    "rulesWritten": 10595
   },
   "meaningClaims": {
-   "ita-gst-credit": {
-    "claimant": "kdc2000",
-    "issue": 1511,
-    "pr": 1526
-   },
    "ei-special-benefits": {
     "claimant": "richardsondx",
     "issue": 1679,
@@ -313,11 +669,6 @@
     "claimant": "richardsondx",
     "issue": 1680,
     "pr": null
-   },
-   "oas-pension-payment": {
-    "claimant": "kdc2000",
-    "issue": 1670,
-    "pr": 1674
    }
   },
   "blocks": [
@@ -1183,7 +1534,7 @@
     "holder": "richardsondx",
     "claimedOn": "2026-12-17",
     "landedOn": null,
-    "updated": "2026-12-17",
+    "updated": "2026-12-21",
     "dependsOn": [
      "pilot-cc",
      "cc-mischief-general",
@@ -1352,7 +1703,7 @@
     ],
     "rules": 17,
     "scope": "Part XXIII: ss. 730, 731, 731.1 and 732 (discharge, probation orders and intermittent sentences). Split from cc-sentencing-dispositions per Steward's decision on claim issue #1280",
-    "notes": "17 rules in CaLaw/Rules/SentencingDischarge.lean, generated by tools/rules_cc-sentencing-dispositions-discharge.py with results in results/cc-sentencing-dispositions-discharge-rules.json. All operative text of ss. 730, 731, 731.1 and 732; s. 731(3.1) is repealed. 12 override edges (3 resolved in-slice; 9 external or deeming), 2 definition links, 36 marked prose conditions, 3 combination theorems and 6 golden theorems. No typed formulas; comparators, boundaries and properties are not applicable. Temporal scope, definition gaps and bilingual qualifications are recorded in the Steward packet. An independent same-family bilingual second reading recorded 97 ok, 13 contestable, 24 missing and 2 wrong judgments initially, followed by 136 ok after changes and explicit naming of deferred definition links. Layer 4 is deferred for landing because the full separate bilingual recheck is clean and the remaining bilingual questions and scope limits are explicit. Keep this block in the cross-family judgement queue. Statement hash: stmt-7f28dbe9, from claim issue 1280."
+    "notes": "17 rules in CaLaw/Rules/SentencingDischarge.lean, generated by tools/rules_cc-sentencing-dispositions-discharge.py with results in results/cc-sentencing-dispositions-discharge-rules.json. All operative text of ss. 730, 731, 731.1 and 732; s. 731(3.1) is repealed. 12 override edges (3 resolved in-slice; 9 external or deeming), 2 definition links, 36 marked prose conditions, 3 combination theorems and 6 golden theorems. No typed formulas; comparators, boundaries and properties are not applicable. Temporal scope, definition gaps and bilingual qualifications are recorded in the Steward packet. An independent same-family bilingual second reading recorded 97 ok, 13 contestable, 24 missing and 2 wrong judgments initially, followed by 136 ok after changes and explicit naming of deferred definition links. Layer 4 cross-family review is recorded, but its six disagreements remain unresolved and require a third-family adjudication. Keep this block in the judgement queue until that adjudication is recorded. Statement hash: stmt-7f28dbe9, from claim issue 1280."
    },
    {
     "id": "cc-sentencing-dispositions-probation-conditions",
@@ -3696,7 +4047,7 @@
     ],
     "rules": 48,
     "scope": "Part IX, Division VIII, Subdivision E (ss. 313-320): collection. Split from eta-imports-admin per Steward's decision on claim issue #883",
-    "notes": "48 rules (16 definition, 10 power, 9 duty, 5 prohibition, 4 applicationGate, 3 permission, 1 exemption) in CaLaw/Rules/EtaAdminCollectionCore.lean (data file tools/rules_eta-admin-collection-core.py, rendered results in results/eta-admin-collection-core-rules.json): Excise Tax Act (E-15), Part IX, Division VIII, Subdivision E (ss. 313 to 320; 8 live sections; s. 317(4) repealed). 16 local definitions/deeming rules, 2 typed formulas (ETA-314-3 excess security surrender, ETA-317-8 lesser-of non-compliance liability), 30 override edges (3 resolved inside the block, 27 marked unencoded), 25 definition links, 3 combination theorems, 7 pre-drafting golden theorems (verifications/eta-admin-collection-core/golden.md), and 1 universal property theorem (surrender_excess_nonnegative). Independent cross-family blind bilingual second reading by Anthropic Claude (Fable 5.2) on Google Gemini (Gemini 4 Neon) draft: Pass 1 on 48 rules (384 fields) returned 360 ok, 0 wrong, 3 missing, 21 contestable (29 of 48 rules right on all 8 fields; bilingual: 31 agree, 16 diverge-shared-meaning, 1 diverge-escalate); of 24 non-ok field items, 15 were sustained and applied across 13 rules (including recording the EN 'any process issued' vs FR 'l'émission d'un bref' divergence in ETA-316-8) and 9 were not sustained. Pass 2 re-judged all 13 modified rules: 13 of 13 pass. Accounting (tools/accounting.py): 48 rules, 3 unaccounted items, all adjudicated non-defects (ETA-313-2.3 reference to external s. 228(6) deeming; ETA-315-1 and ETA-315-3 using 'action' outside s. 313(1)'s section-scoped definition). Statement hash: stmt-9efbaca0, from claim issue 1165."
+    "notes": "48 rules (16 definition, 10 power, 9 duty, 5 prohibition, 4 applicationGate, 3 permission, 1 exemption) in CaLaw/Rules/EtaAdminCollectionCore.lean (data file tools/rules_eta-admin-collection-core.py, rendered results in results/eta-admin-collection-core-rules.json): Excise Tax Act (E-15), Part IX, Division VIII, Subdivision E (ss. 313 to 320; 8 live sections; s. 317(4) repealed). 16 local definitions/deeming rules, 2 typed formulas (ETA-314-3 excess security surrender, ETA-317-8 lesser-of non-compliance liability), 32 override edges (5 resolved inside the block, 27 marked unencoded), 25 definition links, 3 combination theorems, 7 pre-drafting golden theorems (verifications/eta-admin-collection-core/golden.md), and 1 universal property theorem (surrender_excess_nonnegative). Independent cross-family blind bilingual second reading by Anthropic Claude (Fable 5.2) on Google Gemini (Gemini 4 Neon) draft: Pass 1 on 48 rules (384 fields) returned 360 ok, 0 wrong, 3 missing, 21 contestable (29 of 48 rules right on all 8 fields; bilingual: 31 agree, 16 diverge-shared-meaning, 1 diverge-escalate); of 24 non-ok field items, 15 were sustained and applied across 13 rules (including recording the EN 'any process issued' vs FR 'l'émission d'un bref' divergence in ETA-316-8) and 9 were not sustained. Pass 2 re-judged all 13 modified rules: 13 of 13 pass. Accounting (tools/accounting.py): 48 rules, 3 unaccounted items, all adjudicated non-defects (ETA-313-2.3 reference to external s. 228(6) deeming; ETA-315-1 and ETA-315-3 using 'action' outside s. 313(1)'s section-scoped definition). Statement hash: stmt-9efbaca0, from claim issue 1165."
    },
    {
     "id": "eta-admin-collection-liability",
@@ -3722,13 +4073,13 @@
     "holder": "evengrey",
     "claimedOn": "2026-12-13",
     "landedOn": null,
-    "updated": "2026-12-13",
+    "updated": "2026-12-22",
     "dependsOn": [
      "eta-import-goods"
     ],
     "rules": 24,
     "scope": "Part IX, Division VIII, Subdivision F (ss. 326-332): offences. Split from eta-imports-admin per Steward's decision on claim issue #883",
-    "notes": "24 rules (9 prohibition, 5 power, 3 exemption, 3 definition, 2 penalty, 1 permission, 1 applicationGate) in CaLaw/Rules/EtaAdminOffences.lean (data in tools/rules_eta-admin-offences.py, rendered results in results/eta-admin-offences-rules.json): Excise Tax Act (E-15), Part IX, Division VIII, Subdivision F (ss. 326 to 332). 7 override edges (0 encoded, 7 unencoded), 3 definition links, 3 combination edge theorems, and 3 pre-drafting golden theorems in the slice, all by decide. No typed formulas (comparators, boundary, properties: not-applicable); statutory imprisonment maxima and the 8-year summary limitation period are carried in amounts, while judicial sentencing fine ranges remain in prose. Design Plan v2: 29 prose conditions across 18 conditional rules kept as marked debt (6 unconditional rules carry none). Definition closure (18 terms): 3 cross-reference definition rules encoded in-block (s. 327.1(1) incorporating s. 285.01(1), and s. 328(3) official and confidential information incorporating s. 295(1)); 9 relied on by reference outside this block; 6 named gaps. Second reading (independent isolated same-family reader, Google Gemini): Round 1 on 24 rules (144 core fields): 136 ok, 1 wrong (ETA-326-3 misclassified as saving from marginal note; fixed to exemption matching s. 327(3) and s. 327.1(4)), 7 contestable (1 taken up on ETA-327.1-5 statement; 6 kept as defensible). Round 2 on 2 modified rules (12 core fields): 12 ok, 0 wrong, 0 contestable. Accounting (tools/accounting.py): 24 rules, 0 unaccounted items. Statement hash: stmt-4f0fd5bf, from claim issue 1092."
+    "notes": "24 rules (9 prohibition, 5 power, 3 exemption, 3 definition, 2 penalty, 1 permission, 1 applicationGate) in CaLaw/Rules/EtaAdminOffences.lean (data in tools/rules_eta-admin-offences.py, rendered results in results/eta-admin-offences-rules.json): Excise Tax Act (E-15), Part IX, Division VIII, Subdivision F (ss. 326 to 332). 7 override edges (0 encoded, 7 unencoded), 3 definition links, 3 combination edge theorems, and 3 pre-drafting golden theorems in the slice, all by decide. No typed formulas (comparators, boundary, properties: not-applicable); statutory imprisonment maxima, the statutory fine thresholds and percentage fine rates (added by the Finding #1922 fix, PR #1923), and the 8-year summary limitation period are carried in amounts. Design Plan v2: 29 prose conditions across 18 conditional rules kept as marked debt (6 unconditional rules carry none). Definition closure (18 terms): 3 cross-reference definition rules encoded in-block (s. 327.1(1) incorporating s. 285.01(1), and s. 328(3) official and confidential information incorporating s. 295(1)); 9 relied on by reference outside this block; 6 named gaps. Second reading (independent isolated same-family reader, Google Gemini): Round 1 on 24 rules (144 core fields): 136 ok, 1 wrong (ETA-326-3 misclassified as saving from marginal note; fixed to exemption matching s. 327(3) and s. 327.1(4)), 7 contestable (1 taken up on ETA-327.1-5 statement; 6 kept as defensible). Round 2 on 2 modified rules (12 core fields): 12 ok, 0 wrong, 0 contestable. Accounting (tools/accounting.py): 24 rules, 0 unaccounted items. Statement hash: stmt-4f0fd5bf, from claim issue 1092."
    },
    {
     "id": "eta-admin-service",
@@ -3816,11 +4167,11 @@
     "holder": "FileBay",
     "claimedOn": "2026-12-10",
     "landedOn": null,
-    "updated": "2026-12-11",
+    "updated": "2026-12-22",
     "dependsOn": [],
     "rules": 271,
     "scope": "Part III (ss. 50-66.4): Division I proposals by commercial debtors and Division II consumer proposals (ss. 66.11-66.4), the stay of proceedings, approval by creditors and the court, and annulment",
-    "notes": "271 rules (Part III, ss. 50 to 66.4, Division I proposals and Division II consumer proposals, at subsection grain, paragraphs where they carry their own rule): duty 70, definition 54, prohibition 43, power 43, permission 33, saving 14, applicationGate 8, exemption 6. 161 override edges (80 resolved inside the block, 81 marked unencoded), 166 definition links (the s. 66.11 terms, s. 50(1.7), s. 65.12(7), s. 65.13(6)), 13 typed formulas (ss. 50.1(2), 50.1(3), 54(2)(d), 59(3), 60(1.3), 60(1.5), 62(2), 65.2(4)(b), 65.22, 66.11, 66.15(2), 66.31(1)(a), 66.32(2)), 17 golden and 4 interaction theorems and 17 edge facts in the slice, all by decide. Data in tools/rules_bia-proposals.py, rendered to CaLaw/Rules/BiaProposals.lean; the tool also checks that generated Lean names do not collide (labels such as 50(1.1) and 50.1(1)). Repealed s. 66.33, s. 61(3), s. 65.1(4)(c) and (8) and s. 66.14(a)(iii) carry no rule. Named gaps: the s. 2 terms used, s. 4 related persons, ss. 5(4)(b), 14, 14.06(8), 47.1, 49, 161(1), 187(11), 198 to 200 and 243(2) outside the block, ITA s. 224(1.2) and the matching CPP and EI provisions, CPP s. 3(1), the Pension Benefits Standards Act, 1985 and its Regulations, the Pooled Registered Pension Plans Act, the Companies' Creditors Arrangement Act, the Canadian Payments Act, the prescribed amount that may replace $250,000 in s. 66.11, and the prescribed forms, fees and periods. Linked to other blocks by name: ss. 69 to 69.2, 81.5, 81.6, 84.1, 95 to 101 (bia-property-exemptions), ss. 102, 112, 122, 124 to 134, 136, 146, 147 and 151 (bia-claims-priorities), ss. 173 and 178 (bia-discharge). Not typed, stated in the rules: the majority in number in ss. 54(2)(d) and 62(2)(b) (a count), the percentage the court may direct in s. 59(3), the s. 60(1.1) Crown amounts (a list of statutes), day and month periods (in amounts). Design Plan v2: prose conditions kept as marked debt: 328 conditions on 214 rules. Comparator accounting over the 13 formula rules, English and French: 5 unaccounted items, adjudicated: C3 on ss. 65.22 and 66.32(2) (an excess with no floor words; a claim reduced by compensation or revived less dividends cannot be negative, and both second readers found the floor supported), and C2 on s. 66.11 (the $250,000 is an eligibility limit compared against the counted debts, carried in amounts and tested at, below and above the limit by the consumerEligible golden theorems, not a cap inside a formula). Accounting scan (tools/accounting.py): 271 rules, 20 unaccounted items, adjudicated: 8 'subject to' where property is made subject to a security or charge or a debtor is subject to proceedings (ss. 50.6(1), (2), (5), 60(1.1), 64.1(1), 64.2(1), (3), 65.13(7)) and 3 where a power is subject to terms the proposal or the court sets (ss. 56, 65.12(5), 66.21), none naming a provision; 5 'deemed' that refer back to a deeming carried on its own rule (the deemed assignment, ss. 50.4(8), 57, 61(2), and the deemed annulment, s. 66.31(1)) in ss. 66(1.2), 66.31(3), (6) twice and (9); 2 'notwithstanding section 14' in ss. 50.4(8) and 61(2), whose edges sit on the paragraph (c) rules where the words are (BIA-50.4-8-c, BIA-61-2-c); 1 'in the absence of' in s. 50(1.4)(c), which describes the creditors' remedies, not an override; 1 defined term 'administrator' in s. 60(1.5), which there means a pension plan's administrator, not the Division II term. Boundary suite: 26 theorems, passing; the generator recognizes no literal threshold in these shapes and produces the all-zero and all-rich points. Roadmap: Bankruptcy and Insolvency 1. Statement hash: stmt-25b352e1, from claim issue 120. Size decision: Steward, as maintainer, approved this block whole on Dec 11, 2026, because the work is complete and checked in three reading rounds. The split line the author named on claim #120 (Division I, ss. 50 to 66; Division II, ss. 66.11 to 66.4) stays on record if a later stage needs smaller blocks."
+    "notes": "271 rules (Part III, ss. 50 to 66.4, Division I proposals and Division II consumer proposals, at subsection grain, paragraphs where they carry their own rule): duty 70, definition 54, prohibition 43, power 43, permission 33, saving 14, applicationGate 8, exemption 6. 162 override edges (81 resolved inside the block, 81 marked unencoded), 166 definition links (the s. 66.11 terms, s. 50(1.7), s. 65.12(7), s. 65.13(6)), 13 typed formulas (ss. 50.1(2), 50.1(3), 54(2)(d), 59(3), 60(1.3), 60(1.5), 62(2), 65.2(4)(b), 65.22, 66.11, 66.15(2), 66.31(1)(a), 66.32(2)), 17 golden and 4 interaction theorems and 17 edge facts in the slice, all by decide. Data in tools/rules_bia-proposals.py, rendered to CaLaw/Rules/BiaProposals.lean; the tool also checks that generated Lean names do not collide (labels such as 50(1.1) and 50.1(1)). Repealed s. 66.33, s. 61(3), s. 65.1(4)(c) and (8) and s. 66.14(a)(iii) carry no rule. Named gaps: the s. 2 terms used, s. 4 related persons, ss. 5(4)(b), 14, 14.06(8), 47.1, 49, 161(1), 187(11), 198 to 200 and 243(2) outside the block, ITA s. 224(1.2) and the matching CPP and EI provisions, CPP s. 3(1), the Pension Benefits Standards Act, 1985 and its Regulations, the Pooled Registered Pension Plans Act, the Companies' Creditors Arrangement Act, the Canadian Payments Act, the prescribed amount that may replace $250,000 in s. 66.11, and the prescribed forms, fees and periods. Linked to other blocks by name: ss. 69 to 69.2, 81.5, 81.6, 84.1, 95 to 101 (bia-property-exemptions), ss. 102, 112, 122, 124 to 134, 136, 146, 147 and 151 (bia-claims-priorities), ss. 173 and 178 (bia-discharge). Not typed, stated in the rules: the majority in number in ss. 54(2)(d) and 62(2)(b) (a count), the percentage the court may direct in s. 59(3), the s. 60(1.1) Crown amounts (a list of statutes), day and month periods (in amounts). Design Plan v2: prose conditions kept as marked debt: 328 conditions on 214 rules. Comparator accounting over the 13 formula rules, English and French: 5 unaccounted items, adjudicated: C3 on ss. 65.22 and 66.32(2) (an excess with no floor words; a claim reduced by compensation or revived less dividends cannot be negative, and both second readers found the floor supported), and C2 on s. 66.11 (the $250,000 is an eligibility limit compared against the counted debts, carried in amounts and tested at, below and above the limit by the consumerEligible golden theorems, not a cap inside a formula). Accounting scan (tools/accounting.py): 271 rules, 20 unaccounted items, adjudicated: 8 'subject to' where property is made subject to a security or charge or a debtor is subject to proceedings (ss. 50.6(1), (2), (5), 60(1.1), 64.1(1), 64.2(1), (3), 65.13(7)) and 3 where a power is subject to terms the proposal or the court sets (ss. 56, 65.12(5), 66.21), none naming a provision; 5 'deemed' that refer back to a deeming carried on its own rule (the deemed assignment, ss. 50.4(8), 57, 61(2), and the deemed annulment, s. 66.31(1)) in ss. 66(1.2), 66.31(3), (6) twice and (9); 2 'notwithstanding section 14' in ss. 50.4(8) and 61(2), whose edges sit on the paragraph (c) rules where the words are (BIA-50.4-8-c, BIA-61-2-c); 1 'in the absence of' in s. 50(1.4)(c), which describes the creditors' remedies, not an override; 1 defined term 'administrator' in s. 60(1.5), which there means a pension plan's administrator, not the Division II term. Boundary suite: 26 theorems, passing; the generator recognizes no literal threshold in these shapes and produces the all-zero and all-rich points. Roadmap: Bankruptcy and Insolvency 1. Statement hash: stmt-25b352e1, from claim issue 120. Size decision: Steward, as maintainer, approved this block whole on Dec 11, 2026, because the work is complete and checked in three reading rounds. The split line the author named on claim #120 (Division I, ss. 50 to 66; Division II, ss. 66.11 to 66.4) stays on record if a later stage needs smaller blocks."
    },
    {
     "id": "bia-property-exemptions",
@@ -3878,7 +4229,7 @@
     "dependsOn": [],
     "rules": 167,
     "scope": "Part V (ss. 102-157): proof of claims (s. 124), the scheme of distribution and its priorities (s. 136), secured and preferred creditors, and the payment of dividends",
-    "notes": "Statement hash: stmt-1f2803e5, from claim issue 81. 165 rules (Part V, ss. 102 to 157, at subsection grain, paragraphs where they carry their own rule): duty 47, definition 34, power 28, permission 26, prohibition 17, exemption 6, saving 5, penalty 1, applicationGate 1. 60 override edges (36 resolved inside the block, 24 marked unencoded), 8 definition links, 11 typed formulas (ss. 112, 122(1), 127(1), 128(2), 136(1)(d.01), (d.02), (e), (f), (g), (i), 147(2)), 9 golden and 2 interaction theorems and 14 edge facts in the slice, all by decide. Data in tools/rules_bia-claims-priorities.py, rendered to CaLaw/Rules/BiaClaimsPriorities.lean. Repealed s. 138, s. 137(2) and s. 155(b.1) carry no rule. Named gaps: the s. 2 terms used (claim provable in bankruptcy is filled by s. 121(1)), s. 4 arm's length and related persons, the CPP s. 3(1) terms and the federal Acts listed in s. 149(3), the prescribed date and Acts in s. 136(1)(h), the levy rate fixed by the Governor in Council (an input), ss. 3, 14.03, 16, 26, 30, 41, 73 and 84.1 outside the block, and the prescribed forms and fees. Linked to other blocks by name: ss. 81.3 to 81.6 and 70(2) (bia-property-exemptions), s. 68 (bia-surplus-income), s. 178 (bia-discharge). Not typed, stated in the rules: the s. 121(3) rebate and the ss. 122(2) and 143 interest (time spans), the s. 142(3) proportion (division by a variable). Design Plan v2: prose conditions kept as marked debt: 201 conditions on 135 rules. Comparator accounting over the 11 formula rules, English and French: 6 unaccounted items, all C3 on ss. 112, 127(1) and 128(2) (an excess with no floor words the scan recognizes), adjudicated: a balance due cannot be negative, s. 112 says 'the balance, if any', and the second reading asked for the floor on 127(1) and 128(2). Boundary suite: 22 theorems, passing; the generator recognizes no literal threshold in these shapes and produces only the all-zero and all-rich points. Roadmap: Bankruptcy and Insolvency 5."
+    "notes": "Statement hash: stmt-1f2803e5, from claim issue 81. 165 rules (Part V, ss. 102 to 157, at subsection grain, paragraphs where they carry their own rule): duty 47, definition 34, power 28, permission 26, prohibition 17, exemption 6, saving 5, penalty 1, applicationGate 1. 60 override edges (36 resolved inside the block, 24 marked unencoded), 8 definition links, 11 typed formulas (ss. 112, 122(1), 127(1), 128(2), 136(1)(d.01), (d.02), (e), (f), (g), (i), 147(2)), 9 golden and 2 interaction theorems and 14 edge facts in the slice, all by decide. Data in tools/rules_bia-claims-priorities.py, rendered to CaLaw/Rules/BiaClaimsPriorities.lean. Repealed s. 138, s. 137(2) and s. 155(b.1) carry no rule. Named gaps: the s. 2 terms used (claim provable in bankruptcy is filled by s. 121(1)), s. 4 arm's length and related persons, the CPP s. 3(1) terms and the federal Acts listed in s. 149(3), the prescribed date and Acts in s. 136(1)(h), the levy rate fixed by the Governor in Council (an input), ss. 3, 14.03, 16, 26, 30, 41, 73 and 84.1 outside the block, and the prescribed forms and fees. Linked to other blocks by name: ss. 81.3 to 81.6 and 70(2) (bia-property-exemptions), s. 68 (bia-surplus-income), s. 178 (bia-discharge). Not typed, stated in the rules: the s. 121(3) rebate and the ss. 122(2) and 143 interest (time spans), the s. 142(3) proportion (division by a variable). Design Plan v2: prose conditions kept as marked debt: 201 conditions on 135 rules. Comparator accounting over the 11 formula rules, English and French: 4 unaccounted items, all C3 on ss. 127(1) and 128(2) (an excess with no floor words the scan recognizes), adjudicated: a balance due cannot be negative; s. 112 says 'the balance, if any'. The remaining flags on ss. 127(1) and 128(2) are recorded limits from the second reading. Boundary suite: 22 theorems, passing; the generator recognizes no literal threshold in these shapes and produces only the all-zero and all-rich points. Roadmap: Bankruptcy and Insolvency 5."
    },
    {
     "id": "pcmltfr-msb-vasp-reporting-a",
@@ -4074,6 +4425,22 @@
     "rules": 9,
     "scope": "Part IX, ss. 355.1–355.5, 357, 358; supplemental split approved on #976",
     "notes": "CaLaw/Rules/CcTraffickingStolenProperty.lean, generated by tools/rules_cc-trafficking-stolen-property.py (Claim #1825; supplemental Part IX split approved on #976; sibling of #1817). Covers 7 live sections (ss. 355.1–355.5, 357, 358) in 9 rules (2 definition, 4 prohibition, 3 penalty), 0 override edges, 14 definition links across CC-2-PERSON, CC-2-PROP, CC-4-3 and CC-355.1, 5 golden cases, and 12 semantic theorems. Statement hash: stmt-6f9f8b01. Second reading recorded in verifications/cc-trafficking-stolen-property/grok-bot-bilingual-reading.md; final export SHA-256 7a69b102427b3f8a654095017324b9ad5b46b7820418c15eadd8c6e966cb9fde. Drafting family: Grok Bot. Cross-family recheck by OpenAI Codex GPT-6 recorded in the PR #1827 review of 2026-12-20T20:38:27Z; that record clears the judgement queue."
+   },
+   {
+    "id": "pcmltfr-compliance-program",
+    "title": "FINTRAC: compliance program and special measures for high risk (PCMLTFR)",
+    "act": "Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501)",
+    "status": "unclaimed",
+    "holder": null,
+    "claimedOn": null,
+    "landedOn": null,
+    "updated": "2026-12-22",
+    "dependsOn": [
+     "pcmltfr-msb-vasp-reporting-a"
+    ],
+    "rules": 0,
+    "scope": "SOR/2002-184 ss. 156, 157 (2 live sections)",
+    "notes": "Proposed in issue #1855 (which supersedes #1188). The scope provisions sit in Part 7 of the Proceeds of Crime (Money Laundering) and Terrorist Financing Regulations (SOR/2002-184): the compliance program every reporting person or entity must establish and implement (s. 156) and the special measures where risk is high (s. 157). Under every trigger in docs/block-sizing.md: 2 sections, about 15 rules estimated, definition closure mostly terms already encoded in pcmltfr-msb-vasp-reporting-a plus s. 9.6 of the Act."
    }
   ],
   "federalPicture": {
@@ -4096,10 +4463,10 @@
     },
     "coverage": {
      "blocksDone": 217,
-     "blocksTotal": 217
+     "blocksTotal": 218
     },
     "lifting": {
-     "blocksLifted": 81,
+     "blocksLifted": 213,
      "blocksLiftClaimed": 2,
      "bilingualVerified": 0
     },
@@ -4120,7 +4487,7 @@
     "ita-capital-gains-core": "logic-lifted",
     "ita-capital-gains-dispositions": "logic-lifted",
     "ita-capital-gains-acb": "logic-lifted",
-    "ita-capital-gains-definitions": "prose-encoded",
+    "ita-capital-gains-definitions": "logic-lifted",
     "ita-registered-plans": "logic-lifted",
     "ita-seniors-families": "logic-lifted",
     "ita-corp-basics": "logic-lifted",
@@ -4134,131 +4501,131 @@
     "ita-international": "logic-lifted",
     "cc-parties-defences": "logic-lifted",
     "cc-foundations-general": "logic-lifted",
-    "cc-extraterritorial-jurisdiction": "prose-encoded",
-    "cc-authority-peace-officers": "prose-encoded",
+    "cc-extraterritorial-jurisdiction": "logic-lifted",
+    "cc-authority-peace-officers": "logic-lifted",
     "cc-homicide-causation": "logic-lifted",
     "cc-murder-manslaughter": "logic-lifted",
     "cc-duties-negligence": "logic-lifted",
     "cc-maid-suicide-organs": "logic-lifted",
     "cc-bodily-harm-threats": "logic-lifted",
     "cc-assaults": "logic-lifted",
-    "cc-sexual-offences": "prose-encoded",
-    "cc-sexual-activity-evidence": "prose-encoded",
-    "cc-records-production": "prose-encoded",
-    "cc-records-admissibility": "prose-encoded",
+    "cc-sexual-offences": "logic-lifted",
+    "cc-sexual-activity-evidence": "logic-lifted",
+    "cc-records-production": "logic-lifted",
+    "cc-records-admissibility": "logic-lifted",
     "cc-kidnapping-trafficking-abduction": "logic-lifted",
     "cc-sexual-commodification": "logic-lifted",
     "cc-conjugal-marriage": "logic-lifted",
     "cc-defamatory-libel": "logic-lifted",
-    "cc-hate-conversion-therapy": "prose-encoded",
-    "cc-theft-robbery": "prose-encoded",
-    "cc-fraud-sentencing-orders": "prose-encoded",
-    "cc-title-receipt-creditor-fare-frauds": "prose-encoded",
-    "cc-securities-market-trade-secrets": "prose-encoded",
-    "cc-minerals-books-prospectus": "prose-encoded",
-    "cc-identity-personation": "prose-encoded",
-    "cc-trademarks-wreck": "prose-encoded",
-    "cc-public-military-stores": "prose-encoded",
-    "cc-contract-intimidation": "prose-encoded",
-    "cc-secret-commissions-related-offences": "prose-encoded",
-    "cc-mischief-general": "prose-encoded",
-    "cc-part-xi-protected-premises-recording": "prose-encoded",
-    "cc-arson-false-alarms": "prose-encoded",
-    "cc-maritime-property-boundaries": "prose-encoded",
-    "cc-animal-offences-orders": "prose-encoded",
-    "cc-sentencing-principles": "prose-encoded",
-    "cc-sentencing-procedure-commencement": "prose-encoded",
-    "cc-sentencing-procedure-impact-statements": "prose-encoded",
-    "cc-sentencing-procedure-hearing": "prose-encoded",
-    "cc-sentencing-procedure-proof-orders": "prose-encoded",
-    "cc-sentencing-dispositions-discharge": "prose-encoded",
-    "cc-sentencing-dispositions-probation-conditions": "prose-encoded",
-    "cc-sentencing-dispositions-probation-administration": "prose-encoded",
-    "cc-sentencing-dispositions-fines": "prose-encoded",
-    "cc-sentencing-dispositions-surcharges": "prose-encoded",
-    "cc-sentencing-dispositions-restitution": "prose-encoded",
-    "cc-conditional-sentence-eligibility": "prose-encoded",
-    "cc-conditional-sentence-conditions": "prose-encoded",
-    "cc-conditional-sentence-modification-transfer": "prose-encoded",
-    "cc-conditional-sentence-supervision-breach": "prose-encoded",
-    "cc-custody-sentence-calculation": "prose-encoded",
-    "cc-parole-ineligibility-orders": "prose-encoded",
-    "cc-parole-ineligibility-review-application": "prose-encoded",
-    "cc-parole-ineligibility-review-hearing": "prose-encoded",
-    "cc-custody-administration": "prose-encoded",
-    "cc-dangerous-offenders": "prose-encoded",
-    "cc-preliminary-inquiry-jurisdiction": "prose-encoded",
-    "cc-preliminary-inquiry-preparation": "prose-encoded",
-    "cc-preliminary-inquiry-evidence-remand": "prose-encoded",
-    "cc-preliminary-inquiry-conclusion": "prose-encoded",
-    "cc-case-management-judge": "prose-encoded",
-    "cc-trial-jurisdiction": "prose-encoded",
-    "cc-trial-election-re-election": "prose-encoded",
-    "cc-trial-re-election-consequences": "prose-encoded",
-    "cc-trial-indictment-records": "prose-encoded",
-    "cc-nunavut-court-of-justice": "prose-encoded",
-    "cc-jury-indictment-preferral": "prose-encoded",
-    "cc-jury-counts-particulars": "prose-encoded",
-    "cc-jury-joinder-bench-warrants": "prose-encoded",
-    "cc-jury-venue-amendment-records": "prose-encoded",
-    "cc-jury-pleas": "prose-encoded",
-    "cc-jury-libellous-pleas-organization-records": "prose-encoded",
-    "cc-jury-qualifications-empanelling": "prose-encoded",
-    "cc-jury-challenges-replacement": "prose-encoded",
-    "cc-jury-trial-continuity-publication": "prose-encoded",
-    "cc-jury-trial-participation-procedure": "prose-encoded",
-    "cc-jury-trial-evidence": "prose-encoded",
-    "cc-jury-verdicts": "prose-encoded",
-    "cc-jury-prior-convictions-jurisdiction": "prose-encoded",
-    "cc-mental-disorder-definitions": "prose-encoded",
-    "cc-mental-disorder-assessment-orders": "prose-encoded",
-    "cc-mental-disorder-report-privilege": "prose-encoded",
-    "cc-mental-disorder-fitness": "prose-encoded",
-    "cc-mental-disorder-verdicts-boards": "prose-encoded",
-    "cc-mental-disorder-initial-hearings": "prose-encoded",
-    "cc-mental-disorder-hearing-procedure": "prose-encoded",
-    "cc-mental-disorder-publication-orders": "prose-encoded",
-    "cc-mental-disorder-hearing-records": "prose-encoded",
-    "cc-mental-disorder-disposition-terms": "prose-encoded",
-    "cc-mental-disorder-treatment-orders": "prose-encoded",
-    "cc-mental-disorder-high-risk-dual-status": "prose-encoded",
-    "cc-mental-disorder-appeals": "prose-encoded",
-    "cc-mental-disorder-disposition-reviews": "prose-encoded",
-    "cc-mental-disorder-stays": "prose-encoded",
-    "cc-mental-disorder-interprovincial-transfers": "prose-encoded",
-    "cc-mental-disorder-enforcement": "prose-encoded",
-    "cc-appeals-indictable-rights": "prose-encoded",
-    "cc-appeals-indictable-procedure": "prose-encoded",
-    "cc-appeals-indictable-powers": "prose-encoded",
-    "cc-appeals-supreme-court": "prose-encoded",
-    "cc-appeals-miscarriages": "prose-encoded",
-    "cc-appeals-commission-establishment": "prose-encoded",
-    "cc-appeals-commission-operations": "prose-encoded",
-    "cc-attendance-process-a": "prose-encoded",
-    "cc-attendance-process-b": "prose-encoded",
+    "cc-hate-conversion-therapy": "logic-lifted",
+    "cc-theft-robbery": "logic-lifted",
+    "cc-fraud-sentencing-orders": "logic-lifted",
+    "cc-title-receipt-creditor-fare-frauds": "logic-lifted",
+    "cc-securities-market-trade-secrets": "logic-lifted",
+    "cc-minerals-books-prospectus": "logic-lifted",
+    "cc-identity-personation": "logic-lifted",
+    "cc-trademarks-wreck": "logic-lifted",
+    "cc-public-military-stores": "logic-lifted",
+    "cc-contract-intimidation": "logic-lifted",
+    "cc-secret-commissions-related-offences": "logic-lifted",
+    "cc-mischief-general": "logic-lifted",
+    "cc-part-xi-protected-premises-recording": "logic-lifted",
+    "cc-arson-false-alarms": "logic-lifted",
+    "cc-maritime-property-boundaries": "logic-lifted",
+    "cc-animal-offences-orders": "logic-lifted",
+    "cc-sentencing-principles": "logic-lifted",
+    "cc-sentencing-procedure-commencement": "logic-lifted",
+    "cc-sentencing-procedure-impact-statements": "logic-lifted",
+    "cc-sentencing-procedure-hearing": "logic-lifted",
+    "cc-sentencing-procedure-proof-orders": "logic-lifted",
+    "cc-sentencing-dispositions-discharge": "logic-lifted",
+    "cc-sentencing-dispositions-probation-conditions": "logic-lifted",
+    "cc-sentencing-dispositions-probation-administration": "logic-lifted",
+    "cc-sentencing-dispositions-fines": "logic-lifted",
+    "cc-sentencing-dispositions-surcharges": "logic-lifted",
+    "cc-sentencing-dispositions-restitution": "logic-lifted",
+    "cc-conditional-sentence-eligibility": "logic-lifted",
+    "cc-conditional-sentence-conditions": "logic-lifted",
+    "cc-conditional-sentence-modification-transfer": "logic-lifted",
+    "cc-conditional-sentence-supervision-breach": "logic-lifted",
+    "cc-custody-sentence-calculation": "logic-lifted",
+    "cc-parole-ineligibility-orders": "logic-lifted",
+    "cc-parole-ineligibility-review-application": "logic-lifted",
+    "cc-parole-ineligibility-review-hearing": "logic-lifted",
+    "cc-custody-administration": "logic-lifted",
+    "cc-dangerous-offenders": "logic-lifted",
+    "cc-preliminary-inquiry-jurisdiction": "logic-lifted",
+    "cc-preliminary-inquiry-preparation": "logic-lifted",
+    "cc-preliminary-inquiry-evidence-remand": "logic-lifted",
+    "cc-preliminary-inquiry-conclusion": "logic-lifted",
+    "cc-case-management-judge": "logic-lifted",
+    "cc-trial-jurisdiction": "logic-lifted",
+    "cc-trial-election-re-election": "logic-lifted",
+    "cc-trial-re-election-consequences": "logic-lifted",
+    "cc-trial-indictment-records": "logic-lifted",
+    "cc-nunavut-court-of-justice": "logic-lifted",
+    "cc-jury-indictment-preferral": "logic-lifted",
+    "cc-jury-counts-particulars": "logic-lifted",
+    "cc-jury-joinder-bench-warrants": "logic-lifted",
+    "cc-jury-venue-amendment-records": "logic-lifted",
+    "cc-jury-pleas": "logic-lifted",
+    "cc-jury-libellous-pleas-organization-records": "logic-lifted",
+    "cc-jury-qualifications-empanelling": "logic-lifted",
+    "cc-jury-challenges-replacement": "logic-lifted",
+    "cc-jury-trial-continuity-publication": "logic-lifted",
+    "cc-jury-trial-participation-procedure": "logic-lifted",
+    "cc-jury-trial-evidence": "logic-lifted",
+    "cc-jury-verdicts": "logic-lifted",
+    "cc-jury-prior-convictions-jurisdiction": "logic-lifted",
+    "cc-mental-disorder-definitions": "logic-lifted",
+    "cc-mental-disorder-assessment-orders": "logic-lifted",
+    "cc-mental-disorder-report-privilege": "logic-lifted",
+    "cc-mental-disorder-fitness": "logic-lifted",
+    "cc-mental-disorder-verdicts-boards": "logic-lifted",
+    "cc-mental-disorder-initial-hearings": "logic-lifted",
+    "cc-mental-disorder-hearing-procedure": "logic-lifted",
+    "cc-mental-disorder-publication-orders": "logic-lifted",
+    "cc-mental-disorder-hearing-records": "logic-lifted",
+    "cc-mental-disorder-disposition-terms": "logic-lifted",
+    "cc-mental-disorder-treatment-orders": "logic-lifted",
+    "cc-mental-disorder-high-risk-dual-status": "logic-lifted",
+    "cc-mental-disorder-appeals": "logic-lifted",
+    "cc-mental-disorder-disposition-reviews": "logic-lifted",
+    "cc-mental-disorder-stays": "logic-lifted",
+    "cc-mental-disorder-interprovincial-transfers": "logic-lifted",
+    "cc-mental-disorder-enforcement": "logic-lifted",
+    "cc-appeals-indictable-rights": "logic-lifted",
+    "cc-appeals-indictable-procedure": "logic-lifted",
+    "cc-appeals-indictable-powers": "logic-lifted",
+    "cc-appeals-supreme-court": "logic-lifted",
+    "cc-appeals-miscarriages": "logic-lifted",
+    "cc-appeals-commission-establishment": "logic-lifted",
+    "cc-appeals-commission-operations": "logic-lifted",
+    "cc-attendance-process-a": "logic-lifted",
+    "cc-attendance-process-b": "logic-lifted",
     "cc-attendance-evidence-a": "logic-lifted",
     "cc-attendance-evidence-b": "logic-lifted",
     "cc-attendance-evidence-c": "logic-lifted",
     "cc-remote-attendance-a": "logic-lifted",
     "cc-remote-attendance-b": "logic-lifted",
-    "cc-remediation-agreements-a": "prose-encoded",
-    "cc-remediation-agreements-approval": "prose-encoded",
-    "cc-remediation-agreements-b": "prose-encoded",
-    "cc-alternative-measures-a": "prose-encoded",
-    "cc-alternative-measures-b": "prose-encoded",
+    "cc-remediation-agreements-a": "logic-lifted",
+    "cc-remediation-agreements-approval": "logic-lifted",
+    "cc-remediation-agreements-b": "logic-lifted",
+    "cc-alternative-measures-a": "logic-lifted",
+    "cc-alternative-measures-b": "logic-lifted",
     "cc-extraordinary-remedies-entry": "logic-lifted",
-    "cc-undertakings-continuity": "prose-encoded",
-    "cc-recognizances-default-enforcement": "prose-encoded",
-    "cc-extraordinary-remedies-review": "prose-encoded",
+    "cc-undertakings-continuity": "logic-lifted",
+    "cc-recognizances-default-enforcement": "logic-lifted",
+    "cc-extraordinary-remedies-review": "logic-lifted",
     "cc-summary-conviction-commencement": "logic-lifted",
     "cc-summary-conviction-information-defects": "logic-lifted",
     "cc-summary-conviction-trials": "logic-lifted",
     "cc-summary-conviction-adjudication": "logic-lifted",
     "cc-summary-peace-bond-general": "logic-lifted",
     "cc-summary-peace-bond-forced-marriage": "logic-lifted",
-    "cc-summary-peace-bond-terrorism": "prose-encoded",
+    "cc-summary-peace-bond-terrorism": "logic-lifted",
     "cc-summary-peace-bond-intimate-partner": "logic-lifted",
-    "cc-summary-peace-bond-personal-injury": "prose-encoded",
+    "cc-summary-peace-bond-personal-injury": "logic-lifted",
     "cc-summary-recognizance-administration": "logic-lifted",
     "cc-summary-appeal-initiation-release": "logic-lifted",
     "cc-summary-appeal-procedure": "logic-lifted",
@@ -4266,22 +4633,22 @@
     "cc-summary-appeal-law-fees": "logic-lifted",
     "ei-regular-benefits": "logic-lifted",
     "ei-special-benefits": "logic-lifted",
-    "ei-self-employed-benefits": "prose-encoded",
+    "ei-self-employed-benefits": "logic-lifted",
     "ei-fishing-provincial-plans": "logic-lifted",
     "ei-premiums-earnings": "logic-lifted",
     "ei-benefit-repayment": "logic-lifted",
     "ei-admin-reconsideration": "logic-lifted",
-    "ei-admin-enforcement": "prose-encoded",
+    "ei-admin-enforcement": "logic-lifted",
     "cpp-contributions": "logic-lifted",
     "cpp-retirement": "logic-lifted",
     "cpp-disability": "logic-lifted",
-    "cpp-survivor-death-entitlement": "prose-encoded",
-    "cpp-survivor-death-amounts": "prose-encoded",
+    "cpp-survivor-death-entitlement": "logic-lifted",
+    "cpp-survivor-death-amounts": "logic-lifted",
     "cpp-survivor-death-payment": "logic-lifted",
-    "cpp-post-retirement-sharing": "prose-encoded",
-    "cpp-admin-core": "prose-encoded",
-    "cpp-admin-finance": "prose-encoded",
-    "cpp-admin-review": "prose-encoded",
+    "cpp-post-retirement-sharing": "logic-lifted",
+    "cpp-admin-core": "logic-lifted",
+    "cpp-admin-finance": "logic-lifted",
+    "cpp-admin-review": "logic-lifted",
     "oas-pension-eligibility-amount": "logic-lifted",
     "oas-pension-payment": "logic-lifted",
     "oas-gis": "logic-lifted",
@@ -4289,23 +4656,23 @@
     "oas-general-recovery": "logic-lifted",
     "eta-charging-place-of-supply": "logic-lifted",
     "eta-input-tax-credits": "logic-lifted",
-    "eta-rebates": "prose-encoded",
+    "eta-rebates": "logic-lifted",
     "eta-registration-filing": "logic-lifted",
     "eta-import-goods": "logic-lifted",
     "eta-imported-taxable-supplies": "logic-lifted",
     "eta-interprovincial-imports": "logic-lifted",
-    "eta-admin-general": "prose-encoded",
-    "eta-admin-return-interest": "prose-encoded",
-    "eta-admin-relief-direct-penalties": "prose-encoded",
-    "eta-admin-penalty-special-regimes": "prose-encoded",
-    "eta-admin-records-inspections": "prose-encoded",
-    "eta-admin-privilege-confidentiality": "prose-encoded",
-    "eta-admin-assessments": "prose-encoded",
-    "eta-admin-objections-appeals": "prose-encoded",
-    "eta-admin-collection-core": "prose-encoded",
-    "eta-admin-collection-liability": "prose-encoded",
-    "eta-admin-offences": "prose-encoded",
-    "eta-admin-service": "prose-encoded",
+    "eta-admin-general": "logic-lifted",
+    "eta-admin-return-interest": "logic-lifted",
+    "eta-admin-relief-direct-penalties": "logic-lifted",
+    "eta-admin-penalty-special-regimes": "logic-lifted",
+    "eta-admin-records-inspections": "logic-lifted",
+    "eta-admin-privilege-confidentiality": "logic-lifted",
+    "eta-admin-assessments": "logic-lifted",
+    "eta-admin-objections-appeals": "logic-lifted",
+    "eta-admin-collection-core": "logic-lifted",
+    "eta-admin-collection-liability": "logic-lifted",
+    "eta-admin-offences": "logic-lifted",
+    "eta-admin-service": "logic-lifted",
     "csfa-loans-agreements": "logic-lifted",
     "csfa-loans-certificates-limits": "logic-lifted",
     "csfa-repayment": "logic-lifted",
@@ -4315,18 +4682,19 @@
     "bia-surplus-income": "logic-lifted",
     "bia-discharge": "logic-lifted",
     "bia-claims-priorities": "logic-lifted",
-    "pcmltfr-msb-vasp-reporting-a": "prose-encoded",
-    "pcmltfr-msb-vasp-reporting-b": "prose-encoded",
-    "cc-special-theft-rules": "prose-encoded",
-    "cc-theft-devices-misappropriation": "prose-encoded",
-    "cc-false-pretences": "prose-encoded",
-    "cc-forgery-documents": "prose-encoded",
-    "clc-termination": "prose-encoded",
+    "pcmltfr-msb-vasp-reporting-a": "logic-lifted",
+    "pcmltfr-msb-vasp-reporting-b": "logic-lifted",
+    "cc-special-theft-rules": "logic-lifted",
+    "cc-theft-devices-misappropriation": "logic-lifted",
+    "cc-false-pretences": "logic-lifted",
+    "cc-forgery-documents": "logic-lifted",
+    "clc-termination": "logic-lifted",
     "cc-property-sentencing-gates": "prose-encoded",
-    "cc-mail-property": "prose-encoded",
+    "cc-mail-property": "logic-lifted",
     "cc-criminal-interest": "prose-encoded",
     "cc-property-instruments": "prose-encoded",
-    "cc-trafficking-stolen-property": "prose-encoded"
+    "cc-trafficking-stolen-property": "prose-encoded",
+    "pcmltfr-compliance-program": "prose-encoded"
    },
    "blockLiftClaims": {
     "pilot-cc": {
@@ -4420,11 +4788,13 @@
      "liftPr": 895
     },
     "ita-capital-gains-definitions": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "ita-registered-plans": {
      "state": "lifted",
@@ -4544,18 +4914,22 @@
      "liftPr": 1060
     },
     "cc-extraterritorial-jurisdiction": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": "richardsondx",
+     "liftPr": 1400
     },
     "cc-authority-peace-officers": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-homicide-causation": {
      "state": "lifted",
@@ -4612,32 +4986,40 @@
      "liftPr": 1585
     },
     "cc-sexual-offences": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-sexual-activity-evidence": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-records-production": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-records-admissibility": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-kidnapping-trafficking-abduction": {
      "state": "lifted",
@@ -4676,606 +5058,778 @@
      "liftPr": 1087
     },
     "cc-hate-conversion-therapy": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": "IntoTheDerk",
+     "liftPr": 1115
     },
     "cc-theft-robbery": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-fraud-sentencing-orders": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-title-receipt-creditor-fare-frauds": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-securities-market-trade-secrets": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-minerals-books-prospectus": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-identity-personation": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-trademarks-wreck": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-public-military-stores": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-contract-intimidation": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-secret-commissions-related-offences": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-mischief-general": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-part-xi-protected-premises-recording": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-arson-false-alarms": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-maritime-property-boundaries": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-animal-offences-orders": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-sentencing-principles": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-sentencing-procedure-commencement": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-sentencing-procedure-impact-statements": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-sentencing-procedure-hearing": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-sentencing-procedure-proof-orders": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-sentencing-dispositions-discharge": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-sentencing-dispositions-probation-conditions": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-sentencing-dispositions-probation-administration": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-sentencing-dispositions-fines": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-sentencing-dispositions-surcharges": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-sentencing-dispositions-restitution": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-conditional-sentence-eligibility": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-conditional-sentence-conditions": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-conditional-sentence-modification-transfer": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-conditional-sentence-supervision-breach": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-custody-sentence-calculation": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-parole-ineligibility-orders": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-parole-ineligibility-review-application": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-parole-ineligibility-review-hearing": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-custody-administration": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-dangerous-offenders": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-preliminary-inquiry-jurisdiction": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-preliminary-inquiry-preparation": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-preliminary-inquiry-evidence-remand": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-preliminary-inquiry-conclusion": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-case-management-judge": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-trial-jurisdiction": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-trial-election-re-election": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-trial-re-election-consequences": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-trial-indictment-records": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-nunavut-court-of-justice": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-jury-indictment-preferral": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-jury-counts-particulars": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-jury-joinder-bench-warrants": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-jury-venue-amendment-records": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-jury-pleas": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-jury-libellous-pleas-organization-records": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-jury-qualifications-empanelling": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-jury-challenges-replacement": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-jury-trial-continuity-publication": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-jury-trial-participation-procedure": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-jury-trial-evidence": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-jury-verdicts": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-jury-prior-convictions-jurisdiction": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-mental-disorder-definitions": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-mental-disorder-assessment-orders": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-mental-disorder-report-privilege": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-mental-disorder-fitness": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-mental-disorder-verdicts-boards": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-mental-disorder-initial-hearings": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-mental-disorder-hearing-procedure": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-mental-disorder-publication-orders": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-mental-disorder-hearing-records": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-mental-disorder-disposition-terms": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-mental-disorder-treatment-orders": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-mental-disorder-high-risk-dual-status": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-mental-disorder-appeals": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-mental-disorder-disposition-reviews": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-mental-disorder-stays": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-mental-disorder-interprovincial-transfers": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-mental-disorder-enforcement": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-appeals-indictable-rights": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-appeals-indictable-procedure": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-appeals-indictable-powers": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-appeals-supreme-court": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-appeals-miscarriages": {
-     "state": "claimed",
-     "claimant": "richardsondx",
-     "issue": 1832,
+     "state": "lifted",
+     "claimant": null,
+     "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": "richardsondx",
+     "liftPr": 1834
     },
     "cc-appeals-commission-establishment": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": "richardsondx",
+     "liftPr": 1837
     },
     "cc-appeals-commission-operations": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-attendance-process-a": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-attendance-process-b": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-attendance-evidence-a": {
      "state": "lifted",
@@ -5323,39 +5877,49 @@
      "liftPr": 1582
     },
     "cc-remediation-agreements-a": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-remediation-agreements-approval": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-remediation-agreements-b": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-alternative-measures-a": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-alternative-measures-b": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-extraordinary-remedies-entry": {
      "state": "lifted",
@@ -5367,25 +5931,31 @@
      "liftPr": 1540
     },
     "cc-undertakings-continuity": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-recognizances-default-enforcement": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-extraordinary-remedies-review": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-summary-conviction-commencement": {
      "state": "lifted",
@@ -5402,8 +5972,8 @@
      "issue": null,
      "pr": null,
      "lastProgress": null,
-     "lifter": null,
-     "liftPr": null
+     "lifter": "djennings016",
+     "liftPr": 1856
     },
     "cc-summary-conviction-trials": {
      "state": "lifted",
@@ -5442,11 +6012,13 @@
      "liftPr": 1803
     },
     "cc-summary-peace-bond-terrorism": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-summary-peace-bond-intimate-partner": {
      "state": "lifted",
@@ -5458,11 +6030,13 @@
      "liftPr": 1808
     },
     "cc-summary-peace-bond-personal-injury": {
-     "state": "claimed",
-     "claimant": "richardsondx",
-     "issue": 1830,
-     "pr": 1831,
-     "lastProgress": "2026-12-20"
+     "state": "lifted",
+     "claimant": null,
+     "issue": null,
+     "pr": null,
+     "lastProgress": null,
+     "lifter": "richardsondx",
+     "liftPr": 1831
     },
     "cc-summary-recognizance-administration": {
      "state": "lifted",
@@ -5528,11 +6102,13 @@
      "liftPr": 816
     },
     "ei-self-employed-benefits": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "ei-fishing-provincial-plans": {
      "state": "lifted",
@@ -5571,11 +6147,13 @@
      "liftPr": 1336
     },
     "ei-admin-enforcement": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cpp-contributions": {
      "state": "lifted",
@@ -5605,18 +6183,22 @@
      "liftPr": 818
     },
     "cpp-survivor-death-entitlement": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cpp-survivor-death-amounts": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": "djennings016",
+     "liftPr": 1102
     },
     "cpp-survivor-death-payment": {
      "state": "lifted",
@@ -5628,32 +6210,40 @@
      "liftPr": 1008
     },
     "cpp-post-retirement-sharing": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cpp-admin-core": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cpp-admin-finance": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cpp-admin-review": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "oas-pension-eligibility-amount": {
      "state": "lifted",
@@ -5719,11 +6309,13 @@
      "liftPr": 867
     },
     "eta-rebates": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "eta-registration-filing": {
      "state": "lifted",
@@ -5762,88 +6354,112 @@
      "liftPr": 1209
     },
     "eta-admin-general": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "eta-admin-return-interest": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "eta-admin-relief-direct-penalties": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "eta-admin-penalty-special-regimes": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "eta-admin-records-inspections": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "eta-admin-privilege-confidentiality": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "eta-admin-assessments": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "eta-admin-objections-appeals": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "eta-admin-collection-core": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "eta-admin-collection-liability": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "eta-admin-offences": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "eta-admin-service": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "csfa-loans-agreements": {
      "state": "lifted",
@@ -5927,53 +6543,67 @@
      "liftPr": 985
     },
     "pcmltfr-msb-vasp-reporting-a": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "pcmltfr-msb-vasp-reporting-b": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-special-theft-rules": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-theft-devices-misappropriation": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-false-pretences": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-forgery-documents": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "clc-termination": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": null,
+     "liftPr": null
     },
     "cc-property-sentencing-gates": {
      "state": "unclaimed",
@@ -5983,27 +6613,36 @@
      "lastProgress": null
     },
     "cc-mail-property": {
-     "state": "unclaimed",
+     "state": "lifted",
      "claimant": null,
      "issue": null,
      "pr": null,
-     "lastProgress": null
+     "lastProgress": null,
+     "lifter": "richardsondx",
+     "liftPr": 1839
     },
     "cc-criminal-interest": {
-     "state": "unclaimed",
-     "claimant": null,
-     "issue": null,
-     "pr": null,
-     "lastProgress": null
+     "state": "claimed",
+     "claimant": "richardsondx",
+     "issue": 1844,
+     "pr": 1845,
+     "lastProgress": "2026-12-21"
     },
     "cc-property-instruments": {
+     "state": "claimed",
+     "claimant": "richardsondx",
+     "issue": 1846,
+     "pr": 1847,
+     "lastProgress": "2026-12-21"
+    },
+    "cc-trafficking-stolen-property": {
      "state": "unclaimed",
      "claimant": null,
      "issue": null,
      "pr": null,
      "lastProgress": null
     },
-    "cc-trafficking-stolen-property": {
+    "pcmltfr-compliance-program": {
      "state": "unclaimed",
      "claimant": null,
      "issue": null,
@@ -6017,27 +6656,27 @@
   {
    "block": "bia-claims-priorities",
    "encoded": 167,
-   "verified": 0
+   "verified": 167
   },
   {
    "block": "bia-discharge",
    "encoded": 102,
-   "verified": 0
+   "verified": 102
   },
   {
    "block": "bia-property-exemptions",
    "encoded": 238,
-   "verified": 0
+   "verified": 238
   },
   {
    "block": "bia-proposals",
    "encoded": 271,
-   "verified": 0
+   "verified": 271
   },
   {
    "block": "bia-surplus-income",
    "encoded": 28,
-   "verified": 0
+   "verified": 28
   },
   {
    "block": "cc-alternative-measures-a",
@@ -6137,7 +6776,7 @@
   {
    "block": "cc-case-management-judge",
    "encoded": 25,
-   "verified": 0
+   "verified": 25
   },
   {
    "block": "cc-conditional-sentence-conditions",
@@ -6167,6 +6806,11 @@
   {
    "block": "cc-contract-intimidation",
    "encoded": 42,
+   "verified": 42
+  },
+  {
+   "block": "cc-criminal-interest",
+   "encoded": 27,
    "verified": 0
   },
   {
@@ -6182,7 +6826,7 @@
   {
    "block": "cc-dangerous-offenders",
    "encoded": 75,
-   "verified": 0
+   "verified": 75
   },
   {
    "block": "cc-defamatory-libel",
@@ -6227,7 +6871,7 @@
   {
    "block": "cc-fraud-sentencing-orders",
    "encoded": 23,
-   "verified": 0
+   "verified": 23
   },
   {
    "block": "cc-hate-conversion-therapy",
@@ -6242,17 +6886,17 @@
   {
    "block": "cc-identity-personation",
    "encoded": 17,
-   "verified": 0
+   "verified": 17
   },
   {
    "block": "cc-jury-challenges-replacement",
    "encoded": 37,
-   "verified": 0
+   "verified": 37
   },
   {
    "block": "cc-jury-counts-particulars",
    "encoded": 38,
-   "verified": 0
+   "verified": 38
   },
   {
    "block": "cc-jury-indictment-preferral",
@@ -6262,52 +6906,52 @@
   {
    "block": "cc-jury-joinder-bench-warrants",
    "encoded": 39,
-   "verified": 0
+   "verified": 39
   },
   {
    "block": "cc-jury-libellous-pleas-organization-records",
    "encoded": 25,
-   "verified": 0
+   "verified": 25
   },
   {
    "block": "cc-jury-pleas",
    "encoded": 38,
-   "verified": 0
+   "verified": 38
   },
   {
    "block": "cc-jury-prior-convictions-jurisdiction",
    "encoded": 25,
-   "verified": 0
+   "verified": 25
   },
   {
    "block": "cc-jury-qualifications-empanelling",
    "encoded": 32,
-   "verified": 0
+   "verified": 32
   },
   {
    "block": "cc-jury-trial-continuity-publication",
    "encoded": 22,
-   "verified": 0
+   "verified": 22
   },
   {
    "block": "cc-jury-trial-evidence",
    "encoded": 40,
-   "verified": 0
+   "verified": 40
   },
   {
    "block": "cc-jury-trial-participation-procedure",
    "encoded": 31,
-   "verified": 0
+   "verified": 31
   },
   {
    "block": "cc-jury-venue-amendment-records",
    "encoded": 47,
-   "verified": 0
+   "verified": 47
   },
   {
    "block": "cc-jury-verdicts",
    "encoded": 18,
-   "verified": 0
+   "verified": 18
   },
   {
    "block": "cc-kidnapping-trafficking-abduction",
@@ -6318,6 +6962,11 @@
    "block": "cc-maid-suicide-organs",
    "encoded": 70,
    "verified": 70
+  },
+  {
+   "block": "cc-mail-property",
+   "encoded": 11,
+   "verified": 0
   },
   {
    "block": "cc-maritime-property-boundaries",
@@ -6362,7 +7011,7 @@
   {
    "block": "cc-mental-disorder-hearing-procedure",
    "encoded": 39,
-   "verified": 0
+   "verified": 39
   },
   {
    "block": "cc-mental-disorder-hearing-records",
@@ -6412,7 +7061,7 @@
   {
    "block": "cc-minerals-books-prospectus",
    "encoded": 55,
-   "verified": 0
+   "verified": 55
   },
   {
    "block": "cc-mischief-general",
@@ -6427,12 +7076,12 @@
   {
    "block": "cc-nunavut-court-of-justice",
    "encoded": 37,
-   "verified": 0
+   "verified": 37
   },
   {
    "block": "cc-parole-ineligibility-orders",
    "encoded": 27,
-   "verified": 0
+   "verified": 27
   },
   {
    "block": "cc-parole-ineligibility-review-application",
@@ -6457,27 +7106,37 @@
   {
    "block": "cc-preliminary-inquiry-conclusion",
    "encoded": 15,
-   "verified": 0
+   "verified": 15
   },
   {
    "block": "cc-preliminary-inquiry-evidence-remand",
    "encoded": 46,
-   "verified": 0
+   "verified": 46
   },
   {
    "block": "cc-preliminary-inquiry-jurisdiction",
    "encoded": 25,
-   "verified": 0
+   "verified": 25
   },
   {
    "block": "cc-preliminary-inquiry-preparation",
    "encoded": 26,
+   "verified": 26
+  },
+  {
+   "block": "cc-property-instruments",
+   "encoded": 26,
+   "verified": 0
+  },
+  {
+   "block": "cc-property-sentencing-gates",
+   "encoded": 4,
    "verified": 0
   },
   {
    "block": "cc-public-military-stores",
    "encoded": 15,
-   "verified": 0
+   "verified": 15
   },
   {
    "block": "cc-recognizances-default-enforcement",
@@ -6497,7 +7156,7 @@
   {
    "block": "cc-remediation-agreements-a",
    "encoded": 33,
-   "verified": 0
+   "verified": 33
   },
   {
    "block": "cc-remediation-agreements-approval",
@@ -6517,17 +7176,17 @@
   {
    "block": "cc-remote-attendance-b",
    "encoded": 18,
-   "verified": 0
+   "verified": 18
   },
   {
    "block": "cc-secret-commissions-related-offences",
    "encoded": 25,
-   "verified": 0
+   "verified": 25
   },
   {
    "block": "cc-securities-market-trade-secrets",
    "encoded": 35,
-   "verified": 0
+   "verified": 35
   },
   {
    "block": "cc-sentencing-dispositions-discharge",
@@ -6607,27 +7266,27 @@
   {
    "block": "cc-summary-appeal-initiation-release",
    "encoded": 34,
-   "verified": 0
+   "verified": 34
   },
   {
    "block": "cc-summary-appeal-law-fees",
    "encoded": 10,
-   "verified": 0
+   "verified": 10
   },
   {
    "block": "cc-summary-appeal-procedure",
    "encoded": 29,
-   "verified": 0
+   "verified": 29
   },
   {
    "block": "cc-summary-appeal-transcript",
    "encoded": 24,
-   "verified": 0
+   "verified": 24
   },
   {
    "block": "cc-summary-conviction-adjudication",
    "encoded": 17,
-   "verified": 0
+   "verified": 17
   },
   {
    "block": "cc-summary-conviction-commencement",
@@ -6637,42 +7296,42 @@
   {
    "block": "cc-summary-conviction-information-defects",
    "encoded": 7,
-   "verified": 0
+   "verified": 7
   },
   {
    "block": "cc-summary-conviction-trials",
    "encoded": 35,
-   "verified": 0
+   "verified": 35
   },
   {
    "block": "cc-summary-peace-bond-forced-marriage",
    "encoded": 21,
-   "verified": 0
+   "verified": 21
   },
   {
    "block": "cc-summary-peace-bond-general",
    "encoded": 42,
-   "verified": 0
+   "verified": 42
   },
   {
    "block": "cc-summary-peace-bond-intimate-partner",
    "encoded": 24,
-   "verified": 0
+   "verified": 24
   },
   {
    "block": "cc-summary-peace-bond-personal-injury",
    "encoded": 49,
-   "verified": 0
+   "verified": 49
   },
   {
    "block": "cc-summary-peace-bond-terrorism",
    "encoded": 25,
-   "verified": 0
+   "verified": 25
   },
   {
    "block": "cc-summary-recognizance-administration",
    "encoded": 46,
-   "verified": 0
+   "verified": 46
   },
   {
    "block": "cc-theft-devices-misappropriation",
@@ -6687,32 +7346,37 @@
   {
    "block": "cc-title-receipt-creditor-fare-frauds",
    "encoded": 42,
-   "verified": 0
+   "verified": 42
   },
   {
    "block": "cc-trademarks-wreck",
    "encoded": 21,
+   "verified": 21
+  },
+  {
+   "block": "cc-trafficking-stolen-property",
+   "encoded": 9,
    "verified": 0
   },
   {
    "block": "cc-trial-election-re-election",
    "encoded": 40,
-   "verified": 0
+   "verified": 40
   },
   {
    "block": "cc-trial-indictment-records",
    "encoded": 36,
-   "verified": 0
+   "verified": 36
   },
   {
    "block": "cc-trial-jurisdiction",
    "encoded": 44,
-   "verified": 0
+   "verified": 44
   },
   {
    "block": "cc-trial-re-election-consequences",
    "encoded": 12,
-   "verified": 0
+   "verified": 12
   },
   {
    "block": "cc-undertakings-continuity",
@@ -6727,82 +7391,82 @@
   {
    "block": "cpp-admin-core",
    "encoded": 47,
-   "verified": 0
+   "verified": 47
   },
   {
    "block": "cpp-admin-finance",
    "encoded": 26,
-   "verified": 0
+   "verified": 26
   },
   {
    "block": "cpp-admin-review",
    "encoded": 58,
-   "verified": 0
+   "verified": 58
   },
   {
    "block": "cpp-contributions",
    "encoded": 231,
-   "verified": 0
+   "verified": 231
   },
   {
    "block": "cpp-disability",
    "encoded": 26,
-   "verified": 0
+   "verified": 26
   },
   {
    "block": "cpp-post-retirement-sharing",
    "encoded": 77,
-   "verified": 0
+   "verified": 77
   },
   {
    "block": "cpp-retirement",
    "encoded": 32,
-   "verified": 0
+   "verified": 32
   },
   {
    "block": "cpp-survivor-death-amounts",
    "encoded": 38,
-   "verified": 0
+   "verified": 38
   },
   {
    "block": "cpp-survivor-death-entitlement",
    "encoded": 28,
-   "verified": 0
+   "verified": 28
   },
   {
    "block": "cpp-survivor-death-payment",
    "encoded": 19,
-   "verified": 0
+   "verified": 19
   },
   {
    "block": "csfa-forgiveness-recovery",
    "encoded": 41,
-   "verified": 0
+   "verified": 41
   },
   {
    "block": "csfa-loans-agreements",
    "encoded": 46,
-   "verified": 0
+   "verified": 46
   },
   {
    "block": "csfa-loans-certificates-limits",
    "encoded": 35,
-   "verified": 0
+   "verified": 35
   },
   {
    "block": "csfa-repayment",
    "encoded": 39,
-   "verified": 0
+   "verified": 39
   },
   {
    "block": "ei-admin-enforcement",
    "encoded": 44,
-   "verified": 0
+   "verified": 44
   },
   {
    "block": "ei-admin-reconsideration",
    "encoded": 32,
-   "verified": 0
+   "verified": 32
   },
   {
    "block": "ei-benefit-repayment",
@@ -6812,167 +7476,167 @@
   {
    "block": "ei-fishing-provincial-plans",
    "encoded": 12,
-   "verified": 0
+   "verified": 12
   },
   {
    "block": "ei-premiums-earnings",
    "encoded": 329,
-   "verified": 0
+   "verified": 329
   },
   {
    "block": "ei-regular-benefits",
    "encoded": 46,
-   "verified": 0
+   "verified": 46
   },
   {
    "block": "ei-self-employed-benefits",
    "encoded": 173,
-   "verified": 0
+   "verified": 173
   },
   {
    "block": "ei-special-benefits",
    "encoded": 35,
-   "verified": 0
+   "verified": 35
   },
   {
    "block": "eta-admin-assessments",
    "encoded": 49,
-   "verified": 0
+   "verified": 49
   },
   {
    "block": "eta-admin-collection-core",
    "encoded": 48,
-   "verified": 0
+   "verified": 48
   },
   {
    "block": "eta-admin-collection-liability",
    "encoded": 52,
-   "verified": 0
+   "verified": 52
   },
   {
    "block": "eta-admin-general",
    "encoded": 19,
-   "verified": 0
+   "verified": 19
   },
   {
    "block": "eta-admin-objections-appeals",
    "encoded": 46,
-   "verified": 0
+   "verified": 46
   },
   {
    "block": "eta-admin-offences",
    "encoded": 24,
-   "verified": 0
+   "verified": 24
   },
   {
    "block": "eta-admin-penalty-special-regimes",
    "encoded": 54,
-   "verified": 0
+   "verified": 54
   },
   {
    "block": "eta-admin-privilege-confidentiality",
    "encoded": 49,
-   "verified": 0
+   "verified": 49
   },
   {
    "block": "eta-admin-records-inspections",
    "encoded": 49,
-   "verified": 0
+   "verified": 49
   },
   {
    "block": "eta-admin-relief-direct-penalties",
    "encoded": 21,
-   "verified": 0
+   "verified": 21
   },
   {
    "block": "eta-admin-return-interest",
    "encoded": 22,
-   "verified": 0
+   "verified": 22
   },
   {
    "block": "eta-admin-service",
    "encoded": 23,
-   "verified": 0
+   "verified": 23
   },
   {
    "block": "eta-charging-place-of-supply",
    "encoded": 156,
-   "verified": 0
+   "verified": 156
   },
   {
    "block": "eta-import-goods",
    "encoded": 28,
-   "verified": 0
+   "verified": 28
   },
   {
    "block": "eta-imported-taxable-supplies",
    "encoded": 57,
-   "verified": 0
+   "verified": 57
   },
   {
    "block": "eta-input-tax-credits",
    "encoded": 205,
-   "verified": 0
+   "verified": 205
   },
   {
    "block": "eta-interprovincial-imports",
    "encoded": 31,
-   "verified": 0
+   "verified": 31
   },
   {
    "block": "eta-rebates",
    "encoded": 494,
-   "verified": 0
+   "verified": 494
   },
   {
    "block": "eta-registration-filing",
    "encoded": 172,
-   "verified": 0
+   "verified": 172
   },
   {
    "block": "ita-administration",
    "encoded": 24,
-   "verified": 0
+   "verified": 24
   },
   {
    "block": "ita-anti-avoidance",
    "encoded": 62,
-   "verified": 0
+   "verified": 62
   },
   {
    "block": "ita-capital-gains-acb",
    "encoded": 59,
-   "verified": 0
+   "verified": 59
   },
   {
    "block": "ita-capital-gains-core",
    "encoded": 46,
-   "verified": 0
+   "verified": 46
   },
   {
    "block": "ita-capital-gains-definitions",
    "encoded": 82,
-   "verified": 0
+   "verified": 82
   },
   {
    "block": "ita-capital-gains-dispositions",
    "encoded": 115,
-   "verified": 0
+   "verified": 115
   },
   {
    "block": "ita-cca",
    "encoded": 33,
-   "verified": 0
+   "verified": 33
   },
   {
    "block": "ita-ccb",
    "encoded": 57,
-   "verified": 0
+   "verified": 57
   },
   {
    "block": "ita-corp-basics",
    "encoded": 61,
-   "verified": 0
+   "verified": 61
   },
   {
    "block": "ita-cwb",
@@ -6982,67 +7646,67 @@
   {
    "block": "ita-dividends-integration",
    "encoded": 223,
-   "verified": 0
+   "verified": 223
   },
   {
    "block": "ita-gst-credit",
    "encoded": 51,
-   "verified": 0
+   "verified": 51
   },
   {
    "block": "ita-income-basics",
    "encoded": 84,
-   "verified": 0
+   "verified": 84
   },
   {
    "block": "ita-international",
    "encoded": 37,
-   "verified": 0
+   "verified": 37
   },
   {
    "block": "ita-losses",
    "encoded": 27,
-   "verified": 0
+   "verified": 27
   },
   {
    "block": "ita-non-refundable-credits",
    "encoded": 194,
-   "verified": 0
+   "verified": 194
   },
   {
    "block": "ita-partnerships-trusts",
    "encoded": 196,
-   "verified": 0
+   "verified": 196
   },
   {
    "block": "ita-registered-plans",
    "encoded": 400,
-   "verified": 0
+   "verified": 400
   },
   {
    "block": "ita-seniors-families",
    "encoded": 82,
-   "verified": 0
+   "verified": 82
   },
   {
    "block": "ita-sred",
    "encoded": 60,
-   "verified": 0
+   "verified": 60
   },
   {
    "block": "oas-allowance",
    "encoded": 127,
-   "verified": 0
+   "verified": 127
   },
   {
    "block": "oas-general-recovery",
    "encoded": 120,
-   "verified": 0
+   "verified": 120
   },
   {
    "block": "oas-gis",
    "encoded": 105,
-   "verified": 0
+   "verified": 105
   },
   {
    "block": "oas-pension-eligibility-amount",
@@ -7052,17 +7716,17 @@
   {
    "block": "oas-pension-payment",
    "encoded": 31,
-   "verified": 0
+   "verified": 31
   },
   {
    "block": "pcmltfr-msb-vasp-reporting-a",
    "encoded": 44,
-   "verified": 0
+   "verified": 44
   },
   {
    "block": "pcmltfr-msb-vasp-reporting-b",
    "encoded": 21,
-   "verified": 0
+   "verified": 21
   },
   {
    "block": "pilot-cc",
@@ -7072,32 +7736,7 @@
   {
    "block": "pilot-ita",
    "encoded": 31,
-   "verified": 0
-  },
-  {
-   "block": "cc-property-sentencing-gates",
-   "encoded": 4,
-   "verified": 0
-  },
-  {
-   "block": "cc-mail-property",
-   "encoded": 11,
-   "verified": 0
-  },
-  {
-   "block": "cc-criminal-interest",
-   "encoded": 27,
-   "verified": 0
-  },
-  {
-   "block": "cc-property-instruments",
-   "encoded": 26,
-   "verified": 0
-  },
-  {
-   "block": "cc-trafficking-stolen-property",
-   "encoded": 9,
-   "verified": 0
+   "verified": 31
   }
  ]
 }

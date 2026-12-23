@@ -914,8 +914,8 @@ export function Library({ explore = false }: { explore?: boolean }) {
             : tr("Interactive Law Library", "Bibliothèque interactive")
         }
         description={tr(
-          "Change the facts and compare the results. These examples illustrate individual rules, not personal legal or tax advice.",
-          "Modifiez les faits pour comparer les résultats. Ces exemples ne constituent pas un avis juridique ou fiscal.",
+          "Read provisions and explore interactive examples where available. These materials do not provide personal legal or tax advice.",
+          "Lisez les dispositions et explorez les exemples interactifs lorsqu’ils sont disponibles. Ces ressources ne constituent pas un avis juridique ou fiscal.",
         )}
       />
       {!explore && (
@@ -1002,7 +1002,9 @@ export function Library({ explore = false }: { explore?: boolean }) {
                 {tr("Report a problem", "Signaler un problème")} ↗
               </Link>
             </div>
-            <Scenarios key={"lab-" + selected.b.id} id={selected.b.id} />
+            {labs[selected.b.id] && (
+              <Scenarios key={"lab-" + selected.b.id} id={selected.b.id} />
+            )}
             <h3>{tr("Read the provisions", "Lire les dispositions")}</h3>
             <Source code={selected.g.code} />
             <RulePanel
