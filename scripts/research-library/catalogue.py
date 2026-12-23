@@ -18,21 +18,17 @@ for f in sorted((law/'results').glob('*-rules.json')):
   group={'C-46':'pilot-cc','I-3.3':'pilot-ita'}.get(row.get('pilot'),key)
   b=blocks.get(group,{})
   rules.append(dict(block=group,act=b.get('act',group),file=f.name,**row))
-print(len(rules),len(blocks),set(x['block'] for x in rules)-blocks.keys())
+from collections import Counter
+counts=Counter(r['block'] for r in rules)
+assert set(counts) == {k for k,b in blocks.items() if b['status']=='done'}
+assert len(blocks)==218 and len(counts)==217
+print(len(rules),len(blocks),len(counts))
 put('rules',rules);put('blocks',blocks)
 tables={}
 for f in sorted((law/'results').glob('*.csv')):
  with f.open(newline='') as fp:
   rows=list(csv.reader(fp));cols=rows.pop(0)
  assert all(len(r)==len(cols) for r in rows),f
- if f.stem == 'divergences':
-  # The frozen offline release predates the audit split. Reclassify its
-  # own rows without replacing the rest of the archived release.
-  historical = json.loads(Path('../../data/law-dates.json').read_text())['historical']
-  archived = [row for row in rows if row in historical]
-  rows = [row for row in rows if row not in historical]
-  tables['historical-differences'] = len(archived)
-  put('historical-differences', [cols, archived])
  tables[f.stem]=len(rows)
  put(f.stem,[cols,rows])
 root=ET.parse('lookup.xml').getroot()

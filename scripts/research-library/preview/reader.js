@@ -107,10 +107,18 @@ function detail(r,mode=0,selected=null){
    snippet(a,'JSON · '+id,JSON.stringify({id,...data,statement,quote},null,2))
    link(file+' ↗',law+'results/'+file,a)
   }else{
-   note(a,tr('11 fields matched in Lean','11 champs concordent dans Lean'),tr('Lean evaluated the extracted definition. Its ID, provision, section, kind, actor, statement, conditions, overrides, quote, amounts and definition links matched the export. Formulas, executable predicates and legal accuracy were outside this check.','Lean a évalué la définition extraite. Identifiant, disposition, article, type, acteur, énoncé, conditions, dérogations, citation, quantités et liens concordent. Les formules, prédicats exécutables et la justesse juridique restent hors contrôle.'))
+   if(r.fromLean)note(a,tr('Fields supplied by Lean','Champs fournis par Lean'),tr('The source JSON omitted these fields. The reader fills them from the matching Lean definition: ','Champs absents du fichier JSON et repris de la définition Lean correspondante : ')+r.fromLean.join(', '))
+   const checks=meaningChecks(r)
+   if(!checks.length)note(a,tr('Meaning pending','Sens à vérifier'),tr('No verified Meaning check is recorded for this rule in this snapshot.','Cet instantané ne contient aucun contrôle du sens vérifié pour cette règle.'))
+   for(const check of checks){
+    note(a,tr('Meaning · verified scope','Sens · portée vérifiée'),check.scope)
+    if(check.unresolved?.length)note(a,tr('Unresolved','Points en suspens'),check.unresolved.join(' · '))
+   }
+   link(tr('Meaning evidence ↗','Preuves du sens ↗'),law+'semantic/coverage.json',a)
+   note(a,tr('11 fields matched in Lean','11 champs concordent dans Lean'),tr('Lean evaluated the extracted definition. Its ID, provision, section, kind, actor, statement, conditions, overrides, quote, amounts and definition links matched the reader data. Formulas, executable predicates and legal accuracy were outside this check.','Lean a évalué la définition extraite. Identifiant, disposition, article, type, acteur, énoncé, conditions, dérogations, citation, quantités et liens concordent. Les formules, prédicats exécutables et la justesse juridique restent hors contrôle.'))
    if(r.overrides.length||r.amounts?.length){
     const count=r.overrides.length+(r.amounts?.length||0)
-    note(a,tr('Semantica · '+count+' indexed values checked','Semantica · '+count+' valeurs contrôlées'),tr('The model and the export agreed on the recorded override flags and exact quantities. Changing one value produced a counterexample. This test checks the data, not whether an exception applies to a case.','Le modèle et les données exportées concordent sur les indicateurs de dérogation et les quantités exactes. Une modification a produit un contre-exemple. Le test ne tranche pas de cas juridique.'))
+    note(a,tr('Semantica · '+count+' indexed values checked','Semantica · '+count+' valeurs contrôlées'),tr('The model and the reader data agreed on the recorded override flags and exact quantities. Changing one value produced a counterexample. This test checks the data, not whether an exception applies to a case.','Le modèle et les données exportées concordent sur les indicateurs de dérogation et les quantités exactes. Une modification a produit un contre-exemple. Le test ne tranche pas de cas juridique.'))
    }
    link('Lean · '+meta.law.slice(0,8)+' ↗',source,a)
    evidence(a,r)

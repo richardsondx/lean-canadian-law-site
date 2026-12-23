@@ -27,7 +27,7 @@ const $=s=>document.querySelector(s),el=(tag,text,parent)=>{let n=document.creat
 const pending={},cache={},fmt=x=>x.toLocaleString(fr?'fr-CA':'en-CA'),tr=(en,f)=>fr?f:en
 async function receive(key,data){try{const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));pending[key].ok(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json())}catch(e){pending[key].bad(e)}}
 function load(key){return cache[key]??=new Promise((ok,bad)=>{pending[key]={ok,bad};const s=document.createElement('script');s.onerror=bad;s.src='data/'+key+'.js';document.head.append(s)})}
-let scenarios,fr=new URLSearchParams(location.search).get('lang')==='fr',tab=0,page=0,rows=[],view=[],blocks,rules,books,cols,token=0,timer,choice='',size=30
+let scenarios,fr=new URLSearchParams(location.search).get('lang')==='fr',tab=0,page=0,rows=[],view=[],blocks,rules,semantic,books,cols,token=0,timer,choice='',size=30
 const law='https://github.com/richardsondx/lean-canadian-law/blob/'+meta.law+'/', justice='https://github.com/justicecanada/laws-lois-xml/blob/'+meta.lookup+'/lookup/lookup.xml'
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 function go(i,filter='',q=''){clearTimeout(timer);window.scrollTo(0,0);tab=i;choice=filter;$('#q').value=q;return init()}
@@ -45,11 +45,11 @@ async function init(){
  $('nav').replaceChildren();labels.forEach((s,i)=>{const b=el('button',s,$('nav'));b.className=tab===i?'active':'';b.onclick=()=>go(i)})
  $('#note').textContent=[
  tr('Search selected federal datasets or choose a highlighted phrase to see how it appears in Lean. Then change a value with Semantica to find a case where the two readings disagree. These models are research interpretations.','Explorez des données fédérales ou sélectionnez un passage pour voir le code Lean. Modifiez une valeur avec Semantica pour trouver un cas où les deux lectures divergent. Ces modèles sont expérimentaux.'),
- tr('Follow links between 90 groups of related rules. See which provisions each group covers, what it depends on and where the model has gaps.','Parcourez 90 groupes de règles, leurs dépendances, leur portée et leurs lacunes.'),
+ tr('Follow links between 218 groups of related rules. See which provisions each group covers, what it depends on and where the model has gaps.','Parcourez 218 groupes de règles, leurs dépendances, leur portée et leurs lacunes.'),
  tr('Inspect citations, bilingual differences and review samples across 22 datasets. Choose a dataset to search its rows. A flag can reflect a parsing error.','Examinez les renvois, les écarts linguistiques et les échantillons dans 22 jeux de données. Un signalement peut provenir d’une erreur d’analyse.'),
  tr('Look up 898 federal acts and 3,917 regulations by title or identifier in either language. This Justice Canada index includes laws outside the model.','Recherchez 898 lois et 3 917 règlements fédéraux dans le répertoire bilingue de Justice Canada, y compris les textes hors modèle.'),
  tr('Try a hypothetical edit. The browser evaluates each case and compares its answer with a saved Semantica run. The original rule stays unchanged.','Simulez une modification. Le navigateur compare son calcul à un résultat Semantica enregistré. La règle originale reste intacte.'),
- tr('All 6,316 records passed an 11-field comparison with Lean. Semantica also tested values in 3,052 records. Filter by evidence to inspect the limits of each check.','Les 6 316 fiches concordent sur 11 champs Lean. Semantica a aussi testé les valeurs de 3 052 fiches. Filtrez par type de contrôle.')][tab]
+ tr('10,518 of 10,595 rules have a scoped Meaning check. All records matched 11 Lean fields. Semantica also tested values in 4,216 records. Filter by evidence to inspect the limits of each check.','10 518 des 10 595 règles ont fait l’objet d’un contrôle du sens à portée limitée. Toutes concordent sur 11 champs Lean. Semantica a aussi testé les valeurs de 4 216 fiches. Filtrez par type de contrôle.')][tab]
  $('#q').placeholder=[tr('Search a provision, actor or Lean name…','Disposition, personne ou nom Lean…'),tr('Search a topic, Act or review…','Sujet, loi ou examen…'),tr('Search this dataset…','Rechercher dans ce jeu…'),tr('Search by title or identifier…','Titre ou identifiant…')][tab]||tr('Search by rule or Act…','Règle ou loi…');$('#q').ariaLabel=$('#q').placeholder;$('#reset').textContent=tr('Reset','Réinitialiser')
  $('#info').replaceChildren();el('span',tr('Research snapshot · Source records retain their original language. ','Instantané de recherche · Les fiches conservent leur langue d’origine. '),$('#info'));link('Lean Canadian Law ↗',law+'results/counts.json',$('#info'));el('span','  /  ',$('#info'));link('Justice Canada ↗',justice,$('#info'))
  const resources=$('#resources');resources.replaceChildren()
@@ -60,7 +60,7 @@ async function init(){
  }
  $('#msg').textContent=tr('Loading…','Chargement…');$('#list').replaceChildren();$('article').replaceChildren();$('#q').disabled=true
  try{
- [rules,blocks,books,scenarios]=await Promise.all(['rules','blocks','books','scenarios'].map(load));if(id!==token)return
+ [rules,blocks,books,scenarios,semantic]=await Promise.all(['rules','blocks','books','scenarios','semantic'].map(load));if(id!==token)return
  const f=$('#filter');f.replaceChildren();f.ariaLabel=tr('Collection','Collection')
  const add=(k,s)=>{el('option',s,f).value=k}
  if(tab!==2)add('',tr('All records','Toutes les fiches'))
@@ -69,7 +69,7 @@ async function init(){
  if(tab===2){choice=choice||'faults-internal';Object.entries(meta.tables).forEach(([k,n])=>add(k,dataset(k)+' · '+fmt(n)))}
  if(tab===3){add('Statutes',tr('Acts','Lois'));add('Regulations',tr('Regulations','Règlements'))}
  if(tab===4){add('conditions',tr('Condition logic','Logique des conditions'));add('amounts',tr('Quantities','Quantités'));add('overrides',tr('Override flags','Indicateurs de dérogation'))}
- if(tab===5){add('tested',tr('Lean + Semantica','Lean + Semantica'));add('projection',tr('Lean fields only','Champs Lean uniquement'));add('gap',tr('Unencoded targets','Cibles non encodées'))}
+ if(tab===5){add('verified',tr('Meaning checked','Sens vérifié'));add('pending',tr('Meaning pending','Sens à vérifier'));add('tested',tr('Lean + Semantica','Lean + Semantica'));add('projection',tr('No indexed values','Sans valeurs indexées'));add('gap',tr('Unencoded targets','Cibles non encodées'))}
  f.value=choice
  if(tab===2){let data=await load(choice);if(id!==token)return;[cols,rows]=data}
  else rows=tab===4?rules.filter(playable):tab===5?rules:tab===0?rules:tab===1?Object.values(blocks):books

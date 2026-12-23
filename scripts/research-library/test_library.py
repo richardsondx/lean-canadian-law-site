@@ -8,7 +8,7 @@ with sync_playwright() as w:
  page.on("pageerror",lambda e:errors.append(str(e)))
  page.goto(Path("Federal-Library.html").resolve().as_uri())
  page.wait_for_selector('#list button',timeout=12000)
- for i,n in enumerate([6316,90,101,4815]):
+ for i,n in enumerate([10595,218,101,4815]):
   page.locator('nav button').nth(i).click()
   page.wait_for_function('(n)=>document.querySelector("#msg").textContent.replace(/[^0-9]/g,"")==String(n)',arg=n)
   print(i,page.locator('#msg').inner_text(),flush=True)

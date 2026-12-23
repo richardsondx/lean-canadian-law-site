@@ -1,6 +1,12 @@
+// Compact Lean records can put several assignments on the same line.
+function fieldLine(line,key){
+ const code=line.replace(/"(?:[^"\\]|\\.)*"/g,'""')
+ return new RegExp('(?:^|[,\\{])\\s*'+key+'\\s*:=').test(code)
+}
 const testable=r=>!!(r.amounts?.length||r.overrides.length)
 const playable=r=>testable(r)||!!r.conditions.length
-const evidenceFilter=(r,k)=>k==='tested'?testable(r):k==='projection'?!testable(r):k==='gap'?r.overrides.some(o=>!o.targetEncoded):!!r[k]?.length
+const meaningChecks=r=>semantic[r.block]?.[r.id]??[]
+const evidenceFilter=(r,k)=>k==='verified'?meaningChecks(r).length>0:k==='pending'?!meaningChecks(r).length:k==='tested'?testable(r):k==='projection'?!testable(r):k==='gap'?r.overrides.some(o=>!o.targetEncoded):!!r[k]?.length
 function action(parent,label,fn,cls=''){
  const b=el('button',label,parent);b.className=cls;b.onclick=fn;return b
 }
@@ -62,7 +68,7 @@ function meaning(a,r){
   el('b',item.label,row).className=item.color
   const pos=item.index<0?'':'['+item.index+']'
   el('small','Lean · '+item.key+pos,row)
-  const lines=r.lean[2].split('\n'),from=lines.findIndex(l=>l.trimStart().startsWith(item.key+' :='))
+  const lines=r.lean[2].split('\n'),from=lines.findIndex(l=>fieldLine(l,item.key))
   if(from>=0){
    let end=from+1
    while(end<lines.length&&!/^    \w+ :=/.test(lines[end]))end++

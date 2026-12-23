@@ -8,6 +8,7 @@ def project(r):
  return [r.get(k,[]) for k in 'id provision section kind actor statement conditions overrides quote amounts defLinks'.split()]
 def build():
  matches=defaultdict(list)
+ by_id=defaultdict(list)
  for f in sorted(root.glob('CaLaw/Rules/*.lean'))+sorted(root.glob('Rules/*.lean')):
   s=f.read_text()
   chunks=excerpts(s)
@@ -19,8 +20,28 @@ def build():
   pos=0
   for c,row in zip(chunks,evaluated):
    pos=s.index(c,pos)
+   by_id[row[0]].append(row)
    matches[key(row)].append([str(f.relative_to(root)),1+s.count('\n',0,pos),c])
  rules=json.loads(gzip.decompress(base64.b64decode(Path('preview/data/rules.js').read_text().split('","')[1][:-2])))
+ # Some exports omit optional properties. Restore only absent values from a
+ # unique Lean record, and require full equality before linking any source.
+ for r in rules:
+  if key(project(r)) in matches: continue
+  candidates=by_id[r['id']]
+  assert len(candidates)==1, (r['block'],r['id'])
+  row=candidates[0]
+  restored=[]
+  if 'actor' not in r:
+   r['actor']=row[4]
+   restored.append('actor')
+  for i,(edge,source) in enumerate(zip(r['overrides'],row[7],strict=True)):
+   for field in ('note','targetEncoded'):
+    if field not in edge:
+     edge[field]=source[field]
+     restored.append(f'overrides[{i}].{field}')
+  assert restored and project(r)==row, (r['block'],r['id'])
+  r['fromLean']=restored
+ print('Records with Lean-sourced fields',sum('fromLean' in r for r in rules))
  modules=defaultdict(set)
  for r in rules:
   choices=matches[key(project(r))]
@@ -33,7 +54,7 @@ def build():
   loc=tuple(r['lean'][:2])
   assert loc not in seen
   seen.add(loc)
- assert len(seen)==sum(map(len,matches.values()))==6316
+ assert len(seen)==sum(map(len,matches.values()))==10595
  print(len(seen),len(modules),len(set(x[0] for x in seen)))
  raw=json.dumps(rules,ensure_ascii=False,separators=(',',':')).encode()
  data=base64.b64encode(gzip.compress(raw,mtime=0)).decode()

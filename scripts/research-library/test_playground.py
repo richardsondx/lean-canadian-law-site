@@ -31,13 +31,13 @@ with sync_playwright() as w:
  p.locator('.logicFields select').last.select_option('same');verdict('VERIFIED')
  p.locator('nav button').nth(4).click()
  print('playable',p.inner_text('#msg'))
- assert p.evaluate('view.length')==4825
- for k,n in [('conditions',4225),('amounts',1187),('overrides',None)]:
+ assert p.evaluate('view.length')==8541
+ for k,n in [('conditions',7792),('amounts',1548),('overrides',None)]:
   p.select_option('#filter',k)
   if n:assert p.evaluate('view.length')==n
   verdict('REFUTED')
  p.locator('nav button').nth(5).click()
- for k,n in [('projection',3264),('tested',3052)]:
+ for k,n in [('verified',10518),('pending',77),('projection',6379),('tested',4216)]:
   p.select_option('#filter',k);assert p.evaluate('view.length')==n
  p.locator('.primary').first.click();verdict('REFUTED')
  p.locator('nav button').nth(1).click()

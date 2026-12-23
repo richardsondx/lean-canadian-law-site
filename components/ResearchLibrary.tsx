@@ -14,8 +14,8 @@ export function ResearchLibrary({ footer = false }: { footer?: boolean }) {
       <strong>{title}</strong>
       <span>
         {french
-          ? "Recherchez parmi 6 316 règles, consultez le code Lean et les audits ou enregistrez une copie hors ligne."
-          : "Search 6,316 rules, inspect Lean code and audit records, or save a copy for offline research."}
+          ? "Recherchez parmi 10 595 règles, consultez le code Lean et les audits ou enregistrez une copie hors ligne."
+          : "Search 10,595 rules, inspect Lean code and audit records, or save a copy for offline research."}
       </span>
       <b>{french ? "Explorer" : "Open library"} →</b>
     </a>

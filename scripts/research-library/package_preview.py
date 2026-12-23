@@ -9,7 +9,7 @@ s=s.replace('function load(key){return cache[key]??=new Promise((ok,bad)=>{pendi
 import json
 data={f.stem:f.read_text().split('","')[1][:-2] for f in (root/'data').glob('*.js')}
 import gzip,base64
-assert len(data)==26
+assert len(data)==27
 assert json.loads(gzip.decompress(base64.b64decode(data['scenarios'])))['digest']==Path('checks/validated.sha256').read_text()
 s=s.replace('<script src="meaning.js"></script>','<script>'+(root/'meaning.js').read_text()+'</script>')
 s=s.replace('<script src="meta.js"></script>','<script>'+(root/'meta.js').read_text()+';const archive='+json.dumps(data)+'</script>')
