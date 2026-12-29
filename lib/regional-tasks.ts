@@ -78,12 +78,21 @@ export const allTasks = (fr: boolean) => [
 ];
 export type Task = ReturnType<typeof allTasks>[number];
 export const blocks = (fr: boolean, scope: string, province?: string) =>
-  allTasks(fr).filter(
-    (t) =>
-      t.scope === scope &&
-      !(scope === "provincial" && t.plan) &&
-      (!province || province === t.slug),
-  );
+  allTasks(fr).filter((t) => {
+    // The BC Building Code is a province-wide prerequisite carried in the
+    // building-path catalogue because Vancouver also has a separate VBBL.
+    // Surface the same task in BC's provincial layers so its review state is
+    // visible where contributors look for provincial law.
+    const bcBuildingCode =
+      scope === "provincial" &&
+      province === "british-columbia" &&
+      t.id === "bc-building-code-2024";
+    return (
+      (t.scope === scope || bcBuildingCode) &&
+      (!(scope === "provincial" && t.plan) || bcBuildingCode) &&
+      (!province || province === t.slug || bcBuildingCode)
+    );
+  });
 export function status(
   t: Task,
   i: number,
