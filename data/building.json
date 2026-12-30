@@ -357,7 +357,7 @@
       "city": "winnipeg",
       "layer": 2,
       "title": "Manitoba building code adoption and transition",
-      "sourceDoc": "Manitoba Building Code, M.R. 78/2023 and M.R. 145/2026 (NBC 2020 to NBC 2025)",
+      "sourceDoc": "Manitoba Building Code, M.R. 78/2023 and M.R. 145/2026 (NBC 2020 current to June 21, 2027; NBC 2025 from June 22, 2027)",
       "repo": "lean-manitoba-law",
       "holder": null,
       "state": "untouched",
@@ -366,14 +366,14 @@
       "titleFr": "Adoption et transition du code du bâtiment du Manitoba",
       "code": "MBC / NBC 2020–2025",
       "briefFr": "Comparer l’adoption actuelle du CNB 2020 et ses modifications au Manitoba à l’adoption édictée du CNB 2025, y compris l’entrée en vigueur du 22 juin 2027 et la transition entre les éditions, par rapport aux parties 3 et 9 du CNB.",
-      "issuerUrl": "https://web2.gov.mb.ca/laws/regs/current/145-2026.php?lang=en"
+      "issuerUrl": "https://web2.gov.mb.ca/laws/regs/current/_pdf-regs.php?reg=145%2F2026"
     },
     {
       "id": "sk-building-nbc-2020",
       "city": "regina",
       "layer": 2,
       "title": "Saskatchewan building code adoption and transition",
-      "sourceDoc": "The Building Code Regulations and National Building Code of Canada 2020",
+      "sourceDoc": "The Building Code Regulations, SR 124/2021 as amended through SR 31/2026, and NBC 2020",
       "repo": "lean-saskatchewan-law",
       "holder": null,
       "state": "untouched",
@@ -382,23 +382,23 @@
       "titleFr": "Adoption et transition du code du bâtiment de la Saskatchewan",
       "code": "NBC 2020 (Saskatchewan)",
       "briefFr": "Examiner l’adoption actuelle du CNB 2020 et les modifications provinciales de la Saskatchewan par rapport aux parties 3 et 9 du CNB, y compris le report de l’adoption des codes 2025 et l’application de l’édition en vigueur à la date du permis.",
-      "issuerUrl": "https://www.saskatchewan.ca/business/housing-development-construction-and-property-management/building-and-technical-standards/national-building-and-fire-code-information"
+      "issuerUrl": "https://publications.saskatchewan.ca/api/v1/products/115823/formats/131604/download"
     },
     {
       "id": "ns-building-code-2020",
       "city": "halifax",
       "layer": 2,
       "title": "Nova Scotia building code adoption and amendments",
-      "sourceDoc": "Nova Scotia Building Code Regulations, N.S. Reg. 198/2024, Schedule A",
+      "sourceDoc": "Nova Scotia Building Code Regulations, N.S. Reg. 198/2024 as amended through N.S. Reg. 78/2026",
       "repo": "lean-nova-scotia-law",
       "holder": null,
       "state": "untouched",
-      "brief": "Review Nova Scotia's adoption and amendments to NBC 2020 Parts 3 and 9, including Tier 1 provisions and the April 1, 2025 effective date.",
+      "brief": "Review Nova Scotia's adoption and amendments to NBC 2020 Parts 3 and 9, including Tier 1 provisions, the April 1, 2025 effective date, current amendments and scheduled future regulations.",
       "scope": "nova-scotia",
       "titleFr": "Adoption et modifications du code du bâtiment de la Nouvelle-Écosse",
       "code": "NSBCR / NBC 2020",
       "briefFr": "Examiner l’adoption et les modifications de la Nouvelle-Écosse aux parties 3 et 9 du CNB 2020, y compris les dispositions de niveau 1 et l’entrée en vigueur du 1er avril 2025.",
-      "issuerUrl": "https://novascotia.ca/Just/regulations/regs/2024-198-BC-Nova_Scotia_Building_Code.pdf"
+      "issuerUrl": "https://novascotia.ca/just/regulations/regs/bcregs.htm"
     },
     {
       "id": "mtl-building-11-018",
