@@ -4,5 +4,8 @@
   "vancouver": "british-columbia",
   "montreal": "quebec",
   "calgary": "alberta",
-  "edmonton": "alberta"
+  "edmonton": "alberta",
+  "winnipeg": "manitoba",
+  "regina": "saskatchewan",
+  "halifax": "nova-scotia"
 }
